@@ -401,6 +401,13 @@ def load_jsonl(path: Path) -> List[Any]:
     return records
 
 
+def audit_run_dir(audit: Dict[str, Any]) -> Optional[Path]:
+    raw = clean_text(audit.get("run_dir"))
+    if not raw:
+        return None
+    return Path(raw)
+
+
 def extract_tc_id(tc: Any) -> str:
     d = as_dict(tc)
     return clean_text(d.get("tc_id") or d.get("challenge_id") or d.get("id"))
@@ -1116,8 +1123,8 @@ def write_manual_audit_pack(audits: List[Dict[str, Any]], output_root: Path) -> 
     good_lines: List[str] = []
     bad_lines: List[str] = []
     for audit in audits:
-        run_dir = Path(clean_text(audit.get("run_dir")))
-        if not run_dir.exists() or not (run_dir / "audit_export_v13.jsonl").exists():
+        run_dir = audit_run_dir(audit)
+        if not run_dir or not run_dir.exists() or not (run_dir / "audit_export_v13.jsonl").exists():
             continue
         record = first_jsonl_record(run_dir, "audit_export_v13.jsonl")
         student_record = as_dict(record.get("student_structured"))
@@ -1312,8 +1319,8 @@ def normalize_pl_key(pl_key: Any) -> str:
 
 def iter_run_records(audits: List[Dict[str, Any]]) -> Iterable[Tuple[Dict[str, Any], Dict[str, Any], Dict[str, Any]]]:
     for audit in audits:
-        run_dir = Path(clean_text(audit.get("run_dir")))
-        if not run_dir.exists() or not (run_dir / "v13_evidence_pipeline_result.json").exists():
+        run_dir = audit_run_dir(audit)
+        if not run_dir or not run_dir.exists() or not (run_dir / "v13_evidence_pipeline_result.json").exists():
             continue
         result = as_dict(load_json(run_dir / "v13_evidence_pipeline_result.json"))
         audit_export = first_jsonl_record(run_dir, "audit_export_v13.jsonl") if (run_dir / "audit_export_v13.jsonl").exists() else {}
@@ -2146,8 +2153,8 @@ def write_student_vlm_compact_dataset(audits: List[Dict[str, Any]], output_root:
     tc_counts: List[int] = []
     pl_counts: List[int] = []
     for audit in audits:
-        run_dir = Path(clean_text(audit.get("run_dir")))
-        if not run_dir.exists():
+        run_dir = audit_run_dir(audit)
+        if not run_dir or not run_dir.exists():
             continue
         path = run_dir / "student_vlm_tc_pl_compact_sft_v13.jsonl"
         if not path.exists():
@@ -2233,8 +2240,8 @@ def write_student_qwen_vl_dataset(audits: List[Dict[str, Any]], output_root: Pat
     issue_dist: Counter[str] = Counter()
     decision_dist: Counter[str] = Counter()
     for audit in audits:
-        run_dir = Path(clean_text(audit.get("run_dir")))
-        if not run_dir.exists():
+        run_dir = audit_run_dir(audit)
+        if not run_dir or not run_dir.exists():
             continue
         target_path = run_dir / "student_vlm_tc_pl_compact_target_v13.json"
         if not target_path.exists():
@@ -2337,8 +2344,8 @@ def write_journal_consistency_report(audits: List[Dict[str, Any]], output_root: 
 
     for audit in audits:
         sample_id = clean_text(audit.get("sample_id"))
-        run_dir = Path(clean_text(audit.get("run_dir")))
-        if not run_dir.exists():
+        run_dir = audit_run_dir(audit)
+        if not run_dir or not run_dir.exists():
             add("run_dir_exists", "fail", "blocking_issue", sample_id, str(run_dir))
             continue
         result = as_dict(load_json(run_dir / "v13_evidence_pipeline_result.json"))
@@ -2923,8 +2930,8 @@ def write_student_dataset_package(audits: List[Dict[str, Any]], output_root: Pat
             if sid:
                 qwen_records_by_id[sid] = d
     for audit in audits:
-        run_dir = Path(clean_text(audit.get("run_dir")))
-        if not run_dir.exists():
+        run_dir = audit_run_dir(audit)
+        if not run_dir or not run_dir.exists():
             continue
         target = as_dict(load_json(run_dir / "student_vlm_tc_pl_compact_target_v13.json")) if (run_dir / "student_vlm_tc_pl_compact_target_v13.json").exists() else {}
         result = as_dict(load_json(run_dir / "v13_evidence_pipeline_result.json")) if (run_dir / "v13_evidence_pipeline_result.json").exists() else {}
