@@ -243,8 +243,11 @@ def run_command(
         f"started={time.strftime('%Y-%m-%d %H:%M:%S')}\n"
         + "=" * 80 + "\n"
     )
+    write_text(log_path, header, append=append)
+    body_parts: List[str] = []
+    code = 1
     try:
-        proc = subprocess.run(
+        proc = subprocess.Popen(
             cmd,
             cwd=str(PROJECT_DIR),
             env=env,
@@ -253,17 +256,42 @@ def run_command(
             errors="replace",
             stdout=subprocess.PIPE,
             stderr=subprocess.STDOUT,
-            timeout=timeout,
+            bufsize=1,
         )
-        body = proc.stdout or ""
-        code = proc.returncode
-    except subprocess.TimeoutExpired as exc:
-        body = (exc.stdout or "") if isinstance(exc.stdout, str) else ""
-        body += f"\n[TIMEOUT] Command exceeded {timeout} seconds.\n"
-        code = 124
+        assert proc.stdout is not None
+        while True:
+            line = proc.stdout.readline()
+            if line:
+                body_parts.append(line)
+                write_text(log_path, line, append=True)
+                print(line, end="", flush=True)
+            elif proc.poll() is not None:
+                remainder = proc.stdout.read() or ""
+                if remainder:
+                    body_parts.append(remainder)
+                    write_text(log_path, remainder, append=True)
+                    print(remainder, end="", flush=True)
+                break
+            if timeout is not None and (time.time() - start) > timeout:
+                proc.kill()
+                timeout_msg = f"\n[TIMEOUT] Command exceeded {timeout} seconds.\n"
+                body_parts.append(timeout_msg)
+                write_text(log_path, timeout_msg, append=True)
+                print(timeout_msg, end="", flush=True)
+                code = 124
+                break
+        if proc.poll() is not None and code not in {124}:
+            code = proc.returncode
+    except Exception as exc:
+        error_msg = f"\n[ERROR] run_command failed: {exc}\n"
+        body_parts.append(error_msg)
+        write_text(log_path, error_msg, append=True)
+        print(error_msg, end="", flush=True)
+        code = 1
     elapsed = time.time() - start
     footer = f"\n[exit_code] {code}\n[elapsed_seconds] {elapsed:.3f}\n"
-    write_text(log_path, header + body + footer, append=append)
+    write_text(log_path, footer, append=True)
+    body = "".join(body_parts)
     return code, body
 
 
