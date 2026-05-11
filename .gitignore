@@ -1,0 +1,13 @@
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.pyc
+*.pyo
+*.pyd
+*.tmp
+*.log
+output_v13_*/
+input/downloaded_images/
+venv/
+.venv/
