@@ -79,6 +79,55 @@ ACTIVE_LINK_LABELS = {"strong", "moderate"}
 ACTIVE_LINK_ROLES = {"primary", "secondary"}
 W1_ID_RE = re.compile(r"^W1_E\d{3,}$")
 LABEL_SOURCE = "assistant_expert_gold"
+
+STUDENT_MINIMAL_PROMPT_V15 = (
+    "<image>\n"
+    "Build a compact TRACE-SOTIF-Lite perception trace from this driving image. "
+    "First write Perceptual Evidence Units (PEUs), then TC perception triggers from PEUs, "
+    "then PL links from TCs. "
+    "Return exactly one JSON object for schema student_sotif_trace_v15. "
+    "Required keys exactly: schema_version, status, peu, tc, pl, abstain_code. "
+    "status is a trace status, not a driving action, and must be one of: active, abstain, boundary. "
+    "peu objects use only id, loc, obj, cue. "
+    "tc objects use only id, q, peu. "
+    "pl objects use only key, tc. "
+    "Allowed PL keys: PL_object_detection_limitation, PL_object_classification_limitation, "
+    "PL_road_structure_limitation, PL_vru_observability_limitation, PL_visual_quality_limitation, "
+    "PL_traffic_control_limitation. "
+    "Budgets: peu<=6, tc<=8, pl<=6. Include every visually supported active PL. "
+    "Every TC must cite existing PEU ids. Every PL must cite existing TC ids. "
+    "If no supported PL exists, use status abstain or boundary, pl=[], and a valid abstain_code. "
+    "Use short visible evidence cues only. "
+    "Do not output any other keys. Do not output keys named decision, action, recommendation, risk, confidence, "
+    "score, reason, camera, categories, student, w1, obs, text, or visibility. Do not output driving actions, control advice, "
+    "collision prediction, risk scores, or scene recommendations. JSON only."
+)
+
+STUDENT_MINIMAL_SYSTEM_V15 = (
+    "You are TRACE-SOTIF-Lite, a compact SOTIF perception-trace writer for driving images. "
+    "Convert visible image evidence into PEUs, TC triggers, and PL links. Output JSON only. "
+    "Never output driving actions, recommendations, "
+    "confidence, risk scores, or collision predictions."
+)
+
+ALLOWED_STUDENT_PL_KEYS = {
+    "PL_object_detection_limitation",
+    "PL_object_classification_limitation",
+    "PL_road_structure_limitation",
+    "PL_vru_observability_limitation",
+    "PL_visual_quality_limitation",
+    "PL_traffic_control_limitation",
+}
+ALLOWED_STUDENT_STATUS = {"active", "abstain", "boundary"}
+ALLOWED_STUDENT_TC_QUESTIONS = {
+    "road_structure_boundary",
+    "free_space_occupancy",
+    "observability",
+    "existence_identity",
+    "classification",
+    "visual_quality",
+    "traffic_control_recognition",
+}
 LEGACY_LABEL_SOURCES = {"assistant_expert_prefill", "assistant_expert_gold"}
 EXPERT_ANNOTATOR_ID = "assistant_expert_gold_0"
 VERIFICATION_STATUS = "verified_by_assistant_expert"
@@ -2262,11 +2311,346 @@ def validate_qwen_vl_sft_record(record: Dict[str, Any]) -> Dict[str, Any]:
     return {"valid": not issues, "issues": sorted(set(issues))}
 
 
+def compact_phrase(value: Any, max_len: int = 96) -> str:
+    text = clean_text(value)
+    text = re.sub(r"\s+", " ", text)
+    if len(text) <= max_len:
+        return text
+    return text[: max_len - 3].rstrip() + "..."
+
+
+def student_observation_text(e: Dict[str, Any], max_len: int = 48) -> str:
+    d = as_dict(e)
+    entity = clean_text(d.get("entity")) or "object"
+    state = clean_text(d.get("state")) or "ambiguous"
+    loc = clean_text(d.get("region")) or clean_text(d.get("loc")) or "scene"
+    mechanisms = [clean_text(x) for x in as_list(d.get("mechanism")) if clean_text(x)]
+    if mechanisms:
+        text = f"{loc} {entity} {state} {mechanisms[0]}"
+    else:
+        text = f"{loc} {entity} {state}"
+    return compact_phrase(text, max_len)
+
+
+def student_tc_text(question: str, evidence_aliases: List[str], max_len: int = 48) -> str:
+    q = clean_text(question) or "observability"
+    q_text = q.replace("_", " ")
+    suffix = " from " + ",".join(evidence_aliases[:3]) if evidence_aliases else ""
+    return compact_phrase(f"{q_text} limited{suffix}", max_len)
+
+
+def summarize_evidence_for_student(e: Dict[str, Any]) -> Dict[str, Any]:
+    d = as_dict(e)
+    out = {
+        "id": clean_text(d.get("source_peu_id")) or clean_text(d.get("source_w1_id")) or clean_text(d.get("id")),
+        "region": clean_text(d.get("region")),
+        "entity": clean_text(d.get("entity")),
+        "state": clean_text(d.get("visual_state")),
+    }
+    mechanism = [clean_text(x) for x in as_list(d.get("mechanism")) if clean_text(x)]
+    if mechanism:
+        out["mechanism"] = mechanism[:2]
+    return {k: v for k, v in out.items() if v not in ("", [], {})}
+
+
+def tc_question_for_student(tc: Dict[str, Any]) -> str:
+    d = as_dict(tc)
+    for key in ("question", "questions", "operational_question", "affected_operational_question"):
+        value = d.get(key)
+        values = value if isinstance(value, list) else [value]
+        for item in values:
+            text = clean_text(item)
+            if text in ALLOWED_STUDENT_TC_QUESTIONS:
+                return text
+            for allowed in ALLOWED_STUDENT_TC_QUESTIONS:
+                if allowed in text:
+                    return allowed
+    text = json.dumps(d, ensure_ascii=False)
+    for allowed in ALLOWED_STUDENT_TC_QUESTIONS:
+        if allowed in text:
+            return allowed
+    return "observability"
+
+
+def tc_evidence_ids_for_student(tc: Dict[str, Any]) -> List[str]:
+    d = as_dict(tc)
+    evidence_ids = []
+    for key in ("peu", "evidence", "supporting_w1", "supporting_w1_ids", "w1_ids", "evidence_ids"):
+        evidence_ids.extend(clean_text(x) for x in as_list(d.get(key)) if clean_text(x))
+    if not evidence_ids:
+        for key in ("peu", "w1", "evidence"):
+            for item in as_list(d.get(key)):
+                if isinstance(item, dict):
+                    wid = clean_text(item.get("source_peu_id")) or clean_text(item.get("source_w1_id")) or clean_text(item.get("id"))
+                    if wid:
+                        evidence_ids.append(wid)
+                elif clean_text(item):
+                    evidence_ids.append(clean_text(item))
+    return list(dict.fromkeys(evidence_ids))
+
+
+def summarize_tc_for_student(tc: Dict[str, Any]) -> Dict[str, Any]:
+    d = as_dict(tc)
+    evidence_ids = tc_evidence_ids_for_student(d)
+    question = tc_question_for_student(d)
+    return {
+        "id": clean_text(d.get("id")) or clean_text(d.get("tc_id")),
+        "q": question,
+        "text": student_tc_text(question, evidence_ids),
+        "w1": evidence_ids[:3],
+    }
+
+
+def build_student_minimal_target(target: Dict[str, Any]) -> Dict[str, Any]:
+    decision = clean_text(target.get("decision")) or "abstain"
+    if decision not in {"activate", "abstain", "boundary"}:
+        decision = "boundary"
+    status = {
+        "activate": "active",
+        "abstain": "abstain",
+        "boundary": "boundary",
+    }[decision]
+    evidence_source_to_alias: Dict[str, str] = {}
+    peu_items: List[Dict[str, Any]] = []
+    for raw in as_list(target.get("evidence")):
+        raw_d = as_dict(raw)
+        compact_id = clean_text(raw_d.get("id"))
+        source_peu_id = clean_text(raw_d.get("source_peu_id")) or clean_text(raw_d.get("source_w1_id"))
+        ev = summarize_evidence_for_student(raw_d)
+        source_id = source_peu_id or compact_id or clean_text(ev.get("id"))
+        if not source_id:
+            continue
+        alias = f"P{len(peu_items) + 1}"
+        evidence_source_to_alias[source_id] = alias
+        if compact_id:
+            evidence_source_to_alias[compact_id] = alias
+        cue = [clean_text(x) for x in as_list(ev.get("mechanism")) if clean_text(x)][:2]
+        if not cue:
+            state = clean_text(ev.get("state"))
+            cue = [state] if state and state != "clear" else []
+        peu_items.append({
+            "id": alias,
+            "loc": clean_text(ev.get("region")) or "scene",
+            "obj": clean_text(ev.get("entity")) or "unknown_relevant_object",
+            "cue": cue[:2],
+        })
+        if len(peu_items) >= 6:
+            break
+
+    tc_source_to_alias: Dict[str, str] = {}
+    tc_items: List[Dict[str, Any]] = []
+    for raw in as_list(target.get("tc")):
+        d = as_dict(raw)
+        source_tc_id = clean_text(d.get("source_tc_id")) or clean_text(d.get("id")) or clean_text(d.get("tc_id"))
+        evidence_aliases = [
+            evidence_source_to_alias[x]
+            for x in tc_evidence_ids_for_student(d)
+            if x in evidence_source_to_alias
+        ]
+        if not evidence_aliases:
+            continue
+        alias = f"TC{len(tc_items) + 1}"
+        if source_tc_id:
+            tc_source_to_alias[source_tc_id] = alias
+        compact_tc_id = clean_text(d.get("id"))
+        if compact_tc_id:
+            tc_source_to_alias[compact_tc_id] = alias
+        compact_tc = summarize_tc_for_student(d)
+        question = clean_text(compact_tc.get("q")) or "observability"
+        tc_items.append({
+            "id": alias,
+            "q": question,
+            "peu": evidence_aliases[:2],
+        })
+        if len(tc_items) >= 8:
+            break
+
+    pl_items: List[Dict[str, Any]] = []
+    for raw in as_list(target.get("pl")):
+        d = as_dict(raw)
+        key = clean_text(d.get("key")) or clean_text(d.get("pl_id")) or clean_text(d.get("id")) or clean_text(d.get("pl"))
+        if key not in ALLOWED_STUDENT_PL_KEYS or any(x.get("key") == key for x in pl_items):
+            continue
+        linked_tc = [
+            tc_source_to_alias[x]
+            for x in [clean_text(v) for v in as_list(d.get("tc"))]
+            if x in tc_source_to_alias
+        ]
+        if not linked_tc and tc_items:
+            linked_tc = [tc_items[0]["id"]]
+        if not linked_tc:
+            continue
+        pl_items.append({"key": key, "tc": linked_tc[:2]})
+        if len(pl_items) >= 6:
+            break
+
+    if decision == "activate" and not pl_items:
+        status = "boundary" if tc_items or peu_items else "abstain"
+    abstain_code = clean_text(target.get("abstain_reason")) or ("none" if pl_items else "weak_evidence")
+    if pl_items:
+        used_tc_old_ids = []
+        for pl in pl_items:
+            used_tc_old_ids.extend(clean_text(x) for x in as_list(pl.get("tc")) if clean_text(x))
+        used_tc_old_ids = list(dict.fromkeys(used_tc_old_ids))
+        tc_old_to_new: Dict[str, str] = {}
+        compact_tc_items: List[Dict[str, Any]] = []
+        for tc in tc_items:
+            old_id = clean_text(tc.get("id"))
+            if old_id not in used_tc_old_ids:
+                continue
+            new_id = f"TC{len(compact_tc_items) + 1}"
+            tc_old_to_new[old_id] = new_id
+            compact_tc_items.append({
+                "id": new_id,
+                "q": clean_text(tc.get("q")),
+                "peu": [clean_text(x) for x in as_list(tc.get("peu")) if clean_text(x)][:2],
+            })
+        pl_items = [
+            {
+                "key": clean_text(pl.get("key")),
+                "tc": [tc_old_to_new[x] for x in [clean_text(v) for v in as_list(pl.get("tc"))] if x in tc_old_to_new],
+            }
+            for pl in pl_items
+        ]
+        pl_items = [pl for pl in pl_items if clean_text(pl.get("key")) and as_list(pl.get("tc"))]
+        used_peu_old_ids = {
+            clean_text(pid)
+            for tc in compact_tc_items
+            for pid in as_list(tc.get("peu"))
+            if clean_text(pid)
+        }
+        peu_old_to_new: Dict[str, str] = {}
+        compact_peu_items: List[Dict[str, Any]] = []
+        for peu in peu_items:
+            old_id = clean_text(peu.get("id"))
+            if old_id not in used_peu_old_ids:
+                continue
+            new_id = f"P{len(compact_peu_items) + 1}"
+            peu_old_to_new[old_id] = new_id
+            compact_peu_items.append({
+                "id": new_id,
+                "loc": clean_text(peu.get("loc")),
+                "obj": clean_text(peu.get("obj")),
+                "cue": [clean_text(x) for x in as_list(peu.get("cue")) if clean_text(x)][:2],
+            })
+        for tc in compact_tc_items:
+            tc["peu"] = [peu_old_to_new[x] for x in [clean_text(v) for v in as_list(tc.get("peu"))] if x in peu_old_to_new]
+        tc_items = [tc for tc in compact_tc_items if as_list(tc.get("peu"))]
+        valid_tc_ids = {clean_text(tc.get("id")) for tc in tc_items}
+        pl_items = [
+            {"key": clean_text(pl.get("key")), "tc": [tid for tid in as_list(pl.get("tc")) if clean_text(tid) in valid_tc_ids]}
+            for pl in pl_items
+        ]
+        pl_items = [pl for pl in pl_items if as_list(pl.get("tc"))]
+        peu_items = compact_peu_items
+        if decision == "activate" and not pl_items:
+            status = "boundary" if tc_items or peu_items else "abstain"
+    return {
+        "schema_version": "student_sotif_trace_v15",
+        "status": status,
+        "peu": peu_items,
+        "tc": tc_items,
+        "pl": pl_items,
+        "abstain_code": abstain_code,
+    }
+
+
+def validate_student_minimal_target(target: Dict[str, Any]) -> List[str]:
+    issues: List[str] = []
+    required = {"schema_version", "status", "peu", "tc", "pl", "abstain_code"}
+    missing = required - set(target.keys())
+    if missing:
+        issues.append("missing_required_keys")
+    extra = set(target.keys()) - required
+    if extra:
+        issues.append("extra_keys")
+    if clean_text(target.get("schema_version")) != "student_sotif_trace_v15":
+        issues.append("invalid_schema_version")
+    if clean_text(target.get("status")) not in ALLOWED_STUDENT_STATUS:
+        issues.append("invalid_status")
+    status = clean_text(target.get("status"))
+    peu = as_list(target.get("peu"))
+    if len(peu) > 6:
+        issues.append("peu_budget_exceeded")
+    peu_ids = {clean_text(as_dict(item).get("id")) for item in peu if clean_text(as_dict(item).get("id"))}
+    for item in peu:
+        d = as_dict(item)
+        if set(d.keys()) - {"id", "loc", "obj", "cue"}:
+            issues.append("invalid_peu_keys")
+        for key in ("id", "loc", "obj"):
+            if not isinstance(d.get(key), str):
+                issues.append(f"peu_{key}_not_string")
+        if not isinstance(d.get("cue"), list):
+            issues.append("peu_cue_not_list")
+        if clean_text(d.get("id")) not in peu_ids:
+            issues.append("invalid_peu_id")
+        if len(as_list(d.get("cue"))) > 2:
+            issues.append("peu_cue_budget_exceeded")
+    tc_items = as_list(target.get("tc"))
+    if len(tc_items) > 8:
+        issues.append("tc_budget_exceeded")
+    tc_ids = {clean_text(as_dict(item).get("id")) for item in tc_items if clean_text(as_dict(item).get("id"))}
+    for item in tc_items:
+        d = as_dict(item)
+        if set(d.keys()) - {"id", "q", "peu"}:
+            issues.append("invalid_tc_keys")
+        for key in ("id", "q"):
+            if not isinstance(d.get(key), str):
+                issues.append(f"tc_{key}_not_string")
+        if clean_text(d.get("q")) not in ALLOWED_STUDENT_TC_QUESTIONS:
+            issues.append("invalid_tc_question")
+        if not isinstance(d.get("peu"), list):
+            issues.append("tc_peu_not_list")
+        cited_peu = [clean_text(x) for x in as_list(d.get("peu")) if clean_text(x)]
+        if not cited_peu:
+            issues.append("tc_missing_peu_link")
+        for pid in cited_peu:
+            if pid not in peu_ids:
+                issues.append("tc_unknown_peu_link")
+    pl = as_list(target.get("pl"))
+    if len(pl) > 6:
+        issues.append("pl_budget_exceeded")
+    for item in pl:
+        d = as_dict(item)
+        if set(d.keys()) - {"key", "tc"}:
+            issues.append("invalid_pl_keys")
+        if not isinstance(d.get("key"), str):
+            issues.append("pl_key_not_string")
+        if clean_text(d.get("key")) not in ALLOWED_STUDENT_PL_KEYS:
+            issues.append("invalid_pl_key")
+        if not isinstance(d.get("tc"), list):
+            issues.append("pl_tc_not_list")
+        linked_tc = [clean_text(x) for x in as_list(d.get("tc")) if clean_text(x)]
+        if not linked_tc:
+            issues.append("pl_missing_tc_link")
+        for tid in linked_tc:
+            if tid not in tc_ids:
+                issues.append("pl_unknown_tc_link")
+    if status == "active":
+        if not tc_items:
+            issues.append("active_missing_tc")
+        if not pl:
+            issues.append("active_missing_pl")
+    if status == "abstain" and pl:
+        issues.append("abstain_has_pl")
+    if status == "boundary" and pl:
+        issues.append("boundary_has_pl")
+    if len(json.dumps(target, ensure_ascii=False, separators=(",", ":"))) > 1400:
+        issues.append("target_too_long")
+    lowered = json.dumps(target, ensure_ascii=False).lower()
+    for term in ("decision", "confidence", "continue", "stop", "parking", "keep", "slow down", "recommendation", "risk", "score", "collision", "\"w1\"", "\"obs\"", "\"text\""):
+        if term in lowered:
+            issues.append("forbidden_decision_confidence_or_control_text")
+            break
+    return sorted(set(issues))
+
+
 def write_student_qwen_vl_dataset(audits: List[Dict[str, Any]], output_root: Path) -> Dict[str, Any]:
     records: List[Dict[str, Any]] = []
     quality_records: List[Dict[str, Any]] = []
     issue_dist: Counter[str] = Counter()
     decision_dist: Counter[str] = Counter()
+    status_dist: Counter[str] = Counter()
     for audit in audits:
         run_dir = audit_run_dir(audit)
         if not run_dir or not run_dir.exists():
@@ -2939,9 +3323,14 @@ def write_student_dataset_package(audits: List[Dict[str, Any]], output_root: Pat
     images_dir = dataset_dir / "images"
     images_dir.mkdir(parents=True, exist_ok=True)
     records: List[Dict[str, Any]] = []
+    minimal_records: List[Dict[str, Any]] = []
     image_manifest: List[Dict[str, Any]] = []
     issue_dist: Counter[str] = Counter()
+    minimal_issue_dist: Counter[str] = Counter()
     decision_dist: Counter[str] = Counter()
+    status_dist: Counter[str] = Counter()
+    minimal_chain_dist: Counter[str] = Counter()
+    minimal_lengths: List[int] = []
     token_lengths: List[int] = []
     batch_manifest = as_list(load_json(output_root / "v13_batch_run_manifest.json")) if (output_root / "v13_batch_run_manifest.json").exists() else []
     batch_by_run = {
@@ -2988,7 +3377,8 @@ def write_student_dataset_package(audits: List[Dict[str, Any]], output_root: Pat
         if source_image and Path(source_image).exists():
             src = Path(source_image)
             suffix = src.suffix.lower() or ".jpg"
-            dst = images_dir / f"{safe_name(sample_id, 'sample')}{suffix}"
+            sample_stem = Path(safe_name(sample_id, "sample")).stem
+            dst = images_dir / f"{sample_stem}{suffix}"
             if src.resolve() != dst.resolve():
                 shutil.copy2(src, dst)
             packaged_image = str(dst.relative_to(dataset_dir).as_posix())
@@ -3028,6 +3418,41 @@ def write_student_dataset_package(audits: List[Dict[str, Any]], output_root: Pat
         for issue in as_list(quality.get("issues")):
             issue_dist[clean_text(issue)] += 1
         records.append(rec)
+        minimal_target = build_student_minimal_target(target)
+        minimal_content = json.dumps(minimal_target, ensure_ascii=False, separators=(",", ":"))
+        minimal_lengths.append(len(minimal_content))
+        status_dist[clean_text(minimal_target.get("status")) or "missing"] += 1
+        minimal_status = clean_text(minimal_target.get("status"))
+        if minimal_status == "active" and as_list(minimal_target.get("tc")) and as_list(minimal_target.get("pl")):
+            minimal_chain_dist["active_with_tc_pl"] += 1
+        elif minimal_status == "active":
+            minimal_chain_dist["active_missing_tc_or_pl"] += 1
+        elif minimal_status == "abstain" and not as_list(minimal_target.get("pl")):
+            minimal_chain_dist["abstain_without_pl"] += 1
+        else:
+            minimal_chain_dist[minimal_status or "missing"] += 1
+        minimal_issues = validate_student_minimal_target(minimal_target)
+        for issue in minimal_issues:
+            minimal_issue_dist[issue] += 1
+        minimal_records.append({
+            "schema_version": "student_qwen_vl_sft_minimal_v15",
+            "id": sample_id,
+            "images": [packaged_image],
+            "messages": [
+                {"role": "system", "content": STUDENT_MINIMAL_SYSTEM_V15},
+                {"role": "user", "content": STUDENT_MINIMAL_PROMPT_V15},
+                {"role": "assistant", "content": minimal_content},
+            ],
+            "metadata": {
+                "label_source": LABEL_SOURCE,
+                "task": "image_to_trace_sotif_lite_peu_tc_pl_trace",
+                "paper_narrative": "Full teacher PEU-TC-PL graph distilled into activation-preserving compact TRACE-SOTIF-Lite target",
+                "source_run_dir": str(run_dir),
+                "image_status": image_status,
+                "source_full_schema": "student_vlm_tc_pl_compact_v13",
+                "target_schema": "student_sotif_trace_v15",
+            },
+        })
         image_manifest.append({
             "sample_id": sample_id,
             "image": packaged_image,
@@ -3037,6 +3462,7 @@ def write_student_dataset_package(audits: List[Dict[str, Any]], output_root: Pat
             "sha256": checksum,
         })
     write_text(dataset_dir / "student_qwen_vl_sft_v13.jsonl", "\n".join(json.dumps(x, ensure_ascii=False) for x in records) + ("\n" if records else ""))
+    write_text(dataset_dir / "student_qwen_vl_sft_minimal_v15.jsonl", "\n".join(json.dumps(x, ensure_ascii=False) for x in minimal_records) + ("\n" if minimal_records else ""))
     split = {
         "schema_version": "student_dataset_split_v13",
         "policy": "deterministic order split for deployment packaging; use stratified split for paper-scale training",
@@ -3051,14 +3477,23 @@ def write_student_dataset_package(audits: List[Dict[str, Any]], output_root: Pat
         "label_source": LABEL_SOURCE,
         "task": "image_to_compact_tc_pl_trace",
         "format": "Qwen-VL two-turn SFT JSONL",
+        "minimal_format": "student_qwen_vl_sft_minimal_v15.jsonl is the default deployable TRACE-SOTIF-Lite target.",
         "image_policy": "Local relative paths when available; URL-only records are flagged and should be mirrored before production training.",
         "require_local_images": require_local_images,
         "decision_distribution": dict(decision_dist),
+        "minimal_status_distribution": dict(status_dist),
+        "minimal_chain_distribution": dict(minimal_chain_dist),
         "issue_distribution": dict(issue_dist),
+        "minimal_issue_distribution": dict(minimal_issue_dist),
         "target_length_chars": {
             "min": min(token_lengths) if token_lengths else 0,
             "max": max(token_lengths) if token_lengths else 0,
             "avg": round(sum(token_lengths) / len(token_lengths), 2) if token_lengths else 0,
+        },
+        "minimal_target_length_chars": {
+            "min": min(minimal_lengths) if minimal_lengths else 0,
+            "max": max(minimal_lengths) if minimal_lengths else 0,
+            "avg": round(sum(minimal_lengths) / len(minimal_lengths), 2) if minimal_lengths else 0,
         },
         "split": split,
     }
@@ -3077,8 +3512,15 @@ def write_student_dataset_package(audits: List[Dict[str, Any]], output_root: Pat
         f"Records: {manifest['num_records']}",
         f"Image records: {manifest['num_images']}",
         f"Issue distribution: {manifest['issue_distribution']}",
+        f"Minimal issue distribution: {manifest['minimal_issue_distribution']}",
         f"Decision distribution: {manifest['decision_distribution']}",
+        f"Minimal status distribution: {manifest['minimal_status_distribution']}",
+        f"Minimal chain distribution: {manifest['minimal_chain_distribution']}",
         f"Target length chars: {manifest['target_length_chars']}",
+        f"Minimal target length chars: {manifest['minimal_target_length_chars']}",
+        "",
+        "Default training file: student_qwen_vl_sft_minimal_v15.jsonl",
+        "Full trace artifact: student_qwen_vl_sft_v13.jsonl",
         "",
         "Production note: URL-only records should be mirrored to local storage or OSS before training.",
     ]

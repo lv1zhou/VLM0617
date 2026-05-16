@@ -6,6 +6,12 @@ Authoritative methodology guide:
 docs/V13_SOTIF_EXPERIMENT_METHODOLOGY_UPGRADE_GUIDE.md
 ```
 
+Execution runbook:
+
+```text
+docs/V13_QWEN_VL_STUDENT_TRAINING_AND_TESTING_FINAL.md
+```
+
 This document defines the student-model side of the V13 evidence pipeline. It is a practical engineering guide for training or evaluating a small 2B model from V13 outputs.
 
 The student model is an auxiliary validation component, not the main paper contribution. Its purpose is to show that the V13 teacher export is learnable, boundary-aware, and auditable.

@@ -7,7 +7,38 @@ __pycache__/
 *.pyd
 *.tmp
 *.log
+
+# Runtime outputs and downloaded images
 output_v13_*/
+output_qwen*/
 input/downloaded_images/
+
+# CSV snapshots: keep the release default, ignore ad hoc local CSVs
+*.csv
+!input/export_urls_8.csv
+
+# Local environments and secrets
 venv/
 .venv/
+.env
+.env.*
+*.key
+*.pem
+secrets.*
+.claude/
+
+# Local working copies and non-release artifacts
+SOTIF_VLM_NEW_PROJECT/
+paper/
+main.js
+package.json
+tools/codex-openpets-bridge.mjs
+tools/start-codex-openpets-bridge.ps1
+tools/stop-codex-openpets-bridge.ps1
+docs/reports/*.docx
+
+# IDE and OS metadata
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

@@ -88,6 +88,7 @@ Batch-level output:
 ```text
 v13_evidence_pipeline_audit_summary.json/md
 v13_journal_consistency_report.json/md
+student_qwen_vl_sft_minimal_v15.jsonl
 student_qwen_vl_sft_v13.jsonl
 student_qwen_vl_quality_report_v13.json/md
 student_dataset/
@@ -100,6 +101,7 @@ The batch audit exports:
 ```text
 student_dataset/
   images/
+  student_qwen_vl_sft_minimal_v15.jsonl
   student_qwen_vl_sft_v13.jsonl
   manifest.json
   split.json

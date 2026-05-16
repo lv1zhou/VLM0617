@@ -6,6 +6,24 @@ The project converts open-world visual evidence into constrained SOTIF
 triggering conditions, maps them to a fixed perception-limitation ontology, and
 exports compact Qwen-VL student training data.
 
+## Current Training Runbook
+
+Use this document as the authoritative student-model training and testing entry:
+
+```text
+docs/V13_QWEN_VL_STUDENT_TRAINING_AND_TESTING_FINAL.md
+```
+
+It covers the local V13 student dataset, 4-GPU Qwen-VL LoRA training, QLoRA
+fallback, fixed 5-image inference smoke testing, and paper-safe evaluation
+boundaries.
+
+For a one-command server execution, use:
+
+```text
+run_v13_qwen_student_final.sh
+```
+
 ## Core Narrative
 
 ```text
@@ -40,6 +58,7 @@ Batch level:
 ```text
 v13_evidence_pipeline_audit_summary.json/md
 v13_journal_consistency_report.json/md
+student_qwen_vl_sft_minimal_v15.jsonl
 student_qwen_vl_sft_v13.jsonl
 student_qwen_vl_quality_report_v13.json/md
 student_dataset/
@@ -170,6 +189,7 @@ The batch audit writes:
 ```text
 student_dataset/
   images/
+  student_qwen_vl_sft_minimal_v15.jsonl
   student_qwen_vl_sft_v13.jsonl
   manifest.json
   split.json
@@ -180,7 +200,7 @@ student_dataset/
 The student task is:
 
 ```text
-image -> compact TC-PL trace with evidence
+image -> compact TRACE-SOTIF-Lite PEU-TC-PL trace
 ```
 
 This is training-data readiness, not trained student performance.

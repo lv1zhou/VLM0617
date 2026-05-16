@@ -3532,11 +3532,30 @@ def _score_student_vlm_w1(
 
 
 def _compact_w1_alias(index: int) -> str:
-    return f"W1_E{index}"
+    return f"P{index}"
 
 
 def _compact_tc_alias(index: int) -> str:
-    return f"TC_{index}"
+    return f"T{index}"
+
+
+def _student_link_rank(link: Dict[str, Any], tc: Dict[str, Any]) -> Tuple[Any, ...]:
+    reliability = _as_dict(tc.get("evidence_reliability"))
+    support_level = _clean_text(reliability.get("support_level"))
+    conflict_level = _clean_text(reliability.get("conflict_level"))
+    ignorance_level = _clean_text(reliability.get("ignorance_level"))
+    return (
+        {"strong": 0, "moderate": 1}.get(_clean_text(link.get("relevance_label")), 9),
+        {"retain_primary": 0, "retain_secondary": 1}.get(_clean_text(tc.get("tc_activation_tier")), 9),
+        -CONFIDENCE_TO_SCORE.get(_normalize_confidence_label(tc.get("confidence_label") or tc.get("confidence")), 0.2),
+        {"high": 0, "medium": 1, "low": 2, "none": 3}.get(support_level, 9),
+        {"none": 0, "medium": 1, "high": 2}.get(conflict_level, 9),
+        {"low": 0, "medium": 1, "high": 2}.get(ignorance_level, 9),
+        -len(_as_list(tc.get("cited_w1_evidence"))),
+        -float(tc.get("functional_impact_score", 0.0) or 0.0),
+        -float(tc.get("self_consistency_score", 0.0) or 0.0),
+        _clean_text(tc.get("tc_id")),
+    )
 
 
 def build_student_vlm_tc_pl_compact_target_v13(
@@ -3563,19 +3582,36 @@ def build_student_vlm_tc_pl_compact_target_v13(
         for w in _as_list(evidence_ledger.get("w1_evidence_items"))
         if _clean_text(_as_dict(w).get("evidence_id"))
     }
-    active_tc_ids_by_pl: Dict[str, List[str]] = {}
+    active_tc_by_id = {_clean_text(tc.get("tc_id")): tc for tc in active_tcs}
+    selected_links_by_pl: Dict[str, List[Dict[str, Any]]] = {}
     for link in links:
         pl = _clean_text(link.get("pl_key"))
         tc_id = _clean_text(link.get("tc_id"))
-        if pl and tc_id:
-            active_tc_ids_by_pl.setdefault(pl, []).append(tc_id)
-    active_tc_ids = set(_clean_text(tc.get("tc_id")) for tc in active_tcs)
+        relevance = _clean_text(link.get("relevance_label"))
+        if not pl or not tc_id or tc_id not in active_tc_by_id or relevance not in {"strong", "moderate"}:
+            continue
+        selected_links_by_pl.setdefault(pl, []).append(link)
+
+    for pl, pl_links in list(selected_links_by_pl.items()):
+        strong_links = [link for link in pl_links if _clean_text(link.get("relevance_label")) == "strong"]
+        if strong_links:
+            selected_links_by_pl[pl] = sorted(
+                strong_links,
+                key=lambda link: _student_link_rank(link, active_tc_by_id.get(_clean_text(link.get("tc_id")), {})),
+            )[:1]
+        else:
+            selected_links_by_pl[pl] = sorted(
+                pl_links,
+                key=lambda link: _student_link_rank(link, active_tc_by_id.get(_clean_text(link.get("tc_id")), {})),
+            )[:2]
+
+    active_tc_ids = set(active_tc_by_id)
     required_tc_source_ids: List[str] = []
     for pl in active_pls:
-        for tid in _dedup(active_tc_ids_by_pl.get(pl, [])):
+        for link in selected_links_by_pl.get(pl, []):
+            tid = _clean_text(link.get("tc_id"))
             if tid in active_tc_ids:
                 required_tc_source_ids.append(tid)
-                break
     required_tc_source_ids = _dedup(required_tc_source_ids)
     active_w1_ids = {
         _clean_text(eid)
@@ -3583,11 +3619,13 @@ def build_student_vlm_tc_pl_compact_target_v13(
         for eid in _as_list(tc.get("cited_w1_evidence"))
         if _clean_text(eid)
     }
-    active_tc_by_id = {_clean_text(tc.get("tc_id")): tc for tc in active_tcs}
     required_w1_ids = {
         _clean_text(eid)
         for tid in required_tc_source_ids
-        for eid in _as_list(active_tc_by_id.get(tid, {}).get("cited_w1_evidence"))
+        for eid in (
+            _as_list(active_tc_by_id.get(tid, {}).get("primary_w1_ids"))
+            or _as_list(active_tc_by_id.get(tid, {}).get("cited_w1_evidence"))[:2]
+        )
         if _clean_text(eid)
     }
     boundary_w1_ids = {
@@ -3613,6 +3651,8 @@ def build_student_vlm_tc_pl_compact_target_v13(
     covered_signatures = set()
     for w in ranked_w1:
         source_id = _clean_text(w.get("evidence_id"))
+        if required_w1_ids and source_id not in required_w1_ids:
+            continue
         signature = (
             _clean_text(w.get("region")),
             _clean_text(w.get("functional_entity_class")),
@@ -3626,7 +3666,7 @@ def build_student_vlm_tc_pl_compact_target_v13(
         covered_signatures.add(signature)
         compact_w1.append({
             "id": alias,
-            "source_w1_id": source_id,
+            "source_peu_id": source_id,
             "region": _clean_text(w.get("region")) or "global_scene",
             "entity": _clean_text(w.get("functional_entity_class")) or "unknown_relevant_object",
             "visual_state": _clean_text(w.get("visual_state")) or "ambiguous",
@@ -3634,7 +3674,10 @@ def build_student_vlm_tc_pl_compact_target_v13(
             "question": _as_list(w.get("affected_driving_question_candidates")),
             "relevance": _clean_text(w.get("driving_relevance")) or "supportive",
         })
-        if len(compact_w1) >= max(evidence_budget, len(required_w1_ids)):
+        if required_w1_ids:
+            if required_w1_ids.issubset(set(source_to_alias)):
+                break
+        elif len(compact_w1) >= min(evidence_budget, 3):
             break
 
     tc_rank = {
@@ -3656,11 +3699,17 @@ def build_student_vlm_tc_pl_compact_target_v13(
     tc_source_to_alias: Dict[str, str] = {}
     for tc in ranked_active_tcs:
         source_tc_id = _clean_text(tc.get("tc_id"))
+        if required_tc_source_ids and source_tc_id not in set(required_tc_source_ids):
+            continue
+        source_evidence_ids = (
+            _as_list(tc.get("primary_w1_ids"))
+            or _as_list(tc.get("cited_w1_evidence"))
+        )
         evidence_aliases = [
             source_to_alias[eid]
-            for eid in [_clean_text(x) for x in _as_list(tc.get("cited_w1_evidence"))]
+            for eid in [_clean_text(x) for x in source_evidence_ids]
             if eid in source_to_alias
-        ]
+        ][:2]
         if not evidence_aliases:
             continue
         alias = _compact_tc_alias(len(compact_tcs) + 1)
@@ -3673,14 +3722,18 @@ def build_student_vlm_tc_pl_compact_target_v13(
             "impact": _clean_text(tc.get("functional_perception_impact") or tc.get("functional_impact") or tc.get("description")),
             "confidence": _clean_text(tc.get("confidence") or tc.get("confidence_label")) or "probable",
         })
-        if len(compact_tcs) >= max(tc_budget, len(required_tc_source_ids)):
+        if required_tc_source_ids:
+            if set(required_tc_source_ids).issubset(set(tc_source_to_alias)):
+                break
+        elif len(compact_tcs) >= tc_budget:
             break
 
     compact_pl: List[Dict[str, Any]] = []
     for pl in active_pls:
         tc_aliases = [
-            tc_source_to_alias[tid]
-            for tid in _dedup(active_tc_ids_by_pl.get(pl, []))
+            tc_source_to_alias[_clean_text(link.get("tc_id"))]
+            for link in selected_links_by_pl.get(pl, [])
+            for tid in [_clean_text(link.get("tc_id"))]
             if tid in tc_source_to_alias
         ]
         if not tc_aliases:
