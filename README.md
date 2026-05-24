@@ -6,6 +6,65 @@ The project converts open-world visual evidence into constrained SOTIF
 triggering conditions, maps them to a fixed perception-limitation ontology, and
 exports compact Qwen-VL student training data.
 
+## VLM-TC-0524 Release Bundle
+
+This snapshot is prepared for a public GitHub release under the `VLM-TC-0524`
+name. It contains:
+
+- the teacher-side evidence and TC/PL pipeline
+- the compact student export layer
+- the Fast-TC student dataset packer
+- regression tests and audit utilities
+- a one-step shell runner for the 10-case review flow
+
+### Core Files
+
+| File | Role |
+| --- | --- |
+| `sotif_teacher_V11.py` | Top-level runtime entry. It runs the teacher image pass and then hands off to the V13 evidence pipeline. |
+| `sotif_teacher_V13_evidence_pipeline.py` | Core logic for evidence-led TC generation, TC-PL mapping, compact export, and student dataset construction. |
+| `run_v13_evidence_batch_and_audit.py` | Batch driver, audit writer, student dataset packager, and Fast-TC validator. |
+| `test_v13_evidence_pipeline.py` | Regression suite for the teacher/student export contracts. |
+| `tools/evaluate_student_fast_tc_outputs.py` | Validator for the compact Fast-TC JSONL output. |
+| `run_v13_10case_one_step.sh` | One-step shell script that runs the full 10-case review pipeline end to end. |
+| `run_v13_qwen_student_final.sh` | Downstream ms-swift training and inference entry for the student model. |
+
+### Helper Tools
+
+- `tools/check_teacher_tc_specificity.py`: audits teacher TC text for template-like repetition.
+- `tools/direct_qwen2vl_fast_infer.py`: runs direct fast inference with the Qwen2-VL family.
+- `tools/evaluate_student_fast_outputs.py`: validates the compact student outputs.
+- `tools/evaluate_student_fast_tc_outputs.py`: validates the Fast-TC JSONL format.
+- `tools/merge_qwen2vl_lora.py`: merges LoRA weights for release/inference packaging.
+
+### Execution Flow
+
+1. `sotif_teacher_V11.py` reads the image, builds W1 evidence, and calls the V13
+   evidence pipeline.
+2. `sotif_teacher_V13_evidence_pipeline.py` creates TCs, maps them to PLs, and
+   exports both teacher and student artifacts.
+3. `run_v13_evidence_batch_and_audit.py` batches the sample runs, writes audit
+   summaries, and packages student datasets.
+4. `tools/evaluate_student_fast_tc_outputs.py` checks the Fast-TC training set
+   for schema validity and truncated text.
+5. `run_v13_qwen_student_final.sh` consumes the packaged student dataset for
+   ms-swift training and inference.
+
+### One-Step Run
+
+```bash
+export DASHSCOPE_API_KEY="your_dashscope_key"
+bash run_v13_10case_one_step.sh
+```
+
+The shell runner will:
+
+1. run syntax checks and regression tests
+2. execute the 10-case teacher pipeline
+3. refresh the merged student export layer
+4. rebuild audit-only packages
+5. validate the Fast-TC student JSONL files
+
 ## Current Training Runbook
 
 Use this document as the authoritative student-model training and testing entry:

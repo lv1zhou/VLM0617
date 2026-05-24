@@ -27,6 +27,7 @@ from sotif_teacher_V13_evidence_pipeline import (
     validate_student_vlm_compact_target_v13,
     run_sotif_v13_evidence_pipeline,
 )
+from run_v13_evidence_batch_and_audit import validate_student_fast_tc_target
 
 
 def make_mock_w1():
@@ -574,8 +575,16 @@ def test_near_duplicate_tc_demoted_to_audit_only():
         "self_consistency_score": 1.0,
     }
     tcs = [
-        {"tc_id": "TC_DUP_1", "tc_statement": "Partial occlusion affects observability for a roadside pedestrian.", **base},
-        {"tc_id": "TC_DUP_2", "tc_statement": "Occlusion reduces visibility for the same roadside pedestrian.", **base},
+        {
+            "tc_id": "TC_DUP_1",
+            "tc_statement": "A roadside pedestrian is partly hidden behind the barrier, making it harder to see clearly.",
+            **base,
+        },
+        {
+            "tc_id": "TC_DUP_2",
+            "tc_statement": "The barrier partly hides the roadside pedestrian, so the person is harder to observe.",
+            **base,
+        },
     ]
     verification = verify_tcs_against_evidence(tcs, ledger)
     gate = apply_support_conflict_ignorance_gate(tcs, verification, ledger)
@@ -612,6 +621,130 @@ def test_student_vlm_compact_target_has_trace_links():
     assert target["decision"] == "activate"
     assert target["pl"][0]["tc"]
     assert target["tc"][0]["evidence"]
+
+
+def test_student_vlm_compact_target_merges_same_mechanism_tcs():
+    ledger = build_evidence_ledger_from_w1(make_mock_w1())
+    evidence_id = ledger["tc_eligible_evidence_items"][0]["evidence_id"]
+    student = {
+        "active_tcs": [
+            {
+                "tc_id": "TC_A",
+                "description": "A roadside pedestrian is partly hidden by the barrier, making it harder to observe.",
+                "affected_operational_question": "observability",
+                "cited_w1_evidence": [evidence_id],
+                "primary_w1_ids": [evidence_id],
+                "region_scope": ["right_roadside"],
+                "mechanisms": ["partial_occlusion"],
+                "tc_activation_tier": "retain_primary",
+                "confidence": "probable",
+                "functional_perception_impact": "reduced observability of roadside objects",
+            },
+            {
+                "tc_id": "TC_B",
+                "description": "The same barrier hides the roadside pedestrian, reducing object detection confidence.",
+                "affected_operational_question": "classification",
+                "cited_w1_evidence": [evidence_id],
+                "primary_w1_ids": [evidence_id],
+                "region_scope": ["right_roadside"],
+                "mechanisms": ["partial_occlusion"],
+                "tc_activation_tier": "retain_secondary",
+                "confidence": "probable",
+                "functional_perception_impact": "reduced detection confidence for roadside objects",
+            },
+        ],
+        "active_pls": ["PL_vru_observability_limitation", "PL_object_detection_limitation"],
+        "tc_pl_links": [
+            {"tc_id": "TC_A", "pl_key": "PL_vru_observability_limitation", "relevance_label": "strong"},
+            {"tc_id": "TC_B", "pl_key": "PL_object_detection_limitation", "relevance_label": "strong"},
+        ],
+        "audit_only_tcs": [],
+        "rejected_tcs": [],
+        "rejected_tc_pl_links": [],
+        "abstain": False,
+        "abstain_reason": "none",
+    }
+    target = build_student_vlm_tc_pl_compact_target_v13(student, ledger, sample_id="mock")
+    assert len(target["tc"]) == 1
+    assert target["tc"][0]["merged_tc_count"] == 2
+    assert sorted(target["tc"][0]["merged_tc_ids"]) == ["TC_A", "TC_B"]
+    assert target["tc"][0]["question"] == "observability"
+    assert "classification" in target["tc"][0]["secondary_questions"]
+    assert all(pl["tc"] == ["T1"] for pl in target["pl"])
+
+
+def test_student_vlm_compact_target_preserves_premerged_tc_metadata():
+    ledger = build_evidence_ledger_from_w1(make_mock_w1())
+    evidence_id = ledger["tc_eligible_evidence_items"][0]["evidence_id"]
+    student = {
+        "active_tcs": [{
+            "tc_id": "TC_B",
+            "description": "The same barrier hides the roadside pedestrian, reducing object detection confidence.",
+            "affected_operational_question": "classification",
+            "secondary_questions": ["observability"],
+            "cited_w1_evidence": [evidence_id],
+            "primary_w1_ids": [evidence_id],
+            "region_scope": ["right_roadside"],
+            "mechanisms": ["partial_occlusion"],
+            "tc_activation_tier": "retain_primary",
+            "confidence": "probable",
+            "functional_perception_impact": "reduced detection confidence for roadside objects",
+            "secondary_impacts": ["reduced observability of roadside objects"],
+            "merged_tc_ids": ["TC_A", "TC_B"],
+            "merged_tc_count": 2,
+        }],
+        "active_pls": ["PL_object_detection_limitation"],
+        "tc_pl_links": [
+            {"tc_id": "TC_B", "pl_key": "PL_object_detection_limitation", "relevance_label": "strong"},
+        ],
+        "audit_only_tcs": [],
+        "rejected_tcs": [],
+        "rejected_tc_pl_links": [],
+        "abstain": False,
+        "abstain_reason": "none",
+    }
+    target = build_student_vlm_tc_pl_compact_target_v13(student, ledger, sample_id="mock")
+    assert target["tc"][0]["merged_tc_count"] == 2
+    assert sorted(target["tc"][0]["merged_tc_ids"]) == ["TC_A", "TC_B"]
+    assert target["tc"][0]["question"] == "classification"
+    assert "observability" in target["tc"][0]["secondary_questions"]
+
+
+def test_student_vlm_compact_target_preserves_full_tc_text():
+    ledger = build_evidence_ledger_from_w1(make_mock_w1())
+    long_text = "The left adjacent lane is partially occluded by construction barriers and fencing, making the lane edge difficult to separate from the roadside surface."
+    student = {
+        "active_tcs": [{
+            "tc_id": "TC_A",
+            "description": long_text,
+            "affected_operational_question": "road_structure_boundary",
+            "cited_w1_evidence": [ledger["tc_eligible_evidence_items"][0]["evidence_id"]],
+            "tc_activation_tier": "retain_primary",
+            "confidence": "probable",
+            "functional_perception_impact": "reduced lane boundary visibility",
+        }],
+        "active_pls": ["PL_road_structure_limitation"],
+        "tc_pl_links": [{"tc_id": "TC_A", "pl_key": "PL_road_structure_limitation", "relevance_label": "strong"}],
+        "audit_only_tcs": [],
+        "rejected_tcs": [],
+        "rejected_tc_pl_links": [],
+        "abstain": False,
+        "abstain_reason": "none",
+    }
+    target = build_student_vlm_tc_pl_compact_target_v13(student, ledger, sample_id="mock")
+    assert target["tc"][0]["text"] == long_text
+
+
+def test_fast_tc_validator_rejects_ellipsis():
+    target = {
+        "v": "ftc2",
+        "tc": [
+            {"peu": "left_adjacent_lane|road_structure|partial_occlusion", "text": "Construction barriers hide the lane edge...", "pl": 3}
+        ],
+        "ab": 0,
+    }
+    issues = validate_student_fast_tc_target(target)
+    assert "fast_tc_text_has_ellipsis" in issues
 
 
 def test_student_vlm_compact_abstain_has_no_fake_tc_or_pl():
@@ -660,7 +793,7 @@ def test_full_pipeline_no_external_modules_required():
             image_url="mock.jpg",
             output_dir=tmp,
             write_outputs=True,
-            allow_deterministic_fallback=True,
+            allow_deterministic_fallback=False,
         )
         summary = result["pipeline_summary"]
         assert summary["num_w1_evidence"] >= 3
@@ -731,6 +864,7 @@ if __name__ == "__main__":
     test_rejected_admissibility_reason_is_specific()
     test_near_duplicate_tc_demoted_to_audit_only()
     test_student_vlm_compact_target_has_trace_links()
+    test_student_vlm_compact_target_merges_same_mechanism_tcs()
     test_student_vlm_compact_abstain_has_no_fake_tc_or_pl()
     test_student_vlm_compact_sft_record_is_qwen_style()
     test_full_pipeline_no_external_modules_required()

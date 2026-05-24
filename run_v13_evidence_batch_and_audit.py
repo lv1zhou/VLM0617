@@ -26,6 +26,13 @@ from pathlib import Path
 from typing import Any, Dict, Iterable, List, Optional, Tuple
 from urllib.parse import unquote, urlparse
 
+try:
+    import dashscope  # type: ignore
+    from dashscope import MultiModalConversation  # type: ignore
+except Exception:  # pragma: no cover - optional runtime dependency
+    dashscope = None  # type: ignore
+    MultiModalConversation = None  # type: ignore
+
 
 PROJECT_DIR = Path(__file__).resolve().parent
 CSV_PATH = PROJECT_DIR / "input" / "export_urls_8.csv"
@@ -109,6 +116,69 @@ STUDENT_MINIMAL_SYSTEM_V15 = (
     "Never output driving actions, recommendations, "
     "confidence, risk scores, or collision predictions."
 )
+
+STUDENT_FAST_1S_SYSTEM_V1 = (
+    "You are a TRACE-SOTIF-Fast-1S student model for driving-image perception analysis. "
+    "Output one coded JSON. PEU=loc|object|cue, TC=short condition from PEU, "
+    "PL=numbered perception-limitation code. JSON only."
+)
+
+STUDENT_FAST_1S_PROMPT_V1 = (
+    "<image>\n"
+    "Return exactly one TRACE-SOTIF-Fast JSON with keys v,peu,tc,pl,ab. "
+    "Format: {\"v\":\"f1d\",\"peu\":\"\",\"tc\":\"\",\"pl\":0,\"ab\":1}. "
+    "pl codes: 0 none, 1 object_detection, 2 object_classification, 3 road_structure, "
+    "4 vru_observability, 5 visual_quality, 6 traffic_control. "
+    "ab codes: 0 none, 1 clean_scene, 2 weak_evidence, 3 boundary_case. "
+    "If a perception limitation is supported, write one strongest PEU as loc|object|cue, "
+    "one short TC text derived from the PEU, pl in 1..6, and ab=0. "
+    "If no supported PL exists, use pl=0 and ab in 1..3. "
+    "Do not output label names, actions, risk, confidence, placeholders, or extra keys. JSON only."
+)
+
+STUDENT_FAST_TC_SYSTEM_V1 = (
+    "You are a TRACE-SOTIF-Fast-TC student model. Output important TC chains from a driving image. "
+    "Each TC chain has PEU evidence, short TC text, and a numbered PL code. JSON only."
+)
+
+STUDENT_FAST_TC_PROMPT_V1 = (
+    "<image>\n"
+    "Return exactly one TRACE-SOTIF-Fast-TC JSON with keys v,tc,ab. "
+    "Format: {\"v\":\"ftc2\",\"tc\":[{\"peu\":\"loc|object|cue\",\"text\":\"short TC text\",\"pl\":3}],\"ab\":0}. "
+    "Each tc item has exactly keys peu,text,pl. PEU must be loc|object|cue. "
+    "Text must be a short triggering condition derived from the PEU. "
+    "PL codes: 1 object_detection, 2 object_classification, 3 road_structure, "
+    "4 vru_observability, 5 visual_quality, 6 traffic_control. "
+    "Keep all important supported TC chains, not a fixed number. Important means strong support, "
+    "primary moderate support, unique PL coverage, or the only supported TC. Hard cap 6 chains. "
+    "If no supported PL exists, use tc=[] and ab in 1..3. If any TC is kept, use ab=0. "
+    "Do not output label names, actions, risk, confidence, placeholders, or extra keys. JSON only."
+)
+
+FAST_1S_PL_TO_CODE = {
+    "PL_object_detection_limitation": 1,
+    "PL_object_classification_limitation": 2,
+    "PL_road_structure_limitation": 3,
+    "PL_vru_observability_limitation": 4,
+    "PL_visual_quality_limitation": 5,
+    "PL_traffic_control_limitation": 6,
+}
+
+FAST_1S_AB_TO_CODE = {
+    "none": 0,
+    "clean_scene": 1,
+    "weak_evidence": 2,
+    "boundary_case": 3,
+    "all_tcs_audit_only_or_rejected": 2,
+    "no_generated_tc": 2,
+    "no_retained_tc": 2,
+}
+
+FAST_TC_COMPRESSION_MODEL = (os.getenv("FAST_TC_MODEL") or os.getenv("QWEN_VL_MODEL") or "qwen-vl-max-latest").strip()
+FAST_TC_COMPRESSION_TEMPERATURE = float(os.getenv("FAST_TC_TEMPERATURE", "0.2"))
+FAST_TC_COMPRESSION_MAX_TOKENS = int(os.getenv("FAST_TC_MAX_TOKENS", "512"))
+FAST_TC_COMPRESSION_MAX_ATTEMPTS = max(1, int(os.getenv("FAST_TC_MAX_ATTEMPTS", "2")))
+FAST_TC_COMPRESSION_MAX_LEN = int(os.getenv("FAST_TC_MAX_LEN", "120"))
 
 ALLOWED_STUDENT_PL_KEYS = {
     "PL_object_detection_limitation",
@@ -2319,6 +2389,154 @@ def compact_phrase(value: Any, max_len: int = 96) -> str:
     return text[: max_len - 3].rstrip() + "..."
 
 
+def _mm_content_to_text(content: Any) -> str:
+    if isinstance(content, str):
+        return content
+    if isinstance(content, list):
+        parts = []
+        for item in content:
+            d = as_dict(item)
+            text = clean_text(d.get("text"))
+            if text:
+                parts.append(text)
+        return "".join(parts)
+    if isinstance(content, dict):
+        text = clean_text(content.get("text"))
+        if text:
+            return text
+    return clean_text(content)
+
+
+def _parse_json_lenient(text: str) -> Dict[str, Any]:
+    raw = clean_text(text)
+    if not raw:
+        return {}
+    try:
+        obj = json.loads(raw)
+        return obj if isinstance(obj, dict) else {}
+    except Exception:
+        pass
+    match = re.search(r"\{.*\}", raw, flags=re.S)
+    if match:
+        try:
+            obj = json.loads(match.group(0))
+            return obj if isinstance(obj, dict) else {}
+        except Exception:
+            return {}
+    return {}
+
+
+def _call_fast_tc_llm(prompt: str, model: str = "", api_key: str = "", temperature: float = 0.2, max_tokens: int = 512) -> str:
+    if dashscope is None or MultiModalConversation is None or not clean_text(api_key):
+        raise RuntimeError("DashScope is unavailable or api_key is empty")
+    dashscope.api_key = api_key
+    resp = MultiModalConversation.call(
+        model=model or FAST_TC_COMPRESSION_MODEL,
+        messages=[
+            {"role": "system", "content": "Output one strict JSON object only."},
+            {"role": "user", "content": [{"text": prompt}]},
+        ],
+        temperature=temperature,
+        top_p=0.9,
+        max_tokens=max_tokens,
+        result_format="message",
+    )
+    if resp.status_code != 200:
+        raise RuntimeError(getattr(resp, "message", None) or str(resp))
+    return _mm_content_to_text(resp.output["choices"][0]["message"]["content"])
+
+
+def _fast_tc_compression_prompt(candidate: Dict[str, Any], teacher_text: str, critique: str = "") -> str:
+    d = as_dict(candidate)
+    payload = {
+        "teacher_tc_text": clean_text(teacher_text),
+        "peu": clean_text(d.get("peu")),
+        "question": clean_text(d.get("question")),
+        "pl_key": clean_text(d.get("pl_key")),
+        "evidence_summary": clean_text(d.get("evidence_summary")),
+        "previous_critique": clean_text(critique),
+    }
+    return (
+        "You compress one teacher TC into one short but complete driving-scene sentence for student training.\n"
+        "Preserve the visible object, region, mechanism, and functional effect.\n"
+        "Do not use ellipsis. Do not use PL names or codes. Do not use template wording.\n"
+        "If the meaning cannot be preserved, return status=\"revert_to_original\".\n"
+        "Return JSON only with keys status, compressed_text, reason.\n\n"
+        f"INPUT_JSON=\n{json.dumps(payload, ensure_ascii=False, indent=2)}"
+    )
+
+
+def _fast_tc_semantic_verifier_prompt(candidate: Dict[str, Any], compressed_text: str) -> str:
+    d = as_dict(candidate)
+    payload = {
+        "teacher_tc_text": clean_text(d.get("teacher_text") or d.get("tc_text")),
+        "candidate_text": clean_text(compressed_text),
+        "peu": clean_text(d.get("peu")),
+        "question": clean_text(d.get("question")),
+        "pl_key": clean_text(d.get("pl_key")),
+        "evidence_summary": clean_text(d.get("evidence_summary")),
+        "max_len": FAST_TC_COMPRESSION_MAX_LEN,
+    }
+    return (
+        "You are a semantic checker for a compressed student TC sentence.\n"
+        "Judge whether the candidate keeps enough teacher meaning: visible scene object, region, mechanism, and functional effect.\n"
+        "Return JSON only with keys verdict and reason.\n"
+        "verdict must be one of keep, recompress, revert_to_original.\n"
+        "Use keep only if the candidate is short, complete, non-template, and semantically faithful.\n\n"
+        f"INPUT_JSON=\n{json.dumps(payload, ensure_ascii=False, indent=2)}"
+    )
+
+
+def _compress_fast_tc_candidate(
+    candidate: Dict[str, Any],
+    api_key: str = "",
+    model: str = "",
+    max_attempts: int = FAST_TC_COMPRESSION_MAX_ATTEMPTS,
+) -> Optional[str]:
+    teacher_text = clean_text(as_dict(candidate).get("teacher_text") or as_dict(candidate).get("tc_text"))
+    if not teacher_text:
+        return None
+    if dashscope is None or MultiModalConversation is None or not clean_text(api_key):
+        return None
+
+    critique = ""
+    current = teacher_text
+    for _ in range(max(1, int(max_attempts))):
+        raw = _call_fast_tc_llm(
+            _fast_tc_compression_prompt(candidate, current, critique=critique),
+            model=model or FAST_TC_COMPRESSION_MODEL,
+            api_key=api_key,
+            temperature=FAST_TC_COMPRESSION_TEMPERATURE,
+            max_tokens=FAST_TC_COMPRESSION_MAX_TOKENS,
+        )
+        obj = _parse_json_lenient(raw)
+        status = clean_text(obj.get("status") or obj.get("verdict"))
+        compressed = clean_text(obj.get("compressed_text") or obj.get("text"))
+        if status == "revert_to_original":
+            return None
+        if not compressed or "..." in compressed or len(compressed) > FAST_TC_COMPRESSION_MAX_LEN:
+            critique = "Compressed text is incomplete, too long, or contains ellipsis."
+            current = teacher_text
+            continue
+
+        verdict_raw = _call_fast_tc_llm(
+            _fast_tc_semantic_verifier_prompt(candidate, compressed),
+            model=model or FAST_TC_COMPRESSION_MODEL,
+            api_key=api_key,
+            temperature=0.0,
+            max_tokens=256,
+        )
+        verdict_obj = _parse_json_lenient(verdict_raw)
+        verdict = clean_text(verdict_obj.get("verdict") or verdict_obj.get("status"))
+        critique = clean_text(verdict_obj.get("reason")) or "semantic verifier requested recompress"
+        if verdict == "keep":
+            return compressed
+        if verdict == "revert_to_original":
+            return None
+        current = compressed
+    return None
+
+
 def student_observation_text(e: Dict[str, Any], max_len: int = 48) -> str:
     d = as_dict(e)
     entity = clean_text(d.get("entity")) or "object"
@@ -2553,6 +2771,412 @@ def build_student_minimal_target(target: Dict[str, Any]) -> Dict[str, Any]:
         "pl": pl_items,
         "abstain_code": abstain_code,
     }
+
+
+def _fast_1s_peu_anchor(evidence: Dict[str, Any]) -> str:
+    d = as_dict(evidence)
+    loc = clean_text(d.get("region")) or clean_text(d.get("loc")) or "scene"
+    obj = clean_text(d.get("entity")) or clean_text(d.get("obj")) or "unknown_relevant_object"
+    cues = [clean_text(x) for x in as_list(d.get("mechanism")) if clean_text(x)]
+    if not cues:
+        cues = [clean_text(x) for x in as_list(d.get("cue")) if clean_text(x)]
+    cue = cues[0] if cues else clean_text(d.get("visual_state")) or clean_text(d.get("state")) or "none"
+    if cue == "clear":
+        cue = "none"
+    return compact_phrase(f"{loc}|{obj}|{cue}", 80)
+
+
+def _fast_1s_tc_text(tc: Dict[str, Any], fallback_peu: str = "", max_len: int = 88) -> str:
+    d = as_dict(tc)
+    for key in ("text", "tc_statement", "description", "challenge_text"):
+        text = clean_text(d.get(key))
+        if text:
+            text_norm = re.sub(r"\s+", " ", text).strip()
+            text_norm = re.sub(r"\bmay affect\b", "may limit", text_norm)
+            text_norm = re.sub(r"\baffects\b", "limits", text_norm)
+            if text_norm:
+                return text_norm
+    return ""
+
+
+def _fast_1s_chain_score(
+    pl_key: str,
+    tc: Dict[str, Any],
+    evidence_items: List[Dict[str, Any]],
+    link_label: str = "",
+    link_role: str = "",
+) -> Tuple[int, int, int, int, str]:
+    d = as_dict(tc)
+    label = clean_text(link_label or d.get("link_label") or d.get("admissibility_label") or d.get("strength"))
+    role = clean_text(link_role or d.get("role"))
+    mechanisms = [clean_text(x) for ev in evidence_items for x in as_list(as_dict(ev).get("mechanism")) if clean_text(x)]
+    if not mechanisms:
+        mechanisms = [clean_text(x) for ev in evidence_items for x in as_list(as_dict(ev).get("cue")) if clean_text(x)]
+    tc_text = clean_text(d.get("tc_statement") or d.get("description") or d.get("text"))
+    return (
+        2 if label == "strong" else 1 if label == "moderate" else 0,
+        1 if role == "primary" else 0,
+        min(len(mechanisms), 3),
+        1 if tc_text else 0,
+        pl_key,
+    )
+
+
+def _fast_1s_pl_link_meta(pl: Dict[str, Any], tc_id: str) -> Tuple[str, str]:
+    d = as_dict(pl)
+    label = clean_text(d.get("link_label") or d.get("label") or d.get("strength") or d.get("admissibility_label"))
+    role = clean_text(d.get("role") or d.get("link_role"))
+    for key in ("tc_link_labels", "tc_labels", "link_labels"):
+        table = d.get(key)
+        if isinstance(table, dict):
+            label = clean_text(table.get(tc_id)) or label
+    for key in ("tc_link_roles", "tc_roles", "link_roles"):
+        table = d.get(key)
+        if isinstance(table, dict):
+            role = clean_text(table.get(tc_id)) or role
+    for link in as_list(d.get("links")) + as_list(d.get("tc_links")):
+        ld = as_dict(link)
+        link_tc = clean_text(ld.get("tc") or ld.get("tc_id") or ld.get("id"))
+        if link_tc == tc_id:
+            label = clean_text(ld.get("label") or ld.get("link_label") or ld.get("strength")) or label
+            role = clean_text(ld.get("role") or ld.get("link_role")) or role
+    return label, role
+
+
+def _structured_tc_by_source_id(structured: Optional[Dict[str, Any]]) -> Dict[str, Dict[str, Any]]:
+    out: Dict[str, Dict[str, Any]] = {}
+    if not structured:
+        return out
+    for key in ("active_tcs", "audit_only_tcs", "rejected_tcs"):
+        for raw in as_list(structured.get(key)):
+            d = as_dict(raw)
+            ids = [
+                clean_text(d.get("source_tc_id")),
+                clean_text(d.get("tc_id")),
+                clean_text(d.get("id")),
+            ]
+            for tid in ids:
+                if tid:
+                    out[tid] = d
+    return out
+
+
+def _enrich_compact_tc_from_structured(tc: Dict[str, Any], structured_by_tc: Dict[str, Dict[str, Any]]) -> Dict[str, Any]:
+    if not structured_by_tc:
+        return tc
+    d = dict(as_dict(tc))
+    ids = [
+        clean_text(d.get("source_tc_id")),
+        clean_text(d.get("tc_id")),
+        clean_text(d.get("id")),
+    ]
+    richer = next((structured_by_tc[tid] for tid in ids if tid in structured_by_tc), {})
+    if not richer:
+        return d
+    field_map = {
+        "description": "description",
+        "tc_statement": "description",
+        "challenge_text": "description",
+        "affected_operational_question": "question",
+        "affected_entity_class": "affected_entity_class",
+        "open_world_entity_label": "open_world_entity_label",
+        "scope": "scope",
+        "mechanisms": "mechanisms",
+        "confidence": "confidence",
+        "tc_text_quality": "tc_text_quality",
+        "source": "source",
+    }
+    for dst, src in field_map.items():
+        if dst == "mechanisms":
+            value = as_list(richer.get(src))
+            if value and not as_list(d.get(dst)):
+                d[dst] = value
+            continue
+        value = clean_text(richer.get(src))
+        if value and not clean_text(d.get(dst)):
+            d[dst] = value
+    cited = as_list(richer.get("cited_w1_evidence") or richer.get("cited_evidence_ids"))
+    if cited and not tc_evidence_ids_for_student(d):
+        d["evidence"] = cited
+    return d
+
+
+def collect_fast_tc_candidates(
+    target: Dict[str, Any],
+    minimal: Optional[Dict[str, Any]] = None,
+    structured: Optional[Dict[str, Any]] = None,
+) -> List[Dict[str, Any]]:
+    """Collect compact PEU-TC-PL chains from teacher output.
+
+    Strong and primary-supported links are preferred when teacher metadata exposes
+    them. This function does not synthesize fallback chains.
+    """
+    if minimal is None:
+        minimal = build_student_minimal_target(target)
+    status = clean_text(minimal.get("status"))
+    if status != "active":
+        return []
+
+    evidence_by_source: Dict[str, Dict[str, Any]] = {}
+    for raw in as_list(target.get("evidence")):
+        d = as_dict(raw)
+        ids = [
+            clean_text(d.get("source_peu_id")),
+            clean_text(d.get("source_w1_id")),
+            clean_text(d.get("id")),
+        ]
+        for eid in ids:
+            if eid:
+                evidence_by_source[eid] = d
+
+    tc_by_source: Dict[str, Dict[str, Any]] = {}
+    structured_by_tc = _structured_tc_by_source_id(structured)
+    for raw in as_list(target.get("tc")):
+        d = _enrich_compact_tc_from_structured(as_dict(raw), structured_by_tc)
+        ids = [
+            clean_text(d.get("source_tc_id")),
+            clean_text(d.get("tc_id")),
+            clean_text(d.get("id")),
+        ]
+        for tid in ids:
+            if tid:
+                tc_by_source[tid] = d
+
+    candidates: List[Dict[str, Any]] = []
+    for raw_pl in as_list(target.get("pl")):
+        pl = as_dict(raw_pl)
+        pl_key = clean_text(pl.get("key")) or clean_text(pl.get("pl_id")) or clean_text(pl.get("id")) or clean_text(pl.get("pl"))
+        if pl_key not in ALLOWED_STUDENT_PL_KEYS:
+            continue
+        for tc_id in [clean_text(x) for x in as_list(pl.get("tc")) if clean_text(x)]:
+            tc = tc_by_source.get(tc_id)
+            if not tc:
+                continue
+            if clean_text(tc.get("tc_text_quality")) in {"missing", "template_like"}:
+                continue
+            if clean_text(tc.get("source")) in {"deterministic_from_evidence_ledger", "deterministic_tc_fallback", "expert_sotif_tc_enumerator"}:
+                continue
+            evidence_ids = tc_evidence_ids_for_student(tc)
+            evs = [evidence_by_source[eid] for eid in evidence_ids if eid in evidence_by_source]
+            if not evs:
+                continue
+            link_label, link_role = _fast_1s_pl_link_meta(pl, tc_id)
+            evs_ranked = sorted(
+                evs,
+                key=lambda ev: (
+                    len(as_list(as_dict(ev).get("mechanism"))),
+                    1 if clean_text(as_dict(ev).get("entity")) not in {"background_artifact", ""} else 0,
+                    clean_text(as_dict(ev).get("region")),
+                ),
+                reverse=True,
+            )
+            p_anchor = _fast_1s_peu_anchor(evs_ranked[0])
+            candidates.append({
+                "score": _fast_1s_chain_score(pl_key, tc, evs, link_label, link_role),
+                "pl_key": pl_key,
+                "pl_code": FAST_1S_PL_TO_CODE.get(pl_key, 0),
+                "peu": p_anchor,
+                "teacher_text": _fast_1s_tc_text(tc, p_anchor),
+                "label": link_label,
+                "role": link_role,
+                "source": "teacher",
+                "question": clean_text(tc.get("question") or tc.get("affected_operational_question")),
+                "evidence_summary": clean_text(tc.get("description") or tc.get("tc_statement") or tc.get("challenge_text")),
+            })
+
+    return candidates
+
+
+def select_important_fast_tc_chains(candidates: List[Dict[str, Any]], hard_cap: int = 6) -> List[Dict[str, Any]]:
+    if not candidates:
+        return []
+    ranked = sorted(candidates, key=lambda x: x.get("score", ()), reverse=True)
+    best_by_chain: Dict[Tuple[str, str], Dict[str, Any]] = {}
+    for c in ranked:
+        chain_key = (clean_text(c.get("peu")), clean_text(c.get("teacher_text") or c.get("tc_text")))
+        if not chain_key[0] or not chain_key[1]:
+            continue
+        if chain_key not in best_by_chain:
+            best_by_chain[chain_key] = c
+    ranked = sorted(best_by_chain.values(), key=lambda x: x.get("score", ()), reverse=True)
+    kept: List[Dict[str, Any]] = []
+    covered_pl: set[int] = set()
+
+    strong = [c for c in ranked if clean_text(c.get("label")) == "strong"]
+    moderate_primary = [
+        c for c in ranked
+        if clean_text(c.get("label")) == "moderate" and clean_text(c.get("role")) == "primary"
+    ]
+    for c in strong + moderate_primary:
+        key = (clean_text(c.get("peu")), clean_text(c.get("teacher_text") or c.get("tc_text")), int(c.get("pl_code") or 0))
+        if int(c.get("pl_code") or 0) > 0 and key not in {
+            (clean_text(x.get("peu")), clean_text(x.get("teacher_text") or x.get("tc_text")), int(x.get("pl_code") or 0)) for x in kept
+        }:
+            kept.append(c)
+            covered_pl.add(int(c.get("pl_code") or 0))
+
+    for c in ranked:
+        pl_code = int(c.get("pl_code") or 0)
+        if pl_code > 0 and pl_code not in covered_pl:
+            kept.append(c)
+            covered_pl.add(pl_code)
+        if len(kept) >= hard_cap:
+            break
+
+    return kept[:hard_cap]
+
+
+def _finalize_fast_tc_candidate(candidate: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+    d = as_dict(candidate)
+    teacher_text = clean_text(d.get("teacher_text") or d.get("tc_text"))
+    if not teacher_text:
+        return None
+    api_key = clean_text(os.getenv("DASHSCOPE_API_KEY"))
+    model = clean_text(os.getenv("FAST_TC_MODEL") or os.getenv("QWEN_VL_MODEL") or FAST_TC_COMPRESSION_MODEL)
+    compressed = _compress_fast_tc_candidate(d, api_key=api_key, model=model, max_attempts=FAST_TC_COMPRESSION_MAX_ATTEMPTS)
+    out = dict(d)
+    if compressed and "..." not in compressed and len(compressed.split()) >= 3:
+        out["text"] = compressed
+        out["compression_mode"] = "llm_compressed"
+    else:
+        out["text"] = teacher_text
+        out["compression_mode"] = "original_preserved"
+    out["teacher_text"] = teacher_text
+    return out
+
+
+def build_student_fast_1s_target(target: Dict[str, Any], structured: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+    minimal = build_student_minimal_target(target)
+    status = clean_text(minimal.get("status")) or "abstain"
+    ab_text = clean_text(minimal.get("abstain_code")) or ("none" if status == "active" else "weak_evidence")
+    out = {
+        "v": "f1d",
+        "peu": "",
+        "tc": "",
+        "pl": 0,
+        "ab": FAST_1S_AB_TO_CODE.get(ab_text, 2),
+    }
+    selected = select_important_fast_tc_chains(collect_fast_tc_candidates(target, minimal, structured), hard_cap=1)
+    if not selected:
+        if status == "active":
+            out["ab"] = FAST_1S_AB_TO_CODE.get("weak_evidence", 2)
+        return out
+    best = _finalize_fast_tc_candidate(selected[0])
+    if not best:
+        if status == "active":
+            out["ab"] = FAST_1S_AB_TO_CODE.get("weak_evidence", 2)
+        return out
+    out["peu"] = clean_text(best.get("peu"))
+    out["tc"] = clean_text(best.get("text"))
+    out["pl"] = int(best.get("pl_code") or 0)
+    out["ab"] = 0 if int(best.get("pl_code") or 0) > 0 else out["ab"]
+    return out
+
+
+def build_student_fast_tc_target(target: Dict[str, Any], structured: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+    minimal = build_student_minimal_target(target)
+    status = clean_text(minimal.get("status")) or "abstain"
+    ab_text = clean_text(minimal.get("abstain_code")) or ("none" if status == "active" else "weak_evidence")
+    out = {"v": "ftc2", "tc": [], "ab": FAST_1S_AB_TO_CODE.get(ab_text, 2)}
+    selected = select_important_fast_tc_chains(collect_fast_tc_candidates(target, minimal, structured), hard_cap=6)
+    chains: List[List[Any]] = []
+    seen: set[Tuple[str, str, int]] = set()
+    for c in selected:
+        final = _finalize_fast_tc_candidate(c)
+        if not final:
+            continue
+        pl_code = int(final.get("pl_code") or 0)
+        peu = clean_text(final.get("peu"))
+        tc_text = clean_text(final.get("text"))
+        key = (peu, tc_text, pl_code)
+        if pl_code <= 0 or not peu or not tc_text or key in seen:
+            continue
+        chains.append({"peu": peu, "text": tc_text, "pl": pl_code})
+        seen.add(key)
+    if chains:
+        out["tc"] = chains
+        out["ab"] = 0
+    elif status == "active":
+        out["ab"] = FAST_1S_AB_TO_CODE.get("weak_evidence", 2)
+    return out
+
+
+def validate_student_fast_1s_target(target: Dict[str, Any]) -> List[str]:
+    issues: List[str] = []
+    required = {"v", "peu", "tc", "pl", "ab"}
+    if set(target.keys()) != required:
+        issues.append("invalid_fast_keys")
+    if clean_text(target.get("v")) != "f1d":
+        issues.append("invalid_fast_version")
+    try:
+        pl = int(target.get("pl"))
+        ab = int(target.get("ab"))
+    except Exception:
+        issues.append("fast_code_not_integer")
+        return sorted(set(issues))
+    if pl not in set(FAST_1S_PL_TO_CODE.values()).union({0}):
+        issues.append("invalid_fast_pl")
+    if ab not in {0, 1, 2, 3}:
+        issues.append("invalid_fast_abstain")
+    peu = clean_text(target.get("peu"))
+    tc = clean_text(target.get("tc"))
+    if pl > 0:
+        if not peu or peu.count("|") != 2:
+            issues.append("active_fast_missing_peu")
+        if not tc:
+            issues.append("active_fast_missing_tc")
+        if "..." in tc or "…" in tc:
+            issues.append("active_fast_tc_has_ellipsis")
+        if ab != 0:
+            issues.append("active_fast_abstain_not_none")
+    else:
+        if ab == 0:
+            issues.append("inactive_fast_missing_abstain")
+        if pl != 0:
+            issues.append("inactive_fast_has_pl")
+    return sorted(set(issues))
+
+
+def validate_student_fast_tc_target(target: Dict[str, Any]) -> List[str]:
+    issues: List[str] = []
+    required = {"v", "tc", "ab"}
+    if set(target.keys()) != required:
+        issues.append("invalid_fast_tc_keys")
+    if clean_text(target.get("v")) != "ftc2":
+        issues.append("invalid_fast_tc_version")
+    chains = as_list(target.get("tc"))
+    try:
+        ab = int(target.get("ab"))
+    except Exception:
+        issues.append("fast_tc_ab_not_integer")
+        return sorted(set(issues))
+    if ab not in {0, 1, 2, 3}:
+        issues.append("invalid_fast_tc_abstain")
+    if len(chains) > 6:
+        issues.append("fast_tc_budget_exceeded")
+    for item in chains:
+        if not isinstance(item, dict) or set(item.keys()) != {"peu", "text", "pl"}:
+            issues.append("invalid_fast_tc_item")
+            continue
+        peu, tc_text, pl_code = item.get("peu"), item.get("text"), item.get("pl")
+        if not clean_text(peu) or clean_text(peu).count("|") != 2:
+            issues.append("invalid_fast_tc_peu")
+        if not clean_text(tc_text):
+            issues.append("missing_fast_tc_text")
+        if "..." in clean_text(tc_text) or "…" in clean_text(tc_text):
+            issues.append("fast_tc_text_has_ellipsis")
+        try:
+            code = int(pl_code)
+        except Exception:
+            issues.append("fast_tc_pl_not_integer")
+            continue
+        if code not in set(FAST_1S_PL_TO_CODE.values()):
+            issues.append("invalid_fast_tc_pl")
+    if chains and ab != 0:
+        issues.append("active_fast_tc_abstain_not_none")
+    if not chains and ab == 0:
+        issues.append("inactive_fast_tc_missing_abstain")
+    return sorted(set(issues))
 
 
 def validate_student_minimal_target(target: Dict[str, Any]) -> List[str]:
@@ -3324,13 +3948,23 @@ def write_student_dataset_package(audits: List[Dict[str, Any]], output_root: Pat
     images_dir.mkdir(parents=True, exist_ok=True)
     records: List[Dict[str, Any]] = []
     minimal_records: List[Dict[str, Any]] = []
+    fast_1s_records: List[Dict[str, Any]] = []
+    fast_tc_records: List[Dict[str, Any]] = []
     image_manifest: List[Dict[str, Any]] = []
     issue_dist: Counter[str] = Counter()
     minimal_issue_dist: Counter[str] = Counter()
+    fast_1s_issue_dist: Counter[str] = Counter()
+    fast_tc_issue_dist: Counter[str] = Counter()
     decision_dist: Counter[str] = Counter()
     status_dist: Counter[str] = Counter()
+    fast_1s_status_dist: Counter[str] = Counter()
+    fast_tc_status_dist: Counter[str] = Counter()
     minimal_chain_dist: Counter[str] = Counter()
+    fast_1s_chain_dist: Counter[str] = Counter()
+    fast_tc_chain_dist: Counter[str] = Counter()
     minimal_lengths: List[int] = []
+    fast_1s_lengths: List[int] = []
+    fast_tc_lengths: List[int] = []
     token_lengths: List[int] = []
     batch_manifest = as_list(load_json(output_root / "v13_batch_run_manifest.json")) if (output_root / "v13_batch_run_manifest.json").exists() else []
     batch_by_run = {
@@ -3395,6 +4029,7 @@ def write_student_dataset_package(audits: List[Dict[str, Any]], output_root: Pat
         if not target:
             issue_dist["missing_compact_target"] += 1
             continue
+        structured = first_jsonl_record(run_dir, "student_train_structured_v13.jsonl") if (run_dir / "student_train_structured_v13.jsonl").exists() else {}
         assistant_content = json.dumps(target, ensure_ascii=False, separators=(",", ":"))
         token_lengths.append(len(assistant_content))
         decision_dist[clean_text(target.get("decision")) or "missing"] += 1
@@ -3412,6 +4047,7 @@ def write_student_dataset_package(audits: List[Dict[str, Any]], output_root: Pat
                 "paper_narrative": "W1-TC-PL evidence graph distillation",
                 "source_run_dir": str(run_dir),
                 "image_status": image_status,
+                "pl_code_map": FAST_1S_PL_TO_CODE,
             },
         }
         quality = validate_qwen_vl_sft_record(rec)
@@ -3453,6 +4089,69 @@ def write_student_dataset_package(audits: List[Dict[str, Any]], output_root: Pat
                 "target_schema": "student_sotif_trace_v15",
             },
         })
+        fast_1s_target = build_student_fast_1s_target(target, structured)
+        fast_1s_content = json.dumps(fast_1s_target, ensure_ascii=False, separators=(",", ":"))
+        fast_1s_lengths.append(len(fast_1s_content))
+        fast_1s_status_dist["pl_positive" if int(fast_1s_target.get("pl") or 0) > 0 else "pl_zero"] += 1
+        if clean_text(fast_1s_target.get("peu")) and clean_text(fast_1s_target.get("tc")) and int(fast_1s_target.get("pl") or 0) > 0:
+            fast_1s_chain_dist["with_one_coded_chain"] += 1
+        else:
+            fast_1s_chain_dist["empty_or_inactive_chain"] += 1
+        for issue in validate_student_fast_1s_target(fast_1s_target):
+            fast_1s_issue_dist[issue] += 1
+        fast_1s_records.append({
+            "schema_version": "student_qwen_vl_sft_fast_1s_v4",
+            "id": sample_id,
+            "images": [packaged_image],
+            "messages": [
+                {"role": "system", "content": STUDENT_FAST_1S_SYSTEM_V1},
+                {"role": "user", "content": STUDENT_FAST_1S_PROMPT_V1},
+                {"role": "assistant", "content": fast_1s_content},
+            ],
+            "metadata": {
+                "label_source": LABEL_SOURCE,
+                "task": "image_to_trace_sotif_fast_1s_single_chain",
+                "paper_narrative": "Deployment upper-bound TRACE-SOTIF-Fast-1S target preserving one PEU-TC-PL chain",
+                "source_run_dir": str(run_dir),
+                "image_status": image_status,
+                "source_full_schema": "student_vlm_tc_pl_compact_v13_plus_structured_tc_text",
+                "target_schema": "student_sotif_fast_1s_v4",
+                "capability_boundary": "single strongest chain only; not a complete multi-PL audit trace",
+                "pl_code_map": FAST_1S_PL_TO_CODE,
+                "compression_policy": "llm_semantic_compress_then_verify",
+                "compression_mode": "llm_compressed" if clean_text(fast_1s_target.get("tc")) else "omitted",
+            },
+        })
+        fast_tc_target = build_student_fast_tc_target(target, structured)
+        fast_tc_content = json.dumps(fast_tc_target, ensure_ascii=False, separators=(",", ":"))
+        fast_tc_lengths.append(len(fast_tc_content))
+        fast_tc_status_dist["tc_positive" if as_list(fast_tc_target.get("tc")) else "tc_empty"] += 1
+        fast_tc_chain_dist[str(len(as_list(fast_tc_target.get("tc"))))] += 1
+        for issue in validate_student_fast_tc_target(fast_tc_target):
+            fast_tc_issue_dist[issue] += 1
+        fast_tc_records.append({
+            "schema_version": "student_qwen_vl_sft_fast_tc_v1",
+            "id": sample_id,
+            "images": [packaged_image],
+            "messages": [
+                {"role": "system", "content": STUDENT_FAST_TC_SYSTEM_V1},
+                {"role": "user", "content": STUDENT_FAST_TC_PROMPT_V1},
+                {"role": "assistant", "content": fast_tc_content},
+            ],
+            "metadata": {
+                "label_source": LABEL_SOURCE,
+                "task": "image_to_trace_sotif_fast_tc_important_set",
+                "paper_narrative": "Deployment-oriented important TC set preserving threshold-selected PEU-TC-PL chains",
+                "source_run_dir": str(run_dir),
+                "image_status": image_status,
+                "source_full_schema": "student_vlm_tc_pl_compact_v13_plus_structured_tc_text",
+                "target_schema": "student_sotif_fast_tc_v1",
+                "capability_boundary": "important TC set with hard cap 6; not a complete full audit trace",
+                "pl_code_map": FAST_1S_PL_TO_CODE,
+                "compression_policy": "llm_semantic_compress_then_verify",
+                "compression_mode": "llm_compressed" if as_list(fast_tc_target.get("tc")) else "omitted",
+            },
+        })
         image_manifest.append({
             "sample_id": sample_id,
             "image": packaged_image,
@@ -3463,6 +4162,8 @@ def write_student_dataset_package(audits: List[Dict[str, Any]], output_root: Pat
         })
     write_text(dataset_dir / "student_qwen_vl_sft_v13.jsonl", "\n".join(json.dumps(x, ensure_ascii=False) for x in records) + ("\n" if records else ""))
     write_text(dataset_dir / "student_qwen_vl_sft_minimal_v15.jsonl", "\n".join(json.dumps(x, ensure_ascii=False) for x in minimal_records) + ("\n" if minimal_records else ""))
+    write_text(dataset_dir / "student_qwen_vl_sft_fast_1s_v4.jsonl", "\n".join(json.dumps(x, ensure_ascii=False) for x in fast_1s_records) + ("\n" if fast_1s_records else ""))
+    write_text(dataset_dir / "student_qwen_vl_sft_fast_tc_v1.jsonl", "\n".join(json.dumps(x, ensure_ascii=False) for x in fast_tc_records) + ("\n" if fast_tc_records else ""))
     split = {
         "schema_version": "student_dataset_split_v13",
         "policy": "deterministic order split for deployment packaging; use stratified split for paper-scale training",
@@ -3478,13 +4179,21 @@ def write_student_dataset_package(audits: List[Dict[str, Any]], output_root: Pat
         "task": "image_to_compact_tc_pl_trace",
         "format": "Qwen-VL two-turn SFT JSONL",
         "minimal_format": "student_qwen_vl_sft_minimal_v15.jsonl is the default deployable TRACE-SOTIF-Lite target.",
+        "fast_1s_format": "student_qwen_vl_sft_fast_1s_v4.jsonl is a deployment upper-bound coded TC-first TRACE-SOTIF-Fast-1S target.",
+        "fast_tc_format": "student_qwen_vl_sft_fast_tc_v1.jsonl is a deployment-oriented important-TC-set target.",
         "image_policy": "Local relative paths when available; URL-only records are flagged and should be mirrored before production training.",
         "require_local_images": require_local_images,
         "decision_distribution": dict(decision_dist),
         "minimal_status_distribution": dict(status_dist),
+        "fast_1s_status_distribution": dict(fast_1s_status_dist),
+        "fast_tc_status_distribution": dict(fast_tc_status_dist),
         "minimal_chain_distribution": dict(minimal_chain_dist),
+        "fast_1s_chain_distribution": dict(fast_1s_chain_dist),
+        "fast_tc_chain_distribution": dict(fast_tc_chain_dist),
         "issue_distribution": dict(issue_dist),
         "minimal_issue_distribution": dict(minimal_issue_dist),
+        "fast_1s_issue_distribution": dict(fast_1s_issue_dist),
+        "fast_tc_issue_distribution": dict(fast_tc_issue_dist),
         "target_length_chars": {
             "min": min(token_lengths) if token_lengths else 0,
             "max": max(token_lengths) if token_lengths else 0,
@@ -3494,6 +4203,16 @@ def write_student_dataset_package(audits: List[Dict[str, Any]], output_root: Pat
             "min": min(minimal_lengths) if minimal_lengths else 0,
             "max": max(minimal_lengths) if minimal_lengths else 0,
             "avg": round(sum(minimal_lengths) / len(minimal_lengths), 2) if minimal_lengths else 0,
+        },
+        "fast_1s_target_length_chars": {
+            "min": min(fast_1s_lengths) if fast_1s_lengths else 0,
+            "max": max(fast_1s_lengths) if fast_1s_lengths else 0,
+            "avg": round(sum(fast_1s_lengths) / len(fast_1s_lengths), 2) if fast_1s_lengths else 0,
+        },
+        "fast_tc_target_length_chars": {
+            "min": min(fast_tc_lengths) if fast_tc_lengths else 0,
+            "max": max(fast_tc_lengths) if fast_tc_lengths else 0,
+            "avg": round(sum(fast_tc_lengths) / len(fast_tc_lengths), 2) if fast_tc_lengths else 0,
         },
         "split": split,
     }
@@ -3513,13 +4232,23 @@ def write_student_dataset_package(audits: List[Dict[str, Any]], output_root: Pat
         f"Image records: {manifest['num_images']}",
         f"Issue distribution: {manifest['issue_distribution']}",
         f"Minimal issue distribution: {manifest['minimal_issue_distribution']}",
+        f"Fast-1S issue distribution: {manifest['fast_1s_issue_distribution']}",
+        f"Fast-TC issue distribution: {manifest['fast_tc_issue_distribution']}",
         f"Decision distribution: {manifest['decision_distribution']}",
         f"Minimal status distribution: {manifest['minimal_status_distribution']}",
+        f"Fast-1S status distribution: {manifest['fast_1s_status_distribution']}",
+        f"Fast-TC status distribution: {manifest['fast_tc_status_distribution']}",
         f"Minimal chain distribution: {manifest['minimal_chain_distribution']}",
+        f"Fast-1S chain distribution: {manifest['fast_1s_chain_distribution']}",
+        f"Fast-TC chain distribution: {manifest['fast_tc_chain_distribution']}",
         f"Target length chars: {manifest['target_length_chars']}",
         f"Minimal target length chars: {manifest['minimal_target_length_chars']}",
+        f"Fast-1S target length chars: {manifest['fast_1s_target_length_chars']}",
+        f"Fast-TC target length chars: {manifest['fast_tc_target_length_chars']}",
         "",
         "Default training file: student_qwen_vl_sft_minimal_v15.jsonl",
+        "Fast-1S upper-bound training file: student_qwen_vl_sft_fast_1s_v4.jsonl",
+        "Fast-TC important-set training file: student_qwen_vl_sft_fast_tc_v1.jsonl",
         "Full trace artifact: student_qwen_vl_sft_v13.jsonl",
         "",
         "Production note: URL-only records should be mirrored to local storage or OSS before training.",

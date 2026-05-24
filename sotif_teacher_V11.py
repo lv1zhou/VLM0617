@@ -7610,7 +7610,7 @@ def main() -> None:
                     tc_temperature=0.3,
                     mapping_temperature=0.05,
                     prefer_legacy_pl_keys=True,
-                    allow_deterministic_fallback=True,
+                    allow_deterministic_fallback=False,
                     write_outputs=True,
                 )
 

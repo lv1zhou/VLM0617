@@ -10,14 +10,38 @@ RUN_INFER="${RUN_INFER:-1}"
 
 MODEL_ID="${MODEL_ID:-Qwen/Qwen2-VL-2B-Instruct}"
 TRAIN_OUT="${TRAIN_OUT:-output_qwen2vl_2b_sotif_lora_4gpu}"
-TRAIN_DATA="${TRAIN_DATA:-${ROOT}/student_dataset/student_qwen_vl_sft_minimal_v15.jsonl}"
-SWIFT_TRAIN_DATA="${SWIFT_TRAIN_DATA:-${ROOT}/student_dataset/student_qwen_vl_sft_minimal_v15_swift_abs.jsonl}"
+STUDENT_MODE="${STUDENT_MODE:-minimal_v15}"
+if [[ -z "${TRAIN_DATA:-}" ]]; then
+  if [[ "${STUDENT_MODE}" == "fast_tc_v1" ]]; then
+    TRAIN_DATA="${ROOT}/student_dataset/student_qwen_vl_sft_fast_tc_v1.jsonl"
+  elif [[ "${STUDENT_MODE}" == "fast_1s_v1" || "${STUDENT_MODE}" == "fast_1s_v2" || "${STUDENT_MODE}" == "fast_1s_v3" || "${STUDENT_MODE}" == "fast_1s_v4" ]]; then
+    TRAIN_DATA="${ROOT}/student_dataset/student_qwen_vl_sft_fast_1s_v4.jsonl"
+  else
+    TRAIN_DATA="${ROOT}/student_dataset/student_qwen_vl_sft_minimal_v15.jsonl"
+  fi
+fi
+if [[ -z "${SWIFT_TRAIN_DATA:-}" ]]; then
+  if [[ "${STUDENT_MODE}" == "fast_tc_v1" ]]; then
+    SWIFT_TRAIN_DATA="${ROOT}/student_dataset/student_qwen_vl_sft_fast_tc_v1_swift_abs.jsonl"
+  elif [[ "${STUDENT_MODE}" == "fast_1s_v1" || "${STUDENT_MODE}" == "fast_1s_v2" || "${STUDENT_MODE}" == "fast_1s_v3" || "${STUDENT_MODE}" == "fast_1s_v4" ]]; then
+    SWIFT_TRAIN_DATA="${ROOT}/student_dataset/student_qwen_vl_sft_fast_1s_v4_swift_abs.jsonl"
+  else
+    SWIFT_TRAIN_DATA="${ROOT}/student_dataset/student_qwen_vl_sft_minimal_v15_swift_abs.jsonl"
+  fi
+fi
 INFER_DATA="${INFER_DATA:-${ROOT}/student_dataset/infer_smoke_5images.jsonl}"
 INFER_OUTPUT="${INFER_OUTPUT:-${ROOT}/student_dataset/infer_smoke_5images_outputs.jsonl}"
 
 CUDA_VISIBLE_DEVICES="${CUDA_VISIBLE_DEVICES:-0,1,2,3}"
 NPROC_PER_NODE="${NPROC_PER_NODE:-4}"
 MAX_PIXELS="${MAX_PIXELS:-1003520}"
+if [[ -z "${IMAGE_MAX_TOKEN_NUM:-}" ]]; then
+  if [[ "${STUDENT_MODE}" == "fast_1s_v1" || "${STUDENT_MODE}" == "fast_1s_v2" || "${STUDENT_MODE}" == "fast_1s_v3" || "${STUDENT_MODE}" == "fast_1s_v4" || "${STUDENT_MODE}" == "fast_tc_v1" ]]; then
+    IMAGE_MAX_TOKEN_NUM="512"
+  else
+    IMAGE_MAX_TOKEN_NUM="1280"
+  fi
+fi
 
 TRAIN_TUNER_TYPE="${TRAIN_TUNER_TYPE:-lora}"
 TRAIN_QUANT_METHOD="${TRAIN_QUANT_METHOD:-}"
@@ -29,7 +53,15 @@ LEARNING_RATE="${LEARNING_RATE:-1e-4}"
 SAVE_STEPS="${SAVE_STEPS:-100}"
 MAX_LENGTH="${MAX_LENGTH:-2048}"
 TRUNCATION_STRATEGY="${TRUNCATION_STRATEGY:-delete}"
-INFER_MAX_NEW_TOKENS="${INFER_MAX_NEW_TOKENS:-128}"
+if [[ -z "${INFER_MAX_NEW_TOKENS:-}" ]]; then
+  if [[ "${STUDENT_MODE}" == "fast_tc_v1" ]]; then
+    INFER_MAX_NEW_TOKENS="192"
+  elif [[ "${STUDENT_MODE}" == "fast_1s_v1" || "${STUDENT_MODE}" == "fast_1s_v2" || "${STUDENT_MODE}" == "fast_1s_v3" || "${STUDENT_MODE}" == "fast_1s_v4" ]]; then
+    INFER_MAX_NEW_TOKENS="96"
+  else
+    INFER_MAX_NEW_TOKENS="128"
+  fi
+fi
 LORA_RANK="${LORA_RANK:-8}"
 LORA_ALPHA="${LORA_ALPHA:-32}"
 
@@ -175,6 +207,7 @@ PY
   CUDA_VISIBLE_DEVICES="${CUDA_VISIBLE_DEVICES}" \
   NPROC_PER_NODE="${NPROC_PER_NODE}" \
   MAX_PIXELS="${MAX_PIXELS}" \
+  IMAGE_MAX_TOKEN_NUM="${IMAGE_MAX_TOKEN_NUM}" \
   "${train_cmd[@]}" 2>&1 | tee "${LOG_DIR}/qwen_lora_train.log"
 fi
 
@@ -205,33 +238,61 @@ if missing:
         print("  " + p)
     raise SystemExit(6)
 
-prompt = (
-    "<image>\\n"
-    "Build a compact TRACE-SOTIF-Lite perception trace from this driving image. "
-    "First write Perceptual Evidence Units (PEUs), then TC perception triggers from PEUs, "
-    "then PL links from TCs. "
-    "Return exactly one JSON object for schema student_sotif_trace_v15. "
-    "Required keys exactly: schema_version, status, peu, tc, pl, abstain_code. "
-    "status is a trace status, not a driving action, and must be one of: active, abstain, boundary. "
-    "peu objects use only id, loc, obj, cue. "
-    "tc objects use only id, q, peu. "
-    "pl objects use only key, tc. "
-    "Allowed PL keys: PL_object_detection_limitation, PL_object_classification_limitation, "
-    "PL_road_structure_limitation, PL_vru_observability_limitation, PL_visual_quality_limitation, "
-    "PL_traffic_control_limitation. "
-    "Budgets: peu<=6, tc<=8, pl<=6. Include every visually supported active PL. "
-    "Every TC must cite existing PEU ids. Every PL must cite existing TC ids. "
-    "If no supported PL exists, use status abstain or boundary, pl=[], and a valid abstain_code. "
-    "Use short visible evidence cues only. "
-    "Do not output any other keys. Do not output keys named decision, action, recommendation, risk, confidence, "
-    "score, reason, camera, categories, student, w1, obs, text, or visibility. Do not output driving actions, control advice, "
-    "collision prediction, risk scores, or scene recommendations. JSON only."
-)
-system_prompt = (
-    "You are TRACE-SOTIF-Lite, a compact SOTIF perception-trace writer for driving images. "
-    "Convert visible image evidence into PEUs, TC triggers, and PL links. Output JSON only. Never output driving actions, recommendations, "
-    "confidence, risk scores, or collision predictions."
-)
+if "${STUDENT_MODE}" == "fast_tc_v1":
+    prompt = (
+        "<image>\\n"
+        "Return one TRACE-SOTIF-Fast-TC JSON. Use keys v,tc,ab. Set v=ftc2. "
+        "Each tc item is an object with keys peu,text,pl. PEU format is loc|object|cue. "
+        "PL codes: 1 object_detection, 2 object_classification, 3 road_structure, 4 vru_observability, 5 visual_quality, 6 traffic_control. "
+        "Keep all important supported TC chains, not a fixed number. Hard cap 6. "
+        "If no supported PL exists, use tc=[] and ab in 1..3. If any TC is kept, use ab=0. JSON only."
+    )
+    system_prompt = (
+        "TRACE-SOTIF-Fast-TC writes important PEU->TC->PL chains. "
+        "Each chain has peu, text, and pl fields. JSON only."
+    )
+elif "${STUDENT_MODE}" in {"fast_1s_v1", "fast_1s_v2", "fast_1s_v3", "fast_1s_v4"}:
+    prompt = (
+        "<image>\\n"
+        "Return one fast TRACE-SOTIF JSON for this driving image. "
+        "Use keys v,peu,tc,pl,ab. Set v=f1d. "
+        "pl codes: 0 none, 1 object_detection, 2 object_classification, 3 road_structure, 4 vru_observability, 5 visual_quality, 6 traffic_control. "
+        "ab codes: 0 none, 1 clean_scene, 2 weak_evidence, 3 boundary_case. "
+        "If supported, write one strongest PEU as loc|object|cue, one short TC text, one nonzero pl code, and ab=0. "
+        "If no supported PL exists, use pl=0 and ab in 1..3. JSON only."
+    )
+    system_prompt = (
+        "TRACE-SOTIF-Fast-1S maps a driving image to one compact PEU->TC->PL chain. "
+        "PEU=loc|object|cue. TC=short condition from PEU. PL=fixed label. JSON only."
+    )
+else:
+    prompt = (
+        "<image>\\n"
+        "Build a compact TRACE-SOTIF-Lite perception trace from this driving image. "
+        "First write Perceptual Evidence Units (PEUs), then TC perception triggers from PEUs, "
+        "then PL links from TCs. "
+        "Return exactly one JSON object for schema student_sotif_trace_v15. "
+        "Required keys exactly: schema_version, status, peu, tc, pl, abstain_code. "
+        "status is a trace status, not a driving action, and must be one of: active, abstain, boundary. "
+        "peu objects use only id, loc, obj, cue. "
+        "tc objects use only id, q, peu. "
+        "pl objects use only key, tc. "
+        "Allowed PL keys: PL_object_detection_limitation, PL_object_classification_limitation, "
+        "PL_road_structure_limitation, PL_vru_observability_limitation, PL_visual_quality_limitation, "
+        "PL_traffic_control_limitation. "
+        "Budgets: peu<=6, tc<=8, pl<=6. Include every visually supported active PL. "
+        "Every TC must cite existing PEU ids. Every PL must cite existing TC ids. "
+        "If no supported PL exists, use status abstain or boundary, pl=[], and a valid abstain_code. "
+        "Use short visible evidence cues only. "
+        "Do not output any other keys. Do not output keys named decision, action, recommendation, risk, confidence, "
+        "score, reason, camera, categories, student, w1, obs, text, or visibility. Do not output driving actions, control advice, "
+        "collision prediction, risk scores, or scene recommendations. JSON only."
+    )
+    system_prompt = (
+        "You are TRACE-SOTIF-Lite, a compact SOTIF perception-trace writer for driving images. "
+        "Convert visible image evidence into PEUs, TC triggers, and PL links. Output JSON only. Never output driving actions, recommendations, "
+        "confidence, risk scores, or collision predictions."
+    )
 with infer_data.open("w", encoding="utf-8") as f:
     for idx, image_path in enumerate(images, start=1):
         record = {
@@ -307,6 +368,8 @@ echo "Student dataset: ${ROOT}/student_dataset"
 echo "Audit summary: ${ROOT}/v13_evidence_pipeline_audit_summary.md"
 echo "Journal consistency: ${ROOT}/v13_journal_consistency_report.md"
 echo "Training output: ${TRAIN_OUT}"
+echo "Student mode: ${STUDENT_MODE}"
 echo "Swift training data: ${SWIFT_TRAIN_DATA}"
 echo "Inference output: ${INFER_OUTPUT}"
 echo "Inference max new tokens: ${INFER_MAX_NEW_TOKENS}"
+echo "Image max token num: ${IMAGE_MAX_TOKEN_NUM}"

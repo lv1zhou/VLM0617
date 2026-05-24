@@ -1156,6 +1156,26 @@ def _normalize_severity_label(label: Any, mechanisms: List[str]) -> str:
     return "low"
 
 
+def _is_template_tc_statement(text: str) -> bool:
+    t = _clean_text(text).lower()
+    if not t:
+        return True
+    return (
+        "degradation_evidence" in t
+        or re.match(r"^[a-z_, ]+ affects [a-z_]+ for ", t) is not None
+        or re.match(r"^[a-z_, ]+ across .* may affect [a-z_]+ for .* through interactions among ", t) is not None
+        or " through interactions among " in t
+    )
+
+
+def _tc_text_quality(text: str) -> str:
+    if not _clean_text(text):
+        return "missing"
+    if _is_template_tc_statement(text):
+        return "template_like"
+    return "image_specific"
+
+
 def normalize_tc_record(raw_tc: Dict[str, Any], idx: int, evidence_ledger: Dict[str, Any]) -> Dict[str, Any]:
     evidence_lookup = _evidence_by_id(evidence_ledger)
     legacy_desc = _clean_text(raw_tc.get("description") or raw_tc.get("challenge_text") or raw_tc.get("tc_statement"))
@@ -1196,11 +1216,8 @@ def normalize_tc_record(raw_tc: Dict[str, Any], idx: int, evidence_ledger: Dict[
     if not label:
         label = entity_class
 
-    if not legacy_desc:
-        mech_text = ", ".join(mechanisms) if mechanisms else "visual ambiguity"
-        legacy_desc = f"{mech_text} affects {question} for {label} in {scope}"
-
     tc_statement = _clean_text(raw_tc.get("tc_statement")) or legacy_desc
+    tc_text_quality = _clean_text(raw_tc.get("tc_text_quality")) or _tc_text_quality(tc_statement)
     tc_id = _clean_text(raw_tc.get("tc_id") or raw_tc.get("challenge_id")) or f"TC_{idx:02d}"
     if not tc_id.startswith("TC_"):
         tc_id = f"TC_{idx:02d}"
@@ -1238,6 +1255,7 @@ def normalize_tc_record(raw_tc: Dict[str, Any], idx: int, evidence_ledger: Dict[
         "severity": severity,
         "self_consistency_score": round(self_consistency, 4),
         "source": _clean_text(raw_tc.get("source")) or "v13_tc_generation",
+        "tc_text_quality": tc_text_quality,
         "composition_type": _clean_text(raw_tc.get("composition_type")) or "single_w1",
         "primary_w1_ids": _as_list(raw_tc.get("primary_w1_ids")) or cited_ids[:1],
         "supporting_w1_ids": _as_list(raw_tc.get("supporting_w1_ids")),
@@ -1473,7 +1491,8 @@ def generate_tcs_with_existing_module(
     num_samples: int = 2,
     temperature: float = 0.3,
     seed: Optional[int] = None,
-    allow_deterministic_fallback: bool = True,
+    allow_deterministic_fallback: bool = False,
+    include_expert_enumerator: bool = False,
 ) -> Dict[str, Any]:
     """Call the existing V13 challenge module when available and normalize its output."""
     raw_result: Dict[str, Any]
@@ -1494,19 +1513,33 @@ def generate_tcs_with_existing_module(
         if not isinstance(raw_result, dict):
             raise RuntimeError("generate_challenges_v13 did not return a dict")
     except Exception as exc:
-        if not allow_deterministic_fallback:
-            raise
-        raw_result = _deterministic_tc_fallback(evidence_ledger)
-        raw_result.setdefault("tc_generation_meta", {})["fallback_error"] = repr(exc)
-        source = "deterministic_tc_fallback"
+        if allow_deterministic_fallback:
+            raw_result = _deterministic_tc_fallback(evidence_ledger)
+            raw_result.setdefault("tc_generation_meta", {})["fallback_error"] = repr(exc)
+            source = "deterministic_tc_fallback"
+        else:
+            raw_result = {
+                "schema_version": "tc_generation_v13_evidence_constrained",
+                "triggering_conditions": [],
+                "challenges": [],
+                "w1_evidence_items": _as_list(evidence_ledger.get("w1_evidence_items")),
+                "tc_generation_meta": {
+                    "source": "tc_module_failed_no_fallback",
+                    "num_tcs": 0,
+                    "error": repr(exc),
+                    "reason": "VLM TC generation failed; deterministic or expert TC filling is disabled.",
+                },
+            }
+            source = "tc_module_failed_no_fallback"
 
     raw_tcs = _as_list(raw_result.get("triggering_conditions")) or _as_list(raw_result.get("challenges"))
-    expert_tcs = generate_expert_sotif_tc_candidates(
-        evidence_ledger,
-        regional_synthesis or [],
-        interaction_graph or [],
-    )
-    raw_tcs = list(raw_tcs) + expert_tcs
+    if include_expert_enumerator:
+        expert_tcs = generate_expert_sotif_tc_candidates(
+            evidence_ledger,
+            regional_synthesis or [],
+            interaction_graph or [],
+        )
+        raw_tcs = list(raw_tcs) + expert_tcs
     norm_tcs = [normalize_tc_record(_as_dict(tc), idx, evidence_ledger) for idx, tc in enumerate(raw_tcs, start=1)]
     # Mark near-duplicates instead of dropping them so boundary examples remain auditable.
     seen_tc_signatures: Dict[Tuple[str, str, str, str, str, str], str] = {}
@@ -1537,6 +1570,7 @@ def generate_tcs_with_existing_module(
     raw_result["w1_evidence_items"] = _as_list(evidence_ledger.get("w1_evidence_items"))
     raw_result.setdefault("tc_generation_meta", {})["normalized_count"] = len(norm_tcs)
     raw_result.setdefault("tc_generation_meta", {})["source"] = source
+    raw_result.setdefault("tc_generation_meta", {})["include_expert_enumerator"] = bool(include_expert_enumerator)
     return raw_result
 
 
@@ -1568,6 +1602,8 @@ def verify_tcs_against_evidence(
         existing = [eid for eid in cited if eid in evidence_lookup]
         missing = [eid for eid in cited if eid not in evidence_lookup]
         forbidden = _contains_forbidden_terms(_clean_text(d.get("tc_statement") or d.get("description")))
+        tc_source = _clean_text(d.get("source"))
+        tc_quality = _clean_text(d.get("tc_text_quality")) or _tc_text_quality(_clean_text(d.get("tc_statement") or d.get("description")))
         has_question = _clean_text(d.get("affected_operational_question")) in OPERATIONAL_QUESTIONS
         has_mechanism = bool(_as_list(d.get("mechanisms")))
         no_pl_mention = "PL_" not in _clean_text(d.get("tc_statement") or d.get("description"))
@@ -1602,6 +1638,10 @@ def verify_tcs_against_evidence(
             deterministic_errors.append("tc_mentions_pl_label")
         if forbidden:
             deterministic_errors.append("contains_hazard_or_control_advice")
+        if tc_quality in {"missing", "template_like"}:
+            deterministic_errors.append(f"tc_text_{tc_quality}")
+        if tc_source in {"deterministic_from_evidence_ledger", "deterministic_tc_fallback", "expert_sotif_tc_enumerator"}:
+            deterministic_errors.append("tc_source_not_vlm_generated")
 
         # Evidence overlap check: TC mechanisms/question should overlap cited evidence.
         cited_mechs = _dedup([m for rec in cited_records for m in _as_list(rec.get("degradation_mechanisms"))])
@@ -1621,6 +1661,9 @@ def verify_tcs_against_evidence(
             "no_verified_cited_evidence",
             "tc_mentions_pl_label",
             "contains_hazard_or_control_advice",
+            "tc_text_missing",
+            "tc_text_template_like",
+            "tc_source_not_vlm_generated",
             "no_admissible_primary_w1",
             "primary_w1_not_admissible_for_tc",
         ]):
@@ -1957,12 +2000,12 @@ def apply_support_conflict_ignorance_gate(
             if duplicate_of:
                 d["near_duplicate_of"] = duplicate_of
             audit_only_tcs.append(d)
-        elif support_level == "high" and cited_count >= 2 and conf in {"confirmed", "probable"} and ignorance_level == "low" and conflict_level == "none":
+        elif support_level == "high" and cited_count >= 2 and conf in {"confirmed", "probable"} and ignorance_level == "low" and conflict_level == "none" and not duplicate_of:
             tc_tier = "retain_primary"
             retain_decision = "retain"
             retain_reason = "high-confidence multi-evidence TC retained for PL activation"
             retained_tcs.append(d)
-        elif support_level == "medium" and cited_count >= 1 and conf in {"confirmed", "probable"} and ignorance_level in {"low", "medium"} and conflict_level != "high":
+        elif support_level == "medium" and cited_count >= 1 and conf in {"confirmed", "probable"} and ignorance_level in {"low", "medium"} and conflict_level != "high" and not duplicate_of:
             tc_tier = "retain_secondary"
             retain_decision = "retain"
             retain_reason = "medium-support TC retained; PL activation requires strong relevance"
@@ -3539,6 +3582,17 @@ def _compact_tc_alias(index: int) -> str:
     return f"T{index}"
 
 
+def _compact_tc_text(tc: Dict[str, Any], max_len: int = 180) -> str:
+    text = _clean_text(
+        tc.get("tc_statement")
+        or tc.get("description")
+        or tc.get("challenge_text")
+        or tc.get("functional_perception_impact")
+    )
+    text = re.sub(r"\s+", " ", text).strip()
+    return text
+
+
 def _student_link_rank(link: Dict[str, Any], tc: Dict[str, Any]) -> Tuple[Any, ...]:
     reliability = _as_dict(tc.get("evidence_reliability"))
     support_level = _clean_text(reliability.get("support_level"))
@@ -3558,6 +3612,139 @@ def _student_link_rank(link: Dict[str, Any], tc: Dict[str, Any]) -> Tuple[Any, .
     )
 
 
+def _student_tc_merge_signature(tc: Dict[str, Any]) -> Tuple[Any, ...]:
+    d = _as_dict(tc)
+    cited = _dedup([_clean_text(x) for x in _as_list(d.get("cited_w1_evidence")) if _clean_text(x)], max_n=8)
+    primary = _dedup([_clean_text(x) for x in _as_list(d.get("primary_w1_ids")) if _clean_text(x)], max_n=8)
+    cited_key = tuple(cited[:4] or primary[:2])
+    mechanism_key = tuple(sorted(_dedup([_clean_text(x) for x in _as_list(d.get("mechanisms")) if _clean_text(x)], max_n=6)))
+    region_key = tuple(sorted(_dedup([_clean_text(x) for x in _as_list(d.get("region_scope")) if _clean_text(x)], max_n=6)))
+    if not region_key:
+        region_key = (_clean_text(d.get("scope")) or "global_scene",)
+    entity_key = _clean_text(d.get("affected_entity_class")) or "unknown_relevant_object"
+    scope_key = _clean_text(d.get("scope")) or "global_scene"
+    return (entity_key, scope_key, region_key, mechanism_key, cited_key)
+
+
+def _student_tc_merge_rank(tc: Dict[str, Any]) -> Tuple[Any, ...]:
+    d = _as_dict(tc)
+    tier = _clean_text(d.get("tc_activation_tier"))
+    tier_rank = {"retain_primary": 3, "retain_secondary": 2, "audit_only": 1, "reject": 0}.get(tier, 0)
+    cited_count = len(_as_list(d.get("cited_w1_evidence")))
+    quality_rank = {"image_specific": 2, "missing": 0, "template_like": -2}.get(_clean_text(d.get("tc_text_quality")), 1)
+    conf_rank = {"confirmed": 3, "probable": 2, "possible": 1, "uncertain": 0}.get(_clean_text(d.get("confidence")), 0)
+    return (
+        tier_rank,
+        cited_count,
+        quality_rank,
+        conf_rank,
+        _clean_text(d.get("tc_id")),
+    )
+
+
+def _merge_student_active_tcs(active_tcs: Sequence[Dict[str, Any]]) -> Tuple[List[Dict[str, Any]], Dict[str, str]]:
+    groups: Dict[Tuple[Any, ...], List[Dict[str, Any]]] = {}
+    for raw in active_tcs:
+        d = _as_dict(raw)
+        groups.setdefault(_student_tc_merge_signature(d), []).append(d)
+
+    merged: List[Dict[str, Any]] = []
+    source_to_canonical: Dict[str, str] = {}
+    for group in groups.values():
+        if not group:
+            continue
+        ranked = sorted(group, key=_student_tc_merge_rank, reverse=True)
+        rep = dict(ranked[0])
+        source_ids = _dedup([
+            sid
+            for tc in group
+            for sid in (
+                [_clean_text(x) for x in _as_list(tc.get("merged_tc_ids")) if _clean_text(x)]
+                or [_clean_text(tc.get("tc_id"))]
+            )
+            if sid
+        ], max_n=12)
+        merged_evidence = _dedup([_clean_text(eid) for tc in group for eid in _as_list(tc.get("cited_w1_evidence")) if _clean_text(eid)], max_n=12)
+        merged_primary = _dedup([_clean_text(eid) for tc in group for eid in _as_list(tc.get("primary_w1_ids")) if _clean_text(eid)], max_n=8)
+        merged_supporting = _dedup([_clean_text(eid) for tc in group for eid in _as_list(tc.get("supporting_w1_ids")) if _clean_text(eid)], max_n=8)
+        merged_regions = _dedup([_clean_text(x) for tc in group for x in _as_list(tc.get("region_scope")) if _clean_text(x)], max_n=8)
+        merged_entities = _dedup([_clean_text(x) for tc in group for x in _as_list(tc.get("involved_entities")) if _clean_text(x)], max_n=8)
+        merged_mechanisms = _dedup([_clean_text(x) for tc in group for x in _as_list(tc.get("mechanisms")) if _clean_text(x)], max_n=8)
+        rep_question = _clean_text(rep.get("affected_operational_question"))
+        rep_impact = _clean_text(rep.get("functional_perception_impact") or rep.get("functional_impact") or rep.get("description"))
+        merged_questions = _dedup(
+            [rep_question]
+            + [_clean_text(tc.get("affected_operational_question")) for tc in group if _clean_text(tc.get("affected_operational_question"))]
+            + [_clean_text(x) for tc in group for x in _as_list(tc.get("secondary_questions")) if _clean_text(x)],
+            max_n=8,
+        )
+        merged_impacts = _dedup([
+            rep_impact
+        ] + [
+            _clean_text(tc.get("functional_perception_impact") or tc.get("functional_impact") or tc.get("description"))
+            for tc in group
+            if _clean_text(tc.get("functional_perception_impact") or tc.get("functional_impact") or tc.get("description"))
+        ] + [
+            _clean_text(x)
+            for tc in group
+            for x in _as_list(tc.get("secondary_impacts"))
+            if _clean_text(x)
+        ], max_n=8)
+        rep_id = _clean_text(rep.get("tc_id")) or (source_ids[0] if source_ids else "")
+        if not rep_id:
+            rep_id = f"TC_{len(merged) + 1:02d}"
+        canonical = dict(rep)
+        canonical["tc_id"] = rep_id
+        canonical["source_tc_id"] = rep_id
+        canonical["merged_tc_ids"] = source_ids
+        canonical["merged_tc_count"] = max(len(source_ids), len(group))
+        canonical["cited_w1_evidence"] = merged_evidence
+        canonical["cited_evidence_ids"] = merged_evidence
+        canonical["primary_w1_ids"] = merged_primary or merged_evidence[:1]
+        canonical["supporting_w1_ids"] = merged_supporting
+        canonical["region_scope"] = merged_regions or [_clean_text(rep.get("scope")) or "global_scene"]
+        canonical["involved_entities"] = merged_entities or _as_list(rep.get("involved_entities"))
+        canonical["mechanisms"] = merged_mechanisms or _as_list(rep.get("mechanisms"))
+        canonical["affected_operational_question"] = merged_questions[0] if merged_questions else rep_question
+        canonical["secondary_questions"] = merged_questions[1:] if len(merged_questions) > 1 else []
+        canonical["functional_perception_impact"] = merged_impacts[0] if merged_impacts else rep_impact
+        canonical["secondary_impacts"] = merged_impacts[1:] if len(merged_impacts) > 1 else []
+        canonical["description"] = _clean_text(canonical.get("description") or canonical.get("tc_statement") or rep.get("description"))
+        canonical["tc_statement"] = _clean_text(canonical.get("tc_statement") or canonical.get("description"))
+        merged.append(canonical)
+        for sid in source_ids:
+            if sid:
+                source_to_canonical[sid] = rep_id
+
+    return merged, source_to_canonical
+
+
+def _merge_student_structured_for_exports(student_structured: Dict[str, Any]) -> Dict[str, Any]:
+    merged_active_tcs, source_to_canonical = _merge_student_active_tcs(_as_list(student_structured.get("active_tcs")))
+    merged_links: List[Dict[str, Any]] = []
+    seen_link_signatures = set()
+    for raw in _as_list(student_structured.get("tc_pl_links")):
+        d = dict(_as_dict(raw))
+        src_tc_id = _clean_text(d.get("tc_id"))
+        if src_tc_id in source_to_canonical:
+            d["source_tc_id"] = src_tc_id
+            d["tc_id"] = source_to_canonical[src_tc_id]
+        sig = (
+            _clean_text(d.get("pl_key")),
+            _clean_text(d.get("tc_id")),
+            _clean_text(d.get("relevance_label")),
+            _clean_text(d.get("role")),
+        )
+        if sig in seen_link_signatures:
+            continue
+        seen_link_signatures.add(sig)
+        merged_links.append(d)
+    merged = dict(student_structured)
+    merged["active_tcs"] = merged_active_tcs
+    merged["tc_pl_links"] = merged_links
+    return merged
+
+
 def build_student_vlm_tc_pl_compact_target_v13(
     student_structured: Dict[str, Any],
     evidence_ledger: Dict[str, Any],
@@ -3571,12 +3758,31 @@ def build_student_vlm_tc_pl_compact_target_v13(
     Budgets limit output size for deployment. They are not label rules and do
     not create, activate, or fill missing TC/PL units.
     """
-    active_tcs = [_as_dict(x) for x in _as_list(student_structured.get("active_tcs"))]
+    active_tcs_raw = [_as_dict(x) for x in _as_list(student_structured.get("active_tcs"))]
     audit_only_tcs = [_as_dict(x) for x in _as_list(student_structured.get("audit_only_tcs"))]
     rejected_tcs = [_as_dict(x) for x in _as_list(student_structured.get("rejected_tcs"))]
     active_pls = [_clean_text(x) for x in _as_list(student_structured.get("active_pls")) if _clean_text(x)]
-    links = [_as_dict(x) for x in _as_list(student_structured.get("tc_pl_links"))]
+    links_raw = [_as_dict(x) for x in _as_list(student_structured.get("tc_pl_links"))]
     rejected_links = [_as_dict(x) for x in _as_list(student_structured.get("rejected_tc_pl_links"))]
+    active_tcs, tc_source_to_canonical = _merge_student_active_tcs(active_tcs_raw)
+    links: List[Dict[str, Any]] = []
+    seen_link_signatures = set()
+    for link in links_raw:
+        d = dict(link)
+        src_tc_id = _clean_text(d.get("tc_id"))
+        if src_tc_id in tc_source_to_canonical:
+            d["source_tc_id"] = src_tc_id
+            d["tc_id"] = tc_source_to_canonical[src_tc_id]
+        sig = (
+            _clean_text(d.get("pl_key")),
+            _clean_text(d.get("tc_id")),
+            _clean_text(d.get("relevance_label")),
+            _clean_text(d.get("role")),
+        )
+        if sig in seen_link_signatures:
+            continue
+        seen_link_signatures.add(sig)
+        links.append(d)
     w1_lookup = {
         _clean_text(w.get("evidence_id")): _as_dict(w)
         for w in _as_list(evidence_ledger.get("w1_evidence_items"))
@@ -3717,10 +3923,15 @@ def build_student_vlm_tc_pl_compact_target_v13(
         compact_tcs.append({
             "id": alias,
             "source_tc_id": source_tc_id,
+            "merged_tc_ids": _dedup(_as_list(tc.get("merged_tc_ids")) or [source_tc_id]),
+            "merged_tc_count": int(tc.get("merged_tc_count") or len(_as_list(tc.get("merged_tc_ids")) or [source_tc_id])),
             "evidence": _dedup(evidence_aliases),
+            "text": _compact_tc_text(tc),
             "question": _clean_text(tc.get("affected_operational_question")),
             "impact": _clean_text(tc.get("functional_perception_impact") or tc.get("functional_impact") or tc.get("description")),
             "confidence": _clean_text(tc.get("confidence") or tc.get("confidence_label")) or "probable",
+            "secondary_questions": _dedup(_as_list(tc.get("secondary_questions"))),
+            "secondary_impacts": _dedup(_as_list(tc.get("secondary_impacts"))),
         })
         if required_tc_source_ids:
             if set(required_tc_source_ids).issubset(set(tc_source_to_alias)):
@@ -4019,7 +4230,7 @@ def build_audit_record_v13(
         "tc_candidate_lifecycle": list(tc_candidate_lifecycle or []),
         "open_pl_candidate_audit": open_pl_candidate_audit or {},
         "student_structured": student_structured,
-            "human_label_fields": build_assistant_expert_gold_fields(student_structured),
+        "human_label_fields": build_assistant_expert_gold_fields(student_structured),
     }
 
 
@@ -4040,7 +4251,7 @@ def run_sotif_v13_evidence_pipeline(
     tc_temperature: float = 0.3,
     mapping_temperature: float = 0.05,
     prefer_legacy_pl_keys: bool = True,
-    allow_deterministic_fallback: bool = True,
+    allow_deterministic_fallback: bool = False,
     write_outputs: bool = True,
 ) -> Dict[str, Any]:
     """Run the evidence-enhanced V13 SOTIF teacher pipeline."""
@@ -4124,33 +4335,34 @@ def run_sotif_v13_evidence_pipeline(
         image_url=image_url,
         image_file=image_file,
     )
+    student_structured_export = _merge_student_structured_for_exports(student_structured)
     student_reasoning = export_student_reasoning_light_v13_enhanced(
-        student_structured,
+        student_structured_export,
         image_url=image_url,
         image_file=image_file,
         sample_id=sample_id,
     )
     student_boundary = export_student_boundary_v13_enhanced(
-        student_structured,
+        student_structured_export,
         sample_id=sample_id,
         image_url=image_url,
         image_file=image_file,
     )
     student_decision_compact = export_student_decision_compact_v13(
-        student_structured,
+        student_structured_export,
         sample_id=sample_id,
         image_url=image_url,
         image_file=image_file,
     )
     student_boundary_compact = export_student_boundary_compact_v13(student_boundary)
     student_tc_composition_compact = export_student_tc_composition_compact_v13(
-        student_structured,
+        student_structured_export,
         sample_id=sample_id,
         image_url=image_url,
         image_file=image_file,
     )
     student_vlm_tc_pl_compact_target = build_student_vlm_tc_pl_compact_target_v13(
-        student_structured=student_structured,
+        student_structured=student_structured_export,
         evidence_ledger=evidence_ledger,
         sample_id=sample_id,
     )
@@ -4164,13 +4376,13 @@ def run_sotif_v13_evidence_pipeline(
     )
     student_vlm_tc_pl_compact_quality = validate_student_vlm_compact_target_v13(student_vlm_tc_pl_compact_target)
     student_manifest = build_student_training_manifest_v13(
-        student_structured,
+        student_structured_export,
         student_reasoning,
         student_boundary,
         student_boundary_compact,
         student_tc_composition_compact,
     )
-    student_sampling_manifest = build_student_sampling_manifest_v13(student_structured, student_boundary)
+    student_sampling_manifest = build_student_sampling_manifest_v13(student_structured_export, student_boundary)
 
     audit_record = build_audit_record_v13(
         sample_id=sample_id,
@@ -4207,7 +4419,8 @@ def run_sotif_v13_evidence_pipeline(
         "w1_tc_consumption": w1_tc_consumption,
         "w1_admissibility_review_report": w1_admissibility_review_report,
         "open_pl_candidate_audit": open_pl_candidate_audit,
-        "student_structured": student_structured,
+        "student_structured": student_structured_export,
+        "student_structured_raw": student_structured,
         "student_reasoning_light": student_reasoning,
         "student_boundary": student_boundary,
         "student_decision_compact": student_decision_compact,
@@ -4335,7 +4548,7 @@ def run_sotif_v13_evidence_pipeline(
             "label_source": "assistant_expert_gold",
             "budget_policy": "output_length_budget_only_not_label_rule",
         })
-        _append_jsonl(os.path.join(output_dir, "student_train_structured_v13.jsonl"), student_structured)
+        _append_jsonl(os.path.join(output_dir, "student_train_structured_v13.jsonl"), student_structured_export)
         for reasoning_record in student_reasoning:
             _append_jsonl(os.path.join(output_dir, "student_train_reasoning_light_v13.jsonl"), reasoning_record)
         for boundary_record in student_boundary:
