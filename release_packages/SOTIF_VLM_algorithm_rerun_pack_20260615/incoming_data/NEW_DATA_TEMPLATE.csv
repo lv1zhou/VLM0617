@@ -1,0 +1,4 @@
+sample_id,image_url,image_file,notes,split_hint
+example_0001,,,ordinary urban driving,ordinary
+example_0002,,,construction or occlusion candidate,complex
+example_0003,,,likely clean or low-risk scene,clean_candidate

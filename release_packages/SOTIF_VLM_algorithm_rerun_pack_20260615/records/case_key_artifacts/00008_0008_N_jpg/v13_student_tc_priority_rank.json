@@ -1,0 +1,20 @@
+{
+  "schema_version": "student_tc_priority_rank_v13",
+  "ranked_tcs": [
+    {
+      "tc_id": "TC_01",
+      "student_priority_rank": 1,
+      "student_keep": true,
+      "priority_reason": "Non-standard temporary traffic sign placed on the road surface combined with a traffic officer and cones, directly challenging standard traffic control recognition pipelines.",
+      "unique_pl_coverage": [
+        "PL_traffic_control_limitation"
+      ]
+    }
+  ],
+  "ranking_notes": "Only one active TC is provided. It is strong, covers the active PL (PL_traffic_control_limitation), and features a distinct visual anchor (temporary sign on road surface with officer and cones) suitable for teaching a compact student model about non-standard traffic control setups.",
+  "ranking_meta": {
+    "source": "llm_student_tc_priority_rank",
+    "num_active_tcs": 1,
+    "num_ranked_tcs": 1
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "v": "stc6",
+  "decision": "activate",
+  "ve": [
+    {
+      "id": "E1",
+      "area": "global_scene",
+      "obj": "atmospheric condition; weather; atmosphere",
+      "cue": "grey sky; low contrast; haze"
+    },
+    {
+      "id": "E2",
+      "area": "left_roadside",
+      "obj": "green construction barrier; barrier; construction fence",
+      "cue": "green panels; vertical posts; concrete base"
+    }
+  ],
+  "tc": [
+    {
+      "id": "T1",
+      "ve": [
+        "E1"
+      ],
+      "text": "Grey hazy sky with low contrast obscuring distant building silhouettes and making overhead gantry signs appear small and faint.",
+      "func": [
+        "visual_quality",
+        "traffic_control_recognition"
+      ]
+    },
+    {
+      "id": "T2",
+      "ve": [
+        "E2"
+      ],
+      "text": "Row of vertical green panels forming a solid barrier along the left edge, blocking the view of the curb and area behind it.",
+      "func": [
+        "road_structure_boundary",
+        "free_space_occupancy"
+      ]
+    }
+  ],
+  "pl": [
+    {
+      "key": "PL_road_structure_limitation",
+      "tc": [
+        "T2"
+      ]
+    },
+    {
+      "key": "PL_traffic_control_limitation",
+      "tc": [
+        "T1"
+      ]
+    },
+    {
+      "key": "PL_visual_quality_limitation",
+      "tc": [
+        "T1"
+      ]
+    }
+  ]
+}

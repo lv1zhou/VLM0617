@@ -1,0 +1,32 @@
+{
+  "v": "stc6",
+  "decision": "activate",
+  "ve": [
+    {
+      "id": "E1",
+      "area": "front_center",
+      "obj": "Pedestrian; pedestrian; person",
+      "cue": "person; walking; crossing road"
+    }
+  ],
+  "tc": [
+    {
+      "id": "T1",
+      "ve": [
+        "E1"
+      ],
+      "text": "A pedestrian wearing light-colored clothing is crossing the road at a middle distance, appearing as a small figure.",
+      "func": [
+        "observability"
+      ]
+    }
+  ],
+  "pl": [
+    {
+      "key": "PL_vru_observability_limitation",
+      "tc": [
+        "T1"
+      ]
+    }
+  ]
+}

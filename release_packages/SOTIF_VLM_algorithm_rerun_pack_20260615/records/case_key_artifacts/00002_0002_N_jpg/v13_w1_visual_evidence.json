@@ -1,0 +1,198 @@
+{
+  "schema_version": "v13_w1_visual_evidence_v1",
+  "sample_id": "00002_0002_N_jpg",
+  "records": [
+    {
+      "evidence_id": "W1_E001",
+      "region": "left_adjacent_lane",
+      "visible_anchor": "Dark SUV",
+      "visible_state": "Driving in the left lane with brake lights illuminated",
+      "visual_cues": [
+        "red taillights",
+        "dark paint"
+      ],
+      "object_terms": [
+        "SUV",
+        "vehicle"
+      ],
+      "evidence_phrase": "A dark SUV is driving in the left lane with its brake lights illuminated.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E002",
+      "region": "front_left",
+      "visible_anchor": "White sedan",
+      "visible_state": "Positioned in the lane to the left of the center with brake lights on",
+      "visual_cues": [
+        "white paint",
+        "red taillights"
+      ],
+      "object_terms": [
+        "sedan",
+        "car"
+      ],
+      "evidence_phrase": "A white sedan is positioned in the left lane with brake lights on.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E003",
+      "region": "front_center",
+      "visible_anchor": "Blue sedan",
+      "visible_state": "Centered in the lane directly ahead with brake lights illuminated",
+      "visual_cues": [
+        "blue paint",
+        "red taillights"
+      ],
+      "object_terms": [
+        "sedan",
+        "car"
+      ],
+      "evidence_phrase": "A blue sedan is directly ahead in the center lane with brake lights illuminated.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E004",
+      "region": "front_right",
+      "visible_anchor": "White sedan",
+      "visible_state": "Positioned in the right lane with brake lights illuminated",
+      "visual_cues": [
+        "white paint",
+        "red taillights"
+      ],
+      "object_terms": [
+        "sedan",
+        "car"
+      ],
+      "evidence_phrase": "A white sedan is in the right lane with brake lights illuminated.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E005",
+      "region": "far_ahead",
+      "visible_anchor": "Traffic signal gantry",
+      "visible_state": "Overhead signals showing a red light on the left and a green light on the right",
+      "visual_cues": [
+        "red light",
+        "green light",
+        "overhead structure"
+      ],
+      "object_terms": [
+        "traffic light",
+        "signal"
+      ],
+      "evidence_phrase": "Overhead traffic signals show a red light and a green light.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E006",
+      "region": "left_roadside",
+      "visible_anchor": "Yellow temporary barriers",
+      "visible_state": "Lining the left side of the road, separating the driving lanes",
+      "visual_cues": [
+        "yellow color",
+        "metal rails"
+      ],
+      "object_terms": [
+        "barrier",
+        "fence"
+      ],
+      "evidence_phrase": "Yellow temporary barriers line the left side of the road.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E007",
+      "region": "right_roadside",
+      "visible_anchor": "Green construction fencing",
+      "visible_state": "Continuous barrier running along the right side of the road",
+      "visual_cues": [
+        "green mesh",
+        "metal posts"
+      ],
+      "object_terms": [
+        "fence",
+        "barrier"
+      ],
+      "evidence_phrase": "Green construction fencing runs along the right side of the road.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E008",
+      "region": "right_roadside",
+      "visible_anchor": "Tall construction crane",
+      "visible_state": "Vertical lattice structure rising high above the construction site",
+      "visual_cues": [
+        "lattice structure",
+        "tall tower"
+      ],
+      "object_terms": [
+        "crane",
+        "construction equipment"
+      ],
+      "evidence_phrase": "A tall construction crane is visible on the right side behind the fencing.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E009",
+      "region": "far_ahead",
+      "visible_anchor": "Heavy truck with crane arm",
+      "visible_state": "Large vehicle with a green crane arm visible further up the road",
+      "visual_cues": [
+        "grey cab",
+        "green arm"
+      ],
+      "object_terms": [
+        "truck",
+        "crane vehicle"
+      ],
+      "evidence_phrase": "A heavy truck with a green crane arm is visible further ahead.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E010",
+      "region": "right_roadside",
+      "visible_anchor": "Red and white bollards",
+      "visible_state": "Vertical posts located in the bottom right foreground",
+      "visual_cues": [
+        "red and white stripes"
+      ],
+      "object_terms": [
+        "bollard",
+        "post"
+      ],
+      "evidence_phrase": "Red and white striped bollards are visible in the bottom right foreground.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E011",
+      "region": "front_center",
+      "visible_anchor": "Dashed white lane line",
+      "visible_state": "Marking on the road surface separating the lanes",
+      "visual_cues": [
+        "white paint",
+        "dashed line"
+      ],
+      "object_terms": [
+        "lane marking",
+        "road line"
+      ],
+      "evidence_phrase": "A dashed white lane marking is visible on the road surface in the foreground.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E012",
+      "region": "global_scene",
+      "visible_anchor": "Overcast sky",
+      "visible_state": "Grey cloudy sky covering the entire scene",
+      "visual_cues": [
+        "grey clouds",
+        "diffuse light"
+      ],
+      "object_terms": [
+        "sky",
+        "weather"
+      ],
+      "evidence_phrase": "The sky is overcast with grey clouds providing diffuse lighting.",
+      "confidence": "high"
+    }
+  ]
+}

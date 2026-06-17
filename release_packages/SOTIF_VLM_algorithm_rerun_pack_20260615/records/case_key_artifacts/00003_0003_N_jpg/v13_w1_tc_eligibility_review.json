@@ -1,0 +1,173 @@
+{
+  "schema_version": "v13_w1_tc_eligibility_review_v1",
+  "sample_id": "00003_0003_N_jpg",
+  "records": [
+    {
+      "evidence_id": "W1_E001",
+      "tc_eligibility": "eligible",
+      "functional_entity_class": "road_structure",
+      "open_world_label": "concrete overpass structure",
+      "visual_state": "clear",
+      "candidate_mechanisms": [
+        "topology_complexity"
+      ],
+      "candidate_functions": [
+        "road_structure_boundary",
+        "observability"
+      ],
+      "driving_relevance": "supportive",
+      "visual_trigger_reason": "The large overhead concrete structure creates a complex driving environment with potential shadowing and structural boundaries that may affect perception.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E002",
+      "tc_eligibility": "eligible",
+      "functional_entity_class": "obstruction",
+      "open_world_label": "green construction barrier",
+      "visual_state": "clear",
+      "candidate_mechanisms": [
+        "roadside_screening"
+      ],
+      "candidate_functions": [
+        "road_structure_boundary",
+        "free_space_occupancy"
+      ],
+      "driving_relevance": "critical",
+      "visual_trigger_reason": "The barrier screens the left side, defining the drivable boundary and hiding the construction zone, which is critical for lane keeping.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E003",
+      "tc_eligibility": "audit_only",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "red SUV",
+      "visual_state": "clear",
+      "candidate_mechanisms": [],
+      "candidate_functions": [
+        "existence_identity",
+        "classification"
+      ],
+      "driving_relevance": "critical",
+      "visual_trigger_reason": "Lead vehicle with brake lights on is critical for longitudinal control, but the object is clearly visible without perception-limiting conditions.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E004",
+      "tc_eligibility": "eligible",
+      "functional_entity_class": "road_structure",
+      "open_world_label": "concrete support pillars",
+      "visual_state": "clear",
+      "candidate_mechanisms": [
+        "topology_complexity"
+      ],
+      "candidate_functions": [
+        "road_structure_boundary"
+      ],
+      "driving_relevance": "supportive",
+      "visual_trigger_reason": "Large pillars define the structure boundary and create a complex environment that may impact spatial reasoning.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E005",
+      "tc_eligibility": "eligible",
+      "functional_entity_class": "obstruction",
+      "open_world_label": "yellow construction lift arm",
+      "visual_state": "clear",
+      "candidate_mechanisms": [
+        "unusual_placement"
+      ],
+      "candidate_functions": [
+        "free_space_occupancy",
+        "observability"
+      ],
+      "driving_relevance": "supportive",
+      "visual_trigger_reason": "Construction equipment extending near the roadway creates a potential hazard and unusual placement that requires monitoring.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E006",
+      "tc_eligibility": "eligible",
+      "functional_entity_class": "traffic_control",
+      "open_world_label": "traffic lights",
+      "visual_state": "clear",
+      "candidate_mechanisms": [
+        "far_distance",
+        "small_object"
+      ],
+      "candidate_functions": [
+        "traffic_control_recognition"
+      ],
+      "driving_relevance": "critical",
+      "visual_trigger_reason": "Distant traffic lights are critical for intersection control but may be hard to resolve due to distance and size.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E007",
+      "tc_eligibility": "audit_only",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "white and dark sedans",
+      "visual_state": "clear",
+      "candidate_mechanisms": [
+        "far_distance",
+        "small_object"
+      ],
+      "candidate_functions": [
+        "existence_identity",
+        "classification"
+      ],
+      "driving_relevance": "supportive",
+      "visual_trigger_reason": "Distant vehicles provide context for traffic flow but are small and do not present an immediate perception-limiting condition.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E008",
+      "tc_eligibility": "audit_only",
+      "functional_entity_class": "background_artifact",
+      "open_world_label": "trees",
+      "visual_state": "clear",
+      "candidate_mechanisms": [
+        "roadside_screening"
+      ],
+      "candidate_functions": [
+        "road_structure_boundary"
+      ],
+      "driving_relevance": "context_only",
+      "visual_trigger_reason": "Trees line the road, providing a boundary but not a direct SOTIF trigger as they are clearly visible and standard roadside vegetation.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E009",
+      "tc_eligibility": "eligible",
+      "functional_entity_class": "obstruction",
+      "open_world_label": "red and white striped bollards",
+      "visual_state": "clear",
+      "candidate_mechanisms": [
+        "temporary_traffic_control"
+      ],
+      "candidate_functions": [
+        "road_structure_boundary",
+        "free_space_occupancy"
+      ],
+      "driving_relevance": "critical",
+      "visual_trigger_reason": "Bollards mark the temporary boundary of the construction zone, critical for lane keeping and defining the drivable area.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E010",
+      "tc_eligibility": "eligible",
+      "functional_entity_class": "road_structure",
+      "open_world_label": "asphalt road surface",
+      "visual_state": "clear",
+      "candidate_mechanisms": [
+        "lane_cue_weakness"
+      ],
+      "candidate_functions": [
+        "road_structure_boundary",
+        "visual_quality"
+      ],
+      "driving_relevance": "critical",
+      "visual_trigger_reason": "Worn road surface and lane markings can affect lane detection and boundary estimation.",
+      "review_confidence": "confirmed"
+    }
+  ]
+}

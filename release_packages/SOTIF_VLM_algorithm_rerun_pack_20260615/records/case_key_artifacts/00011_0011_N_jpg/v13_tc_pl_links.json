@@ -1,0 +1,137 @@
+{
+  "schema_version": "tc_pl_mapping_llm_only_v1",
+  "tc_pl_mappings": [
+    {
+      "tc_id": "TC_02",
+      "tc_description": "A scooter rider with a large blue windbreaker cover is approaching on the left side of the road, where the bulky cover significantly obscures the rider's body and the scooter's structure.",
+      "tc_confidence": "confirmed",
+      "mapped_pls": [
+        {
+          "pl_key": "PL_object_classification_limitation",
+          "relevance_label": "strong",
+          "reasoning": "The bulky blue windbreaker creates an open-set appearance and partial occlusion, altering the visual signature of the VRU and directly hindering the system's ability to assign a reliable semantic class (e.g., distinguishing it from a larger object or non-VRU).",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "tc_id": "TC_03",
+      "tc_description": "A pedestrian is walking in the distance on the right side of the driving lane, appearing small due to far distance and positioned near the row of parked cars.",
+      "tc_confidence": "probable",
+      "mapped_pls": [
+        {
+          "pl_key": "PL_vru_observability_limitation",
+          "relevance_label": "strong",
+          "reasoning": "The pedestrian is small and distant, reducing the pixel footprint and detail, which directly limits the observability of this vulnerable road user. The proximity to parked cars adds background clutter that further challenges observation.",
+          "role": "primary"
+        },
+        {
+          "pl_key": "PL_object_classification_limitation",
+          "relevance_label": "strong",
+          "reasoning": "The small size of the distant pedestrian combined with the cluttered background of parked cars creates visual similarity and potential segmentation errors, directly impacting the ability to correctly classify the object as a pedestrian.",
+          "role": "primary"
+        }
+      ]
+    }
+  ],
+  "tc_pl_links": [
+    {
+      "tc_id": "TC_02",
+      "pl_key": "PL_object_classification_limitation",
+      "canonical_pl_key": "PL_object_classification_limitation",
+      "relevance_label": "strong",
+      "role": "primary",
+      "semantic_reason": "The bulky blue windbreaker creates an open-set appearance and partial occlusion, altering the visual signature of the VRU and directly hindering the system's ability to assign a reliable semantic class (e.g., distinguishing it from a larger object or non-VRU).",
+      "reasoning": "The bulky blue windbreaker creates an open-set appearance and partial occlusion, altering the visual signature of the VRU and directly hindering the system's ability to assign a reliable semantic class (e.g., distinguishing it from a larger object or non-VRU).",
+      "evidence_basis": [
+        "W1_E002"
+      ],
+      "precision_check": {
+        "directly_supported_by_tc_text": true,
+        "directly_supported_by_image": true,
+        "uses_primary_affected_function": true,
+        "not_only_secondary_or_downstream": true,
+        "reason": "The TC explicitly identifies 'classification' as a primary affected function due to the unusual appearance and occlusion caused by the cover, which is clearly visible in the image."
+      },
+      "mapping_source": "llm_semantic_mapping"
+    },
+    {
+      "tc_id": "TC_03",
+      "pl_key": "PL_vru_observability_limitation",
+      "canonical_pl_key": "PL_vru_observability_limitation",
+      "relevance_label": "strong",
+      "role": "primary",
+      "semantic_reason": "The pedestrian is small and distant, reducing the pixel footprint and detail, which directly limits the observability of this vulnerable road user. The proximity to parked cars adds background clutter that further challenges observation.",
+      "reasoning": "The pedestrian is small and distant, reducing the pixel footprint and detail, which directly limits the observability of this vulnerable road user. The proximity to parked cars adds background clutter that further challenges observation.",
+      "evidence_basis": [
+        "W1_E012",
+        "W1_E011"
+      ],
+      "precision_check": {
+        "directly_supported_by_tc_text": true,
+        "directly_supported_by_image": true,
+        "uses_primary_affected_function": true,
+        "not_only_secondary_or_downstream": true,
+        "reason": "The TC explicitly lists 'observability' as a primary affected function due to small size and far distance, which matches the PL definition for VRU observation limitations under low-detail conditions."
+      },
+      "mapping_source": "llm_semantic_mapping"
+    },
+    {
+      "tc_id": "TC_03",
+      "pl_key": "PL_object_classification_limitation",
+      "canonical_pl_key": "PL_object_classification_limitation",
+      "relevance_label": "strong",
+      "role": "primary",
+      "semantic_reason": "The small size of the distant pedestrian combined with the cluttered background of parked cars creates visual similarity and potential segmentation errors, directly impacting the ability to correctly classify the object as a pedestrian.",
+      "reasoning": "The small size of the distant pedestrian combined with the cluttered background of parked cars creates visual similarity and potential segmentation errors, directly impacting the ability to correctly classify the object as a pedestrian.",
+      "evidence_basis": [
+        "W1_E012",
+        "W1_E011"
+      ],
+      "precision_check": {
+        "directly_supported_by_tc_text": true,
+        "directly_supported_by_image": true,
+        "uses_primary_affected_function": true,
+        "not_only_secondary_or_downstream": true,
+        "reason": "The TC and sotif_chain identify 'classification' as a primary affected function, noting that background clutter and low resolution can lead to misclassification or false negatives."
+      },
+      "mapping_source": "llm_semantic_mapping"
+    }
+  ],
+  "rejected_tc_pl_links": [
+    {
+      "tc_id": "TC_02",
+      "pl_key": "PL_vru_observability_limitation",
+      "canonical_pl_key": "PL_vru_observability_limitation",
+      "relevance_label": "none",
+      "role": "rejected",
+      "rejection_reason": "While the cover causes occlusion, the sotif_chain lists 'observability' as a secondary/indirect function. The primary insufficiency is the alteration of the visual signature affecting classification (open-set appearance).",
+      "rejection_type": "secondary_only",
+      "mapping_source": "llm_semantic_mapping"
+    },
+    {
+      "tc_id": "TC_03",
+      "pl_key": "PL_object_detection_limitation",
+      "canonical_pl_key": "PL_object_existence_detection_limitation",
+      "relevance_label": "none",
+      "role": "rejected",
+      "rejection_reason": "The specific PL key 'PL_vru_observability_limitation' is the correct ontology match for limitations in observing a VRU due to distance and low detail. 'PL_object_detection_limitation' is too broad when a specific VRU PL exists and 'observability' is the named function.",
+      "rejection_type": "wrong_pl_ontology",
+      "mapping_source": "llm_semantic_mapping"
+    }
+  ],
+  "mapping_meta": {
+    "source": "llm_tc_pl_mapping_v1",
+    "num_links": 3,
+    "num_rejected_links": 2,
+    "validation": {
+      "valid": true,
+      "issues": [],
+      "item_issues": [],
+      "num_links": 3,
+      "num_rejected_links": 2
+    },
+    "pl_precision_required": true,
+    "semantic_fallback": false
+  }
+}

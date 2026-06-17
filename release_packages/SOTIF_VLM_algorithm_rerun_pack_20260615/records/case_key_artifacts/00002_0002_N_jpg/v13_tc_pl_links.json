@@ -1,0 +1,109 @@
+{
+  "schema_version": "tc_pl_mapping_llm_only_v1",
+  "tc_pl_mappings": [
+    {
+      "tc_id": "TC_01",
+      "tc_description": "Distant overhead traffic signals appear small against the grey sky, displaying a red light on the left and a green light on the right.",
+      "tc_confidence": "confirmed",
+      "mapped_pls": [
+        {
+          "pl_key": "PL_traffic_control_limitation",
+          "relevance_label": "strong",
+          "reasoning": "The TC describes distant overhead traffic signals showing simultaneous red and green lights against a grey sky. This directly impacts the system's ability to recognize and interpret traffic control cues, specifically associating signal colors with lanes.",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "tc_id": "TC_02",
+      "tc_description": "Yellow temporary barriers form a continuous fence-like structure along the left side of the driving lanes, obscuring the standard road edge.",
+      "tc_confidence": "confirmed",
+      "mapped_pls": [
+        {
+          "pl_key": "PL_road_structure_limitation",
+          "relevance_label": "strong",
+          "reasoning": "The TC describes yellow temporary barriers obscuring the standard road edge. This directly affects the perception of road structure boundaries and drivable area limits, as the system must recognize non-standard temporary barriers as hard boundaries.",
+          "role": "primary"
+        }
+      ]
+    }
+  ],
+  "tc_pl_links": [
+    {
+      "tc_id": "TC_01",
+      "pl_key": "PL_traffic_control_limitation",
+      "canonical_pl_key": "PL_traffic_control_recognition_limitation",
+      "relevance_label": "strong",
+      "role": "primary",
+      "semantic_reason": "The TC describes distant overhead traffic signals showing simultaneous red and green lights against a grey sky. This directly impacts the system's ability to recognize and interpret traffic control cues, specifically associating signal colors with lanes.",
+      "reasoning": "The TC describes distant overhead traffic signals showing simultaneous red and green lights against a grey sky. This directly impacts the system's ability to recognize and interpret traffic control cues, specifically associating signal colors with lanes.",
+      "evidence_basis": [
+        "W1_E005"
+      ],
+      "precision_check": {
+        "directly_supported_by_tc_text": true,
+        "directly_supported_by_image": true,
+        "uses_primary_affected_function": true,
+        "not_only_secondary_or_downstream": true,
+        "reason": "The TC explicitly names traffic signals and their states (red/green), and the primary affected function is traffic_control_recognition, which directly maps to PL_traffic_control_limitation."
+      },
+      "mapping_source": "llm_semantic_mapping"
+    },
+    {
+      "tc_id": "TC_02",
+      "pl_key": "PL_road_structure_limitation",
+      "canonical_pl_key": "PL_road_structure_perception_limitation",
+      "relevance_label": "strong",
+      "role": "primary",
+      "semantic_reason": "The TC describes yellow temporary barriers obscuring the standard road edge. This directly affects the perception of road structure boundaries and drivable area limits, as the system must recognize non-standard temporary barriers as hard boundaries.",
+      "reasoning": "The TC describes yellow temporary barriers obscuring the standard road edge. This directly affects the perception of road structure boundaries and drivable area limits, as the system must recognize non-standard temporary barriers as hard boundaries.",
+      "evidence_basis": [
+        "W1_E006"
+      ],
+      "precision_check": {
+        "directly_supported_by_tc_text": true,
+        "directly_supported_by_image": true,
+        "uses_primary_affected_function": true,
+        "not_only_secondary_or_downstream": true,
+        "reason": "The TC explicitly mentions barriers obscuring the road edge, and the primary affected functions are road_structure_boundary and free_space_occupancy (which maps to PL_road_structure_limitation per Rule 10)."
+      },
+      "mapping_source": "llm_semantic_mapping"
+    }
+  ],
+  "rejected_tc_pl_links": [
+    {
+      "tc_id": "TC_02",
+      "pl_key": "PL_object_classification_limitation",
+      "canonical_pl_key": "PL_object_classification_limitation",
+      "relevance_label": "none",
+      "role": "rejected",
+      "rejection_reason": "While the TC mentions classifying temporary barriers, this classification is specifically for determining road structure boundaries. The primary affected function is road_structure_boundary, which is covered by PL_road_structure_limitation. General object classification is a secondary or indirect function here.",
+      "rejection_type": "secondary_only",
+      "mapping_source": "llm_semantic_mapping"
+    },
+    {
+      "tc_id": "TC_01",
+      "pl_key": "PL_visual_quality_limitation",
+      "canonical_pl_key": "PL_scene_visibility_quality_limitation",
+      "relevance_label": "none",
+      "role": "rejected",
+      "rejection_reason": "The TC mentions a grey sky and small appearance, but Rule 11 dictates mapping to traffic-control PLs when a concrete signal is explicitly named and the limiting cue is direct for that target. The primary impact is on traffic control recognition, not general visual quality.",
+      "rejection_type": "secondary_only",
+      "mapping_source": "llm_semantic_mapping"
+    }
+  ],
+  "mapping_meta": {
+    "source": "llm_tc_pl_mapping_v1",
+    "num_links": 2,
+    "num_rejected_links": 2,
+    "validation": {
+      "valid": true,
+      "issues": [],
+      "item_issues": [],
+      "num_links": 2,
+      "num_rejected_links": 2
+    },
+    "pl_precision_required": true,
+    "semantic_fallback": false
+  }
+}

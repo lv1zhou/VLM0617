@@ -1,0 +1,201 @@
+{
+  "schema_version": "v13_w1_tc_eligibility_review_v1",
+  "sample_id": "00014_0014_N_jpg",
+  "records": [
+    {
+      "evidence_id": "W1_E001",
+      "tc_eligibility": "audit_only",
+      "functional_entity_class": "road_structure",
+      "open_world_label": "zebra crossing markings",
+      "visual_state": "clear",
+      "candidate_mechanisms": [],
+      "candidate_functions": [
+        "road_structure_boundary"
+      ],
+      "driving_relevance": "critical",
+      "visual_trigger_reason": "Clear zebra crossing markings in the foreground; no significant perception-limiting condition observed, though wet road surface is present.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E002",
+      "tc_eligibility": "audit_only",
+      "functional_entity_class": "road_structure",
+      "open_world_label": "white arrow road marking",
+      "visual_state": "clear",
+      "candidate_mechanisms": [],
+      "candidate_functions": [
+        "road_structure_boundary"
+      ],
+      "driving_relevance": "critical",
+      "visual_trigger_reason": "Clear lane direction arrow; standard marking without ambiguity.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E003",
+      "tc_eligibility": "audit_only",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "black SUV",
+      "visual_state": "clear",
+      "candidate_mechanisms": [],
+      "candidate_functions": [
+        "existence_identity",
+        "classification"
+      ],
+      "driving_relevance": "critical",
+      "visual_trigger_reason": "Clearly visible oncoming vehicle in the adjacent lane.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E004",
+      "tc_eligibility": "audit_only",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "silver sedan",
+      "visual_state": "clear",
+      "candidate_mechanisms": [],
+      "candidate_functions": [
+        "existence_identity"
+      ],
+      "driving_relevance": "context_only",
+      "visual_trigger_reason": "Parked vehicle on the roadside; context only.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E005",
+      "tc_eligibility": "audit_only",
+      "functional_entity_class": "vru",
+      "open_world_label": "yellow bicycles",
+      "visual_state": "clear",
+      "candidate_mechanisms": [],
+      "candidate_functions": [
+        "existence_identity"
+      ],
+      "driving_relevance": "context_only",
+      "visual_trigger_reason": "Parked bicycles on sidewalk; context only.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E006",
+      "tc_eligibility": "audit_only",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "yellow car",
+      "visual_state": "clear",
+      "candidate_mechanisms": [],
+      "candidate_functions": [
+        "existence_identity",
+        "classification"
+      ],
+      "driving_relevance": "supportive",
+      "visual_trigger_reason": "Vehicle following the black SUV; clearly visible.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E007",
+      "tc_eligibility": "eligible",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "truck",
+      "visual_state": "low_detail",
+      "candidate_mechanisms": [
+        "far_distance"
+      ],
+      "candidate_functions": [
+        "observability",
+        "classification"
+      ],
+      "driving_relevance": "supportive",
+      "visual_trigger_reason": "Truck is far ahead in the distance, reducing detail and making classification/observability challenging due to distance.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E008",
+      "tc_eligibility": "eligible",
+      "functional_entity_class": "traffic_control",
+      "open_world_label": "blue overhead traffic sign",
+      "visual_state": "low_detail",
+      "candidate_mechanisms": [
+        "far_distance"
+      ],
+      "candidate_functions": [
+        "traffic_control_recognition"
+      ],
+      "driving_relevance": "critical",
+      "visual_trigger_reason": "Overhead sign is far away; text and arrows may be difficult to resolve clearly due to distance and atmospheric conditions.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E009",
+      "tc_eligibility": "audit_only",
+      "functional_entity_class": "vru",
+      "open_world_label": "person on a scooter",
+      "visual_state": "clear",
+      "candidate_mechanisms": [],
+      "candidate_functions": [
+        "existence_identity",
+        "classification"
+      ],
+      "driving_relevance": "critical",
+      "visual_trigger_reason": "VRU riding in the lane; clearly visible.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E010",
+      "tc_eligibility": "audit_only",
+      "functional_entity_class": "vru",
+      "open_world_label": "person on a white scooter",
+      "visual_state": "clear",
+      "candidate_mechanisms": [],
+      "candidate_functions": [
+        "existence_identity",
+        "classification"
+      ],
+      "driving_relevance": "critical",
+      "visual_trigger_reason": "VRU riding in the right lane; clearly visible.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E011",
+      "tc_eligibility": "audit_only",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "white sedan and red sedan",
+      "visual_state": "clear",
+      "candidate_mechanisms": [],
+      "candidate_functions": [
+        "existence_identity"
+      ],
+      "driving_relevance": "context_only",
+      "visual_trigger_reason": "Parked vehicles on the right side; context only.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E012",
+      "tc_eligibility": "eligible",
+      "functional_entity_class": "traffic_control",
+      "open_world_label": "red and yellow traffic cones",
+      "visual_state": "clear",
+      "candidate_mechanisms": [
+        "temporary_traffic_control",
+        "unusual_placement"
+      ],
+      "candidate_functions": [
+        "traffic_control_recognition",
+        "free_space_occupancy"
+      ],
+      "driving_relevance": "critical",
+      "visual_trigger_reason": "Cones placed on the road edge indicate temporary traffic control and modify the free space boundary; unusual placement requires recognition.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E013",
+      "tc_eligibility": "audit_only",
+      "functional_entity_class": "vru",
+      "open_world_label": "person standing",
+      "visual_state": "clear",
+      "candidate_mechanisms": [],
+      "candidate_functions": [
+        "existence_identity"
+      ],
+      "driving_relevance": "supportive",
+      "visual_trigger_reason": "Pedestrian on sidewalk; clearly visible but not immediately in the path.",
+      "review_confidence": "confirmed"
+    }
+  ]
+}

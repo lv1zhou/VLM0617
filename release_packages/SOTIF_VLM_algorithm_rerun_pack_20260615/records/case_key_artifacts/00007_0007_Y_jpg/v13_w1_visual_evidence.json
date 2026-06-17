@@ -1,0 +1,243 @@
+{
+  "schema_version": "v13_w1_visual_evidence_v1",
+  "sample_id": "00007_0007_Y_jpg",
+  "records": [
+    {
+      "evidence_id": "W1_E001",
+      "region": "left_roadside",
+      "visible_anchor": "green construction barrier",
+      "visible_state": "continuous row of vertical green panels along the left edge",
+      "visual_cues": [
+        "green panels",
+        "vertical posts",
+        "concrete base"
+      ],
+      "object_terms": [
+        "barrier",
+        "construction fence"
+      ],
+      "evidence_phrase": "A row of green vertical construction barriers lines the left roadside.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E002",
+      "region": "left_roadside",
+      "visible_anchor": "police motorcycle",
+      "visible_state": "parked on the shoulder next to the barrier",
+      "visual_cues": [
+        "white and black body",
+        "storage boxes",
+        "handlebars"
+      ],
+      "object_terms": [
+        "motorcycle",
+        "police bike"
+      ],
+      "evidence_phrase": "A white and black police motorcycle is parked on the left shoulder.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E003",
+      "region": "left_roadside",
+      "visible_anchor": "green road sign",
+      "visible_state": "rectangular sign with white number 0",
+      "visual_cues": [
+        "green background",
+        "white text",
+        "octagonal shape"
+      ],
+      "object_terms": [
+        "road sign",
+        "traffic sign"
+      ],
+      "evidence_phrase": "A green road sign displaying the number 0 is mounted on a pole on the left.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E004",
+      "region": "front_center",
+      "visible_anchor": "white sedan",
+      "visible_state": "driving in the center lane, rear view visible",
+      "visual_cues": [
+        "red taillights",
+        "rear bumper",
+        "white body"
+      ],
+      "object_terms": [
+        "car",
+        "sedan"
+      ],
+      "evidence_phrase": "A white sedan is driving directly ahead in the center lane.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E005",
+      "region": "right_adjacent_lane",
+      "visible_anchor": "white SUV",
+      "visible_state": "partially visible in the right foreground lane",
+      "visual_cues": [
+        "white body",
+        "wheel",
+        "side mirror"
+      ],
+      "object_terms": [
+        "car",
+        "SUV"
+      ],
+      "evidence_phrase": "A white SUV is partially visible in the right adjacent lane.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E006",
+      "region": "right_adjacent_lane",
+      "visible_anchor": "grey sedan",
+      "visible_state": "driving in the lane to the right of the center car",
+      "visual_cues": [
+        "grey body",
+        "rear view",
+        "taillights"
+      ],
+      "object_terms": [
+        "car",
+        "sedan"
+      ],
+      "evidence_phrase": "A grey sedan is driving in the lane to the right.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E007",
+      "region": "right_adjacent_lane",
+      "visible_anchor": "black SUV",
+      "visible_state": "driving further ahead in the right lane",
+      "visual_cues": [
+        "black body",
+        "rear view"
+      ],
+      "object_terms": [
+        "car",
+        "SUV"
+      ],
+      "evidence_phrase": "A black SUV is driving ahead in the right lane.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E008",
+      "region": "far_ahead",
+      "visible_anchor": "city skyline",
+      "visible_state": "tall buildings visible in the distance through haze",
+      "visual_cues": [
+        "silhouettes",
+        "skyscrapers",
+        "hazy background"
+      ],
+      "object_terms": [
+        "buildings",
+        "skyline"
+      ],
+      "evidence_phrase": "A city skyline with tall buildings is visible in the hazy distance.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E009",
+      "region": "far_ahead",
+      "visible_anchor": "overhead gantry",
+      "visible_state": "metal structure spanning the road with green signs",
+      "visual_cues": [
+        "metal frame",
+        "green signs",
+        "poles"
+      ],
+      "object_terms": [
+        "gantry",
+        "sign structure"
+      ],
+      "evidence_phrase": "An overhead gantry with green traffic signs spans the road ahead.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E010",
+      "region": "far_ahead",
+      "visible_anchor": "tall tower",
+      "visible_state": "vertical red and white striped structure rising above the road",
+      "visual_cues": [
+        "red and white stripes",
+        "tall pole",
+        "antenna-like"
+      ],
+      "object_terms": [
+        "tower",
+        "structure"
+      ],
+      "evidence_phrase": "A tall red and white striped tower structure is visible in the center distance.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E011",
+      "region": "global_scene",
+      "visible_anchor": "street lights",
+      "visible_state": "tall poles lining the road on both sides",
+      "visual_cues": [
+        "tall poles",
+        "curved arms",
+        "lamps"
+      ],
+      "object_terms": [
+        "street light",
+        "lamp post"
+      ],
+      "evidence_phrase": "Tall street light poles line the sides of the road.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E012",
+      "region": "front_center",
+      "visible_anchor": "lane markings",
+      "visible_state": "white solid and dashed lines on the asphalt",
+      "visual_cues": [
+        "white lines",
+        "asphalt",
+        "lane divider"
+      ],
+      "object_terms": [
+        "road marking",
+        "lane line"
+      ],
+      "evidence_phrase": "White lane markings separate the traffic lanes on the road surface.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E013",
+      "region": "global_scene",
+      "visible_anchor": "atmospheric condition",
+      "visible_state": "hazy/foggy sky reducing visibility of distant objects",
+      "visual_cues": [
+        "grey sky",
+        "low contrast",
+        "haze"
+      ],
+      "object_terms": [
+        "weather",
+        "atmosphere"
+      ],
+      "evidence_phrase": "The scene is covered in a hazy atmosphere reducing long-range visibility.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E014",
+      "region": "left_adjacent_lane",
+      "visible_anchor": "white SUV",
+      "visible_state": "partially visible behind the barrier/motorcycle area",
+      "visual_cues": [
+        "white body",
+        "front grille",
+        "headlight"
+      ],
+      "object_terms": [
+        "car",
+        "SUV"
+      ],
+      "evidence_phrase": "A white SUV is partially visible on the far left side.",
+      "confidence": "medium"
+    }
+  ]
+}

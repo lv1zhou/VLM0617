@@ -1,0 +1,343 @@
+{
+  "schema_version": "v13_reviewed_tc_set_v1",
+  "records": [
+    {
+      "tc_id": "TC_01",
+      "tc_statement": "Distant city skyline silhouettes and overhead gantry signs appear faint and low-contrast against a grey hazy sky.",
+      "visible_condition": "Grey hazy sky with low contrast obscuring distant building silhouettes and making overhead gantry signs appear small and faint.",
+      "description": "Distant city skyline silhouettes and overhead gantry signs appear faint and low-contrast against a grey hazy sky.",
+      "challenge_text": "Distant city skyline silhouettes and overhead gantry signs appear faint and low-contrast against a grey hazy sky.",
+      "challenge_type": "",
+      "affected_operational_question": "visual_quality",
+      "affected_operational_questions": [
+        "visual_quality",
+        "traffic_control_recognition"
+      ],
+      "affected_functions": [
+        "visual_quality",
+        "traffic_control_recognition"
+      ],
+      "secondary_questions": [
+        "traffic_control_recognition"
+      ],
+      "affected_entity_class": "visibility_field",
+      "open_world_entity_label": "hazy atmosphere and distant gantry signs",
+      "scope": "global_scene",
+      "immediacy": "global_scene",
+      "mechanisms": [
+        "haze_visibility",
+        "far_distance",
+        "low_contrast"
+      ],
+      "driving_relevance": "critical",
+      "cited_w1_evidence": [
+        "W1_E013",
+        "W1_E008",
+        "W1_E009"
+      ],
+      "cited_evidence_ids": [
+        "W1_E013",
+        "W1_E008",
+        "W1_E009"
+      ],
+      "support_w1": [
+        "W1_E013",
+        "W1_E008",
+        "W1_E009"
+      ],
+      "direct_support_w1": [
+        "W1_E013",
+        "W1_E008",
+        "W1_E009"
+      ],
+      "context_support_w1": [
+        "W1_E008",
+        "W1_E009"
+      ],
+      "w1_support_status": "supported",
+      "group_id": "G1",
+      "visual_trigger_group_id": "G1",
+      "visual_trigger_condition": "Grey hazy sky with low contrast obscuring distant building silhouettes and making overhead gantry signs appear small and faint.",
+      "composition_type": "composite",
+      "region_span": [
+        "global_scene",
+        "far_ahead"
+      ],
+      "visible_objects": [
+        "hazy sky",
+        "distant city skyline",
+        "overhead gantry signs",
+        "haze",
+        "city skyline",
+        "overhead gantry"
+      ],
+      "condition_type": [
+        "low_contrast",
+        "haze_visibility"
+      ],
+      "functional_insufficiency_hypothesis": [
+        "Perception system may fail to detect distant objects or read traffic signs on the gantry due to low contrast and small size."
+      ],
+      "planning_relevance_hint": [
+        "reduced perception range"
+      ],
+      "why_this_is_tc": "The visible haze condition can trigger perception insufficiency for distant objects and traffic control recognition.",
+      "tc_visual_condition_issues": [],
+      "confidence_label": "confirmed",
+      "severity_label": "medium",
+      "severity": "medium",
+      "affected_entity_or_scene_element": "Distant skyline and overhead gantry signs",
+      "locality_or_region": "Global scene / Far ahead",
+      "perception_function_hint": "Visual quality and traffic control recognition",
+      "functional_perception_impact": "Low contrast and small size prevent reliable detection and reading of distant signs.",
+      "mechanism_family": [
+        "haze_visibility",
+        "far_distance"
+      ],
+      "triggering_source": "Atmospheric haze and distance",
+      "influenced_perception_stage": "detection",
+      "triggering_effect": "Reduced contrast and resolution",
+      "ontology_annotations": {
+        "triggering_source": "Atmospheric haze and distance",
+        "influenced_perception_stage": "detection",
+        "triggering_effect": "Reduced contrast and resolution"
+      },
+      "self_consistency_score": 1.0,
+      "source": "image_first_iso21448_reviewed_tc",
+      "tc_text_quality": "image_specific",
+      "sotif_chain": {
+        "visible_condition_node": "Haze and distance reducing contrast of distant scene elements",
+        "direct_insufficiency_hypothesis": "Perception system may fail to detect distant objects or read traffic signs on the gantry due to low contrast and small size.",
+        "primary_affected_functions": [
+          {
+            "function": "visual_quality",
+            "directness": "direct",
+            "image_grounded_reason": "Haze directly reduces the contrast and clarity of the image, affecting overall visual quality."
+          },
+          {
+            "function": "traffic_control_recognition",
+            "directness": "direct",
+            "image_grounded_reason": "The overhead gantry signs are distant and hazy, making text or symbols difficult to resolve for classification."
+          }
+        ],
+        "secondary_possible_functions": [
+          {
+            "function": "observability",
+            "directness": "indirect_or_possible",
+            "image_grounded_reason": "General observability of the far-ahead scene is reduced, potentially missing distant hazards."
+          }
+        ],
+        "safety_relevance": "Reduced visibility range and legibility of traffic control devices can lead to delayed reaction or incorrect lane selection.",
+        "affected_functions": [
+          "visual_quality",
+          "traffic_control_recognition"
+        ]
+      },
+      "secondary_possible_functions": [
+        {
+          "function": "observability",
+          "directness": "indirect_or_possible",
+          "image_grounded_reason": "General observability of the far-ahead scene is reduced, potentially missing distant hazards."
+        }
+      ],
+      "candidate_context_functions": [
+        "visual_quality",
+        "observability",
+        "traffic_control_recognition"
+      ],
+      "iso21448_review": {
+        "decision": "retain_merged",
+        "strength": "strong",
+        "review_reason": "Strong SOTIF trigger due to environmental limitation on perception range and contrast.",
+        "merge_reason": "TC_01 and TC_03 describe the same visual triggering condition (haze/distance) affecting overlapping objects (gantry).",
+        "source_tc_ids": [
+          "TC_01",
+          "TC_03"
+        ],
+        "visible_text_rewrite_reason": "Rewrote tc_text to describe the visual state (faint, low-contrast appearance) rather than the functional effect (reducing legibility)."
+      },
+      "tc_review_strength": "strong",
+      "semantic_verdict": {
+        "ordinary_visible_state": false,
+        "generic_presence_only": false,
+        "sotif_trigger_strength": "strong",
+        "has_visible_perception_limiting_condition": true,
+        "direct_functional_insufficiency_supported": true,
+        "verdict_reason": "The visible haze and distance create a concrete limitation on contrast and resolution, directly challenging perception of distant objects and signs."
+      },
+      "tc_text_self_check": {
+        "presence_only": false,
+        "visible_trigger_cue_in_text": true,
+        "tc_text_rewritten": true
+      },
+      "merge_source_tc_ids": [
+        "TC_01",
+        "TC_03"
+      ]
+    },
+    {
+      "tc_id": "TC_02",
+      "tc_statement": "A continuous row of vertical green panels along the left roadside forms a solid barrier, occluding the curb and the area behind it.",
+      "visible_condition": "Row of vertical green panels forming a solid barrier along the left edge, blocking the view of the curb and area behind it.",
+      "description": "A continuous row of vertical green panels along the left roadside forms a solid barrier, occluding the curb and the area behind it.",
+      "challenge_text": "A continuous row of vertical green panels along the left roadside forms a solid barrier, occluding the curb and the area behind it.",
+      "challenge_type": "",
+      "affected_operational_question": "road_structure_boundary",
+      "affected_operational_questions": [
+        "road_structure_boundary",
+        "free_space_occupancy"
+      ],
+      "affected_functions": [
+        "road_structure_boundary",
+        "free_space_occupancy"
+      ],
+      "secondary_questions": [
+        "free_space_occupancy"
+      ],
+      "affected_entity_class": "road_structure",
+      "open_world_entity_label": "green construction barrier",
+      "scope": "left_roadside",
+      "immediacy": "roadside_near",
+      "mechanisms": [
+        "roadside_screening",
+        "partial_occlusion"
+      ],
+      "driving_relevance": "supportive",
+      "cited_w1_evidence": [
+        "W1_E001",
+        "W1_E002"
+      ],
+      "cited_evidence_ids": [
+        "W1_E001",
+        "W1_E002"
+      ],
+      "support_w1": [
+        "W1_E001",
+        "W1_E002"
+      ],
+      "direct_support_w1": [
+        "W1_E001",
+        "W1_E002"
+      ],
+      "context_support_w1": [
+        "W1_E002"
+      ],
+      "w1_support_status": "supported",
+      "group_id": "G2",
+      "visual_trigger_group_id": "G2",
+      "visual_trigger_condition": "Row of vertical green panels forming a solid barrier along the left edge, blocking the view of the curb and area behind it.",
+      "composition_type": "composite",
+      "region_span": [
+        "left_roadside",
+        "front_left"
+      ],
+      "visible_objects": [
+        "green construction barrier",
+        "left roadside curb area",
+        "curb",
+        "parked motorcycle"
+      ],
+      "condition_type": [
+        "partial_occlusion"
+      ],
+      "functional_insufficiency_hypothesis": [
+        "The system cannot observe the curb or potential obstacles hidden behind the barrier, creating ambiguity in the drivable boundary."
+      ],
+      "planning_relevance_hint": [
+        "roadside free-space ambiguity"
+      ],
+      "why_this_is_tc": "The visible barrier-screening condition can trigger perception insufficiency for roadside boundary and object observability.",
+      "tc_visual_condition_issues": [],
+      "confidence_label": "confirmed",
+      "severity_label": "low",
+      "severity": "low",
+      "affected_entity_or_scene_element": "Left roadside curb and boundary area",
+      "locality_or_region": "Left roadside",
+      "perception_function_hint": "Road structure boundary and free space occupancy",
+      "functional_perception_impact": "Screening prevents observation of the road edge and area behind the barrier.",
+      "mechanism_family": [
+        "roadside_screening"
+      ],
+      "triggering_source": "Green construction barrier",
+      "influenced_perception_stage": "segmentation",
+      "triggering_effect": "Occlusion of boundary",
+      "ontology_annotations": {
+        "triggering_source": "Green construction barrier",
+        "influenced_perception_stage": "segmentation",
+        "triggering_effect": "Occlusion of boundary"
+      },
+      "self_consistency_score": 1.0,
+      "source": "image_first_iso21448_reviewed_tc",
+      "tc_text_quality": "image_specific",
+      "sotif_chain": {
+        "visible_condition_node": "Solid barrier screening the left roadside boundary",
+        "direct_insufficiency_hypothesis": "The system cannot observe the curb or potential obstacles hidden behind the barrier, creating ambiguity in the drivable boundary.",
+        "primary_affected_functions": [
+          {
+            "function": "road_structure_boundary",
+            "directness": "direct",
+            "image_grounded_reason": "The barrier physically blocks the line of sight to the curb and road edge, making the boundary definition incomplete."
+          },
+          {
+            "function": "free_space_occupancy",
+            "directness": "direct",
+            "image_grounded_reason": "The area behind the barrier is unobservable, so occupancy cannot be determined."
+          }
+        ],
+        "secondary_possible_functions": [
+          {
+            "function": "observability",
+            "directness": "indirect_or_possible",
+            "image_grounded_reason": "General observability of the left side is limited by the screening structure."
+          }
+        ],
+        "safety_relevance": "Uncertainty about the road edge and potential hidden objects behind the barrier affects lateral planning and safety margins.",
+        "affected_functions": [
+          "road_structure_boundary",
+          "free_space_occupancy"
+        ]
+      },
+      "secondary_possible_functions": [
+        {
+          "function": "observability",
+          "directness": "indirect_or_possible",
+          "image_grounded_reason": "General observability of the left side is limited by the screening structure."
+        }
+      ],
+      "candidate_context_functions": [
+        "free_space_occupancy",
+        "observability",
+        "road_structure_boundary"
+      ],
+      "iso21448_review": {
+        "decision": "retain",
+        "strength": "moderate",
+        "review_reason": "Valid SOTIF trigger describing roadside screening.",
+        "merge_reason": "",
+        "source_tc_ids": [
+          "TC_02"
+        ],
+        "visible_text_rewrite_reason": "Refined tc_text to be a more precise visual-state description using 'occluding' instead of 'screens' to align with visual-state preference."
+      },
+      "tc_review_strength": "moderate",
+      "semantic_verdict": {
+        "ordinary_visible_state": false,
+        "generic_presence_only": false,
+        "sotif_trigger_strength": "moderate",
+        "has_visible_perception_limiting_condition": true,
+        "direct_functional_insufficiency_supported": true,
+        "verdict_reason": "The barrier creates a specific occlusion/screening condition that limits the observability of the road boundary, a valid SOTIF trigger."
+      },
+      "tc_text_self_check": {
+        "presence_only": false,
+        "visible_trigger_cue_in_text": true,
+        "tc_text_rewritten": true
+      },
+      "merge_source_tc_ids": [
+        "TC_02"
+      ]
+    }
+  ],
+  "audit_only_tcs": [],
+  "dropped_tcs": []
+}

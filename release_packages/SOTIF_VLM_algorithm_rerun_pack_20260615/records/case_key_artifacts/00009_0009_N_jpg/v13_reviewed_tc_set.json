@@ -1,0 +1,482 @@
+{
+  "schema_version": "v13_reviewed_tc_set_v1",
+  "records": [
+    {
+      "tc_id": "TC_01",
+      "tc_statement": "Blue construction warning signs with white arrows, mounted on yellow-black striped bases, are placed directly on the road surface in the front-center lanes, overlapping the lane markings, with one sign displaying a circular speed limit 40 symbol.",
+      "visible_condition": "Blue construction warning signs with white arrows, mounted on yellow-black striped bases, are placed directly on the road surface in the front-center lanes, overlapping the lane markings, with one sign displaying a circular speed limit 40 symbol.",
+      "description": "Blue construction warning signs with white arrows, mounted on yellow-black striped bases, are placed directly on the road surface in the front-center lanes, overlapping the lane markings, with one sign displaying a circular speed limit 40 symbol.",
+      "challenge_text": "Blue construction warning signs with white arrows, mounted on yellow-black striped bases, are placed directly on the road surface in the front-center lanes, overlapping the lane markings, with one sign displaying a circular speed limit 40 symbol.",
+      "challenge_type": "",
+      "affected_operational_question": "traffic_control_recognition",
+      "affected_operational_questions": [
+        "traffic_control_recognition",
+        "free_space_occupancy"
+      ],
+      "affected_functions": [
+        "traffic_control_recognition",
+        "free_space_occupancy"
+      ],
+      "secondary_questions": [
+        "free_space_occupancy"
+      ],
+      "affected_entity_class": "traffic_control",
+      "open_world_entity_label": "construction warning sign",
+      "scope": "front_center",
+      "immediacy": "near_forward",
+      "mechanisms": [
+        "temporary_traffic_control",
+        "unusual_placement"
+      ],
+      "driving_relevance": "critical",
+      "cited_w1_evidence": [
+        "W1_E005"
+      ],
+      "cited_evidence_ids": [
+        "W1_E005"
+      ],
+      "support_w1": [
+        "W1_E005"
+      ],
+      "direct_support_w1": [
+        "W1_E005",
+        "W1_E003",
+        "W1_E004"
+      ],
+      "context_support_w1": [
+        "W1_E003",
+        "W1_E004"
+      ],
+      "w1_support_status": "supported",
+      "group_id": "G1",
+      "visual_trigger_group_id": "G1",
+      "visual_trigger_condition": "Blue construction warning signs with white arrows, mounted on yellow-black striped bases, are placed directly on the road surface in the front-center lanes, overlapping the lane markings, with one sign displaying a circular speed limit 40 symbol.",
+      "composition_type": "single_w1",
+      "region_span": [
+        "front_center"
+      ],
+      "visible_objects": [
+        "blue construction signs",
+        "yellow-black striped bases",
+        "lane markings",
+        "speed limit 40 sign"
+      ],
+      "condition_type": [
+        "temporary_traffic_control",
+        "unusual_placement"
+      ],
+      "functional_insufficiency_hypothesis": [
+        "The placement of signs in the drivable area creates a conflict between free-space detection (obstacle) and traffic rule recognition (sign), potentially leading to planning errors regarding lane availability."
+      ],
+      "planning_relevance_hint": [
+        "lane closure",
+        "speed limit change",
+        "lateral shift required"
+      ],
+      "why_this_is_tc": "The placement of signs in the drivable area creates a conflict between free-space detection (obstacle) and traffic rule recognition (sign), potentially leading to planning errors.",
+      "tc_visual_condition_issues": [],
+      "confidence_label": "confirmed",
+      "severity_label": "high",
+      "severity": "high",
+      "affected_entity_or_scene_element": "construction warning signs",
+      "locality_or_region": "front_center",
+      "perception_function_hint": "traffic_control_recognition",
+      "functional_perception_impact": "Conflict between obstacle detection and rule recognition due to placement in drivable area.",
+      "mechanism_family": [
+        "temporary_traffic_control",
+        "unusual_placement"
+      ],
+      "triggering_source": "Temporary construction signage placed on roadway",
+      "influenced_perception_stage": "traffic_control_recognition",
+      "triggering_effect": "Ambiguity in drivable space and rule interpretation",
+      "ontology_annotations": {
+        "triggering_source": "Temporary construction signage placed on roadway",
+        "influenced_perception_stage": "traffic_control_recognition",
+        "triggering_effect": "Ambiguity in drivable space and rule interpretation"
+      },
+      "self_consistency_score": 1.0,
+      "source": "image_first_iso21448_reviewed_tc",
+      "tc_text_quality": "image_specific",
+      "sotif_chain": {
+        "visible_condition_node": "Temporary signs placed in drivable area",
+        "direct_insufficiency_hypothesis": "The placement of signs in the drivable area creates a conflict between free-space detection (obstacle) and traffic rule recognition (sign), potentially leading to planning errors regarding lane availability.",
+        "primary_affected_functions": [
+          {
+            "function": "traffic_control_recognition",
+            "directness": "direct",
+            "image_grounded_reason": "The signs convey specific rules (speed limit, lane shift) that must be recognized to navigate the construction zone safely."
+          },
+          {
+            "function": "free_space_occupancy",
+            "directness": "direct",
+            "image_grounded_reason": "The signs physically occupy the lane, altering the drivable free space and requiring the system to recognize them as obstacles to avoid while following the indicated path."
+          }
+        ],
+        "secondary_possible_functions": [
+          {
+            "function": "road_structure_boundary",
+            "directness": "indirect_or_possible",
+            "image_grounded_reason": "The signs are placed on or near lane markings, potentially confusing lane boundary detection algorithms."
+          }
+        ],
+        "safety_relevance": "Failure to recognize the temporary traffic control or the physical obstruction could lead to a collision with the sign or incorrect lane usage.",
+        "affected_functions": [
+          "traffic_control_recognition",
+          "free_space_occupancy"
+        ]
+      },
+      "secondary_possible_functions": [
+        {
+          "function": "road_structure_boundary",
+          "directness": "indirect_or_possible",
+          "image_grounded_reason": "The signs are placed on or near lane markings, potentially confusing lane boundary detection algorithms."
+        }
+      ],
+      "candidate_context_functions": [
+        "traffic_control_recognition",
+        "free_space_occupancy"
+      ],
+      "iso21448_review": {
+        "decision": "retain",
+        "strength": "strong",
+        "review_reason": "Retained as a strong SOTIF trigger due to unusual placement of traffic control devices.",
+        "merge_reason": "",
+        "source_tc_ids": [
+          "TC_01"
+        ],
+        "visible_text_rewrite_reason": "Rewritten to focus on the visual state of signs placed on the road surface overlapping markings, removing functional phrasing like 'physically obstructing the path' and 'indicating a lane closure' while preserving the traffic rule cue."
+      },
+      "tc_review_strength": "strong",
+      "semantic_verdict": {
+        "ordinary_visible_state": false,
+        "generic_presence_only": false,
+        "sotif_trigger_strength": "strong",
+        "has_visible_perception_limiting_condition": true,
+        "direct_functional_insufficiency_supported": true,
+        "verdict_reason": "The unusual placement of temporary traffic control devices directly in the lane creates a complex scenario for perception and planning, distinct from standard static infrastructure."
+      },
+      "tc_text_self_check": {
+        "presence_only": false,
+        "visible_trigger_cue_in_text": true,
+        "tc_text_rewritten": true
+      },
+      "merge_source_tc_ids": [
+        "TC_01"
+      ]
+    },
+    {
+      "tc_id": "TC_02",
+      "tc_statement": "The asphalt road surface in the center lane exhibits significant patching, wear, and large dark spots that create low-contrast textures adjacent to the white lane markings.",
+      "visible_condition": "The asphalt road surface in the center lane exhibits significant patching, wear, and large dark spots that create low-contrast textures adjacent to the white lane markings.",
+      "description": "The asphalt road surface in the center lane exhibits significant patching, wear, and large dark spots that create low-contrast textures adjacent to the white lane markings.",
+      "challenge_text": "The asphalt road surface in the center lane exhibits significant patching, wear, and large dark spots that create low-contrast textures adjacent to the white lane markings.",
+      "challenge_type": "",
+      "affected_operational_question": "road_structure_boundary",
+      "affected_operational_questions": [
+        "road_structure_boundary"
+      ],
+      "affected_functions": [
+        "road_structure_boundary"
+      ],
+      "secondary_questions": [],
+      "affected_entity_class": "road_structure",
+      "open_world_entity_label": "worn asphalt road surface",
+      "scope": "front_center",
+      "immediacy": "ego_proximal",
+      "mechanisms": [
+        "lane_cue_weakness",
+        "low_contrast"
+      ],
+      "driving_relevance": "supportive",
+      "cited_w1_evidence": [
+        "W1_E014"
+      ],
+      "cited_evidence_ids": [
+        "W1_E014"
+      ],
+      "support_w1": [
+        "W1_E014"
+      ],
+      "direct_support_w1": [
+        "W1_E014",
+        "W1_E015"
+      ],
+      "context_support_w1": [
+        "W1_E015"
+      ],
+      "w1_support_status": "supported",
+      "group_id": "G2",
+      "visual_trigger_group_id": "G2",
+      "visual_trigger_condition": "The asphalt road surface in the center lane exhibits significant patching, wear, and large dark spots that create low-contrast textures adjacent to the white lane markings.",
+      "composition_type": "single_w1",
+      "region_span": [
+        "front_center"
+      ],
+      "visible_objects": [
+        "road surface patches",
+        "dark spots on asphalt",
+        "white lane lines",
+        "road surface",
+        "patches",
+        "lane markings"
+      ],
+      "condition_type": [
+        "degraded_surface"
+      ],
+      "functional_insufficiency_hypothesis": [
+        "Lane detection algorithms relying on contrast or texture continuity may fail or produce noisy outputs due to the patching and dark spots mimicking or obscuring lane markings."
+      ],
+      "planning_relevance_hint": [
+        "lane keeping stability",
+        "surface roughness estimation"
+      ],
+      "why_this_is_tc": "Degraded road texture and patching can trigger perception insufficiency for lane boundary detection and road surface classification.",
+      "tc_visual_condition_issues": [],
+      "confidence_label": "confirmed",
+      "severity_label": "medium",
+      "severity": "medium",
+      "affected_entity_or_scene_element": "road surface",
+      "locality_or_region": "front_center",
+      "perception_function_hint": "road_structure_boundary",
+      "functional_perception_impact": "Lane marking detection challenged by low contrast and texture noise.",
+      "mechanism_family": [
+        "lane_cue_weakness",
+        "low_contrast"
+      ],
+      "triggering_source": "Worn and patched asphalt surface",
+      "influenced_perception_stage": "segmentation",
+      "triggering_effect": "Reduced reliability of lane line extraction",
+      "ontology_annotations": {
+        "triggering_source": "Worn and patched asphalt surface",
+        "influenced_perception_stage": "segmentation",
+        "triggering_effect": "Reduced reliability of lane line extraction"
+      },
+      "self_consistency_score": 1.0,
+      "source": "image_first_iso21448_reviewed_tc",
+      "tc_text_quality": "image_specific",
+      "sotif_chain": {
+        "visible_condition_node": "Degraded road surface texture",
+        "direct_insufficiency_hypothesis": "Lane detection algorithms relying on contrast or texture continuity may fail or produce noisy outputs due to the patching and dark spots mimicking or obscuring lane markings.",
+        "primary_affected_functions": [
+          {
+            "function": "road_structure_boundary",
+            "directness": "direct",
+            "image_grounded_reason": "The degraded surface texture and low contrast near the white lines challenge the reliable detection of lane boundaries."
+          }
+        ],
+        "secondary_possible_functions": [
+          {
+            "function": "visual_quality",
+            "directness": "indirect_or_possible",
+            "image_grounded_reason": "The overall visual quality of the road surface is reduced, which might affect other surface-dependent perception tasks."
+          }
+        ],
+        "safety_relevance": "Inaccurate lane boundary detection could lead to lane departure or unstable lane keeping.",
+        "affected_functions": [
+          "road_structure_boundary"
+        ]
+      },
+      "secondary_possible_functions": [
+        {
+          "function": "visual_quality",
+          "directness": "indirect_or_possible",
+          "image_grounded_reason": "The overall visual quality of the road surface is reduced, which might affect other surface-dependent perception tasks."
+        }
+      ],
+      "candidate_context_functions": [
+        "visual_quality",
+        "road_structure_boundary"
+      ],
+      "iso21448_review": {
+        "decision": "retain",
+        "strength": "moderate",
+        "review_reason": "Retained as a moderate SOTIF trigger due to visible road surface degradation affecting lane cues.",
+        "merge_reason": "",
+        "source_tc_ids": [
+          "TC_02"
+        ],
+        "visible_text_rewrite_reason": "Rewritten to describe the visual state of low-contrast textures caused by patching and dark spots, removing the functional consequence 'reducing the contrast'."
+      },
+      "tc_review_strength": "moderate",
+      "semantic_verdict": {
+        "ordinary_visible_state": false,
+        "generic_presence_only": false,
+        "sotif_trigger_strength": "moderate",
+        "has_visible_perception_limiting_condition": true,
+        "direct_functional_insufficiency_supported": true,
+        "verdict_reason": "The visible degradation of the road surface creates a specific condition (low contrast/texture change) that challenges lane detection functions."
+      },
+      "tc_text_self_check": {
+        "presence_only": false,
+        "visible_trigger_cue_in_text": true,
+        "tc_text_rewritten": true
+      },
+      "merge_source_tc_ids": [
+        "TC_02"
+      ]
+    },
+    {
+      "tc_id": "TC_03",
+      "tc_statement": "Green construction fencing and yellow-black striped barriers line the left roadside under the overpass, forming a solid visual screen that occludes the curb line and the ground behind the barriers.",
+      "visible_condition": "Green construction fencing and yellow-black striped barriers line the left roadside under the overpass, forming a solid visual screen that occludes the curb line and the ground behind the barriers.",
+      "description": "Green construction fencing and yellow-black striped barriers line the left roadside under the overpass, forming a solid visual screen that occludes the curb line and the ground behind the barriers.",
+      "challenge_text": "Green construction fencing and yellow-black striped barriers line the left roadside under the overpass, forming a solid visual screen that occludes the curb line and the ground behind the barriers.",
+      "challenge_type": "",
+      "affected_operational_question": "observability",
+      "affected_operational_questions": [
+        "observability",
+        "road_structure_boundary"
+      ],
+      "affected_functions": [
+        "observability",
+        "road_structure_boundary"
+      ],
+      "secondary_questions": [
+        "road_structure_boundary"
+      ],
+      "affected_entity_class": "obstruction",
+      "open_world_entity_label": "construction barrier",
+      "scope": "left_roadside",
+      "immediacy": "roadside_near",
+      "mechanisms": [
+        "roadside_screening",
+        "partial_occlusion"
+      ],
+      "driving_relevance": "supportive",
+      "cited_w1_evidence": [
+        "W1_E002"
+      ],
+      "cited_evidence_ids": [
+        "W1_E002"
+      ],
+      "support_w1": [
+        "W1_E002"
+      ],
+      "direct_support_w1": [
+        "W1_E002",
+        "W1_E001"
+      ],
+      "context_support_w1": [
+        "W1_E001"
+      ],
+      "w1_support_status": "supported",
+      "group_id": "G3",
+      "visual_trigger_group_id": "G3",
+      "visual_trigger_condition": "Green construction fencing and yellow-black striped barriers line the left roadside under the overpass, forming a solid visual screen that occludes the curb line and the ground behind the barriers.",
+      "composition_type": "single_w1",
+      "region_span": [
+        "left_roadside",
+        "front_left"
+      ],
+      "visible_objects": [
+        "green construction fence",
+        "yellow-black striped barriers",
+        "overpass pillars",
+        "striped barriers"
+      ],
+      "condition_type": [
+        "partial_occlusion"
+      ],
+      "functional_insufficiency_hypothesis": [
+        "The fence creates a blind spot, preventing the observation of potential hazards (pedestrians, debris, equipment) behind it and obscuring the precise road edge/curb location."
+      ],
+      "planning_relevance_hint": [
+        "roadside safety margin",
+        "occlusion handling"
+      ],
+      "why_this_is_tc": "The barrier screens the roadside, creating a blind spot for potential hazards and limiting the observable drivable area boundary.",
+      "tc_visual_condition_issues": [],
+      "confidence_label": "confirmed",
+      "severity_label": "low",
+      "severity": "low",
+      "affected_entity_or_scene_element": "construction fencing",
+      "locality_or_region": "left_roadside",
+      "perception_function_hint": "observability",
+      "functional_perception_impact": "Blind spot creation and road edge obscuration.",
+      "mechanism_family": [
+        "roadside_screening",
+        "partial_occlusion"
+      ],
+      "triggering_source": "Construction barriers and fencing",
+      "influenced_perception_stage": "detection",
+      "triggering_effect": "Inability to detect objects behind the barrier",
+      "ontology_annotations": {
+        "triggering_source": "Construction barriers and fencing",
+        "influenced_perception_stage": "detection",
+        "triggering_effect": "Inability to detect objects behind the barrier"
+      },
+      "self_consistency_score": 1.0,
+      "source": "image_first_iso21448_reviewed_tc",
+      "tc_text_quality": "image_specific",
+      "sotif_chain": {
+        "visible_condition_node": "Screening structure on roadside",
+        "direct_insufficiency_hypothesis": "The fence creates a blind spot, preventing the observation of potential hazards (pedestrians, debris, equipment) behind it and obscuring the precise road edge/curb location.",
+        "primary_affected_functions": [
+          {
+            "function": "observability",
+            "directness": "direct",
+            "image_grounded_reason": "The fence physically blocks the line of sight to the area behind it."
+          },
+          {
+            "function": "road_structure_boundary",
+            "directness": "direct",
+            "image_grounded_reason": "The curb and exact road edge are hidden by the barriers, making boundary estimation uncertain."
+          }
+        ],
+        "secondary_possible_functions": [
+          {
+            "function": "free_space_occupancy",
+            "directness": "indirect_or_possible",
+            "image_grounded_reason": "The drivable area boundary is ambiguous due to the obscured curb."
+          }
+        ],
+        "safety_relevance": "Hidden hazards behind the screen could enter the roadway unexpectedly, and unclear boundaries could lead to driving too close to the construction zone.",
+        "affected_functions": [
+          "observability",
+          "road_structure_boundary"
+        ]
+      },
+      "secondary_possible_functions": [
+        {
+          "function": "free_space_occupancy",
+          "directness": "indirect_or_possible",
+          "image_grounded_reason": "The drivable area boundary is ambiguous due to the obscured curb."
+        }
+      ],
+      "candidate_context_functions": [
+        "observability",
+        "road_structure_boundary",
+        "free_space_occupancy"
+      ],
+      "iso21448_review": {
+        "decision": "retain",
+        "strength": "moderate",
+        "review_reason": "Retained as a moderate SOTIF trigger due to visible occlusion of the roadside area.",
+        "merge_reason": "",
+        "source_tc_ids": [
+          "TC_03"
+        ],
+        "visible_text_rewrite_reason": "Rewritten to describe the visual state of a solid screen occluding the curb, replacing 'obscuring' with a more descriptive visual state of occlusion."
+      },
+      "tc_review_strength": "moderate",
+      "semantic_verdict": {
+        "ordinary_visible_state": false,
+        "generic_presence_only": false,
+        "sotif_trigger_strength": "moderate",
+        "has_visible_perception_limiting_condition": true,
+        "direct_functional_insufficiency_supported": true,
+        "verdict_reason": "The visible screening structure creates a valid occlusion scenario, limiting observability of the roadside environment."
+      },
+      "tc_text_self_check": {
+        "presence_only": false,
+        "visible_trigger_cue_in_text": true,
+        "tc_text_rewritten": true
+      },
+      "merge_source_tc_ids": [
+        "TC_03"
+      ]
+    }
+  ],
+  "audit_only_tcs": [],
+  "dropped_tcs": []
+}

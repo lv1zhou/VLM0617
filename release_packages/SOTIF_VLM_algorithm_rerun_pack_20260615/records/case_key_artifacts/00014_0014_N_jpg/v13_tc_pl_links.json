@@ -1,0 +1,97 @@
+{
+  "schema_version": "tc_pl_mapping_llm_only_v1",
+  "tc_pl_mappings": [
+    {
+      "tc_id": "TC_03",
+      "tc_description": "Distant objects, specifically a truck in the center lane and an overhead blue traffic sign, appear faint with reduced contrast against the hazy, overcast sky background.",
+      "tc_confidence": "probable",
+      "mapped_pls": [
+        {
+          "pl_key": "PL_visual_quality_limitation",
+          "relevance_label": "strong",
+          "reasoning": "The TC describes atmospheric haze and low contrast reducing the visual quality of distant objects, which directly aligns with the visual quality limitation PL as the primary affected function.",
+          "role": "primary"
+        }
+      ]
+    }
+  ],
+  "tc_pl_links": [
+    {
+      "tc_id": "TC_03",
+      "pl_key": "PL_visual_quality_limitation",
+      "canonical_pl_key": "PL_scene_visibility_quality_limitation",
+      "relevance_label": "strong",
+      "role": "primary",
+      "semantic_reason": "The TC describes atmospheric haze and low contrast reducing the visual quality of distant objects, which directly aligns with the visual quality limitation PL as the primary affected function.",
+      "reasoning": "The TC describes atmospheric haze and low contrast reducing the visual quality of distant objects, which directly aligns with the visual quality limitation PL as the primary affected function.",
+      "evidence_basis": [
+        "W1_E007",
+        "W1_E008"
+      ],
+      "precision_check": {
+        "directly_supported_by_tc_text": true,
+        "directly_supported_by_image": true,
+        "uses_primary_affected_function": true,
+        "not_only_secondary_or_downstream": true,
+        "reason": "Haze and low contrast directly degrade visual quality, which is explicitly listed as a primary affected function in the sotif_chain."
+      },
+      "mapping_source": "llm_semantic_mapping"
+    }
+  ],
+  "rejected_tc_pl_links": [
+    {
+      "tc_id": "TC_03",
+      "pl_key": "PL_traffic_control_limitation",
+      "canonical_pl_key": "PL_traffic_control_recognition_limitation",
+      "relevance_label": "none",
+      "role": "rejected",
+      "rejection_reason": "Traffic control recognition is listed as a secondary possible function in the sotif_chain, not a primary affected function.",
+      "rejection_type": "secondary_only",
+      "mapping_source": "llm_semantic_mapping"
+    },
+    {
+      "tc_id": "TC_03",
+      "pl_key": "PL_object_classification_limitation",
+      "canonical_pl_key": "PL_object_classification_limitation",
+      "relevance_label": "none",
+      "role": "rejected",
+      "rejection_reason": "Classification is listed as a secondary possible function in the sotif_chain, not a primary affected function.",
+      "rejection_type": "secondary_only",
+      "mapping_source": "llm_semantic_mapping"
+    },
+    {
+      "tc_id": "TC_03",
+      "pl_key": "PL_object_detection_limitation",
+      "canonical_pl_key": "PL_object_existence_detection_limitation",
+      "relevance_label": "none",
+      "role": "rejected",
+      "rejection_reason": "Detection is not listed as a primary affected function; the primary functions are visual_quality and observability.",
+      "rejection_type": "secondary_only",
+      "mapping_source": "llm_semantic_mapping"
+    },
+    {
+      "tc_id": "TC_03",
+      "pl_key": "PL_vru_observability_limitation",
+      "canonical_pl_key": "PL_vru_observability_limitation",
+      "relevance_label": "none",
+      "role": "rejected",
+      "rejection_reason": "The TC specifically affects a distant truck and traffic sign, not vulnerable road users.",
+      "rejection_type": "not_image_grounded",
+      "mapping_source": "llm_semantic_mapping"
+    }
+  ],
+  "mapping_meta": {
+    "source": "llm_tc_pl_mapping_v1",
+    "num_links": 1,
+    "num_rejected_links": 4,
+    "validation": {
+      "valid": true,
+      "issues": [],
+      "item_issues": [],
+      "num_links": 1,
+      "num_rejected_links": 4
+    },
+    "pl_precision_required": true,
+    "semantic_fallback": false
+  }
+}

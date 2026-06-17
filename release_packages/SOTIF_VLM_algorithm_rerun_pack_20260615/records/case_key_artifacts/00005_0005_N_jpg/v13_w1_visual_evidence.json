@@ -1,0 +1,193 @@
+{
+  "schema_version": "v13_w1_visual_evidence_v1",
+  "sample_id": "00005_0005_N_jpg",
+  "records": [
+    {
+      "evidence_id": "W1_E001",
+      "region": "left_roadside",
+      "visible_anchor": "retractable metal fence",
+      "visible_state": "extended along the left side, separating the road edge",
+      "visual_cues": [
+        "silver",
+        "accordion-style",
+        "metal"
+      ],
+      "object_terms": [
+        "fence",
+        "barrier"
+      ],
+      "evidence_phrase": "A silver retractable metal fence lines the left roadside.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E002",
+      "region": "left_adjacent_lane",
+      "visible_anchor": "silver van",
+      "visible_state": "partially visible on the far left edge",
+      "visual_cues": [
+        "silver",
+        "box-shaped",
+        "partial view"
+      ],
+      "object_terms": [
+        "van",
+        "vehicle"
+      ],
+      "evidence_phrase": "A silver van is partially visible on the far left.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E003",
+      "region": "left_adjacent_lane",
+      "visible_anchor": "white sedan",
+      "visible_state": "driving towards the camera in the adjacent lane",
+      "visual_cues": [
+        "white",
+        "oncoming",
+        "headlights visible"
+      ],
+      "object_terms": [
+        "car",
+        "sedan"
+      ],
+      "evidence_phrase": "A white sedan is driving in the oncoming lane to the left.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E004",
+      "region": "front_center",
+      "visible_anchor": "white sedan",
+      "visible_state": "driving away from the camera in the center lane",
+      "visual_cues": [
+        "white",
+        "rear view",
+        "taillights"
+      ],
+      "object_terms": [
+        "car",
+        "sedan"
+      ],
+      "evidence_phrase": "A white sedan is driving away in the center lane ahead.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E005",
+      "region": "right_adjacent_lane",
+      "visible_anchor": "white hatchback",
+      "visible_state": "driving away from the camera in the right lane",
+      "visual_cues": [
+        "white",
+        "rear view",
+        "hatchback shape"
+      ],
+      "object_terms": [
+        "car",
+        "hatchback"
+      ],
+      "evidence_phrase": "A white hatchback is driving away in the right lane.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E006",
+      "region": "front_center",
+      "visible_anchor": "lane markings",
+      "visible_state": "dashed white lines separating lanes and a solid white line on the left edge",
+      "visual_cues": [
+        "white",
+        "dashed",
+        "solid line"
+      ],
+      "object_terms": [
+        "road markings",
+        "lane lines"
+      ],
+      "evidence_phrase": "Dashed white lines separate the driving lanes with a solid white line on the left.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E007",
+      "region": "right_roadside",
+      "visible_anchor": "concrete barrier with railing",
+      "visible_state": "grey concrete wall with a yellow railing on top",
+      "visual_cues": [
+        "grey",
+        "concrete",
+        "yellow railing"
+      ],
+      "object_terms": [
+        "barrier",
+        "guardrail"
+      ],
+      "evidence_phrase": "A concrete barrier with a yellow railing lines the right roadside.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E008",
+      "region": "global_scene",
+      "visible_anchor": "street light poles",
+      "visible_state": "tall curved black poles lining the road",
+      "visual_cues": [
+        "tall",
+        "black",
+        "curved"
+      ],
+      "object_terms": [
+        "street lights",
+        "poles"
+      ],
+      "evidence_phrase": "Tall curved street light poles line the road median.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E009",
+      "region": "left_roadside",
+      "visible_anchor": "large LED billboard",
+      "visible_state": "displaying a colorful image on the side of a building",
+      "visual_cues": [
+        "large",
+        "colorful",
+        "digital screen"
+      ],
+      "object_terms": [
+        "billboard",
+        "screen"
+      ],
+      "evidence_phrase": "A large LED billboard displays a colorful image on a building to the left.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E010",
+      "region": "far_ahead",
+      "visible_anchor": "high-rise buildings",
+      "visible_state": "tall residential and commercial buildings in the background under an overcast sky",
+      "visual_cues": [
+        "tall",
+        "grey",
+        "urban skyline"
+      ],
+      "object_terms": [
+        "buildings",
+        "skyline"
+      ],
+      "evidence_phrase": "High-rise buildings are visible in the background under a grey sky.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E011",
+      "region": "front_left",
+      "visible_anchor": "green oval sign",
+      "visible_state": "attached to a tall black pole",
+      "visual_cues": [
+        "green",
+        "oval",
+        "white text"
+      ],
+      "object_terms": [
+        "sign",
+        "pole"
+      ],
+      "evidence_phrase": "A small green oval sign is attached to a tall black pole on the left.",
+      "confidence": "medium"
+    }
+  ]
+}

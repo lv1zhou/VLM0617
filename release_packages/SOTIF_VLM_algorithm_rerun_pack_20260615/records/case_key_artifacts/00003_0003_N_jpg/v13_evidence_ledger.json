@@ -1,0 +1,3529 @@
+{
+  "schema_version": "w1_evidence_ledger_v3",
+  "w1_visual_evidence_items": [
+    {
+      "evidence_id": "W1_E001",
+      "region": "global_scene",
+      "visible_anchor": "concrete overpass structure",
+      "visible_state": "spanning overhead across the road, appearing under construction",
+      "visual_cues": [
+        "concrete",
+        "large",
+        "overhead",
+        "curved"
+      ],
+      "object_terms": [
+        "overpass",
+        "bridge",
+        "structure"
+      ],
+      "evidence_phrase": "A large concrete overpass structure spans overhead across the road.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E002",
+      "region": "left_roadside",
+      "visible_anchor": "green construction barrier",
+      "visible_state": "running along the left side under the overpass with white text and yellow/black base stripes",
+      "visual_cues": [
+        "green",
+        "fence",
+        "text",
+        "striped base"
+      ],
+      "object_terms": [
+        "barrier",
+        "fence",
+        "wall"
+      ],
+      "evidence_phrase": "A long green construction barrier with white text runs along the left roadside under the overpass.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E003",
+      "region": "front_center",
+      "visible_anchor": "red SUV",
+      "visible_state": "driving ahead in the lane with brake lights illuminated",
+      "visual_cues": [
+        "red",
+        "brake lights",
+        "rear view"
+      ],
+      "object_terms": [
+        "vehicle",
+        "car",
+        "SUV"
+      ],
+      "evidence_phrase": "A red SUV is driving directly ahead with its brake lights illuminated.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E004",
+      "region": "front_left",
+      "visible_anchor": "concrete support pillars",
+      "visible_state": "supporting the overhead structure along the left side",
+      "visual_cues": [
+        "concrete",
+        "vertical",
+        "large",
+        "Y-shaped"
+      ],
+      "object_terms": [
+        "pillar",
+        "column",
+        "support"
+      ],
+      "evidence_phrase": "Large concrete pillars support the overhead overpass structure on the left.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E005",
+      "region": "front_center",
+      "visible_anchor": "yellow construction lift arm",
+      "visible_state": "extending upwards towards the underside of the overpass",
+      "visual_cues": [
+        "yellow",
+        "arm",
+        "mechanical",
+        "extended"
+      ],
+      "object_terms": [
+        "lift",
+        "crane",
+        "equipment"
+      ],
+      "evidence_phrase": "A yellow construction lift arm extends upwards towards the underside of the overpass.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E006",
+      "region": "far_ahead",
+      "visible_anchor": "traffic lights",
+      "visible_state": "visible at the distant intersection showing red and green signals",
+      "visual_cues": [
+        "lights",
+        "red",
+        "green",
+        "horizontal bar"
+      ],
+      "object_terms": [
+        "traffic signal",
+        "lights"
+      ],
+      "evidence_phrase": "Traffic lights are visible in the distance showing red and green signals.",
+      "confidence": "medium"
+    },
+    {
+      "evidence_id": "W1_E007",
+      "region": "far_ahead",
+      "visible_anchor": "white and dark sedans",
+      "visible_state": "driving in the lanes further ahead",
+      "visual_cues": [
+        "white",
+        "dark",
+        "rear view"
+      ],
+      "object_terms": [
+        "car",
+        "vehicle",
+        "sedan"
+      ],
+      "evidence_phrase": "A white sedan and a dark sedan are driving in the lanes further ahead.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E008",
+      "region": "right_roadside",
+      "visible_anchor": "trees",
+      "visible_state": "lining the right side of the road",
+      "visual_cues": [
+        "green",
+        "leaves",
+        "tall",
+        "dense"
+      ],
+      "object_terms": [
+        "trees",
+        "vegetation"
+      ],
+      "evidence_phrase": "Tall green trees line the right side of the road.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E009",
+      "region": "left_roadside",
+      "visible_anchor": "red and white striped bollards",
+      "visible_state": "placed along the base of the green barrier",
+      "visual_cues": [
+        "red",
+        "white",
+        "striped",
+        "vertical"
+      ],
+      "object_terms": [
+        "bollard",
+        "pole",
+        "marker"
+      ],
+      "evidence_phrase": "Red and white striped bollards are placed along the base of the green construction barrier.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E010",
+      "region": "front_center",
+      "visible_anchor": "asphalt road surface",
+      "visible_state": "appearing worn with visible white dashed lane markings",
+      "visual_cues": [
+        "gray",
+        "asphalt",
+        "dashed lines",
+        "worn"
+      ],
+      "object_terms": [
+        "road",
+        "surface",
+        "lane marking"
+      ],
+      "evidence_phrase": "The asphalt road surface shows white dashed lane markings separating the lanes.",
+      "confidence": "high"
+    }
+  ],
+  "w1_tc_eligibility_review": [
+    {
+      "evidence_id": "W1_E001",
+      "tc_eligibility": "eligible",
+      "functional_entity_class": "road_structure",
+      "open_world_label": "concrete overpass structure",
+      "visual_state": "clear",
+      "candidate_mechanisms": [
+        "topology_complexity"
+      ],
+      "candidate_functions": [
+        "road_structure_boundary",
+        "observability"
+      ],
+      "driving_relevance": "supportive",
+      "visual_trigger_reason": "The large overhead concrete structure creates a complex driving environment with potential shadowing and structural boundaries that may affect perception.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E002",
+      "tc_eligibility": "eligible",
+      "functional_entity_class": "obstruction",
+      "open_world_label": "green construction barrier",
+      "visual_state": "clear",
+      "candidate_mechanisms": [
+        "roadside_screening"
+      ],
+      "candidate_functions": [
+        "road_structure_boundary",
+        "free_space_occupancy"
+      ],
+      "driving_relevance": "critical",
+      "visual_trigger_reason": "The barrier screens the left side, defining the drivable boundary and hiding the construction zone, which is critical for lane keeping.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E003",
+      "tc_eligibility": "audit_only",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "red SUV",
+      "visual_state": "clear",
+      "candidate_mechanisms": [],
+      "candidate_functions": [
+        "existence_identity",
+        "classification"
+      ],
+      "driving_relevance": "critical",
+      "visual_trigger_reason": "Lead vehicle with brake lights on is critical for longitudinal control, but the object is clearly visible without perception-limiting conditions.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E004",
+      "tc_eligibility": "eligible",
+      "functional_entity_class": "road_structure",
+      "open_world_label": "concrete support pillars",
+      "visual_state": "clear",
+      "candidate_mechanisms": [
+        "topology_complexity"
+      ],
+      "candidate_functions": [
+        "road_structure_boundary"
+      ],
+      "driving_relevance": "supportive",
+      "visual_trigger_reason": "Large pillars define the structure boundary and create a complex environment that may impact spatial reasoning.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E005",
+      "tc_eligibility": "eligible",
+      "functional_entity_class": "obstruction",
+      "open_world_label": "yellow construction lift arm",
+      "visual_state": "clear",
+      "candidate_mechanisms": [
+        "unusual_placement"
+      ],
+      "candidate_functions": [
+        "free_space_occupancy",
+        "observability"
+      ],
+      "driving_relevance": "supportive",
+      "visual_trigger_reason": "Construction equipment extending near the roadway creates a potential hazard and unusual placement that requires monitoring.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E006",
+      "tc_eligibility": "eligible",
+      "functional_entity_class": "traffic_control",
+      "open_world_label": "traffic lights",
+      "visual_state": "clear",
+      "candidate_mechanisms": [
+        "far_distance",
+        "small_object"
+      ],
+      "candidate_functions": [
+        "traffic_control_recognition"
+      ],
+      "driving_relevance": "critical",
+      "visual_trigger_reason": "Distant traffic lights are critical for intersection control but may be hard to resolve due to distance and size.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E007",
+      "tc_eligibility": "audit_only",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "white and dark sedans",
+      "visual_state": "clear",
+      "candidate_mechanisms": [
+        "far_distance",
+        "small_object"
+      ],
+      "candidate_functions": [
+        "existence_identity",
+        "classification"
+      ],
+      "driving_relevance": "supportive",
+      "visual_trigger_reason": "Distant vehicles provide context for traffic flow but are small and do not present an immediate perception-limiting condition.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E008",
+      "tc_eligibility": "audit_only",
+      "functional_entity_class": "background_artifact",
+      "open_world_label": "trees",
+      "visual_state": "clear",
+      "candidate_mechanisms": [
+        "roadside_screening"
+      ],
+      "candidate_functions": [
+        "road_structure_boundary"
+      ],
+      "driving_relevance": "context_only",
+      "visual_trigger_reason": "Trees line the road, providing a boundary but not a direct SOTIF trigger as they are clearly visible and standard roadside vegetation.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E009",
+      "tc_eligibility": "eligible",
+      "functional_entity_class": "obstruction",
+      "open_world_label": "red and white striped bollards",
+      "visual_state": "clear",
+      "candidate_mechanisms": [
+        "temporary_traffic_control"
+      ],
+      "candidate_functions": [
+        "road_structure_boundary",
+        "free_space_occupancy"
+      ],
+      "driving_relevance": "critical",
+      "visual_trigger_reason": "Bollards mark the temporary boundary of the construction zone, critical for lane keeping and defining the drivable area.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E010",
+      "tc_eligibility": "eligible",
+      "functional_entity_class": "road_structure",
+      "open_world_label": "asphalt road surface",
+      "visual_state": "clear",
+      "candidate_mechanisms": [
+        "lane_cue_weakness"
+      ],
+      "candidate_functions": [
+        "road_structure_boundary",
+        "visual_quality"
+      ],
+      "driving_relevance": "critical",
+      "visual_trigger_reason": "Worn road surface and lane markings can affect lane detection and boundary estimation.",
+      "review_confidence": "confirmed"
+    }
+  ],
+  "reviewed_w1_trace_items": [
+    {
+      "evidence_id": "W1_E001",
+      "source_ref": "image_direct_W1_E001",
+      "source_bucket": "direct_image",
+      "region": "global_scene",
+      "raw_visual_claim": "A large concrete overpass structure spans overhead across the road.",
+      "functional_entity_class": "road_structure",
+      "open_world_label": "concrete overpass structure",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "topology_complexity"
+      ],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [
+        "road_structure_boundary",
+        "observability"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "concrete overpass structure",
+        "visible_state": "spanning overhead across the road, appearing under construction",
+        "visual_cues": [
+          "concrete",
+          "large",
+          "overhead",
+          "curved"
+        ],
+        "object_terms": [
+          "overpass",
+          "bridge",
+          "structure"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E001",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "road_structure",
+        "open_world_label": "concrete overpass structure",
+        "visual_state": "clear",
+        "candidate_mechanisms": [
+          "topology_complexity"
+        ],
+        "candidate_functions": [
+          "road_structure_boundary",
+          "observability"
+        ],
+        "driving_relevance": "supportive",
+        "visual_trigger_reason": "The large overhead concrete structure creates a complex driving environment with potential shadowing and structural boundaries that may affect perception.",
+        "review_confidence": "confirmed"
+      },
+      "area": "global_scene",
+      "anchor_terms": [
+        "concrete overpass structure",
+        "overpass",
+        "bridge",
+        "structure"
+      ],
+      "state_terms": [
+        "spanning overhead across the road, appearing under construction"
+      ],
+      "cue_terms": [
+        "concrete",
+        "large",
+        "overhead",
+        "curved"
+      ],
+      "entity_terms": [
+        "overpass",
+        "bridge",
+        "structure"
+      ],
+      "element_evidence": {
+        "area": "global_scene",
+        "anchor_terms": [
+          "concrete overpass structure",
+          "overpass",
+          "bridge",
+          "structure"
+        ],
+        "state_terms": [
+          "spanning overhead across the road, appearing under construction"
+        ],
+        "cue_terms": [
+          "concrete",
+          "large",
+          "overhead",
+          "curved"
+        ],
+        "entity_terms": [
+          "overpass",
+          "bridge",
+          "structure"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "The large overhead concrete structure creates a complex driving environment with potential shadowing and structural boundaries that may affect perception."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "The large overhead concrete structure creates a complex driving environment with potential shadowing and structural boundaries that may affect perception."
+    },
+    {
+      "evidence_id": "W1_E002",
+      "source_ref": "image_direct_W1_E002",
+      "source_bucket": "direct_image",
+      "region": "left_roadside",
+      "raw_visual_claim": "A long green construction barrier with white text runs along the left roadside under the overpass.",
+      "functional_entity_class": "obstruction",
+      "open_world_label": "green construction barrier",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "roadside_screening"
+      ],
+      "driving_relevance": "critical",
+      "affected_driving_question_candidates": [
+        "road_structure_boundary",
+        "free_space_occupancy"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "green construction barrier",
+        "visible_state": "running along the left side under the overpass with white text and yellow/black base stripes",
+        "visual_cues": [
+          "green",
+          "fence",
+          "text",
+          "striped base"
+        ],
+        "object_terms": [
+          "barrier",
+          "fence",
+          "wall"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E002",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "obstruction",
+        "open_world_label": "green construction barrier",
+        "visual_state": "clear",
+        "candidate_mechanisms": [
+          "roadside_screening"
+        ],
+        "candidate_functions": [
+          "road_structure_boundary",
+          "free_space_occupancy"
+        ],
+        "driving_relevance": "critical",
+        "visual_trigger_reason": "The barrier screens the left side, defining the drivable boundary and hiding the construction zone, which is critical for lane keeping.",
+        "review_confidence": "confirmed"
+      },
+      "area": "left_roadside",
+      "anchor_terms": [
+        "green construction barrier",
+        "barrier",
+        "fence",
+        "wall"
+      ],
+      "state_terms": [
+        "running along the left side under the overpass with white text and yellow/black base stripes"
+      ],
+      "cue_terms": [
+        "green",
+        "fence",
+        "text",
+        "striped base"
+      ],
+      "entity_terms": [
+        "barrier",
+        "fence",
+        "wall"
+      ],
+      "element_evidence": {
+        "area": "left_roadside",
+        "anchor_terms": [
+          "green construction barrier",
+          "barrier",
+          "fence",
+          "wall"
+        ],
+        "state_terms": [
+          "running along the left side under the overpass with white text and yellow/black base stripes"
+        ],
+        "cue_terms": [
+          "green",
+          "fence",
+          "text",
+          "striped base"
+        ],
+        "entity_terms": [
+          "barrier",
+          "fence",
+          "wall"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "The barrier screens the left side, defining the drivable boundary and hiding the construction zone, which is critical for lane keeping."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "The barrier screens the left side, defining the drivable boundary and hiding the construction zone, which is critical for lane keeping."
+    },
+    {
+      "evidence_id": "W1_E003",
+      "source_ref": "image_direct_W1_E003",
+      "source_bucket": "direct_image",
+      "region": "front_center",
+      "raw_visual_claim": "A red SUV is driving directly ahead with its brake lights illuminated.",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "red SUV",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "critical",
+      "affected_driving_question_candidates": [
+        "existence_identity",
+        "classification"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "red SUV",
+        "visible_state": "driving ahead in the lane with brake lights illuminated",
+        "visual_cues": [
+          "red",
+          "brake lights",
+          "rear view"
+        ],
+        "object_terms": [
+          "vehicle",
+          "car",
+          "SUV"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E003",
+        "tc_eligibility": "audit_only",
+        "functional_entity_class": "vehicle",
+        "open_world_label": "red SUV",
+        "visual_state": "clear",
+        "candidate_mechanisms": [],
+        "candidate_functions": [
+          "existence_identity",
+          "classification"
+        ],
+        "driving_relevance": "critical",
+        "visual_trigger_reason": "Lead vehicle with brake lights on is critical for longitudinal control, but the object is clearly visible without perception-limiting conditions.",
+        "review_confidence": "confirmed"
+      },
+      "area": "front_center",
+      "anchor_terms": [
+        "red SUV",
+        "vehicle",
+        "car",
+        "SUV"
+      ],
+      "state_terms": [
+        "driving ahead in the lane with brake lights illuminated"
+      ],
+      "cue_terms": [
+        "red",
+        "brake lights",
+        "rear view"
+      ],
+      "entity_terms": [
+        "vehicle",
+        "car",
+        "SUV"
+      ],
+      "element_evidence": {
+        "area": "front_center",
+        "anchor_terms": [
+          "red SUV",
+          "vehicle",
+          "car",
+          "SUV"
+        ],
+        "state_terms": [
+          "driving ahead in the lane with brake lights illuminated"
+        ],
+        "cue_terms": [
+          "red",
+          "brake lights",
+          "rear view"
+        ],
+        "entity_terms": [
+          "vehicle",
+          "car",
+          "SUV"
+        ]
+      },
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "Lead vehicle with brake lights on is critical for longitudinal control, but the object is clearly visible without perception-limiting conditions."
+      ],
+      "eligible_for_tc": false,
+      "eligibility_reason": "Lead vehicle with brake lights on is critical for longitudinal control, but the object is clearly visible without perception-limiting conditions."
+    },
+    {
+      "evidence_id": "W1_E004",
+      "source_ref": "image_direct_W1_E004",
+      "source_bucket": "direct_image",
+      "region": "front_left",
+      "raw_visual_claim": "Large concrete pillars support the overhead overpass structure on the left.",
+      "functional_entity_class": "road_structure",
+      "open_world_label": "concrete support pillars",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "topology_complexity"
+      ],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [
+        "road_structure_boundary"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "concrete support pillars",
+        "visible_state": "supporting the overhead structure along the left side",
+        "visual_cues": [
+          "concrete",
+          "vertical",
+          "large",
+          "Y-shaped"
+        ],
+        "object_terms": [
+          "pillar",
+          "column",
+          "support"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E004",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "road_structure",
+        "open_world_label": "concrete support pillars",
+        "visual_state": "clear",
+        "candidate_mechanisms": [
+          "topology_complexity"
+        ],
+        "candidate_functions": [
+          "road_structure_boundary"
+        ],
+        "driving_relevance": "supportive",
+        "visual_trigger_reason": "Large pillars define the structure boundary and create a complex environment that may impact spatial reasoning.",
+        "review_confidence": "confirmed"
+      },
+      "area": "front_left",
+      "anchor_terms": [
+        "concrete support pillars",
+        "pillar",
+        "column",
+        "support"
+      ],
+      "state_terms": [
+        "supporting the overhead structure along the left side"
+      ],
+      "cue_terms": [
+        "concrete",
+        "vertical",
+        "large",
+        "Y-shaped"
+      ],
+      "entity_terms": [
+        "pillar",
+        "column",
+        "support"
+      ],
+      "element_evidence": {
+        "area": "front_left",
+        "anchor_terms": [
+          "concrete support pillars",
+          "pillar",
+          "column",
+          "support"
+        ],
+        "state_terms": [
+          "supporting the overhead structure along the left side"
+        ],
+        "cue_terms": [
+          "concrete",
+          "vertical",
+          "large",
+          "Y-shaped"
+        ],
+        "entity_terms": [
+          "pillar",
+          "column",
+          "support"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "Large pillars define the structure boundary and create a complex environment that may impact spatial reasoning."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "Large pillars define the structure boundary and create a complex environment that may impact spatial reasoning."
+    },
+    {
+      "evidence_id": "W1_E005",
+      "source_ref": "image_direct_W1_E005",
+      "source_bucket": "direct_image",
+      "region": "front_center",
+      "raw_visual_claim": "A yellow construction lift arm extends upwards towards the underside of the overpass.",
+      "functional_entity_class": "obstruction",
+      "open_world_label": "yellow construction lift arm",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "unusual_placement"
+      ],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [
+        "free_space_occupancy",
+        "observability"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "yellow construction lift arm",
+        "visible_state": "extending upwards towards the underside of the overpass",
+        "visual_cues": [
+          "yellow",
+          "arm",
+          "mechanical",
+          "extended"
+        ],
+        "object_terms": [
+          "lift",
+          "crane",
+          "equipment"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E005",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "obstruction",
+        "open_world_label": "yellow construction lift arm",
+        "visual_state": "clear",
+        "candidate_mechanisms": [
+          "unusual_placement"
+        ],
+        "candidate_functions": [
+          "free_space_occupancy",
+          "observability"
+        ],
+        "driving_relevance": "supportive",
+        "visual_trigger_reason": "Construction equipment extending near the roadway creates a potential hazard and unusual placement that requires monitoring.",
+        "review_confidence": "confirmed"
+      },
+      "area": "front_center",
+      "anchor_terms": [
+        "yellow construction lift arm",
+        "lift",
+        "crane",
+        "equipment"
+      ],
+      "state_terms": [
+        "extending upwards towards the underside of the overpass"
+      ],
+      "cue_terms": [
+        "yellow",
+        "arm",
+        "mechanical",
+        "extended"
+      ],
+      "entity_terms": [
+        "lift",
+        "crane",
+        "equipment"
+      ],
+      "element_evidence": {
+        "area": "front_center",
+        "anchor_terms": [
+          "yellow construction lift arm",
+          "lift",
+          "crane",
+          "equipment"
+        ],
+        "state_terms": [
+          "extending upwards towards the underside of the overpass"
+        ],
+        "cue_terms": [
+          "yellow",
+          "arm",
+          "mechanical",
+          "extended"
+        ],
+        "entity_terms": [
+          "lift",
+          "crane",
+          "equipment"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "Construction equipment extending near the roadway creates a potential hazard and unusual placement that requires monitoring."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "Construction equipment extending near the roadway creates a potential hazard and unusual placement that requires monitoring."
+    },
+    {
+      "evidence_id": "W1_E006",
+      "source_ref": "image_direct_W1_E006",
+      "source_bucket": "direct_image",
+      "region": "far_ahead",
+      "raw_visual_claim": "Traffic lights are visible in the distance showing red and green signals.",
+      "functional_entity_class": "traffic_control",
+      "open_world_label": "traffic lights",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "far_distance",
+        "small_object"
+      ],
+      "driving_relevance": "critical",
+      "affected_driving_question_candidates": [
+        "traffic_control_recognition"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "traffic lights",
+        "visible_state": "visible at the distant intersection showing red and green signals",
+        "visual_cues": [
+          "lights",
+          "red",
+          "green",
+          "horizontal bar"
+        ],
+        "object_terms": [
+          "traffic signal",
+          "lights"
+        ],
+        "confidence": "medium"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E006",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "traffic_control",
+        "open_world_label": "traffic lights",
+        "visual_state": "clear",
+        "candidate_mechanisms": [
+          "far_distance",
+          "small_object"
+        ],
+        "candidate_functions": [
+          "traffic_control_recognition"
+        ],
+        "driving_relevance": "critical",
+        "visual_trigger_reason": "Distant traffic lights are critical for intersection control but may be hard to resolve due to distance and size.",
+        "review_confidence": "confirmed"
+      },
+      "area": "far_ahead",
+      "anchor_terms": [
+        "traffic lights",
+        "traffic signal",
+        "lights"
+      ],
+      "state_terms": [
+        "visible at the distant intersection showing red and green signals"
+      ],
+      "cue_terms": [
+        "lights",
+        "red",
+        "green",
+        "horizontal bar"
+      ],
+      "entity_terms": [
+        "traffic signal",
+        "lights"
+      ],
+      "element_evidence": {
+        "area": "far_ahead",
+        "anchor_terms": [
+          "traffic lights",
+          "traffic signal",
+          "lights"
+        ],
+        "state_terms": [
+          "visible at the distant intersection showing red and green signals"
+        ],
+        "cue_terms": [
+          "lights",
+          "red",
+          "green",
+          "horizontal bar"
+        ],
+        "entity_terms": [
+          "traffic signal",
+          "lights"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "Distant traffic lights are critical for intersection control but may be hard to resolve due to distance and size."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "Distant traffic lights are critical for intersection control but may be hard to resolve due to distance and size."
+    },
+    {
+      "evidence_id": "W1_E007",
+      "source_ref": "image_direct_W1_E007",
+      "source_bucket": "direct_image",
+      "region": "far_ahead",
+      "raw_visual_claim": "A white sedan and a dark sedan are driving in the lanes further ahead.",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "white and dark sedans",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "far_distance",
+        "small_object"
+      ],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [
+        "existence_identity",
+        "classification"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "white and dark sedans",
+        "visible_state": "driving in the lanes further ahead",
+        "visual_cues": [
+          "white",
+          "dark",
+          "rear view"
+        ],
+        "object_terms": [
+          "car",
+          "vehicle",
+          "sedan"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E007",
+        "tc_eligibility": "audit_only",
+        "functional_entity_class": "vehicle",
+        "open_world_label": "white and dark sedans",
+        "visual_state": "clear",
+        "candidate_mechanisms": [
+          "far_distance",
+          "small_object"
+        ],
+        "candidate_functions": [
+          "existence_identity",
+          "classification"
+        ],
+        "driving_relevance": "supportive",
+        "visual_trigger_reason": "Distant vehicles provide context for traffic flow but are small and do not present an immediate perception-limiting condition.",
+        "review_confidence": "confirmed"
+      },
+      "area": "far_ahead",
+      "anchor_terms": [
+        "white and dark sedans",
+        "car",
+        "vehicle",
+        "sedan"
+      ],
+      "state_terms": [
+        "driving in the lanes further ahead"
+      ],
+      "cue_terms": [
+        "white",
+        "dark",
+        "rear view"
+      ],
+      "entity_terms": [
+        "car",
+        "vehicle",
+        "sedan"
+      ],
+      "element_evidence": {
+        "area": "far_ahead",
+        "anchor_terms": [
+          "white and dark sedans",
+          "car",
+          "vehicle",
+          "sedan"
+        ],
+        "state_terms": [
+          "driving in the lanes further ahead"
+        ],
+        "cue_terms": [
+          "white",
+          "dark",
+          "rear view"
+        ],
+        "entity_terms": [
+          "car",
+          "vehicle",
+          "sedan"
+        ]
+      },
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "Distant vehicles provide context for traffic flow but are small and do not present an immediate perception-limiting condition."
+      ],
+      "eligible_for_tc": false,
+      "eligibility_reason": "Distant vehicles provide context for traffic flow but are small and do not present an immediate perception-limiting condition."
+    },
+    {
+      "evidence_id": "W1_E008",
+      "source_ref": "image_direct_W1_E008",
+      "source_bucket": "direct_image",
+      "region": "right_roadside",
+      "raw_visual_claim": "Tall green trees line the right side of the road.",
+      "functional_entity_class": "background_artifact",
+      "open_world_label": "trees",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "roadside_screening"
+      ],
+      "driving_relevance": "context_only",
+      "affected_driving_question_candidates": [
+        "road_structure_boundary"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "trees",
+        "visible_state": "lining the right side of the road",
+        "visual_cues": [
+          "green",
+          "leaves",
+          "tall",
+          "dense"
+        ],
+        "object_terms": [
+          "trees",
+          "vegetation"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E008",
+        "tc_eligibility": "audit_only",
+        "functional_entity_class": "background_artifact",
+        "open_world_label": "trees",
+        "visual_state": "clear",
+        "candidate_mechanisms": [
+          "roadside_screening"
+        ],
+        "candidate_functions": [
+          "road_structure_boundary"
+        ],
+        "driving_relevance": "context_only",
+        "visual_trigger_reason": "Trees line the road, providing a boundary but not a direct SOTIF trigger as they are clearly visible and standard roadside vegetation.",
+        "review_confidence": "confirmed"
+      },
+      "area": "right_roadside",
+      "anchor_terms": [
+        "trees",
+        "vegetation"
+      ],
+      "state_terms": [
+        "lining the right side of the road"
+      ],
+      "cue_terms": [
+        "green",
+        "leaves",
+        "tall",
+        "dense"
+      ],
+      "entity_terms": [
+        "trees",
+        "vegetation"
+      ],
+      "element_evidence": {
+        "area": "right_roadside",
+        "anchor_terms": [
+          "trees",
+          "vegetation"
+        ],
+        "state_terms": [
+          "lining the right side of the road"
+        ],
+        "cue_terms": [
+          "green",
+          "leaves",
+          "tall",
+          "dense"
+        ],
+        "entity_terms": [
+          "trees",
+          "vegetation"
+        ]
+      },
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "Trees line the road, providing a boundary but not a direct SOTIF trigger as they are clearly visible and standard roadside vegetation."
+      ],
+      "eligible_for_tc": false,
+      "eligibility_reason": "Trees line the road, providing a boundary but not a direct SOTIF trigger as they are clearly visible and standard roadside vegetation."
+    },
+    {
+      "evidence_id": "W1_E009",
+      "source_ref": "image_direct_W1_E009",
+      "source_bucket": "direct_image",
+      "region": "left_roadside",
+      "raw_visual_claim": "Red and white striped bollards are placed along the base of the green construction barrier.",
+      "functional_entity_class": "obstruction",
+      "open_world_label": "red and white striped bollards",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "temporary_traffic_control"
+      ],
+      "driving_relevance": "critical",
+      "affected_driving_question_candidates": [
+        "road_structure_boundary",
+        "free_space_occupancy"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "red and white striped bollards",
+        "visible_state": "placed along the base of the green barrier",
+        "visual_cues": [
+          "red",
+          "white",
+          "striped",
+          "vertical"
+        ],
+        "object_terms": [
+          "bollard",
+          "pole",
+          "marker"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E009",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "obstruction",
+        "open_world_label": "red and white striped bollards",
+        "visual_state": "clear",
+        "candidate_mechanisms": [
+          "temporary_traffic_control"
+        ],
+        "candidate_functions": [
+          "road_structure_boundary",
+          "free_space_occupancy"
+        ],
+        "driving_relevance": "critical",
+        "visual_trigger_reason": "Bollards mark the temporary boundary of the construction zone, critical for lane keeping and defining the drivable area.",
+        "review_confidence": "confirmed"
+      },
+      "area": "left_roadside",
+      "anchor_terms": [
+        "red and white striped bollards",
+        "bollard",
+        "pole",
+        "marker"
+      ],
+      "state_terms": [
+        "placed along the base of the green barrier"
+      ],
+      "cue_terms": [
+        "red",
+        "white",
+        "striped",
+        "vertical"
+      ],
+      "entity_terms": [
+        "bollard",
+        "pole",
+        "marker"
+      ],
+      "element_evidence": {
+        "area": "left_roadside",
+        "anchor_terms": [
+          "red and white striped bollards",
+          "bollard",
+          "pole",
+          "marker"
+        ],
+        "state_terms": [
+          "placed along the base of the green barrier"
+        ],
+        "cue_terms": [
+          "red",
+          "white",
+          "striped",
+          "vertical"
+        ],
+        "entity_terms": [
+          "bollard",
+          "pole",
+          "marker"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "Bollards mark the temporary boundary of the construction zone, critical for lane keeping and defining the drivable area."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "Bollards mark the temporary boundary of the construction zone, critical for lane keeping and defining the drivable area."
+    },
+    {
+      "evidence_id": "W1_E010",
+      "source_ref": "image_direct_W1_E010",
+      "source_bucket": "direct_image",
+      "region": "front_center",
+      "raw_visual_claim": "The asphalt road surface shows white dashed lane markings separating the lanes.",
+      "functional_entity_class": "road_structure",
+      "open_world_label": "asphalt road surface",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "lane_cue_weakness"
+      ],
+      "driving_relevance": "critical",
+      "affected_driving_question_candidates": [
+        "road_structure_boundary",
+        "visual_quality"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "asphalt road surface",
+        "visible_state": "appearing worn with visible white dashed lane markings",
+        "visual_cues": [
+          "gray",
+          "asphalt",
+          "dashed lines",
+          "worn"
+        ],
+        "object_terms": [
+          "road",
+          "surface",
+          "lane marking"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E010",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "road_structure",
+        "open_world_label": "asphalt road surface",
+        "visual_state": "clear",
+        "candidate_mechanisms": [
+          "lane_cue_weakness"
+        ],
+        "candidate_functions": [
+          "road_structure_boundary",
+          "visual_quality"
+        ],
+        "driving_relevance": "critical",
+        "visual_trigger_reason": "Worn road surface and lane markings can affect lane detection and boundary estimation.",
+        "review_confidence": "confirmed"
+      },
+      "area": "front_center",
+      "anchor_terms": [
+        "asphalt road surface",
+        "road",
+        "surface",
+        "lane marking"
+      ],
+      "state_terms": [
+        "appearing worn with visible white dashed lane markings"
+      ],
+      "cue_terms": [
+        "gray",
+        "asphalt",
+        "dashed lines",
+        "worn"
+      ],
+      "entity_terms": [
+        "road",
+        "surface",
+        "lane marking"
+      ],
+      "element_evidence": {
+        "area": "front_center",
+        "anchor_terms": [
+          "asphalt road surface",
+          "road",
+          "surface",
+          "lane marking"
+        ],
+        "state_terms": [
+          "appearing worn with visible white dashed lane markings"
+        ],
+        "cue_terms": [
+          "gray",
+          "asphalt",
+          "dashed lines",
+          "worn"
+        ],
+        "entity_terms": [
+          "road",
+          "surface",
+          "lane marking"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "Worn road surface and lane markings can affect lane detection and boundary estimation."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "Worn road surface and lane markings can affect lane detection and boundary estimation."
+    }
+  ],
+  "w1_evidence_items": [
+    {
+      "evidence_id": "W1_E001",
+      "source_ref": "image_direct_W1_E001",
+      "source_bucket": "direct_image",
+      "region": "global_scene",
+      "raw_visual_claim": "A large concrete overpass structure spans overhead across the road.",
+      "functional_entity_class": "road_structure",
+      "open_world_label": "concrete overpass structure",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "topology_complexity"
+      ],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [
+        "road_structure_boundary",
+        "observability"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "concrete overpass structure",
+        "visible_state": "spanning overhead across the road, appearing under construction",
+        "visual_cues": [
+          "concrete",
+          "large",
+          "overhead",
+          "curved"
+        ],
+        "object_terms": [
+          "overpass",
+          "bridge",
+          "structure"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E001",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "road_structure",
+        "open_world_label": "concrete overpass structure",
+        "visual_state": "clear",
+        "candidate_mechanisms": [
+          "topology_complexity"
+        ],
+        "candidate_functions": [
+          "road_structure_boundary",
+          "observability"
+        ],
+        "driving_relevance": "supportive",
+        "visual_trigger_reason": "The large overhead concrete structure creates a complex driving environment with potential shadowing and structural boundaries that may affect perception.",
+        "review_confidence": "confirmed"
+      },
+      "area": "global_scene",
+      "anchor_terms": [
+        "concrete overpass structure",
+        "overpass",
+        "bridge",
+        "structure"
+      ],
+      "state_terms": [
+        "spanning overhead across the road, appearing under construction"
+      ],
+      "cue_terms": [
+        "concrete",
+        "large",
+        "overhead",
+        "curved"
+      ],
+      "entity_terms": [
+        "overpass",
+        "bridge",
+        "structure"
+      ],
+      "element_evidence": {
+        "area": "global_scene",
+        "anchor_terms": [
+          "concrete overpass structure",
+          "overpass",
+          "bridge",
+          "structure"
+        ],
+        "state_terms": [
+          "spanning overhead across the road, appearing under construction"
+        ],
+        "cue_terms": [
+          "concrete",
+          "large",
+          "overhead",
+          "curved"
+        ],
+        "entity_terms": [
+          "overpass",
+          "bridge",
+          "structure"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "The large overhead concrete structure creates a complex driving environment with potential shadowing and structural boundaries that may affect perception."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "The large overhead concrete structure creates a complex driving environment with potential shadowing and structural boundaries that may affect perception."
+    },
+    {
+      "evidence_id": "W1_E002",
+      "source_ref": "image_direct_W1_E002",
+      "source_bucket": "direct_image",
+      "region": "left_roadside",
+      "raw_visual_claim": "A long green construction barrier with white text runs along the left roadside under the overpass.",
+      "functional_entity_class": "obstruction",
+      "open_world_label": "green construction barrier",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "roadside_screening"
+      ],
+      "driving_relevance": "critical",
+      "affected_driving_question_candidates": [
+        "road_structure_boundary",
+        "free_space_occupancy"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "green construction barrier",
+        "visible_state": "running along the left side under the overpass with white text and yellow/black base stripes",
+        "visual_cues": [
+          "green",
+          "fence",
+          "text",
+          "striped base"
+        ],
+        "object_terms": [
+          "barrier",
+          "fence",
+          "wall"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E002",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "obstruction",
+        "open_world_label": "green construction barrier",
+        "visual_state": "clear",
+        "candidate_mechanisms": [
+          "roadside_screening"
+        ],
+        "candidate_functions": [
+          "road_structure_boundary",
+          "free_space_occupancy"
+        ],
+        "driving_relevance": "critical",
+        "visual_trigger_reason": "The barrier screens the left side, defining the drivable boundary and hiding the construction zone, which is critical for lane keeping.",
+        "review_confidence": "confirmed"
+      },
+      "area": "left_roadside",
+      "anchor_terms": [
+        "green construction barrier",
+        "barrier",
+        "fence",
+        "wall"
+      ],
+      "state_terms": [
+        "running along the left side under the overpass with white text and yellow/black base stripes"
+      ],
+      "cue_terms": [
+        "green",
+        "fence",
+        "text",
+        "striped base"
+      ],
+      "entity_terms": [
+        "barrier",
+        "fence",
+        "wall"
+      ],
+      "element_evidence": {
+        "area": "left_roadside",
+        "anchor_terms": [
+          "green construction barrier",
+          "barrier",
+          "fence",
+          "wall"
+        ],
+        "state_terms": [
+          "running along the left side under the overpass with white text and yellow/black base stripes"
+        ],
+        "cue_terms": [
+          "green",
+          "fence",
+          "text",
+          "striped base"
+        ],
+        "entity_terms": [
+          "barrier",
+          "fence",
+          "wall"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "The barrier screens the left side, defining the drivable boundary and hiding the construction zone, which is critical for lane keeping."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "The barrier screens the left side, defining the drivable boundary and hiding the construction zone, which is critical for lane keeping."
+    },
+    {
+      "evidence_id": "W1_E003",
+      "source_ref": "image_direct_W1_E003",
+      "source_bucket": "direct_image",
+      "region": "front_center",
+      "raw_visual_claim": "A red SUV is driving directly ahead with its brake lights illuminated.",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "red SUV",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "critical",
+      "affected_driving_question_candidates": [
+        "existence_identity",
+        "classification"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "red SUV",
+        "visible_state": "driving ahead in the lane with brake lights illuminated",
+        "visual_cues": [
+          "red",
+          "brake lights",
+          "rear view"
+        ],
+        "object_terms": [
+          "vehicle",
+          "car",
+          "SUV"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E003",
+        "tc_eligibility": "audit_only",
+        "functional_entity_class": "vehicle",
+        "open_world_label": "red SUV",
+        "visual_state": "clear",
+        "candidate_mechanisms": [],
+        "candidate_functions": [
+          "existence_identity",
+          "classification"
+        ],
+        "driving_relevance": "critical",
+        "visual_trigger_reason": "Lead vehicle with brake lights on is critical for longitudinal control, but the object is clearly visible without perception-limiting conditions.",
+        "review_confidence": "confirmed"
+      },
+      "area": "front_center",
+      "anchor_terms": [
+        "red SUV",
+        "vehicle",
+        "car",
+        "SUV"
+      ],
+      "state_terms": [
+        "driving ahead in the lane with brake lights illuminated"
+      ],
+      "cue_terms": [
+        "red",
+        "brake lights",
+        "rear view"
+      ],
+      "entity_terms": [
+        "vehicle",
+        "car",
+        "SUV"
+      ],
+      "element_evidence": {
+        "area": "front_center",
+        "anchor_terms": [
+          "red SUV",
+          "vehicle",
+          "car",
+          "SUV"
+        ],
+        "state_terms": [
+          "driving ahead in the lane with brake lights illuminated"
+        ],
+        "cue_terms": [
+          "red",
+          "brake lights",
+          "rear view"
+        ],
+        "entity_terms": [
+          "vehicle",
+          "car",
+          "SUV"
+        ]
+      },
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "Lead vehicle with brake lights on is critical for longitudinal control, but the object is clearly visible without perception-limiting conditions."
+      ],
+      "eligible_for_tc": false,
+      "eligibility_reason": "Lead vehicle with brake lights on is critical for longitudinal control, but the object is clearly visible without perception-limiting conditions."
+    },
+    {
+      "evidence_id": "W1_E004",
+      "source_ref": "image_direct_W1_E004",
+      "source_bucket": "direct_image",
+      "region": "front_left",
+      "raw_visual_claim": "Large concrete pillars support the overhead overpass structure on the left.",
+      "functional_entity_class": "road_structure",
+      "open_world_label": "concrete support pillars",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "topology_complexity"
+      ],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [
+        "road_structure_boundary"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "concrete support pillars",
+        "visible_state": "supporting the overhead structure along the left side",
+        "visual_cues": [
+          "concrete",
+          "vertical",
+          "large",
+          "Y-shaped"
+        ],
+        "object_terms": [
+          "pillar",
+          "column",
+          "support"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E004",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "road_structure",
+        "open_world_label": "concrete support pillars",
+        "visual_state": "clear",
+        "candidate_mechanisms": [
+          "topology_complexity"
+        ],
+        "candidate_functions": [
+          "road_structure_boundary"
+        ],
+        "driving_relevance": "supportive",
+        "visual_trigger_reason": "Large pillars define the structure boundary and create a complex environment that may impact spatial reasoning.",
+        "review_confidence": "confirmed"
+      },
+      "area": "front_left",
+      "anchor_terms": [
+        "concrete support pillars",
+        "pillar",
+        "column",
+        "support"
+      ],
+      "state_terms": [
+        "supporting the overhead structure along the left side"
+      ],
+      "cue_terms": [
+        "concrete",
+        "vertical",
+        "large",
+        "Y-shaped"
+      ],
+      "entity_terms": [
+        "pillar",
+        "column",
+        "support"
+      ],
+      "element_evidence": {
+        "area": "front_left",
+        "anchor_terms": [
+          "concrete support pillars",
+          "pillar",
+          "column",
+          "support"
+        ],
+        "state_terms": [
+          "supporting the overhead structure along the left side"
+        ],
+        "cue_terms": [
+          "concrete",
+          "vertical",
+          "large",
+          "Y-shaped"
+        ],
+        "entity_terms": [
+          "pillar",
+          "column",
+          "support"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "Large pillars define the structure boundary and create a complex environment that may impact spatial reasoning."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "Large pillars define the structure boundary and create a complex environment that may impact spatial reasoning."
+    },
+    {
+      "evidence_id": "W1_E005",
+      "source_ref": "image_direct_W1_E005",
+      "source_bucket": "direct_image",
+      "region": "front_center",
+      "raw_visual_claim": "A yellow construction lift arm extends upwards towards the underside of the overpass.",
+      "functional_entity_class": "obstruction",
+      "open_world_label": "yellow construction lift arm",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "unusual_placement"
+      ],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [
+        "free_space_occupancy",
+        "observability"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "yellow construction lift arm",
+        "visible_state": "extending upwards towards the underside of the overpass",
+        "visual_cues": [
+          "yellow",
+          "arm",
+          "mechanical",
+          "extended"
+        ],
+        "object_terms": [
+          "lift",
+          "crane",
+          "equipment"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E005",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "obstruction",
+        "open_world_label": "yellow construction lift arm",
+        "visual_state": "clear",
+        "candidate_mechanisms": [
+          "unusual_placement"
+        ],
+        "candidate_functions": [
+          "free_space_occupancy",
+          "observability"
+        ],
+        "driving_relevance": "supportive",
+        "visual_trigger_reason": "Construction equipment extending near the roadway creates a potential hazard and unusual placement that requires monitoring.",
+        "review_confidence": "confirmed"
+      },
+      "area": "front_center",
+      "anchor_terms": [
+        "yellow construction lift arm",
+        "lift",
+        "crane",
+        "equipment"
+      ],
+      "state_terms": [
+        "extending upwards towards the underside of the overpass"
+      ],
+      "cue_terms": [
+        "yellow",
+        "arm",
+        "mechanical",
+        "extended"
+      ],
+      "entity_terms": [
+        "lift",
+        "crane",
+        "equipment"
+      ],
+      "element_evidence": {
+        "area": "front_center",
+        "anchor_terms": [
+          "yellow construction lift arm",
+          "lift",
+          "crane",
+          "equipment"
+        ],
+        "state_terms": [
+          "extending upwards towards the underside of the overpass"
+        ],
+        "cue_terms": [
+          "yellow",
+          "arm",
+          "mechanical",
+          "extended"
+        ],
+        "entity_terms": [
+          "lift",
+          "crane",
+          "equipment"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "Construction equipment extending near the roadway creates a potential hazard and unusual placement that requires monitoring."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "Construction equipment extending near the roadway creates a potential hazard and unusual placement that requires monitoring."
+    },
+    {
+      "evidence_id": "W1_E006",
+      "source_ref": "image_direct_W1_E006",
+      "source_bucket": "direct_image",
+      "region": "far_ahead",
+      "raw_visual_claim": "Traffic lights are visible in the distance showing red and green signals.",
+      "functional_entity_class": "traffic_control",
+      "open_world_label": "traffic lights",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "far_distance",
+        "small_object"
+      ],
+      "driving_relevance": "critical",
+      "affected_driving_question_candidates": [
+        "traffic_control_recognition"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "traffic lights",
+        "visible_state": "visible at the distant intersection showing red and green signals",
+        "visual_cues": [
+          "lights",
+          "red",
+          "green",
+          "horizontal bar"
+        ],
+        "object_terms": [
+          "traffic signal",
+          "lights"
+        ],
+        "confidence": "medium"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E006",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "traffic_control",
+        "open_world_label": "traffic lights",
+        "visual_state": "clear",
+        "candidate_mechanisms": [
+          "far_distance",
+          "small_object"
+        ],
+        "candidate_functions": [
+          "traffic_control_recognition"
+        ],
+        "driving_relevance": "critical",
+        "visual_trigger_reason": "Distant traffic lights are critical for intersection control but may be hard to resolve due to distance and size.",
+        "review_confidence": "confirmed"
+      },
+      "area": "far_ahead",
+      "anchor_terms": [
+        "traffic lights",
+        "traffic signal",
+        "lights"
+      ],
+      "state_terms": [
+        "visible at the distant intersection showing red and green signals"
+      ],
+      "cue_terms": [
+        "lights",
+        "red",
+        "green",
+        "horizontal bar"
+      ],
+      "entity_terms": [
+        "traffic signal",
+        "lights"
+      ],
+      "element_evidence": {
+        "area": "far_ahead",
+        "anchor_terms": [
+          "traffic lights",
+          "traffic signal",
+          "lights"
+        ],
+        "state_terms": [
+          "visible at the distant intersection showing red and green signals"
+        ],
+        "cue_terms": [
+          "lights",
+          "red",
+          "green",
+          "horizontal bar"
+        ],
+        "entity_terms": [
+          "traffic signal",
+          "lights"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "Distant traffic lights are critical for intersection control but may be hard to resolve due to distance and size."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "Distant traffic lights are critical for intersection control but may be hard to resolve due to distance and size."
+    },
+    {
+      "evidence_id": "W1_E007",
+      "source_ref": "image_direct_W1_E007",
+      "source_bucket": "direct_image",
+      "region": "far_ahead",
+      "raw_visual_claim": "A white sedan and a dark sedan are driving in the lanes further ahead.",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "white and dark sedans",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "far_distance",
+        "small_object"
+      ],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [
+        "existence_identity",
+        "classification"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "white and dark sedans",
+        "visible_state": "driving in the lanes further ahead",
+        "visual_cues": [
+          "white",
+          "dark",
+          "rear view"
+        ],
+        "object_terms": [
+          "car",
+          "vehicle",
+          "sedan"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E007",
+        "tc_eligibility": "audit_only",
+        "functional_entity_class": "vehicle",
+        "open_world_label": "white and dark sedans",
+        "visual_state": "clear",
+        "candidate_mechanisms": [
+          "far_distance",
+          "small_object"
+        ],
+        "candidate_functions": [
+          "existence_identity",
+          "classification"
+        ],
+        "driving_relevance": "supportive",
+        "visual_trigger_reason": "Distant vehicles provide context for traffic flow but are small and do not present an immediate perception-limiting condition.",
+        "review_confidence": "confirmed"
+      },
+      "area": "far_ahead",
+      "anchor_terms": [
+        "white and dark sedans",
+        "car",
+        "vehicle",
+        "sedan"
+      ],
+      "state_terms": [
+        "driving in the lanes further ahead"
+      ],
+      "cue_terms": [
+        "white",
+        "dark",
+        "rear view"
+      ],
+      "entity_terms": [
+        "car",
+        "vehicle",
+        "sedan"
+      ],
+      "element_evidence": {
+        "area": "far_ahead",
+        "anchor_terms": [
+          "white and dark sedans",
+          "car",
+          "vehicle",
+          "sedan"
+        ],
+        "state_terms": [
+          "driving in the lanes further ahead"
+        ],
+        "cue_terms": [
+          "white",
+          "dark",
+          "rear view"
+        ],
+        "entity_terms": [
+          "car",
+          "vehicle",
+          "sedan"
+        ]
+      },
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "Distant vehicles provide context for traffic flow but are small and do not present an immediate perception-limiting condition."
+      ],
+      "eligible_for_tc": false,
+      "eligibility_reason": "Distant vehicles provide context for traffic flow but are small and do not present an immediate perception-limiting condition."
+    },
+    {
+      "evidence_id": "W1_E008",
+      "source_ref": "image_direct_W1_E008",
+      "source_bucket": "direct_image",
+      "region": "right_roadside",
+      "raw_visual_claim": "Tall green trees line the right side of the road.",
+      "functional_entity_class": "background_artifact",
+      "open_world_label": "trees",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "roadside_screening"
+      ],
+      "driving_relevance": "context_only",
+      "affected_driving_question_candidates": [
+        "road_structure_boundary"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "trees",
+        "visible_state": "lining the right side of the road",
+        "visual_cues": [
+          "green",
+          "leaves",
+          "tall",
+          "dense"
+        ],
+        "object_terms": [
+          "trees",
+          "vegetation"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E008",
+        "tc_eligibility": "audit_only",
+        "functional_entity_class": "background_artifact",
+        "open_world_label": "trees",
+        "visual_state": "clear",
+        "candidate_mechanisms": [
+          "roadside_screening"
+        ],
+        "candidate_functions": [
+          "road_structure_boundary"
+        ],
+        "driving_relevance": "context_only",
+        "visual_trigger_reason": "Trees line the road, providing a boundary but not a direct SOTIF trigger as they are clearly visible and standard roadside vegetation.",
+        "review_confidence": "confirmed"
+      },
+      "area": "right_roadside",
+      "anchor_terms": [
+        "trees",
+        "vegetation"
+      ],
+      "state_terms": [
+        "lining the right side of the road"
+      ],
+      "cue_terms": [
+        "green",
+        "leaves",
+        "tall",
+        "dense"
+      ],
+      "entity_terms": [
+        "trees",
+        "vegetation"
+      ],
+      "element_evidence": {
+        "area": "right_roadside",
+        "anchor_terms": [
+          "trees",
+          "vegetation"
+        ],
+        "state_terms": [
+          "lining the right side of the road"
+        ],
+        "cue_terms": [
+          "green",
+          "leaves",
+          "tall",
+          "dense"
+        ],
+        "entity_terms": [
+          "trees",
+          "vegetation"
+        ]
+      },
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "Trees line the road, providing a boundary but not a direct SOTIF trigger as they are clearly visible and standard roadside vegetation."
+      ],
+      "eligible_for_tc": false,
+      "eligibility_reason": "Trees line the road, providing a boundary but not a direct SOTIF trigger as they are clearly visible and standard roadside vegetation."
+    },
+    {
+      "evidence_id": "W1_E009",
+      "source_ref": "image_direct_W1_E009",
+      "source_bucket": "direct_image",
+      "region": "left_roadside",
+      "raw_visual_claim": "Red and white striped bollards are placed along the base of the green construction barrier.",
+      "functional_entity_class": "obstruction",
+      "open_world_label": "red and white striped bollards",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "temporary_traffic_control"
+      ],
+      "driving_relevance": "critical",
+      "affected_driving_question_candidates": [
+        "road_structure_boundary",
+        "free_space_occupancy"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "red and white striped bollards",
+        "visible_state": "placed along the base of the green barrier",
+        "visual_cues": [
+          "red",
+          "white",
+          "striped",
+          "vertical"
+        ],
+        "object_terms": [
+          "bollard",
+          "pole",
+          "marker"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E009",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "obstruction",
+        "open_world_label": "red and white striped bollards",
+        "visual_state": "clear",
+        "candidate_mechanisms": [
+          "temporary_traffic_control"
+        ],
+        "candidate_functions": [
+          "road_structure_boundary",
+          "free_space_occupancy"
+        ],
+        "driving_relevance": "critical",
+        "visual_trigger_reason": "Bollards mark the temporary boundary of the construction zone, critical for lane keeping and defining the drivable area.",
+        "review_confidence": "confirmed"
+      },
+      "area": "left_roadside",
+      "anchor_terms": [
+        "red and white striped bollards",
+        "bollard",
+        "pole",
+        "marker"
+      ],
+      "state_terms": [
+        "placed along the base of the green barrier"
+      ],
+      "cue_terms": [
+        "red",
+        "white",
+        "striped",
+        "vertical"
+      ],
+      "entity_terms": [
+        "bollard",
+        "pole",
+        "marker"
+      ],
+      "element_evidence": {
+        "area": "left_roadside",
+        "anchor_terms": [
+          "red and white striped bollards",
+          "bollard",
+          "pole",
+          "marker"
+        ],
+        "state_terms": [
+          "placed along the base of the green barrier"
+        ],
+        "cue_terms": [
+          "red",
+          "white",
+          "striped",
+          "vertical"
+        ],
+        "entity_terms": [
+          "bollard",
+          "pole",
+          "marker"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "Bollards mark the temporary boundary of the construction zone, critical for lane keeping and defining the drivable area."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "Bollards mark the temporary boundary of the construction zone, critical for lane keeping and defining the drivable area."
+    },
+    {
+      "evidence_id": "W1_E010",
+      "source_ref": "image_direct_W1_E010",
+      "source_bucket": "direct_image",
+      "region": "front_center",
+      "raw_visual_claim": "The asphalt road surface shows white dashed lane markings separating the lanes.",
+      "functional_entity_class": "road_structure",
+      "open_world_label": "asphalt road surface",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "lane_cue_weakness"
+      ],
+      "driving_relevance": "critical",
+      "affected_driving_question_candidates": [
+        "road_structure_boundary",
+        "visual_quality"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "asphalt road surface",
+        "visible_state": "appearing worn with visible white dashed lane markings",
+        "visual_cues": [
+          "gray",
+          "asphalt",
+          "dashed lines",
+          "worn"
+        ],
+        "object_terms": [
+          "road",
+          "surface",
+          "lane marking"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E010",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "road_structure",
+        "open_world_label": "asphalt road surface",
+        "visual_state": "clear",
+        "candidate_mechanisms": [
+          "lane_cue_weakness"
+        ],
+        "candidate_functions": [
+          "road_structure_boundary",
+          "visual_quality"
+        ],
+        "driving_relevance": "critical",
+        "visual_trigger_reason": "Worn road surface and lane markings can affect lane detection and boundary estimation.",
+        "review_confidence": "confirmed"
+      },
+      "area": "front_center",
+      "anchor_terms": [
+        "asphalt road surface",
+        "road",
+        "surface",
+        "lane marking"
+      ],
+      "state_terms": [
+        "appearing worn with visible white dashed lane markings"
+      ],
+      "cue_terms": [
+        "gray",
+        "asphalt",
+        "dashed lines",
+        "worn"
+      ],
+      "entity_terms": [
+        "road",
+        "surface",
+        "lane marking"
+      ],
+      "element_evidence": {
+        "area": "front_center",
+        "anchor_terms": [
+          "asphalt road surface",
+          "road",
+          "surface",
+          "lane marking"
+        ],
+        "state_terms": [
+          "appearing worn with visible white dashed lane markings"
+        ],
+        "cue_terms": [
+          "gray",
+          "asphalt",
+          "dashed lines",
+          "worn"
+        ],
+        "entity_terms": [
+          "road",
+          "surface",
+          "lane marking"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "Worn road surface and lane markings can affect lane detection and boundary estimation."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "Worn road surface and lane markings can affect lane detection and boundary estimation."
+    }
+  ],
+  "w1_element_evidence_items": [
+    {
+      "evidence_id": "W1_E001",
+      "area": "global_scene",
+      "anchor_terms": [
+        "concrete overpass structure",
+        "overpass",
+        "bridge",
+        "structure"
+      ],
+      "state_terms": [
+        "spanning overhead across the road, appearing under construction"
+      ],
+      "cue_terms": [
+        "concrete",
+        "large",
+        "overhead",
+        "curved"
+      ],
+      "entity_terms": [
+        "overpass",
+        "bridge",
+        "structure"
+      ]
+    },
+    {
+      "evidence_id": "W1_E002",
+      "area": "left_roadside",
+      "anchor_terms": [
+        "green construction barrier",
+        "barrier",
+        "fence",
+        "wall"
+      ],
+      "state_terms": [
+        "running along the left side under the overpass with white text and yellow/black base stripes"
+      ],
+      "cue_terms": [
+        "green",
+        "fence",
+        "text",
+        "striped base"
+      ],
+      "entity_terms": [
+        "barrier",
+        "fence",
+        "wall"
+      ]
+    },
+    {
+      "evidence_id": "W1_E003",
+      "area": "front_center",
+      "anchor_terms": [
+        "red SUV",
+        "vehicle",
+        "car",
+        "SUV"
+      ],
+      "state_terms": [
+        "driving ahead in the lane with brake lights illuminated"
+      ],
+      "cue_terms": [
+        "red",
+        "brake lights",
+        "rear view"
+      ],
+      "entity_terms": [
+        "vehicle",
+        "car",
+        "SUV"
+      ]
+    },
+    {
+      "evidence_id": "W1_E004",
+      "area": "front_left",
+      "anchor_terms": [
+        "concrete support pillars",
+        "pillar",
+        "column",
+        "support"
+      ],
+      "state_terms": [
+        "supporting the overhead structure along the left side"
+      ],
+      "cue_terms": [
+        "concrete",
+        "vertical",
+        "large",
+        "Y-shaped"
+      ],
+      "entity_terms": [
+        "pillar",
+        "column",
+        "support"
+      ]
+    },
+    {
+      "evidence_id": "W1_E005",
+      "area": "front_center",
+      "anchor_terms": [
+        "yellow construction lift arm",
+        "lift",
+        "crane",
+        "equipment"
+      ],
+      "state_terms": [
+        "extending upwards towards the underside of the overpass"
+      ],
+      "cue_terms": [
+        "yellow",
+        "arm",
+        "mechanical",
+        "extended"
+      ],
+      "entity_terms": [
+        "lift",
+        "crane",
+        "equipment"
+      ]
+    },
+    {
+      "evidence_id": "W1_E006",
+      "area": "far_ahead",
+      "anchor_terms": [
+        "traffic lights",
+        "traffic signal",
+        "lights"
+      ],
+      "state_terms": [
+        "visible at the distant intersection showing red and green signals"
+      ],
+      "cue_terms": [
+        "lights",
+        "red",
+        "green",
+        "horizontal bar"
+      ],
+      "entity_terms": [
+        "traffic signal",
+        "lights"
+      ]
+    },
+    {
+      "evidence_id": "W1_E007",
+      "area": "far_ahead",
+      "anchor_terms": [
+        "white and dark sedans",
+        "car",
+        "vehicle",
+        "sedan"
+      ],
+      "state_terms": [
+        "driving in the lanes further ahead"
+      ],
+      "cue_terms": [
+        "white",
+        "dark",
+        "rear view"
+      ],
+      "entity_terms": [
+        "car",
+        "vehicle",
+        "sedan"
+      ]
+    },
+    {
+      "evidence_id": "W1_E008",
+      "area": "right_roadside",
+      "anchor_terms": [
+        "trees",
+        "vegetation"
+      ],
+      "state_terms": [
+        "lining the right side of the road"
+      ],
+      "cue_terms": [
+        "green",
+        "leaves",
+        "tall",
+        "dense"
+      ],
+      "entity_terms": [
+        "trees",
+        "vegetation"
+      ]
+    },
+    {
+      "evidence_id": "W1_E009",
+      "area": "left_roadside",
+      "anchor_terms": [
+        "red and white striped bollards",
+        "bollard",
+        "pole",
+        "marker"
+      ],
+      "state_terms": [
+        "placed along the base of the green barrier"
+      ],
+      "cue_terms": [
+        "red",
+        "white",
+        "striped",
+        "vertical"
+      ],
+      "entity_terms": [
+        "bollard",
+        "pole",
+        "marker"
+      ]
+    },
+    {
+      "evidence_id": "W1_E010",
+      "area": "front_center",
+      "anchor_terms": [
+        "asphalt road surface",
+        "road",
+        "surface",
+        "lane marking"
+      ],
+      "state_terms": [
+        "appearing worn with visible white dashed lane markings"
+      ],
+      "cue_terms": [
+        "gray",
+        "asphalt",
+        "dashed lines",
+        "worn"
+      ],
+      "entity_terms": [
+        "road",
+        "surface",
+        "lane marking"
+      ]
+    }
+  ],
+  "tc_eligible_evidence_items": [
+    {
+      "evidence_id": "W1_E001",
+      "source_ref": "image_direct_W1_E001",
+      "source_bucket": "direct_image",
+      "region": "global_scene",
+      "raw_visual_claim": "A large concrete overpass structure spans overhead across the road.",
+      "functional_entity_class": "road_structure",
+      "open_world_label": "concrete overpass structure",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "topology_complexity"
+      ],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [
+        "road_structure_boundary",
+        "observability"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "concrete overpass structure",
+        "visible_state": "spanning overhead across the road, appearing under construction",
+        "visual_cues": [
+          "concrete",
+          "large",
+          "overhead",
+          "curved"
+        ],
+        "object_terms": [
+          "overpass",
+          "bridge",
+          "structure"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E001",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "road_structure",
+        "open_world_label": "concrete overpass structure",
+        "visual_state": "clear",
+        "candidate_mechanisms": [
+          "topology_complexity"
+        ],
+        "candidate_functions": [
+          "road_structure_boundary",
+          "observability"
+        ],
+        "driving_relevance": "supportive",
+        "visual_trigger_reason": "The large overhead concrete structure creates a complex driving environment with potential shadowing and structural boundaries that may affect perception.",
+        "review_confidence": "confirmed"
+      },
+      "area": "global_scene",
+      "anchor_terms": [
+        "concrete overpass structure",
+        "overpass",
+        "bridge",
+        "structure"
+      ],
+      "state_terms": [
+        "spanning overhead across the road, appearing under construction"
+      ],
+      "cue_terms": [
+        "concrete",
+        "large",
+        "overhead",
+        "curved"
+      ],
+      "entity_terms": [
+        "overpass",
+        "bridge",
+        "structure"
+      ],
+      "element_evidence": {
+        "area": "global_scene",
+        "anchor_terms": [
+          "concrete overpass structure",
+          "overpass",
+          "bridge",
+          "structure"
+        ],
+        "state_terms": [
+          "spanning overhead across the road, appearing under construction"
+        ],
+        "cue_terms": [
+          "concrete",
+          "large",
+          "overhead",
+          "curved"
+        ],
+        "entity_terms": [
+          "overpass",
+          "bridge",
+          "structure"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "The large overhead concrete structure creates a complex driving environment with potential shadowing and structural boundaries that may affect perception."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "The large overhead concrete structure creates a complex driving environment with potential shadowing and structural boundaries that may affect perception."
+    },
+    {
+      "evidence_id": "W1_E002",
+      "source_ref": "image_direct_W1_E002",
+      "source_bucket": "direct_image",
+      "region": "left_roadside",
+      "raw_visual_claim": "A long green construction barrier with white text runs along the left roadside under the overpass.",
+      "functional_entity_class": "obstruction",
+      "open_world_label": "green construction barrier",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "roadside_screening"
+      ],
+      "driving_relevance": "critical",
+      "affected_driving_question_candidates": [
+        "road_structure_boundary",
+        "free_space_occupancy"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "green construction barrier",
+        "visible_state": "running along the left side under the overpass with white text and yellow/black base stripes",
+        "visual_cues": [
+          "green",
+          "fence",
+          "text",
+          "striped base"
+        ],
+        "object_terms": [
+          "barrier",
+          "fence",
+          "wall"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E002",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "obstruction",
+        "open_world_label": "green construction barrier",
+        "visual_state": "clear",
+        "candidate_mechanisms": [
+          "roadside_screening"
+        ],
+        "candidate_functions": [
+          "road_structure_boundary",
+          "free_space_occupancy"
+        ],
+        "driving_relevance": "critical",
+        "visual_trigger_reason": "The barrier screens the left side, defining the drivable boundary and hiding the construction zone, which is critical for lane keeping.",
+        "review_confidence": "confirmed"
+      },
+      "area": "left_roadside",
+      "anchor_terms": [
+        "green construction barrier",
+        "barrier",
+        "fence",
+        "wall"
+      ],
+      "state_terms": [
+        "running along the left side under the overpass with white text and yellow/black base stripes"
+      ],
+      "cue_terms": [
+        "green",
+        "fence",
+        "text",
+        "striped base"
+      ],
+      "entity_terms": [
+        "barrier",
+        "fence",
+        "wall"
+      ],
+      "element_evidence": {
+        "area": "left_roadside",
+        "anchor_terms": [
+          "green construction barrier",
+          "barrier",
+          "fence",
+          "wall"
+        ],
+        "state_terms": [
+          "running along the left side under the overpass with white text and yellow/black base stripes"
+        ],
+        "cue_terms": [
+          "green",
+          "fence",
+          "text",
+          "striped base"
+        ],
+        "entity_terms": [
+          "barrier",
+          "fence",
+          "wall"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "The barrier screens the left side, defining the drivable boundary and hiding the construction zone, which is critical for lane keeping."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "The barrier screens the left side, defining the drivable boundary and hiding the construction zone, which is critical for lane keeping."
+    },
+    {
+      "evidence_id": "W1_E004",
+      "source_ref": "image_direct_W1_E004",
+      "source_bucket": "direct_image",
+      "region": "front_left",
+      "raw_visual_claim": "Large concrete pillars support the overhead overpass structure on the left.",
+      "functional_entity_class": "road_structure",
+      "open_world_label": "concrete support pillars",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "topology_complexity"
+      ],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [
+        "road_structure_boundary"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "concrete support pillars",
+        "visible_state": "supporting the overhead structure along the left side",
+        "visual_cues": [
+          "concrete",
+          "vertical",
+          "large",
+          "Y-shaped"
+        ],
+        "object_terms": [
+          "pillar",
+          "column",
+          "support"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E004",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "road_structure",
+        "open_world_label": "concrete support pillars",
+        "visual_state": "clear",
+        "candidate_mechanisms": [
+          "topology_complexity"
+        ],
+        "candidate_functions": [
+          "road_structure_boundary"
+        ],
+        "driving_relevance": "supportive",
+        "visual_trigger_reason": "Large pillars define the structure boundary and create a complex environment that may impact spatial reasoning.",
+        "review_confidence": "confirmed"
+      },
+      "area": "front_left",
+      "anchor_terms": [
+        "concrete support pillars",
+        "pillar",
+        "column",
+        "support"
+      ],
+      "state_terms": [
+        "supporting the overhead structure along the left side"
+      ],
+      "cue_terms": [
+        "concrete",
+        "vertical",
+        "large",
+        "Y-shaped"
+      ],
+      "entity_terms": [
+        "pillar",
+        "column",
+        "support"
+      ],
+      "element_evidence": {
+        "area": "front_left",
+        "anchor_terms": [
+          "concrete support pillars",
+          "pillar",
+          "column",
+          "support"
+        ],
+        "state_terms": [
+          "supporting the overhead structure along the left side"
+        ],
+        "cue_terms": [
+          "concrete",
+          "vertical",
+          "large",
+          "Y-shaped"
+        ],
+        "entity_terms": [
+          "pillar",
+          "column",
+          "support"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "Large pillars define the structure boundary and create a complex environment that may impact spatial reasoning."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "Large pillars define the structure boundary and create a complex environment that may impact spatial reasoning."
+    },
+    {
+      "evidence_id": "W1_E005",
+      "source_ref": "image_direct_W1_E005",
+      "source_bucket": "direct_image",
+      "region": "front_center",
+      "raw_visual_claim": "A yellow construction lift arm extends upwards towards the underside of the overpass.",
+      "functional_entity_class": "obstruction",
+      "open_world_label": "yellow construction lift arm",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "unusual_placement"
+      ],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [
+        "free_space_occupancy",
+        "observability"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "yellow construction lift arm",
+        "visible_state": "extending upwards towards the underside of the overpass",
+        "visual_cues": [
+          "yellow",
+          "arm",
+          "mechanical",
+          "extended"
+        ],
+        "object_terms": [
+          "lift",
+          "crane",
+          "equipment"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E005",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "obstruction",
+        "open_world_label": "yellow construction lift arm",
+        "visual_state": "clear",
+        "candidate_mechanisms": [
+          "unusual_placement"
+        ],
+        "candidate_functions": [
+          "free_space_occupancy",
+          "observability"
+        ],
+        "driving_relevance": "supportive",
+        "visual_trigger_reason": "Construction equipment extending near the roadway creates a potential hazard and unusual placement that requires monitoring.",
+        "review_confidence": "confirmed"
+      },
+      "area": "front_center",
+      "anchor_terms": [
+        "yellow construction lift arm",
+        "lift",
+        "crane",
+        "equipment"
+      ],
+      "state_terms": [
+        "extending upwards towards the underside of the overpass"
+      ],
+      "cue_terms": [
+        "yellow",
+        "arm",
+        "mechanical",
+        "extended"
+      ],
+      "entity_terms": [
+        "lift",
+        "crane",
+        "equipment"
+      ],
+      "element_evidence": {
+        "area": "front_center",
+        "anchor_terms": [
+          "yellow construction lift arm",
+          "lift",
+          "crane",
+          "equipment"
+        ],
+        "state_terms": [
+          "extending upwards towards the underside of the overpass"
+        ],
+        "cue_terms": [
+          "yellow",
+          "arm",
+          "mechanical",
+          "extended"
+        ],
+        "entity_terms": [
+          "lift",
+          "crane",
+          "equipment"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "Construction equipment extending near the roadway creates a potential hazard and unusual placement that requires monitoring."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "Construction equipment extending near the roadway creates a potential hazard and unusual placement that requires monitoring."
+    },
+    {
+      "evidence_id": "W1_E006",
+      "source_ref": "image_direct_W1_E006",
+      "source_bucket": "direct_image",
+      "region": "far_ahead",
+      "raw_visual_claim": "Traffic lights are visible in the distance showing red and green signals.",
+      "functional_entity_class": "traffic_control",
+      "open_world_label": "traffic lights",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "far_distance",
+        "small_object"
+      ],
+      "driving_relevance": "critical",
+      "affected_driving_question_candidates": [
+        "traffic_control_recognition"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "traffic lights",
+        "visible_state": "visible at the distant intersection showing red and green signals",
+        "visual_cues": [
+          "lights",
+          "red",
+          "green",
+          "horizontal bar"
+        ],
+        "object_terms": [
+          "traffic signal",
+          "lights"
+        ],
+        "confidence": "medium"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E006",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "traffic_control",
+        "open_world_label": "traffic lights",
+        "visual_state": "clear",
+        "candidate_mechanisms": [
+          "far_distance",
+          "small_object"
+        ],
+        "candidate_functions": [
+          "traffic_control_recognition"
+        ],
+        "driving_relevance": "critical",
+        "visual_trigger_reason": "Distant traffic lights are critical for intersection control but may be hard to resolve due to distance and size.",
+        "review_confidence": "confirmed"
+      },
+      "area": "far_ahead",
+      "anchor_terms": [
+        "traffic lights",
+        "traffic signal",
+        "lights"
+      ],
+      "state_terms": [
+        "visible at the distant intersection showing red and green signals"
+      ],
+      "cue_terms": [
+        "lights",
+        "red",
+        "green",
+        "horizontal bar"
+      ],
+      "entity_terms": [
+        "traffic signal",
+        "lights"
+      ],
+      "element_evidence": {
+        "area": "far_ahead",
+        "anchor_terms": [
+          "traffic lights",
+          "traffic signal",
+          "lights"
+        ],
+        "state_terms": [
+          "visible at the distant intersection showing red and green signals"
+        ],
+        "cue_terms": [
+          "lights",
+          "red",
+          "green",
+          "horizontal bar"
+        ],
+        "entity_terms": [
+          "traffic signal",
+          "lights"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "Distant traffic lights are critical for intersection control but may be hard to resolve due to distance and size."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "Distant traffic lights are critical for intersection control but may be hard to resolve due to distance and size."
+    },
+    {
+      "evidence_id": "W1_E009",
+      "source_ref": "image_direct_W1_E009",
+      "source_bucket": "direct_image",
+      "region": "left_roadside",
+      "raw_visual_claim": "Red and white striped bollards are placed along the base of the green construction barrier.",
+      "functional_entity_class": "obstruction",
+      "open_world_label": "red and white striped bollards",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "temporary_traffic_control"
+      ],
+      "driving_relevance": "critical",
+      "affected_driving_question_candidates": [
+        "road_structure_boundary",
+        "free_space_occupancy"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "red and white striped bollards",
+        "visible_state": "placed along the base of the green barrier",
+        "visual_cues": [
+          "red",
+          "white",
+          "striped",
+          "vertical"
+        ],
+        "object_terms": [
+          "bollard",
+          "pole",
+          "marker"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E009",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "obstruction",
+        "open_world_label": "red and white striped bollards",
+        "visual_state": "clear",
+        "candidate_mechanisms": [
+          "temporary_traffic_control"
+        ],
+        "candidate_functions": [
+          "road_structure_boundary",
+          "free_space_occupancy"
+        ],
+        "driving_relevance": "critical",
+        "visual_trigger_reason": "Bollards mark the temporary boundary of the construction zone, critical for lane keeping and defining the drivable area.",
+        "review_confidence": "confirmed"
+      },
+      "area": "left_roadside",
+      "anchor_terms": [
+        "red and white striped bollards",
+        "bollard",
+        "pole",
+        "marker"
+      ],
+      "state_terms": [
+        "placed along the base of the green barrier"
+      ],
+      "cue_terms": [
+        "red",
+        "white",
+        "striped",
+        "vertical"
+      ],
+      "entity_terms": [
+        "bollard",
+        "pole",
+        "marker"
+      ],
+      "element_evidence": {
+        "area": "left_roadside",
+        "anchor_terms": [
+          "red and white striped bollards",
+          "bollard",
+          "pole",
+          "marker"
+        ],
+        "state_terms": [
+          "placed along the base of the green barrier"
+        ],
+        "cue_terms": [
+          "red",
+          "white",
+          "striped",
+          "vertical"
+        ],
+        "entity_terms": [
+          "bollard",
+          "pole",
+          "marker"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "Bollards mark the temporary boundary of the construction zone, critical for lane keeping and defining the drivable area."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "Bollards mark the temporary boundary of the construction zone, critical for lane keeping and defining the drivable area."
+    },
+    {
+      "evidence_id": "W1_E010",
+      "source_ref": "image_direct_W1_E010",
+      "source_bucket": "direct_image",
+      "region": "front_center",
+      "raw_visual_claim": "The asphalt road surface shows white dashed lane markings separating the lanes.",
+      "functional_entity_class": "road_structure",
+      "open_world_label": "asphalt road surface",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "lane_cue_weakness"
+      ],
+      "driving_relevance": "critical",
+      "affected_driving_question_candidates": [
+        "road_structure_boundary",
+        "visual_quality"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "asphalt road surface",
+        "visible_state": "appearing worn with visible white dashed lane markings",
+        "visual_cues": [
+          "gray",
+          "asphalt",
+          "dashed lines",
+          "worn"
+        ],
+        "object_terms": [
+          "road",
+          "surface",
+          "lane marking"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E010",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "road_structure",
+        "open_world_label": "asphalt road surface",
+        "visual_state": "clear",
+        "candidate_mechanisms": [
+          "lane_cue_weakness"
+        ],
+        "candidate_functions": [
+          "road_structure_boundary",
+          "visual_quality"
+        ],
+        "driving_relevance": "critical",
+        "visual_trigger_reason": "Worn road surface and lane markings can affect lane detection and boundary estimation.",
+        "review_confidence": "confirmed"
+      },
+      "area": "front_center",
+      "anchor_terms": [
+        "asphalt road surface",
+        "road",
+        "surface",
+        "lane marking"
+      ],
+      "state_terms": [
+        "appearing worn with visible white dashed lane markings"
+      ],
+      "cue_terms": [
+        "gray",
+        "asphalt",
+        "dashed lines",
+        "worn"
+      ],
+      "entity_terms": [
+        "road",
+        "surface",
+        "lane marking"
+      ],
+      "element_evidence": {
+        "area": "front_center",
+        "anchor_terms": [
+          "asphalt road surface",
+          "road",
+          "surface",
+          "lane marking"
+        ],
+        "state_terms": [
+          "appearing worn with visible white dashed lane markings"
+        ],
+        "cue_terms": [
+          "gray",
+          "asphalt",
+          "dashed lines",
+          "worn"
+        ],
+        "entity_terms": [
+          "road",
+          "surface",
+          "lane marking"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "Worn road surface and lane markings can affect lane detection and boundary estimation."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "Worn road surface and lane markings can affect lane detection and boundary estimation."
+    }
+  ],
+  "w1_admissibility_audit": [
+    {
+      "evidence_id": "W1_E001",
+      "source_ref": "image_direct_W1_E001",
+      "region": "global_scene",
+      "functional_entity_class": "road_structure",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "topology_complexity"
+      ],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [
+        "road_structure_boundary",
+        "observability"
+      ],
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "The large overhead concrete structure creates a complex driving environment with potential shadowing and structural boundaries that may affect perception."
+      ],
+      "eligible_for_tc": true
+    },
+    {
+      "evidence_id": "W1_E002",
+      "source_ref": "image_direct_W1_E002",
+      "region": "left_roadside",
+      "functional_entity_class": "obstruction",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "roadside_screening"
+      ],
+      "driving_relevance": "critical",
+      "affected_driving_question_candidates": [
+        "road_structure_boundary",
+        "free_space_occupancy"
+      ],
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "The barrier screens the left side, defining the drivable boundary and hiding the construction zone, which is critical for lane keeping."
+      ],
+      "eligible_for_tc": true
+    },
+    {
+      "evidence_id": "W1_E003",
+      "source_ref": "image_direct_W1_E003",
+      "region": "front_center",
+      "functional_entity_class": "vehicle",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "critical",
+      "affected_driving_question_candidates": [
+        "existence_identity",
+        "classification"
+      ],
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "Lead vehicle with brake lights on is critical for longitudinal control, but the object is clearly visible without perception-limiting conditions."
+      ],
+      "eligible_for_tc": false
+    },
+    {
+      "evidence_id": "W1_E004",
+      "source_ref": "image_direct_W1_E004",
+      "region": "front_left",
+      "functional_entity_class": "road_structure",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "topology_complexity"
+      ],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [
+        "road_structure_boundary"
+      ],
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "Large pillars define the structure boundary and create a complex environment that may impact spatial reasoning."
+      ],
+      "eligible_for_tc": true
+    },
+    {
+      "evidence_id": "W1_E005",
+      "source_ref": "image_direct_W1_E005",
+      "region": "front_center",
+      "functional_entity_class": "obstruction",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "unusual_placement"
+      ],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [
+        "free_space_occupancy",
+        "observability"
+      ],
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "Construction equipment extending near the roadway creates a potential hazard and unusual placement that requires monitoring."
+      ],
+      "eligible_for_tc": true
+    },
+    {
+      "evidence_id": "W1_E006",
+      "source_ref": "image_direct_W1_E006",
+      "region": "far_ahead",
+      "functional_entity_class": "traffic_control",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "far_distance",
+        "small_object"
+      ],
+      "driving_relevance": "critical",
+      "affected_driving_question_candidates": [
+        "traffic_control_recognition"
+      ],
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "Distant traffic lights are critical for intersection control but may be hard to resolve due to distance and size."
+      ],
+      "eligible_for_tc": true
+    },
+    {
+      "evidence_id": "W1_E007",
+      "source_ref": "image_direct_W1_E007",
+      "region": "far_ahead",
+      "functional_entity_class": "vehicle",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "far_distance",
+        "small_object"
+      ],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [
+        "existence_identity",
+        "classification"
+      ],
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "Distant vehicles provide context for traffic flow but are small and do not present an immediate perception-limiting condition."
+      ],
+      "eligible_for_tc": false
+    },
+    {
+      "evidence_id": "W1_E008",
+      "source_ref": "image_direct_W1_E008",
+      "region": "right_roadside",
+      "functional_entity_class": "background_artifact",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "roadside_screening"
+      ],
+      "driving_relevance": "context_only",
+      "affected_driving_question_candidates": [
+        "road_structure_boundary"
+      ],
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "Trees line the road, providing a boundary but not a direct SOTIF trigger as they are clearly visible and standard roadside vegetation."
+      ],
+      "eligible_for_tc": false
+    },
+    {
+      "evidence_id": "W1_E009",
+      "source_ref": "image_direct_W1_E009",
+      "region": "left_roadside",
+      "functional_entity_class": "obstruction",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "temporary_traffic_control"
+      ],
+      "driving_relevance": "critical",
+      "affected_driving_question_candidates": [
+        "road_structure_boundary",
+        "free_space_occupancy"
+      ],
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "Bollards mark the temporary boundary of the construction zone, critical for lane keeping and defining the drivable area."
+      ],
+      "eligible_for_tc": true
+    },
+    {
+      "evidence_id": "W1_E010",
+      "source_ref": "image_direct_W1_E010",
+      "region": "front_center",
+      "functional_entity_class": "road_structure",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "lane_cue_weakness"
+      ],
+      "driving_relevance": "critical",
+      "affected_driving_question_candidates": [
+        "road_structure_boundary",
+        "visual_quality"
+      ],
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "Worn road surface and lane markings can affect lane detection and boundary estimation."
+      ],
+      "eligible_for_tc": true
+    }
+  ],
+  "ledger_meta": {
+    "num_evidence": 10,
+    "num_tc_eligible": 7,
+    "num_context_only": 1,
+    "w1_admissibility_distribution": {
+      "admissible": 7,
+      "audit_only": 3
+    },
+    "created_at_unix": 1781511382.7207077,
+    "source": "direct_vlm_w1_evidence_ledger",
+    "primary_source": "image",
+    "legacy_python_semantic_conversion": false,
+    "w1_output_policy": "pure_visual_w1_plus_llm_tc_eligibility_review",
+    "w1_evidence_items_compat_alias": "reviewed_w1_trace_items",
+    "validation": {
+      "valid": true,
+      "issues": [],
+      "item_issues": [],
+      "num_items": 10
+    },
+    "eligibility_review_validation": {
+      "valid": true,
+      "issues": [],
+      "item_issues": [],
+      "num_items": 10
+    },
+    "num_generation_attempts": 1,
+    "repair_policy": "llm_retry_only_no_python_semantic_fill",
+    "w1_tc_eligibility_review_source": "llm"
+  }
+}

@@ -8,7 +8,7 @@ RUN_TRAIN="${RUN_TRAIN:-0}"
 RUN_INFER="${RUN_INFER:-0}"
 MODEL_ID="${MODEL_ID:-Qwen/Qwen2-VL-2B-Instruct}"
 TRAIN_OUT="${TRAIN_OUT:-output_qwen2vl_2b_sotif_lora}"
-TRAIN_DATA="${TRAIN_DATA:-${ROOT}/student_dataset/student_qwen_vl_sft_minimal_v15.jsonl}"
+TRAIN_DATA="${TRAIN_DATA:-${ROOT}/student_dataset/student_qwen_vl_sft_v13.jsonl}"
 INFER_DATA="${INFER_DATA:-${ROOT}/student_dataset/infer_smoke_5images.jsonl}"
 INFER_OUTPUT="${INFER_OUTPUT:-${ROOT}/student_dataset/infer_smoke_5images_outputs.jsonl}"
 MAX_PIXELS="${MAX_PIXELS:-1003520}"
@@ -70,7 +70,7 @@ echo "[3/5] Print the most important report files..."
 for f in \
   "${ROOT}/v13_evidence_pipeline_audit_summary.md" \
   "${ROOT}/v13_journal_consistency_report.md" \
-  "${ROOT}/student_vlm_tc_pl_compact_quality_report.md" \
+  "${ROOT}/student_visual_tc_pl_quality_report.md" \
   "${ROOT}/student_qwen_vl_quality_report_v13.md" \
   "${ROOT}/student_dataset/quality_report.md"
 do
@@ -189,15 +189,15 @@ if missing:
 
 prompt = (
     "<image>\\n"
-    "Build a compact TRACE-SOTIF-Lite perception trace from this driving image. "
-    "First write Perceptual Evidence Units (PEUs), then TC perception triggers from PEUs, "
-    "then PL links from TCs. Return exactly one JSON object for schema student_sotif_trace_v15. "
-    "Required keys exactly: schema_version, status, peu, tc, pl, abstain_code. "
-    "status must be one of: active, abstain, boundary. "
-    "peu objects use only id, loc, obj, cue. tc objects use only id, q, peu. "
-    "pl objects use only key, tc. Budgets: peu<=6, tc<=8, pl<=6. "
-    "Every TC must cite existing PEU ids. Every PL must cite existing TC ids. "
-    "Do not output driving actions, recommendations, confidence, risk scores, or collision predictions. JSON only."
+    "TC means Trigger Condition: a visible condition in the image that may limit perception. "
+    "PL means Perception Limitation: the perception capability limited by one or more TCs. "
+    "From the driving image, output one compact JSON trace: visual_evidence -> tc -> pl. "
+    "Use only visible evidence. Required schema_version is student_visual_tc_pl_v1. "
+    "Required keys exactly: schema_version, decision, visual_evidence, tc, pl, abstain_reason. "
+    "visual_evidence objects use only id, loc, obj, state, cue, supports. "
+    "tc objects use only id, evidence, text, question. pl objects use only key, tc. "
+    "If no supported TC exists, set decision=abstain, tc=[], pl=[]. "
+    "Do not infer actions, collision risk, or control advice. JSON only."
 )
 with infer_data.open("w", encoding="utf-8") as f:
     for idx, image_path in enumerate(images, start=1):
@@ -211,7 +211,7 @@ with infer_data.open("w", encoding="utf-8") as f:
                 }
             ],
             "metadata": {
-                "task": "image_to_compact_tc_pl_trace",
+                "task": "image_to_visual_evidence_tc_pl_trace",
                 "source": "fixed_server_smoke_images",
                 "label_source": "inference_only_no_gold",
             },

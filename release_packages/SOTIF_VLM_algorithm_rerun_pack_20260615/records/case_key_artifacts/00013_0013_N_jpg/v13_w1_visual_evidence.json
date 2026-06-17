@@ -1,0 +1,187 @@
+{
+  "schema_version": "v13_w1_visual_evidence_v1",
+  "sample_id": "00013_0013_N_jpg",
+  "records": [
+    {
+      "evidence_id": "W1_E001",
+      "region": "left_roadside",
+      "visible_anchor": "Parked vehicles",
+      "visible_state": "Parked in a row along the curb",
+      "visual_cues": [
+        "orange sedan",
+        "white sedans"
+      ],
+      "object_terms": [
+        "cars"
+      ],
+      "evidence_phrase": "An orange sedan and several white sedans are parked along the left roadside.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E002",
+      "region": "left_roadside",
+      "visible_anchor": "Person in orange uniform",
+      "visible_state": "Standing near the parked cars",
+      "visual_cues": [
+        "orange clothing",
+        "holding bag"
+      ],
+      "object_terms": [
+        "pedestrian"
+      ],
+      "evidence_phrase": "A person wearing an orange uniform is standing near the parked cars on the left.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E003",
+      "region": "left_roadside",
+      "visible_anchor": "Bicycles",
+      "visible_state": "Parked in a row on the sidewalk",
+      "visual_cues": [
+        "yellow frames"
+      ],
+      "object_terms": [
+        "bicycles"
+      ],
+      "evidence_phrase": "A row of yellow bicycles is parked along the sidewalk on the left.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E004",
+      "region": "front_center",
+      "visible_anchor": "Truck",
+      "visible_state": "Driving away in the center lane",
+      "visual_cues": [
+        "red cargo bed",
+        "rear view"
+      ],
+      "object_terms": [
+        "truck"
+      ],
+      "evidence_phrase": "A truck with a red cargo bed is driving away in the center lane.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E005",
+      "region": "front_center",
+      "visible_anchor": "Road surface",
+      "visible_state": "Asphalt with circular manhole covers",
+      "visual_cues": [
+        "manholes",
+        "dark patches"
+      ],
+      "object_terms": [
+        "road"
+      ],
+      "evidence_phrase": "The road surface in the foreground features circular manhole covers and dark patches.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E006",
+      "region": "far_ahead",
+      "visible_anchor": "Overhead traffic sign",
+      "visible_state": "Blue rectangular sign suspended over the road",
+      "visual_cues": [
+        "blue background",
+        "white text"
+      ],
+      "object_terms": [
+        "traffic sign"
+      ],
+      "evidence_phrase": "A blue overhead traffic sign is suspended over the road in the distance.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E007",
+      "region": "right_roadside",
+      "visible_anchor": "Traffic cones",
+      "visible_state": "Placed along the right edge of the driving lane",
+      "visual_cues": [
+        "orange cones",
+        "white stripes"
+      ],
+      "object_terms": [
+        "traffic cones"
+      ],
+      "evidence_phrase": "Several orange traffic cones, some with white stripes, are placed along the right side of the road.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E008",
+      "region": "right_roadside",
+      "visible_anchor": "Scooters and motorcycles",
+      "visible_state": "Riders waiting or moving slowly on the right",
+      "visual_cues": [
+        "helmets",
+        "two-wheeled vehicles"
+      ],
+      "object_terms": [
+        "scooters",
+        "motorcycles"
+      ],
+      "evidence_phrase": "Several people on scooters and motorcycles are present on the right side of the road.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E009",
+      "region": "right_roadside",
+      "visible_anchor": "Apartment buildings",
+      "visible_state": "Tall multi-story buildings lining the street",
+      "visual_cues": [
+        "blue-grey facade",
+        "balconies"
+      ],
+      "object_terms": [
+        "buildings"
+      ],
+      "evidence_phrase": "Tall residential apartment buildings with blue-grey facades line the right side of the street.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E010",
+      "region": "front_center",
+      "visible_anchor": "Rider on scooter",
+      "visible_state": "Riding away from the camera in the lane",
+      "visual_cues": [
+        "helmet",
+        "beige jacket"
+      ],
+      "object_terms": [
+        "rider",
+        "scooter"
+      ],
+      "evidence_phrase": "A rider wearing a beige jacket and helmet is driving a scooter away in the center-right lane.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E011",
+      "region": "far_ahead",
+      "visible_anchor": "Construction crane",
+      "visible_state": "Visible against the sky in the distance",
+      "visual_cues": [
+        "white structure",
+        "tall"
+      ],
+      "object_terms": [
+        "crane"
+      ],
+      "evidence_phrase": "A construction crane is visible in the distance against the hazy sky.",
+      "confidence": "medium"
+    },
+    {
+      "evidence_id": "W1_E012",
+      "region": "left_roadside",
+      "visible_anchor": "Shop storefronts",
+      "visible_state": "Visible on the ground floor of the building",
+      "visual_cues": [
+        "signs",
+        "awnings"
+      ],
+      "object_terms": [
+        "shops"
+      ],
+      "evidence_phrase": "Shop storefronts with various signs are visible on the ground floor of the building on the left.",
+      "confidence": "high"
+    }
+  ]
+}

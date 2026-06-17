@@ -1,0 +1,193 @@
+{
+  "schema_version": "v13_w1_tc_eligibility_review_v1",
+  "sample_id": "00011_0011_N_jpg",
+  "records": [
+    {
+      "evidence_id": "W1_E001",
+      "tc_eligibility": "audit_only",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "black sedan",
+      "visual_state": "clear",
+      "candidate_mechanisms": [],
+      "candidate_functions": [],
+      "driving_relevance": "critical",
+      "visual_trigger_reason": "The black sedan is the primary lead vehicle and is clearly visible. While critical for driving, it does not present a specific perception-limiting condition like occlusion or low contrast in itself.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E002",
+      "tc_eligibility": "eligible",
+      "functional_entity_class": "vru",
+      "open_world_label": "scooter rider with blue windbreaker",
+      "visual_state": "occluded",
+      "candidate_mechanisms": [
+        "partial_occlusion",
+        "open_set_appearance"
+      ],
+      "candidate_functions": [
+        "classification",
+        "observability"
+      ],
+      "driving_relevance": "critical",
+      "visual_trigger_reason": "The large blue windbreaker/cover significantly obscures the rider's body and the scooter's structure, creating an unusual appearance (open set) and partial occlusion that complicates classification and trajectory prediction for this oncoming VRU.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E003",
+      "tc_eligibility": "eligible",
+      "functional_entity_class": "road_structure",
+      "open_world_label": "yellow dashed lane marking",
+      "visual_state": "clear",
+      "candidate_mechanisms": [
+        "lane_cue_weakness"
+      ],
+      "candidate_functions": [
+        "road_structure_boundary"
+      ],
+      "driving_relevance": "critical",
+      "visual_trigger_reason": "The yellow dashed lane marking is visible but appears as a single isolated dash in the foreground on the dark asphalt patch, representing a weak lane cue that may be insufficient for robust lane keeping or boundary detection.",
+      "review_confidence": "probable"
+    },
+    {
+      "evidence_id": "W1_E004",
+      "tc_eligibility": "eligible",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "row of parked cars",
+      "visual_state": "clear",
+      "candidate_mechanisms": [
+        "roadside_screening"
+      ],
+      "candidate_functions": [
+        "free_space_occupancy",
+        "observability"
+      ],
+      "driving_relevance": "supportive",
+      "visual_trigger_reason": "The row of parked cars along the left curb screens the sidewalk and curb area, potentially hiding pedestrians or other hazards emerging from the roadside.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E005",
+      "tc_eligibility": "audit_only",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "shared bicycles",
+      "visual_state": "clear",
+      "candidate_mechanisms": [],
+      "candidate_functions": [],
+      "driving_relevance": "context_only",
+      "visual_trigger_reason": "The shared bicycles are parked on the sidewalk. While they add visual clutter, they are static and do not directly screen critical road boundaries or driving cues in a way that generates a specific SOTIF trigger.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E006",
+      "tc_eligibility": "eligible",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "red sedan",
+      "visual_state": "clear",
+      "candidate_mechanisms": [
+        "roadside_screening"
+      ],
+      "candidate_functions": [
+        "free_space_occupancy",
+        "observability"
+      ],
+      "driving_relevance": "supportive",
+      "visual_trigger_reason": "The parked red sedan on the right screens the immediate curb and sidewalk area, creating a potential occlusion zone for pedestrians or cyclists entering the road.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E007",
+      "tc_eligibility": "audit_only",
+      "functional_entity_class": "traffic_control",
+      "open_world_label": "blue parking sign",
+      "visual_state": "clear",
+      "candidate_mechanisms": [],
+      "candidate_functions": [],
+      "driving_relevance": "context_only",
+      "visual_trigger_reason": "The parking sign is clearly visible and legible. It provides context about parking regulations but does not present a perception ambiguity or trigger condition for immediate driving maneuvers.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E008",
+      "tc_eligibility": "eligible",
+      "functional_entity_class": "vru",
+      "open_world_label": "motorcycle rider",
+      "visual_state": "low_detail",
+      "candidate_mechanisms": [
+        "far_distance",
+        "small_object"
+      ],
+      "candidate_functions": [
+        "observability",
+        "classification"
+      ],
+      "driving_relevance": "supportive",
+      "visual_trigger_reason": "The motorcycle rider is far ahead and appears small, reducing detail and making classification and precise trajectory estimation challenging due to distance.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E009",
+      "tc_eligibility": "audit_only",
+      "functional_entity_class": "background_artifact",
+      "open_world_label": "trees lining the street",
+      "visual_state": "clear",
+      "candidate_mechanisms": [],
+      "candidate_functions": [],
+      "driving_relevance": "context_only",
+      "visual_trigger_reason": "The trees line the street and create a visual tunnel, but they are standard roadside vegetation. While they screen buildings, they do not critically obscure road boundaries or traffic cues in a way that constitutes a specific SOTIF trigger.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E010",
+      "tc_eligibility": "eligible",
+      "functional_entity_class": "road_structure",
+      "open_world_label": "dark asphalt patch",
+      "visual_state": "clear",
+      "candidate_mechanisms": [
+        "open_set_appearance",
+        "low_contrast"
+      ],
+      "candidate_functions": [
+        "visual_quality",
+        "road_structure_boundary"
+      ],
+      "driving_relevance": "supportive",
+      "visual_trigger_reason": "The large dark asphalt patch creates an unusual road surface appearance (open set) and may reduce contrast for lane markings or road texture analysis, potentially affecting perception algorithms.",
+      "review_confidence": "probable"
+    },
+    {
+      "evidence_id": "W1_E011",
+      "tc_eligibility": "eligible",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "row of parked cars",
+      "visual_state": "clear",
+      "candidate_mechanisms": [
+        "roadside_screening"
+      ],
+      "candidate_functions": [
+        "free_space_occupancy",
+        "observability"
+      ],
+      "driving_relevance": "supportive",
+      "visual_trigger_reason": "The row of parked cars on the right screens the sidewalk and curb, similar to W1_E006, creating occlusion zones for potential hazards.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E012",
+      "tc_eligibility": "eligible",
+      "functional_entity_class": "vru",
+      "open_world_label": "pedestrian",
+      "visual_state": "low_detail",
+      "candidate_mechanisms": [
+        "far_distance",
+        "small_object"
+      ],
+      "candidate_functions": [
+        "observability",
+        "classification"
+      ],
+      "driving_relevance": "critical",
+      "visual_trigger_reason": "The pedestrian is walking in the distance on the edge of the driving lane. Due to far distance and small size, detection and classification are challenging, and their position on the road edge is a critical hazard.",
+      "review_confidence": "confirmed"
+    }
+  ]
+}

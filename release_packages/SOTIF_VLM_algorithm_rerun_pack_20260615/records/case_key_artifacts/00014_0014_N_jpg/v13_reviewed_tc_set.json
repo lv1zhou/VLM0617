@@ -1,0 +1,510 @@
+{
+  "schema_version": "v13_reviewed_tc_set_v1",
+  "records": [
+    {
+      "tc_id": "TC_01",
+      "tc_statement": "A person on a white scooter riding in the right lane is positioned closely alongside a parked white sedan and near traffic cones, where the small white scooter body presents low visual contrast against the similarly colored parked vehicle in a cluttered environment.",
+      "visible_condition": "A person on a white scooter riding in the right lane is positioned closely alongside a parked white sedan and near traffic cones, where the small white scooter body presents low visual contrast against the similarly colored parked vehicle in a cluttered environment.",
+      "description": "A person on a white scooter riding in the right lane is positioned closely alongside a parked white sedan and near traffic cones, where the small white scooter body presents low visual contrast against the similarly colored parked vehicle in a cluttered environment.",
+      "challenge_text": "A person on a white scooter riding in the right lane is positioned closely alongside a parked white sedan and near traffic cones, where the small white scooter body presents low visual contrast against the similarly colored parked vehicle in a cluttered environment.",
+      "challenge_type": "",
+      "affected_operational_question": "observability",
+      "affected_operational_questions": [
+        "observability",
+        "classification"
+      ],
+      "affected_functions": [
+        "observability",
+        "classification"
+      ],
+      "secondary_questions": [
+        "classification"
+      ],
+      "affected_entity_class": "vru",
+      "open_world_entity_label": "scooter rider",
+      "scope": "front_right",
+      "immediacy": "near_forward",
+      "mechanisms": [
+        "small_object",
+        "low_contrast",
+        "topology_complexity"
+      ],
+      "driving_relevance": "critical",
+      "cited_w1_evidence": [
+        "W1_E012"
+      ],
+      "cited_evidence_ids": [
+        "W1_E012"
+      ],
+      "support_w1": [
+        "W1_E012"
+      ],
+      "direct_support_w1": [
+        "W1_E010",
+        "W1_E011",
+        "W1_E012"
+      ],
+      "context_support_w1": [
+        "W1_E010",
+        "W1_E011",
+        "W1_E012"
+      ],
+      "w1_support_status": "supported",
+      "group_id": "G1",
+      "visual_trigger_group_id": "G1",
+      "visual_trigger_condition": "A person on a white scooter riding in the right lane is positioned closely alongside a parked white sedan and near traffic cones, where the small white scooter body presents low visual contrast against the similarly colored parked vehicle in a cluttered environment.",
+      "composition_type": "single_w1",
+      "region_span": [
+        "front_right",
+        "right_adjacent_lane"
+      ],
+      "visible_objects": [
+        "person on white scooter",
+        "parked white sedan",
+        "traffic cones",
+        "parked cars"
+      ],
+      "condition_type": [
+        "small_object",
+        "open_set_appearance"
+      ],
+      "functional_insufficiency_hypothesis": [
+        "The small size and low contrast of the scooter body against the similarly colored parked vehicle may challenge segmentation and tracking stability."
+      ],
+      "planning_relevance_hint": [
+        "VRU tracking and collision avoidance"
+      ],
+      "why_this_is_tc": "The presence of a VRU (scooter) in the driving lane, close to static obstacles, creates a complex perception scenario requiring precise tracking.",
+      "tc_visual_condition_issues": [],
+      "confidence_label": "confirmed",
+      "severity_label": "medium",
+      "severity": "medium",
+      "affected_entity_or_scene_element": "scooter rider",
+      "locality_or_region": "front_right lane",
+      "perception_function_hint": "object detection and tracking",
+      "functional_perception_impact": "Reduced detectability due to size and contrast",
+      "mechanism_family": [
+        "small_object",
+        "low_contrast",
+        "topology_complexity"
+      ],
+      "triggering_source": "cluttered roadside environment with similar-colored objects",
+      "influenced_perception_stage": "detection",
+      "triggering_effect": "potential missed detection or unstable tracking of VRU",
+      "ontology_annotations": {
+        "triggering_source": "cluttered roadside environment with similar-colored objects",
+        "influenced_perception_stage": "detection",
+        "triggering_effect": "potential missed detection or unstable tracking of VRU"
+      },
+      "self_consistency_score": 1.0,
+      "source": "image_first_iso21448_reviewed_tc",
+      "tc_text_quality": "image_specific",
+      "sotif_chain": {
+        "visible_condition_node": "Small white scooter near white parked car and cones",
+        "direct_insufficiency_hypothesis": "The small size and low contrast of the scooter body against the similarly colored parked vehicle may challenge segmentation and tracking stability.",
+        "primary_affected_functions": [
+          {
+            "function": "observability",
+            "directness": "direct",
+            "image_grounded_reason": "The scooter's small visual profile and color similarity to the background vehicle reduce distinctiveness."
+          },
+          {
+            "function": "classification",
+            "directness": "direct",
+            "image_grounded_reason": "Distinguishing the scooter from the parked car background requires fine-grained feature extraction."
+          }
+        ],
+        "secondary_possible_functions": [
+          {
+            "function": "free_space_occupancy",
+            "directness": "indirect_or_possible",
+            "image_grounded_reason": "Misclassification or missed detection of the VRU affects free space estimation."
+          }
+        ],
+        "safety_relevance": "Failure to detect or track the VRU in a cluttered, low-contrast zone could lead to collision risk during lane changes or path planning.",
+        "affected_functions": [
+          "observability",
+          "classification"
+        ]
+      },
+      "secondary_possible_functions": [
+        {
+          "function": "free_space_occupancy",
+          "directness": "indirect_or_possible",
+          "image_grounded_reason": "Misclassification or missed detection of the VRU affects free space estimation."
+        }
+      ],
+      "candidate_context_functions": [
+        "observability",
+        "classification"
+      ],
+      "iso21448_review": {
+        "decision": "retain",
+        "strength": "moderate",
+        "review_reason": "Retained as a moderate TC due to the specific visual challenges of small size and low contrast in a cluttered scene.",
+        "merge_reason": "",
+        "source_tc_ids": [
+          "TC_01"
+        ],
+        "visible_text_rewrite_reason": "Refined text to ensure it describes the visual state of low contrast and clutter without implying functional consequences, preserving the original strong visual cues."
+      },
+      "tc_review_strength": "moderate",
+      "semantic_verdict": {
+        "ordinary_visible_state": false,
+        "generic_presence_only": false,
+        "sotif_trigger_strength": "moderate",
+        "has_visible_perception_limiting_condition": true,
+        "direct_functional_insufficiency_supported": true,
+        "verdict_reason": "The combination of small object size, low contrast (white scooter vs white car), and background clutter (cones, parked cars) creates a specific perception challenge beyond ordinary presence."
+      },
+      "tc_text_self_check": {
+        "presence_only": false,
+        "visible_trigger_cue_in_text": true,
+        "tc_text_rewritten": true
+      },
+      "merge_source_tc_ids": [
+        "TC_01"
+      ]
+    },
+    {
+      "tc_id": "TC_02",
+      "tc_statement": "Red and yellow traffic cones are placed on the road surface near the right curb and parked vehicles, visually marking a temporary boundary along the lane edge.",
+      "visible_condition": "Red and yellow traffic cones are placed on the road surface near the right curb and parked vehicles, visually marking a temporary boundary along the lane edge.",
+      "description": "Red and yellow traffic cones are placed on the road surface near the right curb and parked vehicles, visually marking a temporary boundary along the lane edge.",
+      "challenge_text": "Red and yellow traffic cones are placed on the road surface near the right curb and parked vehicles, visually marking a temporary boundary along the lane edge.",
+      "challenge_type": "",
+      "affected_operational_question": "road_structure_boundary",
+      "affected_operational_questions": [
+        "road_structure_boundary",
+        "free_space_occupancy"
+      ],
+      "affected_functions": [
+        "road_structure_boundary",
+        "free_space_occupancy"
+      ],
+      "secondary_questions": [
+        "free_space_occupancy"
+      ],
+      "affected_entity_class": "traffic_control",
+      "open_world_entity_label": "traffic cones",
+      "scope": "right_roadside",
+      "immediacy": "roadside_near",
+      "mechanisms": [
+        "temporary_traffic_control",
+        "unusual_placement"
+      ],
+      "driving_relevance": "supportive",
+      "cited_w1_evidence": [
+        "W1_E012"
+      ],
+      "cited_evidence_ids": [
+        "W1_E012"
+      ],
+      "support_w1": [
+        "W1_E012"
+      ],
+      "direct_support_w1": [
+        "W1_E012",
+        "W1_E011"
+      ],
+      "context_support_w1": [
+        "W1_E011"
+      ],
+      "w1_support_status": "supported",
+      "group_id": "G2",
+      "visual_trigger_group_id": "G2",
+      "visual_trigger_condition": "Red and yellow traffic cones are placed on the road surface near the right curb and parked vehicles, visually marking a temporary boundary along the lane edge.",
+      "composition_type": "single_w1",
+      "region_span": [
+        "right_roadside",
+        "front_right"
+      ],
+      "visible_objects": [
+        "red and yellow traffic cones",
+        "parked vehicles",
+        "road edge",
+        "traffic cones",
+        "parked white car"
+      ],
+      "condition_type": [
+        "temporary_traffic_control",
+        "unusual_placement"
+      ],
+      "functional_insufficiency_hypothesis": [
+        "Temporary traffic control devices may be misinterpreted as permanent structures or ignored, leading to incorrect drivable area definition."
+      ],
+      "planning_relevance_hint": [
+        "Drivable area definition and path planning"
+      ],
+      "why_this_is_tc": "Temporary traffic control devices (cones) alter the road structure and free space, requiring specific recognition to avoid driving into the restricted zone.",
+      "tc_visual_condition_issues": [],
+      "confidence_label": "confirmed",
+      "severity_label": "low",
+      "severity": "low",
+      "affected_entity_or_scene_element": "traffic cones",
+      "locality_or_region": "right_roadside",
+      "perception_function_hint": "road structure boundary detection",
+      "functional_perception_impact": "Ambiguity in drivable area definition",
+      "mechanism_family": [
+        "temporary_traffic_control",
+        "unusual_placement"
+      ],
+      "triggering_source": "temporary traffic control devices",
+      "influenced_perception_stage": "segmentation",
+      "triggering_effect": "incorrect boundary estimation",
+      "ontology_annotations": {
+        "triggering_source": "temporary traffic control devices",
+        "influenced_perception_stage": "segmentation",
+        "triggering_effect": "incorrect boundary estimation"
+      },
+      "self_consistency_score": 1.0,
+      "source": "image_first_iso21448_reviewed_tc",
+      "tc_text_quality": "image_specific",
+      "sotif_chain": {
+        "visible_condition_node": "Traffic cones modifying road edge",
+        "direct_insufficiency_hypothesis": "Temporary traffic control devices may be misinterpreted as permanent structures or ignored, leading to incorrect drivable area definition.",
+        "primary_affected_functions": [
+          {
+            "function": "road_structure_boundary",
+            "directness": "direct",
+            "image_grounded_reason": "The cones physically alter the perceived road edge and drivable space."
+          },
+          {
+            "function": "free_space_occupancy",
+            "directness": "direct",
+            "image_grounded_reason": "The area near the cones is restricted, affecting free space calculation."
+          }
+        ],
+        "secondary_possible_functions": [
+          {
+            "function": "traffic_control_recognition",
+            "directness": "indirect_or_possible",
+            "image_grounded_reason": "Recognizing the cones as temporary control rather than debris requires specific classification."
+          }
+        ],
+        "safety_relevance": "Incorrect interpretation of the temporary boundary could lead the vehicle to drive into a restricted zone or collide with the cones/parked cars.",
+        "affected_functions": [
+          "road_structure_boundary",
+          "free_space_occupancy"
+        ]
+      },
+      "secondary_possible_functions": [
+        {
+          "function": "traffic_control_recognition",
+          "directness": "indirect_or_possible",
+          "image_grounded_reason": "Recognizing the cones as temporary control rather than debris requires specific classification."
+        }
+      ],
+      "candidate_context_functions": [
+        "free_space_occupancy",
+        "road_structure_boundary"
+      ],
+      "iso21448_review": {
+        "decision": "retain",
+        "strength": "moderate",
+        "review_reason": "Retained as a moderate TC because temporary traffic control devices fundamentally change the road structure interpretation.",
+        "merge_reason": "",
+        "source_tc_ids": [
+          "TC_02"
+        ],
+        "visible_text_rewrite_reason": "Rewrote to focus on the visual placement and traffic-control semantics (temporary boundary) rather than the functional effect of modifying the drivable area."
+      },
+      "tc_review_strength": "moderate",
+      "semantic_verdict": {
+        "ordinary_visible_state": false,
+        "generic_presence_only": false,
+        "sotif_trigger_strength": "moderate",
+        "has_visible_perception_limiting_condition": true,
+        "direct_functional_insufficiency_supported": true,
+        "verdict_reason": "Temporary traffic control devices represent a specific SOTIF trigger as they dynamically alter road structure semantics, unlike permanent markings."
+      },
+      "tc_text_self_check": {
+        "presence_only": false,
+        "visible_trigger_cue_in_text": true,
+        "tc_text_rewritten": true
+      },
+      "merge_source_tc_ids": [
+        "TC_02"
+      ]
+    },
+    {
+      "tc_id": "TC_03",
+      "tc_statement": "Distant objects, specifically a truck in the center lane and an overhead blue traffic sign, appear faint with reduced contrast against the hazy, overcast sky background.",
+      "visible_condition": "Distant objects, specifically a truck in the center lane and an overhead blue traffic sign, appear faint with reduced contrast against the hazy, overcast sky background.",
+      "description": "Distant objects, specifically a truck in the center lane and an overhead blue traffic sign, appear faint with reduced contrast against the hazy, overcast sky background.",
+      "challenge_text": "Distant objects, specifically a truck in the center lane and an overhead blue traffic sign, appear faint with reduced contrast against the hazy, overcast sky background.",
+      "challenge_type": "",
+      "affected_operational_question": "visual_quality",
+      "affected_operational_questions": [
+        "visual_quality",
+        "observability"
+      ],
+      "affected_functions": [
+        "visual_quality",
+        "observability"
+      ],
+      "secondary_questions": [
+        "observability"
+      ],
+      "affected_entity_class": "visibility_field",
+      "open_world_entity_label": "distant truck and traffic sign",
+      "scope": "far_ahead",
+      "immediacy": "far_ahead",
+      "mechanisms": [
+        "haze",
+        "haze_visibility",
+        "low_contrast",
+        "far_distance"
+      ],
+      "driving_relevance": "supportive",
+      "cited_w1_evidence": [
+        "W1_E007",
+        "W1_E008"
+      ],
+      "cited_evidence_ids": [
+        "W1_E007",
+        "W1_E008"
+      ],
+      "support_w1": [
+        "W1_E007",
+        "W1_E008"
+      ],
+      "direct_support_w1": [
+        "W1_E007",
+        "W1_E008"
+      ],
+      "context_support_w1": [
+        "W1_E008"
+      ],
+      "w1_support_status": "supported",
+      "group_id": "G3",
+      "visual_trigger_group_id": "G3",
+      "visual_trigger_condition": "Distant objects, specifically a truck in the center lane and an overhead blue traffic sign, appear faint with reduced contrast against the hazy, overcast sky background.",
+      "composition_type": "composite",
+      "region_span": [
+        "far_ahead",
+        "global_scene"
+      ],
+      "visible_objects": [
+        "distant truck",
+        "overhead blue traffic sign",
+        "hazy sky",
+        "overhead traffic sign"
+      ],
+      "condition_type": [
+        "haze_visibility",
+        "low_contrast"
+      ],
+      "functional_insufficiency_hypothesis": [
+        "Atmospheric haze reduces contrast and effective range, potentially delaying detection of distant obstacles and traffic signs."
+      ],
+      "planning_relevance_hint": [
+        "Long-range perception and speed adaptation"
+      ],
+      "why_this_is_tc": "Weather conditions (haze) degrade visual quality for far-range objects, potentially leading to late detection of obstacles or traffic rules.",
+      "tc_visual_condition_issues": [],
+      "confidence_label": "probable",
+      "severity_label": "low",
+      "severity": "low",
+      "affected_entity_or_scene_element": "distant truck and sign",
+      "locality_or_region": "far_ahead",
+      "perception_function_hint": "long-range detection",
+      "functional_perception_impact": "Reduced effective range and contrast",
+      "mechanism_family": [
+        "haze",
+        "low_contrast",
+        "far_distance"
+      ],
+      "triggering_source": "atmospheric haze",
+      "influenced_perception_stage": "detection",
+      "triggering_effect": "late detection of distant objects",
+      "ontology_annotations": {
+        "triggering_source": "atmospheric haze",
+        "influenced_perception_stage": "detection",
+        "triggering_effect": "late detection of distant objects"
+      },
+      "self_consistency_score": 1.0,
+      "source": "image_first_iso21448_reviewed_tc",
+      "tc_text_quality": "image_specific",
+      "sotif_chain": {
+        "visible_condition_node": "Haze reducing distant visibility",
+        "direct_insufficiency_hypothesis": "Atmospheric haze reduces contrast and effective range, potentially delaying detection of distant obstacles and traffic signs.",
+        "primary_affected_functions": [
+          {
+            "function": "visual_quality",
+            "directness": "direct",
+            "image_grounded_reason": "Haze directly degrades image contrast and clarity for far-range objects."
+          },
+          {
+            "function": "observability",
+            "directness": "direct",
+            "image_grounded_reason": "The truck and sign are harder to resolve due to atmospheric scattering."
+          }
+        ],
+        "secondary_possible_functions": [
+          {
+            "function": "traffic_control_recognition",
+            "directness": "indirect_or_possible",
+            "image_grounded_reason": "Reading the overhead sign text/arrows may be impaired by low contrast."
+          },
+          {
+            "function": "classification",
+            "directness": "indirect_or_possible",
+            "image_grounded_reason": "Distinguishing the distant truck from the background may be harder."
+          }
+        ],
+        "safety_relevance": "Reduced long-range visibility limits the planning horizon and reaction time for distant hazards or traffic rules.",
+        "affected_functions": [
+          "visual_quality",
+          "observability"
+        ]
+      },
+      "secondary_possible_functions": [
+        {
+          "function": "traffic_control_recognition",
+          "directness": "indirect_or_possible",
+          "image_grounded_reason": "Reading the overhead sign text/arrows may be impaired by low contrast."
+        },
+        {
+          "function": "classification",
+          "directness": "indirect_or_possible",
+          "image_grounded_reason": "Distinguishing the distant truck from the background may be harder."
+        }
+      ],
+      "candidate_context_functions": [
+        "visual_quality",
+        "observability",
+        "traffic_control_recognition"
+      ],
+      "iso21448_review": {
+        "decision": "retain",
+        "strength": "moderate",
+        "review_reason": "Retained as a moderate TC due to the clear visible impact of haze on distant object contrast.",
+        "merge_reason": "",
+        "source_tc_ids": [
+          "TC_03"
+        ],
+        "visible_text_rewrite_reason": "Changed from an effect sentence ('causing reduced contrast') to a visual-state sentence ('appear faint with reduced contrast') to describe the atmospheric condition directly."
+      },
+      "tc_review_strength": "moderate",
+      "semantic_verdict": {
+        "ordinary_visible_state": false,
+        "generic_presence_only": false,
+        "sotif_trigger_strength": "moderate",
+        "has_visible_perception_limiting_condition": true,
+        "direct_functional_insufficiency_supported": true,
+        "verdict_reason": "Haze is a classic environmental trigger that directly limits sensor performance (contrast/range) for specific distant objects."
+      },
+      "tc_text_self_check": {
+        "presence_only": false,
+        "visible_trigger_cue_in_text": true,
+        "tc_text_rewritten": true
+      },
+      "merge_source_tc_ids": [
+        "TC_03"
+      ]
+    }
+  ],
+  "audit_only_tcs": [],
+  "dropped_tcs": []
+}

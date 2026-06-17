@@ -1,0 +1,165 @@
+{
+  "schema_version": "tc_pl_mapping_llm_only_v1",
+  "tc_pl_mappings": [
+    {
+      "tc_id": "TC_01",
+      "tc_description": "Dappled tree shadows cast irregular dark patches across the asphalt road surface and the solid yellow center line, creating a high-contrast pattern of light and dark areas.",
+      "tc_confidence": "confirmed",
+      "mapped_pls": [
+        {
+          "pl_key": "PL_road_structure_limitation",
+          "relevance_label": "strong",
+          "reasoning": "Dappled tree shadows create low contrast and broken visual continuity on the solid yellow center line, directly impairing the perception of lane boundaries.",
+          "role": "primary"
+        },
+        {
+          "pl_key": "PL_visual_quality_limitation",
+          "relevance_label": "strong",
+          "reasoning": "The high-contrast pattern of light and dark patches from dappled shadows degrades the overall visual quality of the road surface image.",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "tc_id": "TC_02",
+      "tc_description": "A silver van is parked on the right roadside under the trees, with its side and rear partially obscured by large tree trunks and overhanging foliage.",
+      "tc_confidence": "confirmed",
+      "mapped_pls": [
+        {
+          "pl_key": "PL_object_detection_limitation",
+          "relevance_label": "strong",
+          "reasoning": "The silver van is physically blocked from full view by tree trunks and leaves, limiting the observable surface area and challenging the detection of the vehicle's full extent.",
+          "role": "primary"
+        },
+        {
+          "pl_key": "PL_object_classification_limitation",
+          "relevance_label": "strong",
+          "reasoning": "Partial occlusion by trees and foliage makes it difficult to confirm the vehicle type or its static/dynamic status, directly challenging reliable semantic classification.",
+          "role": "primary"
+        }
+      ]
+    }
+  ],
+  "tc_pl_links": [
+    {
+      "tc_id": "TC_01",
+      "pl_key": "PL_road_structure_limitation",
+      "canonical_pl_key": "PL_road_structure_perception_limitation",
+      "relevance_label": "strong",
+      "role": "primary",
+      "semantic_reason": "Dappled tree shadows create low contrast and broken visual continuity on the solid yellow center line, directly impairing the perception of lane boundaries.",
+      "reasoning": "Dappled tree shadows create low contrast and broken visual continuity on the solid yellow center line, directly impairing the perception of lane boundaries.",
+      "evidence_basis": [
+        "W1_E001",
+        "W1_E003"
+      ],
+      "precision_check": {
+        "directly_supported_by_tc_text": true,
+        "directly_supported_by_image": true,
+        "uses_primary_affected_function": true,
+        "not_only_secondary_or_downstream": true,
+        "reason": "The TC explicitly names the yellow center line and the image shows it covered in high-contrast shadows, directly affecting road structure boundary perception."
+      },
+      "mapping_source": "llm_semantic_mapping"
+    },
+    {
+      "tc_id": "TC_01",
+      "pl_key": "PL_visual_quality_limitation",
+      "canonical_pl_key": "PL_scene_visibility_quality_limitation",
+      "relevance_label": "strong",
+      "role": "primary",
+      "semantic_reason": "The high-contrast pattern of light and dark patches from dappled shadows degrades the overall visual quality of the road surface image.",
+      "reasoning": "The high-contrast pattern of light and dark patches from dappled shadows degrades the overall visual quality of the road surface image.",
+      "evidence_basis": [
+        "W1_E001",
+        "W1_E003"
+      ],
+      "precision_check": {
+        "directly_supported_by_tc_text": true,
+        "directly_supported_by_image": true,
+        "uses_primary_affected_function": true,
+        "not_only_secondary_or_downstream": true,
+        "reason": "The TC explicitly states that the shadows create a high-contrast pattern degrading visual quality, which is directly visible in the image."
+      },
+      "mapping_source": "llm_semantic_mapping"
+    },
+    {
+      "tc_id": "TC_02",
+      "pl_key": "PL_object_detection_limitation",
+      "canonical_pl_key": "PL_object_existence_detection_limitation",
+      "relevance_label": "strong",
+      "role": "primary",
+      "semantic_reason": "The silver van is physically blocked from full view by tree trunks and leaves, limiting the observable surface area and challenging the detection of the vehicle's full extent.",
+      "reasoning": "The silver van is physically blocked from full view by tree trunks and leaves, limiting the observable surface area and challenging the detection of the vehicle's full extent.",
+      "evidence_basis": [
+        "W1_E012",
+        "W1_E005"
+      ],
+      "precision_check": {
+        "directly_supported_by_tc_text": true,
+        "directly_supported_by_image": true,
+        "uses_primary_affected_function": true,
+        "not_only_secondary_or_downstream": true,
+        "reason": "The TC explicitly describes partial occlusion of the van, and the image confirms the van is hidden behind tree trunks, directly affecting object detection."
+      },
+      "mapping_source": "llm_semantic_mapping"
+    },
+    {
+      "tc_id": "TC_02",
+      "pl_key": "PL_object_classification_limitation",
+      "canonical_pl_key": "PL_object_classification_limitation",
+      "relevance_label": "strong",
+      "role": "primary",
+      "semantic_reason": "Partial occlusion by trees and foliage makes it difficult to confirm the vehicle type or its static/dynamic status, directly challenging reliable semantic classification.",
+      "reasoning": "Partial occlusion by trees and foliage makes it difficult to confirm the vehicle type or its static/dynamic status, directly challenging reliable semantic classification.",
+      "evidence_basis": [
+        "W1_E012",
+        "W1_E005"
+      ],
+      "precision_check": {
+        "directly_supported_by_tc_text": true,
+        "directly_supported_by_image": true,
+        "uses_primary_affected_function": true,
+        "not_only_secondary_or_downstream": true,
+        "reason": "The TC states that occlusion makes it difficult to classify the vehicle correctly, which is grounded in the visible partial hiding of the van."
+      },
+      "mapping_source": "llm_semantic_mapping"
+    }
+  ],
+  "rejected_tc_pl_links": [
+    {
+      "tc_id": "TC_01",
+      "pl_key": "PL_object_detection_limitation",
+      "canonical_pl_key": "PL_object_existence_detection_limitation",
+      "relevance_label": "none",
+      "role": "rejected",
+      "rejection_reason": "General object detection confusion by shadow patterns is listed as a secondary possible function, not a primary affected function.",
+      "rejection_type": "secondary_only",
+      "mapping_source": "llm_semantic_mapping"
+    },
+    {
+      "tc_id": "TC_02",
+      "pl_key": "PL_road_structure_limitation",
+      "canonical_pl_key": "PL_road_structure_perception_limitation",
+      "relevance_label": "none",
+      "role": "rejected",
+      "rejection_reason": "Free space occupancy is affected indirectly by vehicle occlusion, not by road edge or lane boundary ambiguity, so it does not map to PL_road_structure_limitation per rule 10.",
+      "rejection_type": "secondary_only",
+      "mapping_source": "llm_semantic_mapping"
+    }
+  ],
+  "mapping_meta": {
+    "source": "llm_tc_pl_mapping_v1",
+    "num_links": 4,
+    "num_rejected_links": 2,
+    "validation": {
+      "valid": true,
+      "issues": [],
+      "item_issues": [],
+      "num_links": 4,
+      "num_rejected_links": 2
+    },
+    "pl_precision_required": true,
+    "semantic_fallback": false
+  }
+}

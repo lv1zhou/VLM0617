@@ -1,0 +1,40 @@
+{
+  "schema_version": "student_tc_priority_rank_v13",
+  "ranked_tcs": [
+    {
+      "tc_id": "TC_03",
+      "student_priority_rank": 1,
+      "student_keep": true,
+      "priority_reason": "Strongest review tier (retain_primary); wet road surface directly degrades road structure boundary detection (markings) and visual quality, covering two unique PLs.",
+      "unique_pl_coverage": [
+        "PL_road_structure_limitation",
+        "PL_visual_quality_limitation"
+      ]
+    },
+    {
+      "tc_id": "TC_02",
+      "student_priority_rank": 2,
+      "student_keep": true,
+      "priority_reason": "Distinct traffic control anchor (patrol car with roof lights); covers unique PL_traffic_control_limitation and object classification for special vehicles.",
+      "unique_pl_coverage": [
+        "PL_traffic_control_limitation",
+        "PL_object_classification_limitation"
+      ]
+    },
+    {
+      "tc_id": "TC_01",
+      "student_priority_rank": 3,
+      "student_keep": true,
+      "priority_reason": "Distinct visual anchor (low-profile stroller near pedestrians); teaches segmentation/classification ambiguity for small objects, overlapping PL_object_classification_limitation but with a different mechanism than TC_02.",
+      "unique_pl_coverage": [
+        "PL_object_classification_limitation"
+      ]
+    }
+  ],
+  "ranking_notes": "TC_03 is prioritized as the only 'retain_primary' strong TC covering environmental/road structure limits. TC_02 is next for covering the unique traffic control limitation (emergency vehicle lights). TC_01 is kept as the third distinct anchor (stroller occlusion) to teach small object classification challenges within the 3-TC budget, satisfying Policy 15.",
+  "ranking_meta": {
+    "source": "llm_student_tc_priority_rank",
+    "num_active_tcs": 3,
+    "num_ranked_tcs": 3
+  }
+}

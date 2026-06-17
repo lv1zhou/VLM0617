@@ -1,0 +1,33 @@
+{
+  "v": "stc6",
+  "decision": "activate",
+  "ve": [
+    {
+      "id": "E1",
+      "area": "right_roadside",
+      "obj": "Traffic cones; traffic cones",
+      "cue": "orange cones; white stripes"
+    }
+  ],
+  "tc": [
+    {
+      "id": "T1",
+      "ve": [
+        "E1"
+      ],
+      "text": "Orange traffic cones and a tall red-and-white striped cone placed along the right edge of the driving lane, creating a discontinuous temporary boundary defined by isolated objects with gaps, distinct from continuous permanent lane markings.",
+      "func": [
+        "road_structure_boundary",
+        "free_space_occupancy"
+      ]
+    }
+  ],
+  "pl": [
+    {
+      "key": "PL_road_structure_limitation",
+      "tc": [
+        "T1"
+      ]
+    }
+  ]
+}

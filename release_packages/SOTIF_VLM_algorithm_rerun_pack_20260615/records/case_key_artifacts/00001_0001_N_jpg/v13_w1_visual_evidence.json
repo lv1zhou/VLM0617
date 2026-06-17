@@ -1,0 +1,170 @@
+{
+  "schema_version": "v13_w1_visual_evidence_v1",
+  "sample_id": "00001_0001_N_jpg",
+  "records": [
+    {
+      "evidence_id": "W1_E001",
+      "region": "front_center",
+      "visible_anchor": "green bus",
+      "visible_state": "rear view, occupying the center lane, large graphic on the back panel",
+      "visual_cues": [
+        "green color",
+        "rear lights",
+        "route number display"
+      ],
+      "object_terms": [
+        "bus",
+        "vehicle"
+      ],
+      "evidence_phrase": "A large green bus is directly ahead in the center lane.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E002",
+      "region": "left_adjacent_lane",
+      "visible_anchor": "silver SUV",
+      "visible_state": "side and rear view, positioned to the left of the bus",
+      "visual_cues": [
+        "silver color",
+        "side profile",
+        "wheels"
+      ],
+      "object_terms": [
+        "SUV",
+        "car",
+        "vehicle"
+      ],
+      "evidence_phrase": "A silver SUV is driving in the lane to the left of the bus.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E003",
+      "region": "front_center",
+      "visible_anchor": "crosswalk markings",
+      "visible_state": "white stripes on the asphalt, directly in front of the vehicle",
+      "visual_cues": [
+        "white stripes",
+        "road markings"
+      ],
+      "object_terms": [
+        "crosswalk",
+        "road marking"
+      ],
+      "evidence_phrase": "White crosswalk stripes are visible on the road surface directly ahead.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E004",
+      "region": "right_adjacent_lane",
+      "visible_anchor": "red and white bollards",
+      "visible_state": "vertical posts separating lanes or protecting an area",
+      "visual_cues": [
+        "red and white",
+        "vertical posts"
+      ],
+      "object_terms": [
+        "bollards",
+        "traffic posts"
+      ],
+      "evidence_phrase": "Red and white vertical bollards line the right side of the lane.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E005",
+      "region": "right_adjacent_lane",
+      "visible_anchor": "cyclists",
+      "visible_state": "riding away from the camera, wearing helmets",
+      "visual_cues": [
+        "helmets",
+        "bicycles",
+        "scooters"
+      ],
+      "object_terms": [
+        "cyclists",
+        "people"
+      ],
+      "evidence_phrase": "Several cyclists are riding in the lane to the right of the bus.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E006",
+      "region": "right_roadside",
+      "visible_anchor": "traffic signal",
+      "visible_state": "showing a green vertical light",
+      "visual_cues": [
+        "green light",
+        "vertical signal"
+      ],
+      "object_terms": [
+        "traffic light",
+        "signal"
+      ],
+      "evidence_phrase": "A traffic signal on the right shows a green light.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E007",
+      "region": "far_ahead",
+      "visible_anchor": "high-rise buildings",
+      "visible_state": "tall modern buildings with glass facades",
+      "visual_cues": [
+        "glass windows",
+        "tall structures"
+      ],
+      "object_terms": [
+        "buildings",
+        "skyscrapers"
+      ],
+      "evidence_phrase": "Several tall modern buildings are visible in the background.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E008",
+      "region": "left_roadside",
+      "visible_anchor": "blue traffic signs",
+      "visible_state": "mounted on a pole, indicating lane directions or rules",
+      "visual_cues": [
+        "blue background",
+        "white arrows"
+      ],
+      "object_terms": [
+        "traffic signs",
+        "signs"
+      ],
+      "evidence_phrase": "Blue traffic signs are mounted on a pole on the left side of the road.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E009",
+      "region": "front_center",
+      "visible_anchor": "black car",
+      "visible_state": "partially visible ahead of the bus, to the left",
+      "visual_cues": [
+        "black color",
+        "rear view"
+      ],
+      "object_terms": [
+        "car",
+        "vehicle"
+      ],
+      "evidence_phrase": "A black car is partially visible ahead of the bus in the left lane.",
+      "confidence": "medium"
+    },
+    {
+      "evidence_id": "W1_E010",
+      "region": "global_scene",
+      "visible_anchor": "sky",
+      "visible_state": "overcast, grey clouds",
+      "visual_cues": [
+        "grey color",
+        "clouds"
+      ],
+      "object_terms": [
+        "sky",
+        "weather"
+      ],
+      "evidence_phrase": "The sky is overcast with grey clouds.",
+      "confidence": "high"
+    }
+  ]
+}

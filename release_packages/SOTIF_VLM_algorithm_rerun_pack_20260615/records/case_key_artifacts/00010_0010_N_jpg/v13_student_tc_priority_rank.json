@@ -1,0 +1,20 @@
+{
+  "schema_version": "student_tc_priority_rank_v13",
+  "ranked_tcs": [
+    {
+      "tc_id": "TC_01",
+      "student_priority_rank": 1,
+      "student_keep": true,
+      "priority_reason": "specific visible occlusion with direct road-structure/free-space impact",
+      "unique_pl_coverage": [
+        "PL_road_structure_limitation"
+      ]
+    }
+  ],
+  "ranking_notes": "Only one active TC is provided, which directly covers the single active PL (PL_road_structure_limitation) with concrete visible anchors (lying wooden barrier and cones) affecting free space and road boundary estimation.",
+  "ranking_meta": {
+    "source": "llm_student_tc_priority_rank",
+    "num_active_tcs": 1,
+    "num_ranked_tcs": 1
+  }
+}

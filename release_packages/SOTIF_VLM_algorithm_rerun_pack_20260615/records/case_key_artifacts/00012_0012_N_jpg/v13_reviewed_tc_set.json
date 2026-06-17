@@ -1,0 +1,452 @@
+{
+  "schema_version": "v13_reviewed_tc_set_v1",
+  "records": [
+    {
+      "tc_id": "TC_01",
+      "tc_statement": "A pedestrian wearing light-colored clothing is crossing the road at a middle distance, appearing as a small figure.",
+      "visible_condition": "A pedestrian wearing light-colored clothing is crossing the road at a middle distance, appearing as a small figure.",
+      "description": "A pedestrian wearing light-colored clothing is crossing the road at a middle distance, appearing as a small figure.",
+      "challenge_text": "A pedestrian wearing light-colored clothing is crossing the road at a middle distance, appearing as a small figure.",
+      "challenge_type": "",
+      "affected_operational_question": "observability",
+      "affected_operational_questions": [
+        "observability"
+      ],
+      "affected_functions": [
+        "observability"
+      ],
+      "secondary_questions": [],
+      "affected_entity_class": "vru",
+      "open_world_entity_label": "pedestrian crossing road",
+      "scope": "front_center",
+      "immediacy": "near_forward",
+      "mechanisms": [
+        "small_object",
+        "far_distance"
+      ],
+      "driving_relevance": "critical",
+      "cited_w1_evidence": [
+        "W1_E003"
+      ],
+      "cited_evidence_ids": [
+        "W1_E003"
+      ],
+      "support_w1": [
+        "W1_E003"
+      ],
+      "direct_support_w1": [
+        "W1_E003"
+      ],
+      "context_support_w1": [],
+      "w1_support_status": "supported",
+      "group_id": "G1",
+      "visual_trigger_group_id": "G1",
+      "visual_trigger_condition": "A pedestrian wearing light-colored clothing is crossing the road at a middle distance, appearing as a small figure.",
+      "composition_type": "single_w1",
+      "region_span": [
+        "front_center"
+      ],
+      "visible_objects": [
+        "pedestrian crossing road",
+        "pedestrian",
+        "road surface"
+      ],
+      "condition_type": [
+        "unusual_placement"
+      ],
+      "functional_insufficiency_hypothesis": [
+        "Small object size due to distance may delay detection or classification of the VRU."
+      ],
+      "planning_relevance_hint": [
+        "VRU collision risk",
+        "emergency braking"
+      ],
+      "why_this_is_tc": "The visible pedestrian in the roadway represents a critical SOTIF scenario where perception must identify a VRU in an unexpected location.",
+      "tc_visual_condition_issues": [],
+      "confidence_label": "confirmed",
+      "severity_label": "low",
+      "severity": "low",
+      "affected_entity_or_scene_element": "pedestrian",
+      "locality_or_region": "front_center",
+      "perception_function_hint": "observability",
+      "functional_perception_impact": "Small size and distance may delay detection.",
+      "mechanism_family": [
+        "small_object",
+        "far_distance"
+      ],
+      "triggering_source": "pedestrian at middle distance",
+      "influenced_perception_stage": "detection",
+      "triggering_effect": "delayed or missed detection of VRU",
+      "ontology_annotations": {
+        "triggering_source": "pedestrian at middle distance",
+        "influenced_perception_stage": "detection",
+        "triggering_effect": "delayed or missed detection of VRU"
+      },
+      "self_consistency_score": 1.0,
+      "source": "image_first_iso21448_reviewed_tc",
+      "tc_text_quality": "image_specific",
+      "sotif_chain": {
+        "visible_condition_node": "Pedestrian at middle distance",
+        "direct_insufficiency_hypothesis": "Small object size due to distance may delay detection or classification of the VRU.",
+        "primary_affected_functions": [
+          {
+            "function": "observability",
+            "directness": "direct",
+            "image_grounded_reason": "Small object size reduces pixel resolution and visual distinctiveness for detection."
+          }
+        ],
+        "secondary_possible_functions": [
+          {
+            "function": "free_space_occupancy",
+            "directness": "indirect_or_possible",
+            "image_grounded_reason": "Delayed detection affects path planning for VRU intrusion into the driving lane."
+          }
+        ],
+        "safety_relevance": "VRU in roadway requires timely detection for collision avoidance.",
+        "affected_functions": [
+          "observability"
+        ]
+      },
+      "secondary_possible_functions": [
+        {
+          "function": "free_space_occupancy",
+          "directness": "indirect_or_possible",
+          "image_grounded_reason": "Delayed detection affects path planning for VRU intrusion into the driving lane."
+        }
+      ],
+      "candidate_context_functions": [
+        "observability",
+        "free_space_occupancy"
+      ],
+      "iso21448_review": {
+        "decision": "retain",
+        "strength": "moderate",
+        "review_reason": "Retained with rewritten tc_text to emphasize small object and far distance cues.",
+        "merge_reason": "",
+        "source_tc_ids": [
+          "TC_01"
+        ],
+        "visible_text_rewrite_reason": "Removed functional consequence regarding detection challenge. Retained visible trigger cue of small object size due to middle distance."
+      },
+      "tc_review_strength": "moderate",
+      "semantic_verdict": {
+        "ordinary_visible_state": false,
+        "generic_presence_only": false,
+        "sotif_trigger_strength": "moderate",
+        "has_visible_perception_limiting_condition": true,
+        "direct_functional_insufficiency_supported": true,
+        "verdict_reason": "Small object size due to middle distance creates a perception-limiting condition for VRU detection."
+      },
+      "tc_text_self_check": {
+        "presence_only": false,
+        "visible_trigger_cue_in_text": true,
+        "tc_text_rewritten": true
+      },
+      "merge_source_tc_ids": [
+        "TC_01"
+      ]
+    },
+    {
+      "tc_id": "TC_02",
+      "tc_statement": "A cluttered row of parked scooters, motorcycles, and a three-wheeled vehicle along the right curb physically screens the curb boundary.",
+      "visible_condition": "A cluttered row of parked scooters, motorcycles, and a three-wheeled vehicle along the right curb physically screens the curb boundary.",
+      "description": "A cluttered row of parked scooters, motorcycles, and a three-wheeled vehicle along the right curb physically screens the curb boundary.",
+      "challenge_text": "A cluttered row of parked scooters, motorcycles, and a three-wheeled vehicle along the right curb physically screens the curb boundary.",
+      "challenge_type": "",
+      "affected_operational_question": "road_structure_boundary",
+      "affected_operational_questions": [
+        "road_structure_boundary",
+        "observability"
+      ],
+      "affected_functions": [
+        "road_structure_boundary",
+        "observability"
+      ],
+      "secondary_questions": [
+        "observability"
+      ],
+      "affected_entity_class": "vehicle",
+      "open_world_entity_label": "parked scooters and three-wheeled vehicle",
+      "scope": "right_roadside",
+      "immediacy": "roadside_near",
+      "mechanisms": [
+        "roadside_screening",
+        "partial_occlusion"
+      ],
+      "driving_relevance": "supportive",
+      "cited_w1_evidence": [
+        "W1_E004"
+      ],
+      "cited_evidence_ids": [
+        "W1_E004"
+      ],
+      "support_w1": [
+        "W1_E004"
+      ],
+      "direct_support_w1": [
+        "W1_E004"
+      ],
+      "context_support_w1": [
+        "W1_E008"
+      ],
+      "w1_support_status": "supported",
+      "group_id": "G2",
+      "visual_trigger_group_id": "G2",
+      "visual_trigger_condition": "A cluttered row of parked scooters, motorcycles, and a three-wheeled vehicle along the right curb physically screens the curb boundary.",
+      "composition_type": "single_w1",
+      "region_span": [
+        "right_roadside"
+      ],
+      "visible_objects": [
+        "parked scooters",
+        "motorcycles",
+        "three-wheeled vehicle",
+        "right curb",
+        "scooters",
+        "curb"
+      ],
+      "condition_type": [
+        "clutter",
+        "partial_occlusion"
+      ],
+      "functional_insufficiency_hypothesis": [
+        "Roadside screening occludes the curb boundary and may hide pedestrians stepping out."
+      ],
+      "planning_relevance_hint": [
+        "caution near roadside",
+        "potential hidden VRU"
+      ],
+      "why_this_is_tc": "The visible clutter of parked vehicles creates occlusion risks for VRUs and boundary detection.",
+      "tc_visual_condition_issues": [],
+      "confidence_label": "confirmed",
+      "severity_label": "medium",
+      "severity": "medium",
+      "affected_entity_or_scene_element": "parked scooters and three-wheeled vehicle",
+      "locality_or_region": "right_roadside",
+      "perception_function_hint": "road_structure_boundary, observability",
+      "functional_perception_impact": "Occlusion of curb boundary and potential hidden VRUs.",
+      "mechanism_family": [
+        "roadside_screening",
+        "partial_occlusion"
+      ],
+      "triggering_source": "cluttered parked vehicles along the curb",
+      "influenced_perception_stage": "segmentation",
+      "triggering_effect": "obscured boundary and hidden objects",
+      "ontology_annotations": {
+        "triggering_source": "cluttered parked vehicles along the curb",
+        "influenced_perception_stage": "segmentation",
+        "triggering_effect": "obscured boundary and hidden objects"
+      },
+      "self_consistency_score": 1.0,
+      "source": "image_first_iso21448_reviewed_tc",
+      "tc_text_quality": "image_specific",
+      "sotif_chain": {
+        "visible_condition_node": "Cluttered parked vehicles on right roadside",
+        "direct_insufficiency_hypothesis": "Roadside screening occludes the curb boundary and may hide pedestrians stepping out.",
+        "primary_affected_functions": [
+          {
+            "function": "road_structure_boundary",
+            "directness": "direct",
+            "image_grounded_reason": "Clutter obscures the curb edge and sidewalk boundary."
+          },
+          {
+            "function": "observability",
+            "directness": "direct",
+            "image_grounded_reason": "Occlusion between parked vehicles may hide VRUs."
+          }
+        ],
+        "secondary_possible_functions": [
+          {
+            "function": "free_space_occupancy",
+            "directness": "indirect_or_possible",
+            "image_grounded_reason": "Hidden VRUs may enter the drivable area unexpectedly."
+          }
+        ],
+        "safety_relevance": "Occluded boundaries and hidden VRUs create uncertainty in free space and obstacle detection.",
+        "affected_functions": [
+          "road_structure_boundary",
+          "observability"
+        ]
+      },
+      "secondary_possible_functions": [
+        {
+          "function": "free_space_occupancy",
+          "directness": "indirect_or_possible",
+          "image_grounded_reason": "Hidden VRUs may enter the drivable area unexpectedly."
+        }
+      ],
+      "candidate_context_functions": [
+        "observability",
+        "road_structure_boundary"
+      ],
+      "iso21448_review": {
+        "decision": "retain",
+        "strength": "moderate",
+        "review_reason": "Retained with rewritten tc_text to emphasize roadside screening and occlusion.",
+        "merge_reason": "",
+        "source_tc_ids": [
+          "TC_02"
+        ],
+        "visible_text_rewrite_reason": "Removed hazard outcome regarding hidden VRUs. Retained visible trigger cue of cluttered screening occluding the boundary."
+      },
+      "tc_review_strength": "moderate",
+      "semantic_verdict": {
+        "ordinary_visible_state": false,
+        "generic_presence_only": false,
+        "sotif_trigger_strength": "moderate",
+        "has_visible_perception_limiting_condition": true,
+        "direct_functional_insufficiency_supported": true,
+        "verdict_reason": "Clutter creates roadside screening and partial occlusion, limiting observability of the curb and potential VRUs."
+      },
+      "tc_text_self_check": {
+        "presence_only": false,
+        "visible_trigger_cue_in_text": true,
+        "tc_text_rewritten": true
+      },
+      "merge_source_tc_ids": [
+        "TC_02"
+      ]
+    },
+    {
+      "tc_id": "TC_03",
+      "tc_statement": "A circular speed limit sign showing '5' on the left roadside appears small due to distance.",
+      "visible_condition": "A circular speed limit sign showing '5' on the left roadside appears small due to distance.",
+      "description": "A circular speed limit sign showing '5' on the left roadside appears small due to distance.",
+      "challenge_text": "A circular speed limit sign showing '5' on the left roadside appears small due to distance.",
+      "challenge_type": "",
+      "affected_operational_question": "traffic_control_recognition",
+      "affected_operational_questions": [
+        "traffic_control_recognition"
+      ],
+      "affected_functions": [
+        "traffic_control_recognition"
+      ],
+      "secondary_questions": [],
+      "affected_entity_class": "traffic_control",
+      "open_world_entity_label": "speed limit sign",
+      "scope": "left_roadside",
+      "immediacy": "mid_range",
+      "mechanisms": [
+        "small_object",
+        "far_distance"
+      ],
+      "driving_relevance": "supportive",
+      "cited_w1_evidence": [],
+      "cited_evidence_ids": [],
+      "support_w1": [],
+      "direct_support_w1": [
+        "W1_E007"
+      ],
+      "context_support_w1": [
+        "W1_E007"
+      ],
+      "w1_support_status": "supported",
+      "group_id": "G3",
+      "visual_trigger_group_id": "G3",
+      "visual_trigger_condition": "A circular speed limit sign showing '5' on the left roadside appears small due to distance.",
+      "composition_type": "single_w1",
+      "region_span": [
+        "left_roadside"
+      ],
+      "visible_objects": [
+        "circular traffic sign",
+        "speed limit sign",
+        "traffic sign"
+      ],
+      "condition_type": [
+        "small_object"
+      ],
+      "functional_insufficiency_hypothesis": [
+        "Small size and distance may lead to misclassification or missed detection of the traffic sign."
+      ],
+      "planning_relevance_hint": [
+        "speed regulation compliance"
+      ],
+      "why_this_is_tc": "The visible traffic sign is small and distant, triggering potential recognition insufficiency.",
+      "tc_visual_condition_issues": [],
+      "confidence_label": "probable",
+      "severity_label": "low",
+      "severity": "low",
+      "affected_entity_or_scene_element": "speed limit sign",
+      "locality_or_region": "left_roadside",
+      "perception_function_hint": "traffic_control_recognition",
+      "functional_perception_impact": "Small size and distance challenge sign recognition.",
+      "mechanism_family": [
+        "small_object",
+        "far_distance"
+      ],
+      "triggering_source": "distant traffic sign",
+      "influenced_perception_stage": "classification",
+      "triggering_effect": "missed or misclassified sign",
+      "ontology_annotations": {
+        "triggering_source": "distant traffic sign",
+        "influenced_perception_stage": "classification",
+        "triggering_effect": "missed or misclassified sign"
+      },
+      "self_consistency_score": 1.0,
+      "source": "image_first_iso21448_reviewed_tc",
+      "tc_text_quality": "image_specific",
+      "sotif_chain": {
+        "visible_condition_node": "Small distant speed limit sign",
+        "direct_insufficiency_hypothesis": "Small size and distance may lead to misclassification or missed detection of the traffic sign.",
+        "primary_affected_functions": [
+          {
+            "function": "traffic_control_recognition",
+            "directness": "direct",
+            "image_grounded_reason": "Small object size and distance reduce pixel resolution for sign content recognition."
+          }
+        ],
+        "secondary_possible_functions": [
+          {
+            "function": "classification",
+            "directness": "indirect_or_possible",
+            "image_grounded_reason": "Low resolution may cause confusion with other circular signs."
+          }
+        ],
+        "safety_relevance": "Missed speed limit sign affects compliance with traffic rules.",
+        "affected_functions": [
+          "traffic_control_recognition"
+        ]
+      },
+      "secondary_possible_functions": [
+        {
+          "function": "classification",
+          "directness": "indirect_or_possible",
+          "image_grounded_reason": "Low resolution may cause confusion with other circular signs."
+        }
+      ],
+      "candidate_context_functions": [
+        "traffic_control_recognition"
+      ],
+      "iso21448_review": {
+        "decision": "retain",
+        "strength": "moderate",
+        "review_reason": "Retained with rewritten tc_text to emphasize small object and far distance cues.",
+        "merge_reason": "",
+        "source_tc_ids": [
+          "TC_03"
+        ],
+        "visible_text_rewrite_reason": "Removed functional consequence regarding recognition challenge. Retained visible trigger cue of small size due to distance and preserved traffic rule semantic."
+      },
+      "tc_review_strength": "moderate",
+      "semantic_verdict": {
+        "ordinary_visible_state": false,
+        "generic_presence_only": false,
+        "sotif_trigger_strength": "moderate",
+        "has_visible_perception_limiting_condition": true,
+        "direct_functional_insufficiency_supported": true,
+        "verdict_reason": "Small size and distance of the sign create a perception-limiting condition for recognition."
+      },
+      "tc_text_self_check": {
+        "presence_only": false,
+        "visible_trigger_cue_in_text": true,
+        "tc_text_rewritten": true
+      },
+      "merge_source_tc_ids": [
+        "TC_03"
+      ]
+    }
+  ],
+  "audit_only_tcs": [],
+  "dropped_tcs": []
+}

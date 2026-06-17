@@ -1,0 +1,153 @@
+{
+  "schema_version": "v13_w1_tc_eligibility_review_v1",
+  "sample_id": "00012_0012_N_jpg",
+  "records": [
+    {
+      "evidence_id": "W1_E001",
+      "tc_eligibility": "audit_only",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "White SUV",
+      "visual_state": "clear",
+      "candidate_mechanisms": [],
+      "candidate_functions": [
+        "existence_identity",
+        "classification"
+      ],
+      "driving_relevance": "critical",
+      "visual_trigger_reason": "The white SUV is a clearly visible oncoming vehicle. While critical for driving, there are no immediate perception-limiting conditions or ambiguities visible in this anchor to support a specific SOTIF trigger condition.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E002",
+      "tc_eligibility": "audit_only",
+      "functional_entity_class": "road_structure",
+      "open_world_label": "Yellow dashed road marking",
+      "visual_state": "clear",
+      "candidate_mechanisms": [],
+      "candidate_functions": [
+        "road_structure_boundary"
+      ],
+      "driving_relevance": "critical",
+      "visual_trigger_reason": "The yellow dashed center line is clearly visible and defines the lane boundary. No degradation or ambiguity is present to trigger a SOTIF condition.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E003",
+      "tc_eligibility": "eligible",
+      "functional_entity_class": "vru",
+      "open_world_label": "Pedestrian",
+      "visual_state": "clear",
+      "candidate_mechanisms": [
+        "small_object",
+        "far_distance"
+      ],
+      "candidate_functions": [
+        "observability",
+        "classification"
+      ],
+      "driving_relevance": "critical",
+      "visual_trigger_reason": "A pedestrian is crossing the road in the middle distance. Due to the distance and relatively small visual footprint, this represents a potential observability challenge for detection systems, supporting a trigger condition related to small or distant VRUs.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E004",
+      "tc_eligibility": "eligible",
+      "functional_entity_class": "obstruction",
+      "open_world_label": "Parked scooters and three-wheeled vehicle",
+      "visual_state": "clear",
+      "candidate_mechanisms": [
+        "roadside_screening"
+      ],
+      "candidate_functions": [
+        "free_space_occupancy",
+        "observability"
+      ],
+      "driving_relevance": "supportive",
+      "visual_trigger_reason": "The cluttered row of parked scooters and the three-wheeled vehicle on the right roadside creates a screening effect that could hide pedestrians or other hazards emerging from behind them.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E005",
+      "tc_eligibility": "audit_only",
+      "functional_entity_class": "road_structure",
+      "open_world_label": "Stone sphere bollards and striped cones",
+      "visual_state": "clear",
+      "candidate_mechanisms": [],
+      "candidate_functions": [
+        "road_structure_boundary"
+      ],
+      "driving_relevance": "supportive",
+      "visual_trigger_reason": "The bollards and cones clearly delineate the road edge and sidewalk separation. They are distinct and do not appear to obscure critical driving cues in a way that generates a specific trigger condition.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E006",
+      "tc_eligibility": "audit_only",
+      "functional_entity_class": "road_structure",
+      "open_world_label": "Building overpass structure",
+      "visual_state": "clear",
+      "candidate_mechanisms": [],
+      "candidate_functions": [],
+      "driving_relevance": "context_only",
+      "visual_trigger_reason": "The overpass structure provides environmental context but does not present a direct perception limitation or ambiguity in its current visible state.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E007",
+      "tc_eligibility": "audit_only",
+      "functional_entity_class": "traffic_control",
+      "open_world_label": "Circular traffic sign",
+      "visual_state": "clear",
+      "candidate_mechanisms": [],
+      "candidate_functions": [
+        "traffic_control_recognition"
+      ],
+      "driving_relevance": "critical",
+      "visual_trigger_reason": "The speed limit sign (5) is visible and legible. While critical for rule recognition, it is clearly presented without obvious occlusion or ambiguity that would constitute a SOTIF trigger in this specific view.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E008",
+      "tc_eligibility": "audit_only",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "Parked white sedan and dark vehicle",
+      "visual_state": "clear",
+      "candidate_mechanisms": [],
+      "candidate_functions": [
+        "free_space_occupancy"
+      ],
+      "driving_relevance": "supportive",
+      "visual_trigger_reason": "The parked vehicles occupy the roadside space but are clearly visible and do not present a complex occlusion or ambiguity scenario.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E009",
+      "tc_eligibility": "reject",
+      "functional_entity_class": "background_artifact",
+      "open_world_label": "Large rectangular display screen",
+      "visual_state": "clear",
+      "candidate_mechanisms": [],
+      "candidate_functions": [],
+      "driving_relevance": "context_only",
+      "visual_trigger_reason": "The large dark screen is a background element on the building facade. It is currently off and does not impact driving perception or traffic rules.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E010",
+      "tc_eligibility": "eligible",
+      "functional_entity_class": "vru",
+      "open_world_label": "Person on sidewalk",
+      "visual_state": "clear",
+      "candidate_mechanisms": [
+        "partial_occlusion",
+        "roadside_screening"
+      ],
+      "candidate_functions": [
+        "observability"
+      ],
+      "driving_relevance": "supportive",
+      "visual_trigger_reason": "The person is walking behind a white metal fence. The fence partially occludes the pedestrian, which can degrade observability and support a trigger condition related to partially hidden VRUs.",
+      "review_confidence": "confirmed"
+    }
+  ]
+}

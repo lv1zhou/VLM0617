@@ -1,0 +1,226 @@
+{
+  "schema_version": "v13_w1_tc_eligibility_review_v1",
+  "sample_id": "00009_0009_N_jpg",
+  "records": [
+    {
+      "evidence_id": "W1_E001",
+      "tc_eligibility": "audit_only",
+      "functional_entity_class": "road_structure",
+      "open_world_label": "Concrete elevated highway overpass",
+      "visual_state": "clear",
+      "candidate_mechanisms": [],
+      "candidate_functions": [],
+      "driving_relevance": "context_only",
+      "visual_trigger_reason": "Large infrastructure providing environmental context and shadows, but not a direct perception-limiting trigger in this view.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E002",
+      "tc_eligibility": "eligible",
+      "functional_entity_class": "obstruction",
+      "open_world_label": "Green construction fence and striped barriers",
+      "visual_state": "clear",
+      "candidate_mechanisms": [
+        "roadside_screening"
+      ],
+      "candidate_functions": [
+        "free_space_occupancy",
+        "road_structure_boundary"
+      ],
+      "driving_relevance": "supportive",
+      "visual_trigger_reason": "The fence and barriers physically block and screen the area under the overpass, indicating a construction zone and narrowing the available road space.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E003",
+      "tc_eligibility": "audit_only",
+      "functional_entity_class": "traffic_control",
+      "open_world_label": "Left turn lane marking",
+      "visual_state": "clear",
+      "candidate_mechanisms": [],
+      "candidate_functions": [
+        "traffic_control_recognition"
+      ],
+      "driving_relevance": "critical",
+      "visual_trigger_reason": "Clear lane marking indicating lane usage. No ambiguity or degradation visible to trigger a SOTIF condition.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E004",
+      "tc_eligibility": "audit_only",
+      "functional_entity_class": "traffic_control",
+      "open_world_label": "Straight lane marking",
+      "visual_state": "clear",
+      "candidate_mechanisms": [],
+      "candidate_functions": [
+        "traffic_control_recognition"
+      ],
+      "driving_relevance": "critical",
+      "visual_trigger_reason": "Clear lane marking. No ambiguity or degradation visible.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E005",
+      "tc_eligibility": "eligible",
+      "functional_entity_class": "traffic_control",
+      "open_world_label": "Blue construction warning signs",
+      "visual_state": "clear",
+      "candidate_mechanisms": [
+        "temporary_traffic_control",
+        "unusual_placement"
+      ],
+      "candidate_functions": [
+        "traffic_control_recognition"
+      ],
+      "driving_relevance": "critical",
+      "visual_trigger_reason": "Temporary construction signs placed directly in the road lanes, indicating lane closure/narrowing and a speed limit. This unusual placement and temporary nature are SOTIF-relevant.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E006",
+      "tc_eligibility": "eligible",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "Orange road roller",
+      "visual_state": "low_detail",
+      "candidate_mechanisms": [
+        "far_distance",
+        "small_object"
+      ],
+      "candidate_functions": [
+        "existence_identity",
+        "classification"
+      ],
+      "driving_relevance": "supportive",
+      "visual_trigger_reason": "Construction vehicle far ahead under the overpass. Its small size and distance make classification and existence identity challenging, potentially indicating active work zone ahead.",
+      "review_confidence": "probable"
+    },
+    {
+      "evidence_id": "W1_E007",
+      "tc_eligibility": "audit_only",
+      "functional_entity_class": "traffic_control",
+      "open_world_label": "Traffic signal gantry",
+      "visual_state": "clear",
+      "candidate_mechanisms": [],
+      "candidate_functions": [
+        "traffic_control_recognition"
+      ],
+      "driving_relevance": "critical",
+      "visual_trigger_reason": "Traffic light showing green. Clear visibility, standard placement.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E008",
+      "tc_eligibility": "audit_only",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "Grey sedan",
+      "visual_state": "clear",
+      "candidate_mechanisms": [],
+      "candidate_functions": [
+        "existence_identity",
+        "classification"
+      ],
+      "driving_relevance": "critical",
+      "visual_trigger_reason": "Standard vehicle in adjacent lane. Clear visibility.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E009",
+      "tc_eligibility": "audit_only",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "Black SUV",
+      "visual_state": "clear",
+      "candidate_mechanisms": [],
+      "candidate_functions": [
+        "existence_identity",
+        "classification"
+      ],
+      "driving_relevance": "critical",
+      "visual_trigger_reason": "Standard vehicle in far right lane. Clear visibility.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E010",
+      "tc_eligibility": "reject",
+      "functional_entity_class": "background_artifact",
+      "open_world_label": "High-rise apartment buildings",
+      "visual_state": "clear",
+      "candidate_mechanisms": [],
+      "candidate_functions": [],
+      "driving_relevance": "context_only",
+      "visual_trigger_reason": "Background buildings, not driving relevant.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E011",
+      "tc_eligibility": "reject",
+      "functional_entity_class": "background_artifact",
+      "open_world_label": "Gas station canopy",
+      "visual_state": "clear",
+      "candidate_mechanisms": [],
+      "candidate_functions": [],
+      "driving_relevance": "context_only",
+      "visual_trigger_reason": "Roadside facility, not directly impacting driving path.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E012",
+      "tc_eligibility": "reject",
+      "functional_entity_class": "background_artifact",
+      "open_world_label": "Tall red vertical sign",
+      "visual_state": "clear",
+      "candidate_mechanisms": [],
+      "candidate_functions": [],
+      "driving_relevance": "context_only",
+      "visual_trigger_reason": "Advertising sign, not a traffic control sign.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E013",
+      "tc_eligibility": "audit_only",
+      "functional_entity_class": "obstruction",
+      "open_world_label": "Green ground cover mesh",
+      "visual_state": "clear",
+      "candidate_mechanisms": [
+        "roadside_screening"
+      ],
+      "candidate_functions": [
+        "road_structure_boundary"
+      ],
+      "driving_relevance": "context_only",
+      "visual_trigger_reason": "Covers the ground, screening the roadside area, but doesn't block the road. Context only.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E014",
+      "tc_eligibility": "eligible",
+      "functional_entity_class": "road_structure",
+      "open_world_label": "Road surface patches",
+      "visual_state": "degraded",
+      "candidate_mechanisms": [
+        "lane_cue_weakness"
+      ],
+      "candidate_functions": [
+        "visual_quality",
+        "road_structure_boundary"
+      ],
+      "driving_relevance": "supportive",
+      "visual_trigger_reason": "Patched and worn road surface in the center lane, which could affect lane marking visibility or vehicle traction perception.",
+      "review_confidence": "probable"
+    },
+    {
+      "evidence_id": "W1_E015",
+      "tc_eligibility": "audit_only",
+      "functional_entity_class": "traffic_control",
+      "open_world_label": "White lane lines",
+      "visual_state": "clear",
+      "candidate_mechanisms": [],
+      "candidate_functions": [
+        "traffic_control_recognition",
+        "road_structure_boundary"
+      ],
+      "driving_relevance": "critical",
+      "visual_trigger_reason": "Clear lane markings separating lanes. No ambiguity.",
+      "review_confidence": "confirmed"
+    }
+  ]
+}

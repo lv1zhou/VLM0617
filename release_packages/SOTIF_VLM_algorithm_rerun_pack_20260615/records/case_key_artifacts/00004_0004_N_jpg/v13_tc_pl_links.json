@@ -1,0 +1,216 @@
+{
+  "schema_version": "tc_pl_mapping_llm_only_v1",
+  "tc_pl_mappings": [
+    {
+      "tc_id": "TC_01",
+      "tc_description": "A group of pedestrians crossing on a zebra crossing includes a low-profile red stroller positioned close to the pedestrians' lower bodies.",
+      "tc_confidence": "confirmed",
+      "mapped_pls": [
+        {
+          "pl_key": "PL_object_classification_limitation",
+          "relevance_label": "strong",
+          "reasoning": "The low-profile stroller positioned close to pedestrians' legs creates ambiguous object boundaries, directly challenging the classification and segmentation of the stroller as a distinct object from the pedestrians.",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "tc_id": "TC_02",
+      "tc_description": "A white vehicle facing the ego vehicle in the left lane has illuminated red lights mounted on its roof.",
+      "tc_confidence": "confirmed",
+      "mapped_pls": [
+        {
+          "pl_key": "PL_traffic_control_limitation",
+          "relevance_label": "strong",
+          "reasoning": "The non-standard placement of illuminated red lights on the roof challenges standard traffic light recognition, as it indicates a special traffic control state (emergency/patrol) different from standard vehicle signals.",
+          "role": "primary"
+        },
+        {
+          "pl_key": "PL_object_classification_limitation",
+          "relevance_label": "strong",
+          "reasoning": "The vehicle type (patrol) and state (emergency) require specific classification beyond generic vehicle, challenged by the unusual light placement.",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "tc_id": "TC_03",
+      "tc_description": "Wet asphalt road surface with visible reflections under overcast sky, showing low visual contrast of the white zebra crossing stripes and lane markings.",
+      "tc_confidence": "confirmed",
+      "mapped_pls": [
+        {
+          "pl_key": "PL_road_structure_limitation",
+          "relevance_label": "strong",
+          "reasoning": "Water on the road creates reflections and reduces the contrast between white markings and the dark asphalt, directly making lane lines and crosswalk edges harder to detect and segment.",
+          "role": "primary"
+        },
+        {
+          "pl_key": "PL_visual_quality_limitation",
+          "relevance_label": "strong",
+          "reasoning": "Reflections and wet surface under overcast sky degrade the overall image quality for road feature extraction, directly affecting visual quality.",
+          "role": "primary"
+        }
+      ]
+    }
+  ],
+  "tc_pl_links": [
+    {
+      "tc_id": "TC_01",
+      "pl_key": "PL_object_classification_limitation",
+      "canonical_pl_key": "PL_object_classification_limitation",
+      "relevance_label": "strong",
+      "role": "primary",
+      "semantic_reason": "The low-profile stroller positioned close to pedestrians' legs creates ambiguous object boundaries, directly challenging the classification and segmentation of the stroller as a distinct object from the pedestrians.",
+      "reasoning": "The low-profile stroller positioned close to pedestrians' legs creates ambiguous object boundaries, directly challenging the classification and segmentation of the stroller as a distinct object from the pedestrians.",
+      "evidence_basis": [
+        "W1_E003"
+      ],
+      "precision_check": {
+        "directly_supported_by_tc_text": true,
+        "directly_supported_by_image": true,
+        "uses_primary_affected_function": true,
+        "not_only_secondary_or_downstream": true,
+        "reason": "The TC explicitly describes the visual arrangement causing segmentation ambiguity, and the image confirms the low-profile stroller near pedestrians' legs."
+      },
+      "mapping_source": "llm_semantic_mapping"
+    },
+    {
+      "tc_id": "TC_02",
+      "pl_key": "PL_traffic_control_limitation",
+      "canonical_pl_key": "PL_traffic_control_recognition_limitation",
+      "relevance_label": "strong",
+      "role": "primary",
+      "semantic_reason": "The non-standard placement of illuminated red lights on the roof challenges standard traffic light recognition, as it indicates a special traffic control state (emergency/patrol) different from standard vehicle signals.",
+      "reasoning": "The non-standard placement of illuminated red lights on the roof challenges standard traffic light recognition, as it indicates a special traffic control state (emergency/patrol) different from standard vehicle signals.",
+      "evidence_basis": [
+        "W1_E002"
+      ],
+      "precision_check": {
+        "directly_supported_by_tc_text": true,
+        "directly_supported_by_image": true,
+        "uses_primary_affected_function": true,
+        "not_only_secondary_or_downstream": true,
+        "reason": "The TC explicitly names the roof-mounted lights as a challenge to traffic light recognition, and the image shows the patrol vehicle with illuminated roof lights."
+      },
+      "mapping_source": "llm_semantic_mapping"
+    },
+    {
+      "tc_id": "TC_02",
+      "pl_key": "PL_object_classification_limitation",
+      "canonical_pl_key": "PL_object_classification_limitation",
+      "relevance_label": "strong",
+      "role": "primary",
+      "semantic_reason": "The vehicle type (patrol) and state (emergency) require specific classification beyond generic vehicle, challenged by the unusual light placement.",
+      "reasoning": "The vehicle type (patrol) and state (emergency) require specific classification beyond generic vehicle, challenged by the unusual light placement.",
+      "evidence_basis": [
+        "W1_E002"
+      ],
+      "precision_check": {
+        "directly_supported_by_tc_text": true,
+        "directly_supported_by_image": true,
+        "uses_primary_affected_function": true,
+        "not_only_secondary_or_downstream": true,
+        "reason": "The TC and SOTIF chain directly state that the unusual light placement challenges vehicle state classification, which is visible in the image."
+      },
+      "mapping_source": "llm_semantic_mapping"
+    },
+    {
+      "tc_id": "TC_03",
+      "pl_key": "PL_road_structure_limitation",
+      "canonical_pl_key": "PL_road_structure_perception_limitation",
+      "relevance_label": "strong",
+      "role": "primary",
+      "semantic_reason": "Water on the road creates reflections and reduces the contrast between white markings and the dark asphalt, directly making lane lines and crosswalk edges harder to detect and segment.",
+      "reasoning": "Water on the road creates reflections and reduces the contrast between white markings and the dark asphalt, directly making lane lines and crosswalk edges harder to detect and segment.",
+      "evidence_basis": [
+        "W1_E007",
+        "W1_E009"
+      ],
+      "precision_check": {
+        "directly_supported_by_tc_text": true,
+        "directly_supported_by_image": true,
+        "uses_primary_affected_function": true,
+        "not_only_secondary_or_downstream": true,
+        "reason": "The TC explicitly describes low visual contrast of zebra crossing stripes and lane markings due to wet road, directly affecting road structure boundary perception."
+      },
+      "mapping_source": "llm_semantic_mapping"
+    },
+    {
+      "tc_id": "TC_03",
+      "pl_key": "PL_visual_quality_limitation",
+      "canonical_pl_key": "PL_scene_visibility_quality_limitation",
+      "relevance_label": "strong",
+      "role": "primary",
+      "semantic_reason": "Reflections and wet surface under overcast sky degrade the overall image quality for road feature extraction, directly affecting visual quality.",
+      "reasoning": "Reflections and wet surface under overcast sky degrade the overall image quality for road feature extraction, directly affecting visual quality.",
+      "evidence_basis": [
+        "W1_E007",
+        "W1_E009"
+      ],
+      "precision_check": {
+        "directly_supported_by_tc_text": true,
+        "directly_supported_by_image": true,
+        "uses_primary_affected_function": true,
+        "not_only_secondary_or_downstream": true,
+        "reason": "The TC explicitly names wet asphalt, reflections, and overcast sky as degrading visual quality, which is directly supported by the image."
+      },
+      "mapping_source": "llm_semantic_mapping"
+    }
+  ],
+  "rejected_tc_pl_links": [
+    {
+      "tc_id": "TC_01",
+      "pl_key": "PL_vru_observability_limitation",
+      "canonical_pl_key": "PL_vru_observability_limitation",
+      "relevance_label": "none",
+      "role": "rejected",
+      "rejection_reason": "Observability is listed as a secondary possible function in the SOTIF chain with indirect directness; the primary affected function is classification.",
+      "rejection_type": "secondary_only",
+      "mapping_source": "llm_semantic_mapping"
+    },
+    {
+      "tc_id": "TC_01",
+      "pl_key": "PL_road_structure_limitation",
+      "canonical_pl_key": "PL_road_structure_perception_limitation",
+      "relevance_label": "none",
+      "role": "rejected",
+      "rejection_reason": "Free-space occupancy is affected by the stroller and pedestrians (objects), not by road edge, curb, barrier, lane boundary, or drivable-area ambiguity.",
+      "rejection_type": "wrong_pl_ontology",
+      "mapping_source": "llm_semantic_mapping"
+    },
+    {
+      "tc_id": "TC_02",
+      "pl_key": "PL_object_detection_limitation",
+      "canonical_pl_key": "PL_object_existence_detection_limitation",
+      "relevance_label": "none",
+      "role": "rejected",
+      "rejection_reason": "The TC focuses on classification and traffic control recognition due to unusual light placement, not on the fundamental detection of the vehicle's existence.",
+      "rejection_type": "not_in_tc_text",
+      "mapping_source": "llm_semantic_mapping"
+    },
+    {
+      "tc_id": "TC_03",
+      "pl_key": "PL_object_detection_limitation",
+      "canonical_pl_key": "PL_object_existence_detection_limitation",
+      "relevance_label": "none",
+      "role": "rejected",
+      "rejection_reason": "The TC specifically targets road structure boundaries and visual quality due to low contrast of markings, not general object detection.",
+      "rejection_type": "not_in_tc_text",
+      "mapping_source": "llm_semantic_mapping"
+    }
+  ],
+  "mapping_meta": {
+    "source": "llm_tc_pl_mapping_v1",
+    "num_links": 5,
+    "num_rejected_links": 4,
+    "validation": {
+      "valid": true,
+      "issues": [],
+      "item_issues": [],
+      "num_links": 5,
+      "num_rejected_links": 4
+    },
+    "pl_precision_required": true,
+    "semantic_fallback": false
+  }
+}

@@ -1,0 +1,186 @@
+{
+  "schema_version": "v13_w1_visual_evidence_v1",
+  "sample_id": "00012_0012_N_jpg",
+  "records": [
+    {
+      "evidence_id": "W1_E001",
+      "region": "front_left",
+      "visible_anchor": "White SUV",
+      "visible_state": "Driving in the oncoming lane towards the camera with daytime running lights illuminated",
+      "visual_cues": [
+        "white vehicle",
+        "SUV",
+        "headlights on",
+        "blue license plate area"
+      ],
+      "object_terms": [
+        "car",
+        "SUV",
+        "vehicle"
+      ],
+      "evidence_phrase": "A white SUV is driving in the oncoming lane with its daytime running lights on.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E002",
+      "region": "front_center",
+      "visible_anchor": "Yellow dashed road marking",
+      "visible_state": "Visible center line separating the two directions of traffic",
+      "visual_cues": [
+        "yellow line",
+        "dashed line",
+        "asphalt road"
+      ],
+      "object_terms": [
+        "road marking",
+        "lane line"
+      ],
+      "evidence_phrase": "A yellow dashed line marks the center of the road separating traffic directions.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E003",
+      "region": "front_center",
+      "visible_anchor": "Pedestrian",
+      "visible_state": "Walking across the road in the middle distance, wearing light-colored clothing",
+      "visual_cues": [
+        "person",
+        "walking",
+        "crossing road"
+      ],
+      "object_terms": [
+        "pedestrian",
+        "person"
+      ],
+      "evidence_phrase": "A pedestrian is walking across the road in the distance.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E004",
+      "region": "right_roadside",
+      "visible_anchor": "Parked scooters and three-wheeled vehicle",
+      "visible_state": "Parked in a row along the right curb, appearing cluttered",
+      "visual_cues": [
+        "scooters",
+        "motorcycles",
+        "three-wheeler",
+        "cargo bed",
+        "blue/green vehicle"
+      ],
+      "object_terms": [
+        "motorcycle",
+        "scooter",
+        "tricycle",
+        "vehicle"
+      ],
+      "evidence_phrase": "A row of parked scooters and a three-wheeled cargo vehicle are situated along the right roadside.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E005",
+      "region": "left_roadside",
+      "visible_anchor": "Stone sphere bollards and striped cones",
+      "visible_state": "Lining the edge of the road to separate the sidewalk",
+      "visual_cues": [
+        "stone spheres",
+        "black and white cones",
+        "barriers"
+      ],
+      "object_terms": [
+        "bollard",
+        "traffic cone",
+        "barrier"
+      ],
+      "evidence_phrase": "Stone sphere bollards and striped traffic cones line the left edge of the road.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E006",
+      "region": "far_ahead",
+      "visible_anchor": "Building overpass structure",
+      "visible_state": "Spanning across the road with a glass facade and large mounted displays",
+      "visual_cues": [
+        "bridge",
+        "building",
+        "glass facade",
+        "overpass"
+      ],
+      "object_terms": [
+        "overpass",
+        "building",
+        "structure"
+      ],
+      "evidence_phrase": "A large building structure with a glass facade spans over the road ahead.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E007",
+      "region": "left_roadside",
+      "visible_anchor": "Circular traffic sign",
+      "visible_state": "Red circle with number 5, indicating a speed limit",
+      "visual_cues": [
+        "red circle",
+        "number 5",
+        "sign post"
+      ],
+      "object_terms": [
+        "traffic sign",
+        "speed limit sign"
+      ],
+      "evidence_phrase": "A circular speed limit sign showing the number 5 is visible on the left roadside.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E008",
+      "region": "right_adjacent_lane",
+      "visible_anchor": "Parked white sedan and dark vehicle",
+      "visible_state": "Stopped or parked in the right lane/shoulder area facing away from camera",
+      "visual_cues": [
+        "white car",
+        "dark car",
+        "rear view"
+      ],
+      "object_terms": [
+        "car",
+        "vehicle"
+      ],
+      "evidence_phrase": "A white sedan and a dark vehicle are parked on the right side of the road.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E009",
+      "region": "far_ahead",
+      "visible_anchor": "Large rectangular display screen",
+      "visible_state": "Mounted on the center of the overpass building, currently dark or off",
+      "visual_cues": [
+        "black rectangle",
+        "frame",
+        "large screen"
+      ],
+      "object_terms": [
+        "screen",
+        "display",
+        "billboard"
+      ],
+      "evidence_phrase": "A large dark rectangular screen is mounted on the center of the overpass building.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E010",
+      "region": "left_roadside",
+      "visible_anchor": "Person on sidewalk",
+      "visible_state": "Walking behind a white metal fence on the left sidewalk",
+      "visual_cues": [
+        "person",
+        "walking",
+        "white fence"
+      ],
+      "object_terms": [
+        "pedestrian",
+        "person"
+      ],
+      "evidence_phrase": "A person is walking on the sidewalk behind a white fence on the left.",
+      "confidence": "medium"
+    }
+  ]
+}

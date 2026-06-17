@@ -1,0 +1,190 @@
+{
+  "schema_version": "v13_w1_visual_evidence_v1",
+  "sample_id": "00018_0018_N_jpg",
+  "records": [
+    {
+      "evidence_id": "W1_E001",
+      "region": "front_center",
+      "visible_anchor": "White sedan",
+      "visible_state": "Driving away in the center lane, rear taillights visible, green license plate area present",
+      "visual_cues": [
+        "white car",
+        "rear view",
+        "taillights",
+        "green plate area"
+      ],
+      "object_terms": [
+        "car",
+        "sedan"
+      ],
+      "evidence_phrase": "A white sedan is driving away in the center of the lane.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E002",
+      "region": "front_center",
+      "visible_anchor": "Yellow dashed lane marking",
+      "visible_state": "Visible on the asphalt road surface, separating traffic directions",
+      "visual_cues": [
+        "yellow line",
+        "dashed",
+        "road marking"
+      ],
+      "object_terms": [
+        "lane marking",
+        "road line"
+      ],
+      "evidence_phrase": "A yellow dashed line separates the lanes on the road surface.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E003",
+      "region": "left_roadside",
+      "visible_anchor": "Parked scooter with purple cover",
+      "visible_state": "Parked on the sidewalk, equipped with a purple windbreaker and a blue delivery box",
+      "visual_cues": [
+        "purple cover",
+        "blue box",
+        "parked"
+      ],
+      "object_terms": [
+        "scooter",
+        "moped"
+      ],
+      "evidence_phrase": "A scooter with a purple cover and blue box is parked on the left sidewalk.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E004",
+      "region": "left_roadside",
+      "visible_anchor": "Person sitting and child standing",
+      "visible_state": "An adult is sitting on a wooden chair and a small child is standing nearby on the sidewalk",
+      "visual_cues": [
+        "person sitting",
+        "child",
+        "chair"
+      ],
+      "object_terms": [
+        "pedestrian",
+        "child"
+      ],
+      "evidence_phrase": "A person sits on a chair while a child stands nearby on the left roadside.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E005",
+      "region": "right_roadside",
+      "visible_anchor": "Parked scooter with green cover",
+      "visible_state": "Parked on the sidewalk next to a white wall, covered by a green tarp",
+      "visual_cues": [
+        "green cover",
+        "parked",
+        "white wall"
+      ],
+      "object_terms": [
+        "scooter",
+        "moped"
+      ],
+      "evidence_phrase": "A scooter covered in a green tarp is parked on the right sidewalk.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E006",
+      "region": "global_scene",
+      "visible_anchor": "Large trees",
+      "visible_state": "Lining both sides of the street, branches overhang the road, casting dappled shadows",
+      "visual_cues": [
+        "trees",
+        "canopy",
+        "shadows",
+        "branches"
+      ],
+      "object_terms": [
+        "trees",
+        "vegetation"
+      ],
+      "evidence_phrase": "Large trees line the street, forming a canopy and casting shadows on the road.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E007",
+      "region": "right_roadside",
+      "visible_anchor": "Long white wall",
+      "visible_state": "Extends along the right side of the road, with tree shadows cast upon it",
+      "visual_cues": [
+        "white wall",
+        "shadows",
+        "boundary"
+      ],
+      "object_terms": [
+        "wall"
+      ],
+      "evidence_phrase": "A long white wall runs along the right side of the road.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E008",
+      "region": "left_roadside",
+      "visible_anchor": "White buildings with dark roofs",
+      "visible_state": "Traditional-style buildings with white walls and dark tiled roofs on the left",
+      "visual_cues": [
+        "white walls",
+        "dark roofs",
+        "buildings"
+      ],
+      "object_terms": [
+        "buildings",
+        "houses"
+      ],
+      "evidence_phrase": "White buildings with dark roofs are situated on the left side of the road.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E009",
+      "region": "far_ahead",
+      "visible_anchor": "Silver vehicle",
+      "visible_state": "Visible further down the road, appearing to be in the distance",
+      "visual_cues": [
+        "vehicle",
+        "distance",
+        "silver"
+      ],
+      "object_terms": [
+        "car"
+      ],
+      "evidence_phrase": "A silver vehicle is visible further down the road in the distance.",
+      "confidence": "medium"
+    },
+    {
+      "evidence_id": "W1_E010",
+      "region": "front_center",
+      "visible_anchor": "Overhead black sign structure",
+      "visible_state": "Suspended over the road, appearing dark/black from this angle",
+      "visual_cues": [
+        "overhead sign",
+        "black rectangle"
+      ],
+      "object_terms": [
+        "sign structure"
+      ],
+      "evidence_phrase": "A black rectangular sign structure is suspended over the road ahead.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E011",
+      "region": "right_roadside",
+      "visible_anchor": "Black pole",
+      "visible_state": "Vertical pole standing on the right sidewalk near the wall",
+      "visual_cues": [
+        "black pole",
+        "vertical"
+      ],
+      "object_terms": [
+        "pole",
+        "street light"
+      ],
+      "evidence_phrase": "A black vertical pole stands on the right sidewalk.",
+      "confidence": "high"
+    }
+  ]
+}

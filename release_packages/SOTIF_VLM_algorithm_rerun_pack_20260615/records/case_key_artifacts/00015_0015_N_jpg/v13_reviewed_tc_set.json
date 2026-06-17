@@ -1,0 +1,610 @@
+{
+  "schema_version": "v13_reviewed_tc_set_v1",
+  "records": [
+    {
+      "tc_id": "TC_01",
+      "tc_statement": "A three-wheeled cargo vehicle with a high stack of cardboard boxes on a blue chassis is driving in the center lane, where the tall cargo load obscures the vehicle's base structure and creates an irregular silhouette.",
+      "visible_condition": "A three-wheeled cargo vehicle with a high stack of cardboard boxes on a blue chassis is driving in the center lane, where the tall cargo load obscures the vehicle's base structure and creates an irregular silhouette.",
+      "description": "A three-wheeled cargo vehicle with a high stack of cardboard boxes on a blue chassis is driving in the center lane, where the tall cargo load obscures the vehicle's base structure and creates an irregular silhouette.",
+      "challenge_text": "A three-wheeled cargo vehicle with a high stack of cardboard boxes on a blue chassis is driving in the center lane, where the tall cargo load obscures the vehicle's base structure and creates an irregular silhouette.",
+      "challenge_type": "",
+      "affected_operational_question": "classification",
+      "affected_operational_questions": [
+        "classification",
+        "existence_identity"
+      ],
+      "affected_functions": [
+        "classification",
+        "existence_identity"
+      ],
+      "secondary_questions": [
+        "existence_identity"
+      ],
+      "affected_entity_class": "vehicle",
+      "open_world_entity_label": "three-wheeled cargo vehicle",
+      "scope": "front_center",
+      "immediacy": "near_forward",
+      "mechanisms": [
+        "open_set_appearance"
+      ],
+      "driving_relevance": "critical",
+      "cited_w1_evidence": [
+        "W1_E002"
+      ],
+      "cited_evidence_ids": [
+        "W1_E002"
+      ],
+      "support_w1": [
+        "W1_E002"
+      ],
+      "direct_support_w1": [
+        "W1_E002"
+      ],
+      "context_support_w1": [],
+      "w1_support_status": "supported",
+      "group_id": "G1",
+      "visual_trigger_group_id": "G1",
+      "visual_trigger_condition": "A three-wheeled cargo vehicle with a high stack of cardboard boxes on a blue chassis is driving in the center lane, where the tall cargo load obscures the vehicle's base structure and creates an irregular silhouette.",
+      "composition_type": "single_w1",
+      "region_span": [
+        "front_center"
+      ],
+      "visible_objects": [
+        "three-wheeled cargo vehicle",
+        "stacked cardboard boxes",
+        "blue chassis"
+      ],
+      "condition_type": [
+        "open_set_appearance"
+      ],
+      "functional_insufficiency_hypothesis": [
+        "Standard object detectors may misclassify the three-wheeled vehicle as a small truck or large motorcycle due to its unusual silhouette and load height."
+      ],
+      "planning_relevance_hint": [
+        "velocity and path prediction for non-standard vehicle"
+      ],
+      "why_this_is_tc": "The unusual shape and load of the three-wheeled vehicle can trigger classification insufficiency for standard object detectors.",
+      "tc_visual_condition_issues": [],
+      "confidence_label": "confirmed",
+      "severity_label": "medium",
+      "severity": "medium",
+      "affected_entity_or_scene_element": "three-wheeled cargo vehicle",
+      "locality_or_region": "front_center",
+      "perception_function_hint": "classification",
+      "functional_perception_impact": "Misclassification due to non-standard vehicle shape",
+      "mechanism_family": [
+        "open_set_appearance"
+      ],
+      "triggering_source": "Non-standard vehicle silhouette with high cargo load",
+      "influenced_perception_stage": "classification",
+      "triggering_effect": "Potential misclassification as a different vehicle type",
+      "ontology_annotations": {
+        "triggering_source": "Non-standard vehicle silhouette with high cargo load",
+        "influenced_perception_stage": "classification",
+        "triggering_effect": "Potential misclassification as a different vehicle type"
+      },
+      "self_consistency_score": 1.0,
+      "source": "image_first_iso21448_reviewed_tc",
+      "tc_text_quality": "image_specific",
+      "sotif_chain": {
+        "visible_condition_node": "Non-standard vehicle shape with high cargo load",
+        "direct_insufficiency_hypothesis": "Standard object detectors may misclassify the three-wheeled vehicle as a small truck or large motorcycle due to its unusual silhouette and load height.",
+        "primary_affected_functions": [
+          {
+            "function": "classification",
+            "directness": "direct",
+            "image_grounded_reason": "The vehicle's shape deviates from standard four-wheeled vehicle templates, challenging classification models."
+          },
+          {
+            "function": "existence_identity",
+            "directness": "direct",
+            "image_grounded_reason": "The high cargo stack may obscure the vehicle's base structure, affecting identity and size estimation."
+          }
+        ],
+        "secondary_possible_functions": [
+          {
+            "function": "free_space_occupancy",
+            "directness": "indirect_or_possible",
+            "image_grounded_reason": "Misclassification or incorrect size estimation could lead to errors in predicting the vehicle's occupied space and trajectory."
+          }
+        ],
+        "safety_relevance": "Misclassification of non-standard vehicles can lead to incorrect trajectory prediction and unsafe planning decisions.",
+        "affected_functions": [
+          "classification",
+          "existence_identity"
+        ]
+      },
+      "secondary_possible_functions": [
+        {
+          "function": "free_space_occupancy",
+          "directness": "indirect_or_possible",
+          "image_grounded_reason": "Misclassification or incorrect size estimation could lead to errors in predicting the vehicle's occupied space and trajectory."
+        }
+      ],
+      "candidate_context_functions": [
+        "classification",
+        "existence_identity"
+      ],
+      "iso21448_review": {
+        "decision": "retain",
+        "strength": "moderate",
+        "review_reason": "Retained as a valid open-set appearance trigger.",
+        "merge_reason": "",
+        "source_tc_ids": [
+          "TC_01"
+        ],
+        "visible_text_rewrite_reason": "Rewritten to include specific visible trigger cues (occlusion of base structure, irregular silhouette) instead of just stating presence."
+      },
+      "tc_review_strength": "moderate",
+      "semantic_verdict": {
+        "ordinary_visible_state": false,
+        "generic_presence_only": false,
+        "sotif_trigger_strength": "moderate",
+        "has_visible_perception_limiting_condition": true,
+        "direct_functional_insufficiency_supported": true,
+        "verdict_reason": "The non-standard shape and high cargo load of the three-wheeled vehicle present a valid open-set appearance challenge for perception systems."
+      },
+      "tc_text_self_check": {
+        "presence_only": false,
+        "visible_trigger_cue_in_text": true,
+        "tc_text_rewritten": true
+      },
+      "merge_source_tc_ids": [
+        "TC_01"
+      ]
+    },
+    {
+      "tc_id": "TC_02",
+      "tc_statement": "A blue overhead lane direction sign with white arrows is mounted on a gantry far ahead, appearing small and low-resolution due to distance.",
+      "visible_condition": "A blue overhead lane direction sign with white arrows is mounted on a gantry far ahead, appearing small and low-resolution due to distance.",
+      "description": "A blue overhead lane direction sign with white arrows is mounted on a gantry far ahead, appearing small and low-resolution due to distance.",
+      "challenge_text": "A blue overhead lane direction sign with white arrows is mounted on a gantry far ahead, appearing small and low-resolution due to distance.",
+      "challenge_type": "",
+      "affected_operational_question": "traffic_control_recognition",
+      "affected_operational_questions": [
+        "traffic_control_recognition"
+      ],
+      "affected_functions": [
+        "traffic_control_recognition"
+      ],
+      "secondary_questions": [],
+      "affected_entity_class": "traffic_control",
+      "open_world_entity_label": "overhead lane direction sign",
+      "scope": "far_ahead",
+      "immediacy": "far_ahead",
+      "mechanisms": [
+        "far_distance"
+      ],
+      "driving_relevance": "supportive",
+      "cited_w1_evidence": [
+        "W1_E003"
+      ],
+      "cited_evidence_ids": [
+        "W1_E003"
+      ],
+      "support_w1": [
+        "W1_E003"
+      ],
+      "direct_support_w1": [
+        "W1_E003"
+      ],
+      "context_support_w1": [],
+      "w1_support_status": "supported",
+      "group_id": "G2",
+      "visual_trigger_group_id": "G2",
+      "visual_trigger_condition": "A blue overhead lane direction sign with white arrows is mounted on a gantry far ahead, appearing small and low-resolution due to distance.",
+      "composition_type": "single_w1",
+      "region_span": [
+        "far_ahead"
+      ],
+      "visible_objects": [
+        "blue overhead lane direction sign",
+        "white arrows",
+        "gantry",
+        "overhead lane direction sign"
+      ],
+      "condition_type": [
+        "far_distance"
+      ],
+      "functional_insufficiency_hypothesis": [
+        "The small visual angle and distance may make the arrow directions ambiguous, leading to misinterpretation of lane assignments."
+      ],
+      "planning_relevance_hint": [
+        "lane selection for upcoming intersection or turn"
+      ],
+      "why_this_is_tc": "The distance to the sign can trigger recognition insufficiency for lane guidance information.",
+      "tc_visual_condition_issues": [],
+      "confidence_label": "confirmed",
+      "severity_label": "low",
+      "severity": "low",
+      "affected_entity_or_scene_element": "overhead lane direction sign",
+      "locality_or_region": "far_ahead",
+      "perception_function_hint": "traffic_control_recognition",
+      "functional_perception_impact": "Ambiguous arrow recognition due to distance",
+      "mechanism_family": [
+        "far_distance"
+      ],
+      "triggering_source": "Sign mounted far ahead on gantry",
+      "influenced_perception_stage": "traffic_control_recognition",
+      "triggering_effect": "Potential misinterpretation of lane guidance information",
+      "ontology_annotations": {
+        "triggering_source": "Sign mounted far ahead on gantry",
+        "influenced_perception_stage": "traffic_control_recognition",
+        "triggering_effect": "Potential misinterpretation of lane guidance information"
+      },
+      "self_consistency_score": 1.0,
+      "source": "image_first_iso21448_reviewed_tc",
+      "tc_text_quality": "image_specific",
+      "sotif_chain": {
+        "visible_condition_node": "Overhead traffic sign at far distance",
+        "direct_insufficiency_hypothesis": "The small visual angle and distance may make the arrow directions ambiguous, leading to misinterpretation of lane assignments.",
+        "primary_affected_functions": [
+          {
+            "function": "traffic_control_recognition",
+            "directness": "direct",
+            "image_grounded_reason": "Distance reduces the pixel resolution of the sign, challenging the recognition of arrow directions."
+          }
+        ],
+        "secondary_possible_functions": [
+          {
+            "function": "road_structure_boundary",
+            "directness": "indirect_or_possible",
+            "image_grounded_reason": "Misinterpreting lane directions could affect lane selection and boundary understanding for upcoming intersections."
+          }
+        ],
+        "safety_relevance": "Incorrect recognition of lane direction signs can lead to wrong lane selection and unsafe maneuvers near intersections.",
+        "affected_functions": [
+          "traffic_control_recognition"
+        ]
+      },
+      "secondary_possible_functions": [
+        {
+          "function": "road_structure_boundary",
+          "directness": "indirect_or_possible",
+          "image_grounded_reason": "Misinterpreting lane directions could affect lane selection and boundary understanding for upcoming intersections."
+        }
+      ],
+      "candidate_context_functions": [
+        "traffic_control_recognition"
+      ],
+      "iso21448_review": {
+        "decision": "retain",
+        "strength": "moderate",
+        "review_reason": "Retained as a valid far-distance trigger for traffic control recognition.",
+        "merge_reason": "",
+        "source_tc_ids": [
+          "TC_02"
+        ],
+        "visible_text_rewrite_reason": "Refined to emphasize the low-resolution/distance cue which is the SOTIF trigger."
+      },
+      "tc_review_strength": "moderate",
+      "semantic_verdict": {
+        "ordinary_visible_state": false,
+        "generic_presence_only": false,
+        "sotif_trigger_strength": "moderate",
+        "has_visible_perception_limiting_condition": true,
+        "direct_functional_insufficiency_supported": true,
+        "verdict_reason": "The far distance of the sign creates a valid resolution and recognition challenge for traffic control perception."
+      },
+      "tc_text_self_check": {
+        "presence_only": false,
+        "visible_trigger_cue_in_text": true,
+        "tc_text_rewritten": true
+      },
+      "merge_source_tc_ids": [
+        "TC_02"
+      ]
+    },
+    {
+      "tc_id": "TC_03",
+      "tc_statement": "A row of parked scooters and motorcycles along the right curb partially occludes pedestrians standing nearby, reducing their distinctness against the background clutter.",
+      "visible_condition": "A row of parked scooters and motorcycles along the right curb partially occludes pedestrians standing nearby, reducing their distinctness against the background clutter.",
+      "description": "A row of parked scooters and motorcycles along the right curb partially occludes pedestrians standing nearby, reducing their distinctness against the background clutter.",
+      "challenge_text": "A row of parked scooters and motorcycles along the right curb partially occludes pedestrians standing nearby, reducing their distinctness against the background clutter.",
+      "challenge_type": "",
+      "affected_operational_question": "observability",
+      "affected_operational_questions": [
+        "observability",
+        "classification"
+      ],
+      "affected_functions": [
+        "observability",
+        "classification"
+      ],
+      "secondary_questions": [
+        "classification"
+      ],
+      "affected_entity_class": "vru",
+      "open_world_entity_label": "parked scooters and motorcycles",
+      "scope": "right_roadside",
+      "immediacy": "roadside_near",
+      "mechanisms": [
+        "partial_occlusion"
+      ],
+      "driving_relevance": "supportive",
+      "cited_w1_evidence": [
+        "W1_E008",
+        "W1_E009"
+      ],
+      "cited_evidence_ids": [
+        "W1_E008",
+        "W1_E009"
+      ],
+      "support_w1": [
+        "W1_E008",
+        "W1_E009"
+      ],
+      "direct_support_w1": [
+        "W1_E008",
+        "W1_E009"
+      ],
+      "context_support_w1": [
+        "W1_E009"
+      ],
+      "w1_support_status": "supported",
+      "group_id": "G3",
+      "visual_trigger_group_id": "G3",
+      "visual_trigger_condition": "A row of parked scooters and motorcycles along the right curb partially occludes pedestrians standing nearby, reducing their distinctness against the background clutter.",
+      "composition_type": "composite",
+      "region_span": [
+        "right_roadside"
+      ],
+      "visible_objects": [
+        "parked scooters",
+        "motorcycles",
+        "pedestrians"
+      ],
+      "condition_type": [
+        "partial_occlusion"
+      ],
+      "functional_insufficiency_hypothesis": [
+        "Pedestrians partially hidden by parked scooters may not be fully detected, reducing observability of vulnerable road users."
+      ],
+      "planning_relevance_hint": [
+        "monitoring for pedestrians stepping out from behind parked bikes"
+      ],
+      "why_this_is_tc": "The parked vehicles create occlusion for pedestrians, triggering observability insufficiency for vulnerable road users.",
+      "tc_visual_condition_issues": [],
+      "confidence_label": "confirmed",
+      "severity_label": "medium",
+      "severity": "medium",
+      "affected_entity_or_scene_element": "pedestrians",
+      "locality_or_region": "right_roadside",
+      "perception_function_hint": "observability",
+      "functional_perception_impact": "Reduced pedestrian detection due to occlusion",
+      "mechanism_family": [
+        "partial_occlusion"
+      ],
+      "triggering_source": "Row of parked scooters and motorcycles",
+      "influenced_perception_stage": "detection",
+      "triggering_effect": "Potential failure to detect partially hidden pedestrians",
+      "ontology_annotations": {
+        "triggering_source": "Row of parked scooters and motorcycles",
+        "influenced_perception_stage": "detection",
+        "triggering_effect": "Potential failure to detect partially hidden pedestrians"
+      },
+      "self_consistency_score": 1.0,
+      "source": "image_first_iso21448_reviewed_tc",
+      "tc_text_quality": "image_specific",
+      "sotif_chain": {
+        "visible_condition_node": "Parked vehicles occluding pedestrians",
+        "direct_insufficiency_hypothesis": "Pedestrians partially hidden by parked scooters may not be fully detected, reducing observability of vulnerable road users.",
+        "primary_affected_functions": [
+          {
+            "function": "observability",
+            "directness": "direct",
+            "image_grounded_reason": "The parked vehicles block the line of sight to parts of the pedestrians, challenging detection and tracking."
+          },
+          {
+            "function": "classification",
+            "directness": "direct",
+            "image_grounded_reason": "Partial occlusion may make it difficult to distinguish pedestrians from the parked vehicles or background."
+          }
+        ],
+        "secondary_possible_functions": [
+          {
+            "function": "free_space_occupancy",
+            "directness": "indirect_or_possible",
+            "image_grounded_reason": "Undetected pedestrians could lead to incorrect free space assessment if they step into the road."
+          }
+        ],
+        "safety_relevance": "Occluded pedestrians are a critical SOTIF concern as they may unexpectedly enter the roadway, requiring robust observability.",
+        "affected_functions": [
+          "observability",
+          "classification"
+        ]
+      },
+      "secondary_possible_functions": [
+        {
+          "function": "free_space_occupancy",
+          "directness": "indirect_or_possible",
+          "image_grounded_reason": "Undetected pedestrians could lead to incorrect free space assessment if they step into the road."
+        }
+      ],
+      "candidate_context_functions": [
+        "observability",
+        "classification"
+      ],
+      "iso21448_review": {
+        "decision": "retain",
+        "strength": "strong",
+        "review_reason": "Retained as a strong partial occlusion trigger for VRU observability.",
+        "merge_reason": "",
+        "source_tc_ids": [
+          "TC_03"
+        ],
+        "visible_text_rewrite_reason": "Enhanced visible trigger cue regarding distinctness and occlusion."
+      },
+      "tc_review_strength": "strong",
+      "semantic_verdict": {
+        "ordinary_visible_state": false,
+        "generic_presence_only": false,
+        "sotif_trigger_strength": "strong",
+        "has_visible_perception_limiting_condition": true,
+        "direct_functional_insufficiency_supported": true,
+        "verdict_reason": "Partial occlusion of VRUs by parked vehicles is a classic and strong SOTIF triggering condition for observability."
+      },
+      "tc_text_self_check": {
+        "presence_only": false,
+        "visible_trigger_cue_in_text": true,
+        "tc_text_rewritten": true
+      },
+      "merge_source_tc_ids": [
+        "TC_03"
+      ]
+    },
+    {
+      "tc_id": "TC_04",
+      "tc_statement": "A green construction barrier runs horizontally across the far background, appearing as a continuous band with low detail due to distance, separating the road from the construction site.",
+      "visible_condition": "A green construction barrier runs horizontally across the far background, appearing as a continuous band with low detail due to distance, separating the road from the construction site.",
+      "description": "A green construction barrier runs horizontally across the far background, appearing as a continuous band with low detail due to distance, separating the road from the construction site.",
+      "challenge_text": "A green construction barrier runs horizontally across the far background, appearing as a continuous band with low detail due to distance, separating the road from the construction site.",
+      "challenge_type": "",
+      "affected_operational_question": "road_structure_boundary",
+      "affected_operational_questions": [
+        "road_structure_boundary",
+        "free_space_occupancy"
+      ],
+      "affected_functions": [
+        "road_structure_boundary",
+        "free_space_occupancy"
+      ],
+      "secondary_questions": [
+        "free_space_occupancy"
+      ],
+      "affected_entity_class": "road_structure",
+      "open_world_entity_label": "green construction barrier",
+      "scope": "far_ahead",
+      "immediacy": "far_ahead",
+      "mechanisms": [
+        "temporary_traffic_control"
+      ],
+      "driving_relevance": "critical",
+      "cited_w1_evidence": [],
+      "cited_evidence_ids": [],
+      "support_w1": [],
+      "direct_support_w1": [
+        "W1_E006"
+      ],
+      "context_support_w1": [
+        "W1_E006",
+        "W1_E005"
+      ],
+      "w1_support_status": "supported",
+      "group_id": "G4",
+      "visual_trigger_group_id": "G4",
+      "visual_trigger_condition": "A green construction barrier runs horizontally across the far background, appearing as a continuous band with low detail due to distance, separating the road from the construction site.",
+      "composition_type": "single_w1",
+      "region_span": [
+        "far_ahead"
+      ],
+      "visible_objects": [
+        "green construction barrier",
+        "construction site",
+        "high-rise buildings",
+        "buildings under construction",
+        "cranes"
+      ],
+      "condition_type": [
+        "temporary_traffic_control"
+      ],
+      "functional_insufficiency_hypothesis": [
+        "The barrier indicates a temporary road closure or boundary change, which may be misinterpreted as a drivable surface if color/texture is confusing."
+      ],
+      "planning_relevance_hint": [
+        "route planning needs to account for road closure or turn"
+      ],
+      "why_this_is_tc": "The barrier defines a hard boundary and potential road closure, triggering road structure recognition and free space assessment needs.",
+      "tc_visual_condition_issues": [],
+      "confidence_label": "confirmed",
+      "severity_label": "medium",
+      "severity": "medium",
+      "affected_entity_or_scene_element": "green construction barrier",
+      "locality_or_region": "far_ahead",
+      "perception_function_hint": "road_structure_boundary",
+      "functional_perception_impact": "Boundary detection challenge due to temporary barrier",
+      "mechanism_family": [
+        "temporary_traffic_control"
+      ],
+      "triggering_source": "Green construction barrier across background",
+      "influenced_perception_stage": "segmentation",
+      "triggering_effect": "Potential misinterpretation of drivable area boundary",
+      "ontology_annotations": {
+        "triggering_source": "Green construction barrier across background",
+        "influenced_perception_stage": "segmentation",
+        "triggering_effect": "Potential misinterpretation of drivable area boundary"
+      },
+      "self_consistency_score": 1.0,
+      "source": "image_first_iso21448_reviewed_tc",
+      "tc_text_quality": "image_specific",
+      "sotif_chain": {
+        "visible_condition_node": "Construction barrier defining road boundary",
+        "direct_insufficiency_hypothesis": "The barrier indicates a temporary road closure or boundary change, which may be misinterpreted as a drivable surface if color/texture is confusing.",
+        "primary_affected_functions": [
+          {
+            "function": "road_structure_boundary",
+            "directness": "direct",
+            "image_grounded_reason": "The barrier defines a hard boundary that replaces standard road markings, challenging boundary detection."
+          },
+          {
+            "function": "free_space_occupancy",
+            "directness": "direct",
+            "image_grounded_reason": "Misinterpreting the barrier area as drivable would lead to incorrect free space assessment."
+          }
+        ],
+        "secondary_possible_functions": [
+          {
+            "function": "traffic_control_recognition",
+            "directness": "indirect_or_possible",
+            "image_grounded_reason": "The barrier acts as a temporary traffic control device, requiring recognition of its meaning for route planning."
+          }
+        ],
+        "safety_relevance": "Failure to recognize temporary road boundaries can lead to driving into construction zones or closed roads.",
+        "affected_functions": [
+          "road_structure_boundary",
+          "free_space_occupancy"
+        ]
+      },
+      "secondary_possible_functions": [
+        {
+          "function": "traffic_control_recognition",
+          "directness": "indirect_or_possible",
+          "image_grounded_reason": "The barrier acts as a temporary traffic control device, requiring recognition of its meaning for route planning."
+        }
+      ],
+      "candidate_context_functions": [
+        "road_structure_boundary",
+        "free_space_occupancy"
+      ],
+      "iso21448_review": {
+        "decision": "retain",
+        "strength": "moderate",
+        "review_reason": "Retained as a valid temporary traffic control trigger for road structure boundary.",
+        "merge_reason": "",
+        "source_tc_ids": [
+          "TC_04"
+        ],
+        "visible_text_rewrite_reason": "Removed functional interpretation ('indicating...'), added distance/low detail cue."
+      },
+      "tc_review_strength": "moderate",
+      "semantic_verdict": {
+        "ordinary_visible_state": false,
+        "generic_presence_only": false,
+        "sotif_trigger_strength": "moderate",
+        "has_visible_perception_limiting_condition": true,
+        "direct_functional_insufficiency_supported": true,
+        "verdict_reason": "The temporary construction barrier presents a valid challenge for road structure boundary and free space perception."
+      },
+      "tc_text_self_check": {
+        "presence_only": false,
+        "visible_trigger_cue_in_text": true,
+        "tc_text_rewritten": true
+      },
+      "merge_source_tc_ids": [
+        "TC_04"
+      ]
+    }
+  ],
+  "audit_only_tcs": [],
+  "dropped_tcs": []
+}

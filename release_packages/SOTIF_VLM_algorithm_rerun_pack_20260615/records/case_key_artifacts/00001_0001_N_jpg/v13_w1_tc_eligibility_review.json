@@ -1,0 +1,156 @@
+{
+  "schema_version": "v13_w1_tc_eligibility_review_v1",
+  "sample_id": "00001_0001_N_jpg",
+  "records": [
+    {
+      "evidence_id": "W1_E001",
+      "tc_eligibility": "eligible",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "green bus",
+      "visual_state": "clear",
+      "candidate_mechanisms": [
+        "partial_occlusion"
+      ],
+      "candidate_functions": [
+        "free_space_occupancy",
+        "observability"
+      ],
+      "driving_relevance": "critical",
+      "visual_trigger_reason": "The large bus occupies the center lane and its size creates a significant occlusion of the road and traffic conditions directly ahead, limiting forward observability.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E002",
+      "tc_eligibility": "audit_only",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "silver SUV",
+      "visual_state": "clear",
+      "candidate_mechanisms": [],
+      "candidate_functions": [],
+      "driving_relevance": "supportive",
+      "visual_trigger_reason": "The SUV is clearly visible in the adjacent lane. While it is a dynamic obstacle, it does not present a specific perception-limiting condition or ambiguity in this view.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E003",
+      "tc_eligibility": "audit_only",
+      "functional_entity_class": "road_structure",
+      "open_world_label": "crosswalk markings",
+      "visual_state": "clear",
+      "candidate_mechanisms": [],
+      "candidate_functions": [
+        "road_structure_boundary"
+      ],
+      "driving_relevance": "supportive",
+      "visual_trigger_reason": "The crosswalk markings are clearly visible in the foreground. They define a critical road structure but do not exhibit degraded visibility or ambiguity themselves.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E004",
+      "tc_eligibility": "audit_only",
+      "functional_entity_class": "road_structure",
+      "open_world_label": "red and white bollards",
+      "visual_state": "clear",
+      "candidate_mechanisms": [],
+      "candidate_functions": [
+        "road_structure_boundary"
+      ],
+      "driving_relevance": "supportive",
+      "visual_trigger_reason": "The bollards clearly delineate the lane boundary/separation. They are distinct and do not present a recognition challenge.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E005",
+      "tc_eligibility": "audit_only",
+      "functional_entity_class": "vru",
+      "open_world_label": "cyclists",
+      "visual_state": "clear",
+      "candidate_mechanisms": [],
+      "candidate_functions": [
+        "existence_identity"
+      ],
+      "driving_relevance": "supportive",
+      "visual_trigger_reason": "Cyclists are visible in the separated lane. They are distinct VRUs but are physically separated by bollards, reducing immediate conflict risk.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E006",
+      "tc_eligibility": "eligible",
+      "functional_entity_class": "traffic_control",
+      "open_world_label": "traffic signal",
+      "visual_state": "low_detail",
+      "candidate_mechanisms": [
+        "small_object",
+        "rule_semantics_ambiguity"
+      ],
+      "candidate_functions": [
+        "traffic_control_recognition"
+      ],
+      "driving_relevance": "critical",
+      "visual_trigger_reason": "The traffic signal is visible but small and distant. Its specific scope (whether it applies to vehicles, bicycles, or pedestrians) is ambiguous from this distance, posing a recognition challenge.",
+      "review_confidence": "probable"
+    },
+    {
+      "evidence_id": "W1_E007",
+      "tc_eligibility": "reject",
+      "functional_entity_class": "background_artifact",
+      "open_world_label": "high-rise buildings",
+      "visual_state": "clear",
+      "candidate_mechanisms": [],
+      "candidate_functions": [],
+      "driving_relevance": "context_only",
+      "visual_trigger_reason": "Buildings are background elements and do not impact driving decisions or perception of the immediate road environment.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E008",
+      "tc_eligibility": "eligible",
+      "functional_entity_class": "traffic_control",
+      "open_world_label": "blue traffic signs",
+      "visual_state": "low_detail",
+      "candidate_mechanisms": [
+        "far_distance",
+        "small_object"
+      ],
+      "candidate_functions": [
+        "traffic_control_recognition"
+      ],
+      "driving_relevance": "critical",
+      "visual_trigger_reason": "The blue traffic signs indicate lane rules but are far away and small, making the specific arrows or text difficult to resolve, which can trigger recognition errors.",
+      "review_confidence": "probable"
+    },
+    {
+      "evidence_id": "W1_E009",
+      "tc_eligibility": "eligible",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "black car",
+      "visual_state": "occluded",
+      "candidate_mechanisms": [
+        "partial_occlusion"
+      ],
+      "candidate_functions": [
+        "observability",
+        "existence_identity"
+      ],
+      "driving_relevance": "supportive",
+      "visual_trigger_reason": "The black car is partially hidden by the bus and distance, creating an occlusion scenario where the full extent and motion of the vehicle are not fully observable.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E010",
+      "tc_eligibility": "audit_only",
+      "functional_entity_class": "visibility_field",
+      "open_world_label": "sky",
+      "visual_state": "degraded",
+      "candidate_mechanisms": [
+        "low_light"
+      ],
+      "candidate_functions": [
+        "visual_quality"
+      ],
+      "driving_relevance": "context_only",
+      "visual_trigger_reason": "The overcast sky indicates lighting conditions that may reduce contrast, but it is a global context factor rather than a specific object-based trigger.",
+      "review_confidence": "confirmed"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "schema_version": "student_visual_tc_pl_lite_manifest_v6",
+  "ranking_source": "llm_student_tc_priority_rank",
+  "student_target_status": "eligible_for_training",
+  "not_for_training": false,
+  "blocked_reason": "",
+  "ranking_required": true,
+  "budgets": {
+    "ve": 3,
+    "tc": 3,
+    "tc_unique_pl_exception": 4,
+    "pl": 6
+  },
+  "quality": {
+    "valid": true,
+    "issues": [],
+    "num_ve": 1,
+    "num_tc": 1,
+    "num_pl": 1
+  },
+  "dropped_tcs": [],
+  "dropped_unique_pl": [],
+  "kept_active_pl": [
+    "PL_visual_quality_limitation"
+  ],
+  "tc_budget_exception_reason": "",
+  "compression": {
+    "reference_schema": "student_structured_reference_for_v6",
+    "reference_chars": 6281,
+    "v6_chars": 429,
+    "ratio": 0.0683
+  }
+}

@@ -1,0 +1,266 @@
+{
+  "schema_version": "v13_w1_visual_evidence_v1",
+  "sample_id": "00009_0009_N_jpg",
+  "records": [
+    {
+      "evidence_id": "W1_E001",
+      "region": "front_left",
+      "visible_anchor": "Concrete elevated highway overpass",
+      "visible_state": "Large grey concrete structure curving from left foreground to distance, supported by thick pillars.",
+      "visual_cues": [
+        "concrete",
+        "pillars",
+        "curve",
+        "shadow"
+      ],
+      "object_terms": [
+        "overpass",
+        "bridge",
+        "infrastructure"
+      ],
+      "evidence_phrase": "A large concrete elevated highway overpass curves from the left foreground towards the distance, supported by massive pillars.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E002",
+      "region": "left_roadside",
+      "visible_anchor": "Green construction fence and striped barriers",
+      "visible_state": "Green mesh fencing and yellow-black striped concrete barriers line the area under the overpass.",
+      "visual_cues": [
+        "green mesh",
+        "yellow stripes",
+        "black stripes",
+        "barrier"
+      ],
+      "object_terms": [
+        "construction barrier",
+        "fence"
+      ],
+      "evidence_phrase": "Green construction fencing and yellow-black striped barriers line the left roadside under the overpass.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E003",
+      "region": "front_center",
+      "visible_anchor": "Left turn lane marking",
+      "visible_state": "White painted arrow indicating a left turn on the road surface in the left lane.",
+      "visual_cues": [
+        "white paint",
+        "arrow",
+        "road marking"
+      ],
+      "object_terms": [
+        "lane marking",
+        "arrow"
+      ],
+      "evidence_phrase": "A white left-turn arrow is painted on the road surface in the left lane.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E004",
+      "region": "front_center",
+      "visible_anchor": "Straight lane marking",
+      "visible_state": "White painted arrow indicating straight ahead in the center lane.",
+      "visual_cues": [
+        "white paint",
+        "arrow",
+        "road marking"
+      ],
+      "object_terms": [
+        "lane marking",
+        "arrow"
+      ],
+      "evidence_phrase": "A white straight-ahead arrow is painted on the road surface in the center lane.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E005",
+      "region": "front_center",
+      "visible_anchor": "Blue construction warning signs",
+      "visible_state": "Two blue rectangular signs with white text and arrows, mounted on yellow-black striped bases, placed in the road ahead. One sign includes a speed-limit-40 circle.",
+      "visual_cues": [
+        "blue sign",
+        "yellow stripes",
+        "black stripes",
+        "arrow",
+        "speed limit 40"
+      ],
+      "object_terms": [
+        "traffic sign",
+        "construction sign",
+        "barrier"
+      ],
+      "evidence_phrase": "Blue construction signs with directional arrows and a speed-limit-40 sign are placed on yellow-black striped bases in the lanes ahead.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E006",
+      "region": "far_ahead",
+      "visible_anchor": "Orange road roller",
+      "visible_state": "An orange construction vehicle, appearing to be a road roller, is visible under the overpass in the distance.",
+      "visual_cues": [
+        "orange",
+        "vehicle",
+        "roller"
+      ],
+      "object_terms": [
+        "construction vehicle",
+        "road roller"
+      ],
+      "evidence_phrase": "An orange construction road roller is visible in the distance under the overpass.",
+      "confidence": "medium"
+    },
+    {
+      "evidence_id": "W1_E007",
+      "region": "far_ahead",
+      "visible_anchor": "Traffic signal gantry",
+      "visible_state": "Traffic lights mounted on a horizontal pole show a green signal.",
+      "visual_cues": [
+        "green light",
+        "traffic signal",
+        "gantry"
+      ],
+      "object_terms": [
+        "traffic light"
+      ],
+      "evidence_phrase": "Traffic lights mounted on a gantry ahead show a green signal.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E008",
+      "region": "right_adjacent_lane",
+      "visible_anchor": "Grey sedan",
+      "visible_state": "A grey sedan is driving in the lane to the right of the center, moving away from the camera.",
+      "visual_cues": [
+        "grey car",
+        "sedan",
+        "taillights"
+      ],
+      "object_terms": [
+        "vehicle",
+        "car"
+      ],
+      "evidence_phrase": "A grey sedan is driving in the right-adjacent lane, moving away from the camera.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E009",
+      "region": "front_right",
+      "visible_anchor": "Black SUV",
+      "visible_state": "A black SUV is driving in the far right lane.",
+      "visual_cues": [
+        "black car",
+        "SUV",
+        "taillights"
+      ],
+      "object_terms": [
+        "vehicle",
+        "car"
+      ],
+      "evidence_phrase": "A black SUV is driving in the far right lane.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E010",
+      "region": "right_roadside",
+      "visible_anchor": "High-rise apartment buildings",
+      "visible_state": "Multiple tall beige residential buildings with many windows are visible on the right side.",
+      "visual_cues": [
+        "tall buildings",
+        "windows",
+        "beige"
+      ],
+      "object_terms": [
+        "buildings",
+        "apartments"
+      ],
+      "evidence_phrase": "Tall beige residential apartment buildings line the right side of the road.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E011",
+      "region": "right_roadside",
+      "visible_anchor": "Gas station canopy",
+      "visible_state": "A red canopy of a gas station is visible on the far right edge.",
+      "visual_cues": [
+        "red roof",
+        "canopy",
+        "gas station"
+      ],
+      "object_terms": [
+        "gas station",
+        "building"
+      ],
+      "evidence_phrase": "A gas station with a red canopy is visible on the far right roadside.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E012",
+      "region": "right_roadside",
+      "visible_anchor": "Tall red vertical sign",
+      "visible_state": "A tall red vertical sign structure stands near the gas station and buildings.",
+      "visual_cues": [
+        "red sign",
+        "vertical",
+        "tall"
+      ],
+      "object_terms": [
+        "sign",
+        "totem"
+      ],
+      "evidence_phrase": "A tall red vertical sign structure stands on the right roadside near the buildings.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E013",
+      "region": "right_roadside",
+      "visible_anchor": "Green ground cover mesh",
+      "visible_state": "Green mesh covers the ground area between the road and the buildings/trees.",
+      "visual_cues": [
+        "green mesh",
+        "ground cover"
+      ],
+      "object_terms": [
+        "construction mesh",
+        "ground cover"
+      ],
+      "evidence_phrase": "Green mesh covers the ground area on the right roadside.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E014",
+      "region": "front_center",
+      "visible_anchor": "Road surface patches",
+      "visible_state": "The asphalt road surface shows signs of wear, patching, and darker spots in the center lane.",
+      "visual_cues": [
+        "asphalt",
+        "patches",
+        "dark spots",
+        "wear"
+      ],
+      "object_terms": [
+        "road surface",
+        "asphalt"
+      ],
+      "evidence_phrase": "The road surface in the center lane shows visible patching and wear.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E015",
+      "region": "front_center",
+      "visible_anchor": "White lane lines",
+      "visible_state": "Solid white lines separate the left turn lane from the center lane, and dashed white lines separate the center lane from the right lane.",
+      "visual_cues": [
+        "white line",
+        "solid",
+        "dashed"
+      ],
+      "object_terms": [
+        "lane marking",
+        "road line"
+      ],
+      "evidence_phrase": "Solid white lines separate the left turn lane from the center lane, while dashed white lines separate the center lane from the right lane.",
+      "confidence": "high"
+    }
+  ]
+}

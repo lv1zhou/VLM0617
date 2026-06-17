@@ -1,0 +1,170 @@
+{
+  "schema_version": "v13_w1_tc_eligibility_review_v1",
+  "sample_id": "00005_0005_N_jpg",
+  "records": [
+    {
+      "evidence_id": "W1_E001",
+      "tc_eligibility": "eligible",
+      "functional_entity_class": "road_structure",
+      "open_world_label": "retractable metal fence",
+      "visual_state": "clear",
+      "candidate_mechanisms": [
+        "roadside_screening",
+        "temporary_traffic_control"
+      ],
+      "candidate_functions": [
+        "road_structure_boundary",
+        "free_space_occupancy"
+      ],
+      "driving_relevance": "critical",
+      "visual_trigger_reason": "The retractable metal fence acts as a movable or temporary road boundary on the left, screening the roadside area and defining the lane edge. Its unusual or temporary nature can trigger SOTIF conditions related to boundary classification or temporary traffic control recognition.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E002",
+      "tc_eligibility": "audit_only",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "silver van",
+      "visual_state": "occluded",
+      "candidate_mechanisms": [
+        "partial_occlusion"
+      ],
+      "candidate_functions": [
+        "existence_identity"
+      ],
+      "driving_relevance": "supportive",
+      "visual_trigger_reason": "The vehicle is partially occluded by the image edge, providing context for traffic density on the left but not constituting a primary perception-limiting trigger for the current lane.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E003",
+      "tc_eligibility": "audit_only",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "white sedan",
+      "visual_state": "clear",
+      "candidate_mechanisms": [],
+      "candidate_functions": [
+        "classification"
+      ],
+      "driving_relevance": "supportive",
+      "visual_trigger_reason": "Standard oncoming vehicle in the adjacent lane, separated by the fence. Clear visibility, no specific SOTIF trigger condition inherent to the object itself.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E004",
+      "tc_eligibility": "audit_only",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "white sedan",
+      "visual_state": "clear",
+      "candidate_mechanisms": [],
+      "candidate_functions": [
+        "existence_identity"
+      ],
+      "driving_relevance": "supportive",
+      "visual_trigger_reason": "Clear lead vehicle in the center lane. While critical for ADAS functions, the object itself is clearly visible and does not present a perception-limiting condition like occlusion or ambiguity.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E005",
+      "tc_eligibility": "audit_only",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "white hatchback",
+      "visual_state": "clear",
+      "candidate_mechanisms": [],
+      "candidate_functions": [
+        "classification"
+      ],
+      "driving_relevance": "supportive",
+      "visual_trigger_reason": "Standard vehicle in the right lane, clearly visible. No ambiguity or perception-limiting condition.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E006",
+      "tc_eligibility": "audit_only",
+      "functional_entity_class": "road_structure",
+      "open_world_label": "lane markings",
+      "visual_state": "clear",
+      "candidate_mechanisms": [],
+      "candidate_functions": [
+        "road_structure_boundary"
+      ],
+      "driving_relevance": "critical",
+      "visual_trigger_reason": "Lane markings are clearly visible and distinct. No weakness in lane cues or ambiguity detected.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E007",
+      "tc_eligibility": "audit_only",
+      "functional_entity_class": "road_structure",
+      "open_world_label": "concrete barrier with railing",
+      "visual_state": "clear",
+      "candidate_mechanisms": [],
+      "candidate_functions": [
+        "road_structure_boundary"
+      ],
+      "driving_relevance": "critical",
+      "visual_trigger_reason": "Standard concrete barrier defining the right road edge. Clear and unambiguous.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E008",
+      "tc_eligibility": "reject",
+      "functional_entity_class": "background_artifact",
+      "open_world_label": "street light poles",
+      "visual_state": "clear",
+      "candidate_mechanisms": [],
+      "candidate_functions": [],
+      "driving_relevance": "context_only",
+      "visual_trigger_reason": "Street light poles are static infrastructure elements in the median/background. They do not present a driving-relevant trigger condition or perception limitation.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E009",
+      "tc_eligibility": "audit_only",
+      "functional_entity_class": "background_artifact",
+      "open_world_label": "large LED billboard",
+      "visual_state": "clear",
+      "candidate_mechanisms": [],
+      "candidate_functions": [
+        "visual_quality"
+      ],
+      "driving_relevance": "context_only",
+      "visual_trigger_reason": "Large billboard on the left. While bright, it is a background artifact. Per rules, advertisement content is not a TC value, and it does not physically block driving cues.",
+      "review_confidence": "probable"
+    },
+    {
+      "evidence_id": "W1_E010",
+      "tc_eligibility": "audit_only",
+      "functional_entity_class": "background_artifact",
+      "open_world_label": "high-rise buildings",
+      "visual_state": "degraded",
+      "candidate_mechanisms": [
+        "haze_visibility",
+        "far_distance"
+      ],
+      "candidate_functions": [
+        "visual_quality"
+      ],
+      "driving_relevance": "context_only",
+      "visual_trigger_reason": "Distant buildings show signs of atmospheric haze and reduced contrast. While this indicates a haze condition, the buildings themselves are background context. The haze affects the overall scene but the anchor is background.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E011",
+      "tc_eligibility": "audit_only",
+      "functional_entity_class": "traffic_control",
+      "open_world_label": "green oval sign",
+      "visual_state": "low_detail",
+      "candidate_mechanisms": [
+        "small_object",
+        "far_distance"
+      ],
+      "candidate_functions": [
+        "traffic_control_recognition"
+      ],
+      "driving_relevance": "supportive",
+      "visual_trigger_reason": "Small traffic sign on a pole. Its small size and distance make detailed recognition difficult (low detail), but it is a standard road sign, not an unusual or ambiguous temporary control.",
+      "review_confidence": "probable"
+    }
+  ]
+}

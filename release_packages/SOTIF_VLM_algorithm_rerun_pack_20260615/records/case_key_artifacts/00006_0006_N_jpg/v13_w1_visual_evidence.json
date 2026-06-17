@@ -1,0 +1,228 @@
+{
+  "schema_version": "v13_w1_visual_evidence_v1",
+  "sample_id": "00006_0006_N_jpg",
+  "records": [
+    {
+      "evidence_id": "W1_E001",
+      "region": "global_scene",
+      "visible_anchor": "Overhead blue traffic signs",
+      "visible_state": "Hanging from a metal gantry across the road, rectangular blue signs with white arrows and a yellow sub-sign",
+      "visual_cues": [
+        "blue signs",
+        "gantry",
+        "white arrows",
+        "yellow sub-sign"
+      ],
+      "object_terms": [
+        "traffic signs",
+        "gantry"
+      ],
+      "evidence_phrase": "Blue overhead traffic signs with directional arrows and a yellow sub-sign hang from a gantry above the road.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E002",
+      "region": "left_roadside",
+      "visible_anchor": "Concrete overpass structure",
+      "visible_state": "Large elevated concrete roadway running parallel on the left, supported by thick pillars, casting shadows",
+      "visual_cues": [
+        "concrete",
+        "pillars",
+        "shadow",
+        "elevated road"
+      ],
+      "object_terms": [
+        "overpass",
+        "bridge",
+        "pillars"
+      ],
+      "evidence_phrase": "A large concrete overpass runs along the left side supported by pillars, creating a shaded area underneath.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E003",
+      "region": "front_left",
+      "visible_anchor": "Grey sedan",
+      "visible_state": "Driving in the lane under the overpass, rear view visible, standard passenger car shape",
+      "visual_cues": [
+        "grey car",
+        "taillights",
+        "rear bumper"
+      ],
+      "object_terms": [
+        "sedan",
+        "car"
+      ],
+      "evidence_phrase": "A grey sedan is driving in the left lane beneath the overpass.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E004",
+      "region": "front_center",
+      "visible_anchor": "Red cargo truck",
+      "visible_state": "Driving ahead in the lane to the left of center, large red boxy cargo container, rear view",
+      "visual_cues": [
+        "red truck",
+        "cargo box",
+        "taillights"
+      ],
+      "object_terms": [
+        "truck",
+        "cargo vehicle"
+      ],
+      "evidence_phrase": "A red cargo truck is driving ahead in the lane slightly to the left of the center.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E005",
+      "region": "front_center",
+      "visible_anchor": "White van",
+      "visible_state": "Driving further ahead in the center lane, rear view, boxy shape",
+      "visual_cues": [
+        "white van",
+        "rear doors"
+      ],
+      "object_terms": [
+        "van",
+        "vehicle"
+      ],
+      "evidence_phrase": "A white van is driving further ahead in the center lane.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E006",
+      "region": "front_center",
+      "visible_anchor": "White sedan",
+      "visible_state": "Driving ahead in the lane to the right of center, rear view, red taillights visible",
+      "visual_cues": [
+        "white car",
+        "taillights"
+      ],
+      "object_terms": [
+        "sedan",
+        "car"
+      ],
+      "evidence_phrase": "A white sedan is driving ahead in the lane to the right of the center.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E007",
+      "region": "right_adjacent_lane",
+      "visible_anchor": "Silver van",
+      "visible_state": "Positioned very close on the right side, side and front wheel visible, partially cut off by frame edge",
+      "visual_cues": [
+        "silver van",
+        "side window",
+        "wheel",
+        "side mirror"
+      ],
+      "object_terms": [
+        "van",
+        "vehicle"
+      ],
+      "evidence_phrase": "A silver van is positioned closely in the right adjacent lane, partially visible at the edge of the frame.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E008",
+      "region": "left_adjacent_lane",
+      "visible_anchor": "Red truck cab",
+      "visible_state": "Partially visible on the far left edge of the image, showing the cab and side mirror",
+      "visual_cues": [
+        "red truck",
+        "cab",
+        "mirror"
+      ],
+      "object_terms": [
+        "truck"
+      ],
+      "evidence_phrase": "The cab of a red truck is partially visible on the far left edge of the frame.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E009",
+      "region": "far_ahead",
+      "visible_anchor": "Traffic signal gantry",
+      "visible_state": "Horizontal bar across the road in the distance with red lights illuminated",
+      "visual_cues": [
+        "red lights",
+        "gantry",
+        "signal bar"
+      ],
+      "object_terms": [
+        "traffic lights",
+        "signal"
+      ],
+      "evidence_phrase": "Distant traffic lights show red signals on a gantry across the road.",
+      "confidence": "medium"
+    },
+    {
+      "evidence_id": "W1_E010",
+      "region": "front_center",
+      "visible_anchor": "Lane markings",
+      "visible_state": "White dashed lines separating the lanes, solid white line marking the right edge of the road",
+      "visual_cues": [
+        "white lines",
+        "dashed",
+        "solid line"
+      ],
+      "object_terms": [
+        "road markings",
+        "lane lines"
+      ],
+      "evidence_phrase": "White dashed lane markings separate the driving lanes, with a solid line on the right edge.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E011",
+      "region": "far_ahead",
+      "visible_anchor": "High voltage transmission towers",
+      "visible_state": "Tall metal lattice structures with power lines stretching across the sky",
+      "visual_cues": [
+        "metal towers",
+        "wires",
+        "sky"
+      ],
+      "object_terms": [
+        "power lines",
+        "transmission towers"
+      ],
+      "evidence_phrase": "Tall high-voltage transmission towers and power lines are visible against the sky in the distance.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E012",
+      "region": "right_roadside",
+      "visible_anchor": "Street light poles",
+      "visible_state": "Curved metal poles lining the right side of the road",
+      "visual_cues": [
+        "metal poles",
+        "lamps",
+        "curved"
+      ],
+      "object_terms": [
+        "street lights",
+        "lamp posts"
+      ],
+      "evidence_phrase": "Curved street light poles line the right side of the road along the grass verge.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E013",
+      "region": "far_ahead",
+      "visible_anchor": "High-rise buildings",
+      "visible_state": "Greyish building structures visible in the hazy background on the right side",
+      "visual_cues": [
+        "buildings",
+        "skyline",
+        "haze"
+      ],
+      "object_terms": [
+        "buildings",
+        "skyscrapers"
+      ],
+      "evidence_phrase": "High-rise buildings are visible in the hazy background on the right.",
+      "confidence": "medium"
+    }
+  ]
+}

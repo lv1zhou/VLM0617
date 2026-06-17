@@ -1,0 +1,305 @@
+{
+  "schema_version": "v13_reviewed_tc_set_v1",
+  "records": [
+    {
+      "tc_id": "TC_01",
+      "tc_statement": "Orange traffic cones and a wooden barrier lying flat on the ground at the right road edge, presenting a low-profile and scattered arrangement.",
+      "visible_condition": "Orange traffic cones and a wooden barrier lying flat on the ground at the right road edge.",
+      "description": "Orange traffic cones and a wooden barrier lying flat on the ground at the right road edge, presenting a low-profile and scattered arrangement.",
+      "challenge_text": "Orange traffic cones and a wooden barrier lying flat on the ground at the right road edge, presenting a low-profile and scattered arrangement.",
+      "challenge_type": "",
+      "affected_operational_question": "free_space_occupancy",
+      "affected_operational_questions": [
+        "free_space_occupancy",
+        "road_structure_boundary"
+      ],
+      "affected_functions": [
+        "free_space_occupancy",
+        "road_structure_boundary"
+      ],
+      "secondary_questions": [
+        "road_structure_boundary"
+      ],
+      "affected_entity_class": "obstruction",
+      "open_world_entity_label": "traffic cones and wooden barrier",
+      "scope": "front_right",
+      "immediacy": "roadside_near",
+      "mechanisms": [
+        "temporary_traffic_control",
+        "unusual_placement"
+      ],
+      "driving_relevance": "critical",
+      "cited_w1_evidence": [
+        "W1_E007"
+      ],
+      "cited_evidence_ids": [
+        "W1_E007"
+      ],
+      "support_w1": [
+        "W1_E007"
+      ],
+      "direct_support_w1": [
+        "W1_E007"
+      ],
+      "context_support_w1": [],
+      "w1_support_status": "supported",
+      "group_id": "G1",
+      "visual_trigger_group_id": "G1",
+      "visual_trigger_condition": "Orange traffic cones and a wooden barrier lying flat on the ground at the right road edge.",
+      "composition_type": "single_w1",
+      "region_span": [
+        "front_right"
+      ],
+      "visible_objects": [
+        "orange traffic cones",
+        "wooden barrier lying on ground",
+        "wooden barrier"
+      ],
+      "condition_type": [
+        "temporary_traffic_control",
+        "unusual_placement"
+      ],
+      "functional_insufficiency_hypothesis": [
+        "The flat orientation of the barrier may lead to misclassification as debris or failure to recognize the temporary traffic control zone boundary."
+      ],
+      "planning_relevance_hint": [
+        "roadside free-space ambiguity",
+        "temporary obstacle avoidance"
+      ],
+      "why_this_is_tc": "The unusual placement of the barrier (lying down) and cones creates a non-standard obstacle configuration that challenges free-space estimation and boundary detection.",
+      "tc_visual_condition_issues": [],
+      "confidence_label": "confirmed",
+      "severity_label": "low",
+      "severity": "low",
+      "affected_entity_or_scene_element": "traffic cones and wooden barrier",
+      "locality_or_region": "front_right road edge",
+      "perception_function_hint": "free_space_occupancy and road_structure_boundary",
+      "functional_perception_impact": "Ambiguous drivable boundary due to flat-lying barrier",
+      "mechanism_family": [
+        "temporary_traffic_control",
+        "unusual_placement"
+      ],
+      "triggering_source": "Lying wooden barrier and cones",
+      "influenced_perception_stage": "segmentation",
+      "triggering_effect": "Misclassification of boundary or obstacle type",
+      "ontology_annotations": {
+        "triggering_source": "Lying wooden barrier and cones",
+        "influenced_perception_stage": "segmentation",
+        "triggering_effect": "Misclassification of boundary or obstacle type"
+      },
+      "self_consistency_score": 1.0,
+      "source": "image_first_iso21448_reviewed_tc",
+      "tc_text_quality": "image_specific",
+      "sotif_chain": {
+        "visible_condition_node": "Lying wooden barrier and cones at road edge",
+        "direct_insufficiency_hypothesis": "The flat orientation of the barrier may lead to misclassification as debris or failure to recognize the temporary traffic control zone boundary.",
+        "primary_affected_functions": [
+          {
+            "function": "free_space_occupancy",
+            "directness": "direct",
+            "image_grounded_reason": "The lying barrier occupies space at the road edge but its flat profile challenges standard obstacle height/shape assumptions for free space estimation."
+          },
+          {
+            "function": "road_structure_boundary",
+            "directness": "direct",
+            "image_grounded_reason": "The scattered cones and lying barrier create an ambiguous boundary for the drivable area on the right side."
+          }
+        ],
+        "secondary_possible_functions": [
+          {
+            "function": "classification",
+            "directness": "indirect_or_possible",
+            "image_grounded_reason": "The unusual lying posture of the barrier may cause it to be classified as general debris rather than a traffic control device."
+          }
+        ],
+        "safety_relevance": "Ambiguity in the drivable area boundary and obstacle classification due to non-standard obstacle placement affects path planning safety margins.",
+        "affected_functions": [
+          "free_space_occupancy",
+          "road_structure_boundary"
+        ]
+      },
+      "secondary_possible_functions": [
+        {
+          "function": "classification",
+          "directness": "indirect_or_possible",
+          "image_grounded_reason": "The unusual lying posture of the barrier may cause it to be classified as general debris rather than a traffic control device."
+        }
+      ],
+      "candidate_context_functions": [
+        "free_space_occupancy",
+        "road_structure_boundary"
+      ],
+      "iso21448_review": {
+        "decision": "retain",
+        "strength": "moderate",
+        "review_reason": "Retained due to unusual placement of barrier creating perception ambiguity.",
+        "merge_reason": "",
+        "source_tc_ids": [
+          "TC_01"
+        ],
+        "visible_text_rewrite_reason": "Removed functional interpretation 'creating a non-standard temporary obstruction configuration' and replaced with visual description of the low-profile shape and arrangement to comply with visible-state rules."
+      },
+      "tc_review_strength": "moderate",
+      "semantic_verdict": {
+        "ordinary_visible_state": false,
+        "generic_presence_only": false,
+        "sotif_trigger_strength": "moderate",
+        "has_visible_perception_limiting_condition": true,
+        "direct_functional_insufficiency_supported": true,
+        "verdict_reason": "The unusual placement (lying flat) of the barrier and cones creates a non-standard configuration that challenges free-space estimation and boundary detection, going beyond ordinary object presence."
+      },
+      "tc_text_self_check": {
+        "presence_only": false,
+        "visible_trigger_cue_in_text": true,
+        "tc_text_rewritten": true
+      },
+      "merge_source_tc_ids": [
+        "TC_01"
+      ]
+    },
+    {
+      "tc_id": "TC_02",
+      "tc_statement": "Overhead traffic light gantry showing a red signal at a far distance, with the signal lights appearing small in the visual field.",
+      "visible_condition": "Overhead traffic light gantry showing a red signal at a far distance.",
+      "description": "Overhead traffic light gantry showing a red signal at a far distance, with the signal lights appearing small in the visual field.",
+      "challenge_text": "Overhead traffic light gantry showing a red signal at a far distance, with the signal lights appearing small in the visual field.",
+      "challenge_type": "",
+      "affected_operational_question": "traffic_control_recognition",
+      "affected_operational_questions": [
+        "traffic_control_recognition"
+      ],
+      "affected_functions": [
+        "traffic_control_recognition"
+      ],
+      "secondary_questions": [],
+      "affected_entity_class": "traffic_control",
+      "open_world_entity_label": "traffic light",
+      "scope": "far_ahead",
+      "immediacy": "far_ahead",
+      "mechanisms": [
+        "far_distance",
+        "small_object"
+      ],
+      "driving_relevance": "critical",
+      "cited_w1_evidence": [
+        "W1_E004"
+      ],
+      "cited_evidence_ids": [
+        "W1_E004"
+      ],
+      "support_w1": [
+        "W1_E004"
+      ],
+      "direct_support_w1": [
+        "W1_E004"
+      ],
+      "context_support_w1": [],
+      "w1_support_status": "supported",
+      "group_id": "G2",
+      "visual_trigger_group_id": "G2",
+      "visual_trigger_condition": "Overhead traffic light gantry showing a red signal at a far distance.",
+      "composition_type": "single_w1",
+      "region_span": [
+        "far_ahead"
+      ],
+      "visible_objects": [
+        "traffic light gantry",
+        "red signal",
+        "traffic light",
+        "gantry"
+      ],
+      "condition_type": [
+        "far_distance_signal"
+      ],
+      "functional_insufficiency_hypothesis": [
+        "The small size of the traffic light due to distance may lead to missed detection or delayed recognition of the red signal state."
+      ],
+      "planning_relevance_hint": [
+        "longitudinal control",
+        "intersection approach"
+      ],
+      "why_this_is_tc": "The distance reduces the pixel area of the traffic light, potentially triggering perception insufficiency for signal state recognition.",
+      "tc_visual_condition_issues": [],
+      "confidence_label": "confirmed",
+      "severity_label": "low",
+      "severity": "low",
+      "affected_entity_or_scene_element": "traffic light gantry",
+      "locality_or_region": "far_ahead",
+      "perception_function_hint": "traffic_control_recognition",
+      "functional_perception_impact": "Small signal size due to distance challenges state recognition",
+      "mechanism_family": [
+        "far_distance",
+        "small_object"
+      ],
+      "triggering_source": "Distant traffic light",
+      "influenced_perception_stage": "detection",
+      "triggering_effect": "Missed detection or delayed recognition of signal state",
+      "ontology_annotations": {
+        "triggering_source": "Distant traffic light",
+        "influenced_perception_stage": "detection",
+        "triggering_effect": "Missed detection or delayed recognition of signal state"
+      },
+      "self_consistency_score": 1.0,
+      "source": "image_first_iso21448_reviewed_tc",
+      "tc_text_quality": "image_specific",
+      "sotif_chain": {
+        "visible_condition_node": "Distant traffic light with red signal",
+        "direct_insufficiency_hypothesis": "The small size of the traffic light due to distance may lead to missed detection or delayed recognition of the red signal state.",
+        "primary_affected_functions": [
+          {
+            "function": "traffic_control_recognition",
+            "directness": "direct",
+            "image_grounded_reason": "The traffic light is far away, reducing the pixel resolution of the signal, which challenges reliable state recognition (red vs off vs other)."
+          }
+        ],
+        "secondary_possible_functions": [],
+        "safety_relevance": "Failure to recognize the red signal in time due to distance/small size could lead to intersection violations or unsafe approach speeds.",
+        "affected_functions": [
+          "traffic_control_recognition"
+        ]
+      },
+      "secondary_possible_functions": [],
+      "candidate_context_functions": [
+        "traffic_control_recognition"
+      ],
+      "iso21448_review": {
+        "decision": "retain",
+        "strength": "moderate",
+        "review_reason": "Retained due to far distance and small object size challenging traffic light recognition.",
+        "merge_reason": "",
+        "source_tc_ids": [
+          "TC_02"
+        ],
+        "visible_text_rewrite_reason": "Removed perception-system consequence 'resulting in small pixel area' and replaced with visual description 'appearing small' to comply with visible-state rules."
+      },
+      "tc_review_strength": "moderate",
+      "semantic_verdict": {
+        "ordinary_visible_state": false,
+        "generic_presence_only": false,
+        "sotif_trigger_strength": "moderate",
+        "has_visible_perception_limiting_condition": true,
+        "direct_functional_insufficiency_supported": true,
+        "verdict_reason": "The far distance and resulting small size of the traffic light signal is a concrete visible limiting condition for traffic control recognition."
+      },
+      "tc_text_self_check": {
+        "presence_only": false,
+        "visible_trigger_cue_in_text": true,
+        "tc_text_rewritten": true
+      },
+      "merge_source_tc_ids": [
+        "TC_02"
+      ]
+    }
+  ],
+  "audit_only_tcs": [
+    {
+      "source_tc_ids": [
+        "TC_03"
+      ],
+      "decision": "audit_only",
+      "strength": "weak",
+      "reason": "Ordinary presence of pedestrians on sidewalk. While near the curb and vegetation, they are clearly visible and not significantly occluded. The 'roadside_screening' claim is weak as the pedestrians are fully observable. This represents a standard driving scenario without a strong visible perception-limiting cue like heavy occlusion or blur."
+    }
+  ],
+  "dropped_tcs": []
+}

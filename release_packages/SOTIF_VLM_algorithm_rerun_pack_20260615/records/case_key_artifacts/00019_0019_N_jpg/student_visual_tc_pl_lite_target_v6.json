@@ -1,0 +1,68 @@
+{
+  "v": "stc6",
+  "decision": "activate",
+  "ve": [
+    {
+      "id": "E1",
+      "area": "front_center",
+      "obj": "solid yellow center line; center line; road marking",
+      "cue": "yellow line; road marking; curve"
+    },
+    {
+      "id": "E2",
+      "area": "right_roadside",
+      "obj": "silver van; van; car; vehicle",
+      "cue": "silver vehicle; windows; wheels"
+    }
+  ],
+  "tc": [
+    {
+      "id": "T1",
+      "ve": [
+        "E1"
+      ],
+      "text": "Dappled tree shadows cast irregular dark patches across the asphalt road surface and the solid yellow center line, creating a high-contrast pattern of light and dark areas.",
+      "func": [
+        "road_structure_boundary",
+        "visual_quality"
+      ]
+    },
+    {
+      "id": "T2",
+      "ve": [
+        "E2"
+      ],
+      "text": "A silver van is parked on the right roadside under the trees, with its side and rear partially obscured by large tree trunks and overhanging foliage.",
+      "func": [
+        "observability",
+        "existence_identity"
+      ]
+    }
+  ],
+  "pl": [
+    {
+      "key": "PL_object_classification_limitation",
+      "tc": [
+        "T2"
+      ]
+    },
+    {
+      "key": "PL_object_detection_limitation",
+      "tc": [
+        "T2"
+      ]
+    },
+    {
+      "key": "PL_road_structure_limitation",
+      "tc": [
+        "T1"
+      ]
+    },
+    {
+      "key": "PL_visual_quality_limitation",
+      "tc": [
+        "T1"
+      ]
+    }
+  ]
+}

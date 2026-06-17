@@ -1,0 +1,3469 @@
+{
+  "schema_version": "w1_evidence_ledger_v3",
+  "w1_visual_evidence_items": [
+    {
+      "evidence_id": "W1_E001",
+      "region": "left_roadside",
+      "visible_anchor": "Parked vehicles",
+      "visible_state": "Parked in a row along the curb",
+      "visual_cues": [
+        "orange sedan",
+        "white sedans"
+      ],
+      "object_terms": [
+        "cars"
+      ],
+      "evidence_phrase": "An orange sedan and several white sedans are parked along the left roadside.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E002",
+      "region": "left_roadside",
+      "visible_anchor": "Person in orange uniform",
+      "visible_state": "Standing near the parked cars",
+      "visual_cues": [
+        "orange clothing",
+        "holding bag"
+      ],
+      "object_terms": [
+        "pedestrian"
+      ],
+      "evidence_phrase": "A person wearing an orange uniform is standing near the parked cars on the left.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E003",
+      "region": "left_roadside",
+      "visible_anchor": "Bicycles",
+      "visible_state": "Parked in a row on the sidewalk",
+      "visual_cues": [
+        "yellow frames"
+      ],
+      "object_terms": [
+        "bicycles"
+      ],
+      "evidence_phrase": "A row of yellow bicycles is parked along the sidewalk on the left.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E004",
+      "region": "front_center",
+      "visible_anchor": "Truck",
+      "visible_state": "Driving away in the center lane",
+      "visual_cues": [
+        "red cargo bed",
+        "rear view"
+      ],
+      "object_terms": [
+        "truck"
+      ],
+      "evidence_phrase": "A truck with a red cargo bed is driving away in the center lane.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E005",
+      "region": "front_center",
+      "visible_anchor": "Road surface",
+      "visible_state": "Asphalt with circular manhole covers",
+      "visual_cues": [
+        "manholes",
+        "dark patches"
+      ],
+      "object_terms": [
+        "road"
+      ],
+      "evidence_phrase": "The road surface in the foreground features circular manhole covers and dark patches.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E006",
+      "region": "far_ahead",
+      "visible_anchor": "Overhead traffic sign",
+      "visible_state": "Blue rectangular sign suspended over the road",
+      "visual_cues": [
+        "blue background",
+        "white text"
+      ],
+      "object_terms": [
+        "traffic sign"
+      ],
+      "evidence_phrase": "A blue overhead traffic sign is suspended over the road in the distance.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E007",
+      "region": "right_roadside",
+      "visible_anchor": "Traffic cones",
+      "visible_state": "Placed along the right edge of the driving lane",
+      "visual_cues": [
+        "orange cones",
+        "white stripes"
+      ],
+      "object_terms": [
+        "traffic cones"
+      ],
+      "evidence_phrase": "Several orange traffic cones, some with white stripes, are placed along the right side of the road.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E008",
+      "region": "right_roadside",
+      "visible_anchor": "Scooters and motorcycles",
+      "visible_state": "Riders waiting or moving slowly on the right",
+      "visual_cues": [
+        "helmets",
+        "two-wheeled vehicles"
+      ],
+      "object_terms": [
+        "scooters",
+        "motorcycles"
+      ],
+      "evidence_phrase": "Several people on scooters and motorcycles are present on the right side of the road.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E009",
+      "region": "right_roadside",
+      "visible_anchor": "Apartment buildings",
+      "visible_state": "Tall multi-story buildings lining the street",
+      "visual_cues": [
+        "blue-grey facade",
+        "balconies"
+      ],
+      "object_terms": [
+        "buildings"
+      ],
+      "evidence_phrase": "Tall residential apartment buildings with blue-grey facades line the right side of the street.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E010",
+      "region": "front_center",
+      "visible_anchor": "Rider on scooter",
+      "visible_state": "Riding away from the camera in the lane",
+      "visual_cues": [
+        "helmet",
+        "beige jacket"
+      ],
+      "object_terms": [
+        "rider",
+        "scooter"
+      ],
+      "evidence_phrase": "A rider wearing a beige jacket and helmet is driving a scooter away in the center-right lane.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E011",
+      "region": "far_ahead",
+      "visible_anchor": "Construction crane",
+      "visible_state": "Visible against the sky in the distance",
+      "visual_cues": [
+        "white structure",
+        "tall"
+      ],
+      "object_terms": [
+        "crane"
+      ],
+      "evidence_phrase": "A construction crane is visible in the distance against the hazy sky.",
+      "confidence": "medium"
+    },
+    {
+      "evidence_id": "W1_E012",
+      "region": "left_roadside",
+      "visible_anchor": "Shop storefronts",
+      "visible_state": "Visible on the ground floor of the building",
+      "visual_cues": [
+        "signs",
+        "awnings"
+      ],
+      "object_terms": [
+        "shops"
+      ],
+      "evidence_phrase": "Shop storefronts with various signs are visible on the ground floor of the building on the left.",
+      "confidence": "high"
+    }
+  ],
+  "w1_tc_eligibility_review": [
+    {
+      "evidence_id": "W1_E001",
+      "tc_eligibility": "eligible",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "Parked vehicles",
+      "visual_state": "clear",
+      "candidate_mechanisms": [
+        "roadside_screening"
+      ],
+      "candidate_functions": [
+        "free_space_occupancy",
+        "observability"
+      ],
+      "driving_relevance": "supportive",
+      "visual_trigger_reason": "Parked vehicles screen the curb and sidewalk area, potentially hiding pedestrians or cyclists entering the road.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E002",
+      "tc_eligibility": "eligible",
+      "functional_entity_class": "vru",
+      "open_world_label": "Person in orange uniform",
+      "visual_state": "clear",
+      "candidate_mechanisms": [
+        "partial_occlusion",
+        "open_set_appearance"
+      ],
+      "candidate_functions": [
+        "observability",
+        "classification"
+      ],
+      "driving_relevance": "critical",
+      "visual_trigger_reason": "VRU standing near the road edge, partially screened by parked vehicles, posing a potential hazard.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E003",
+      "tc_eligibility": "eligible",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "Bicycles",
+      "visual_state": "clear",
+      "candidate_mechanisms": [
+        "roadside_screening"
+      ],
+      "candidate_functions": [
+        "road_structure_boundary",
+        "free_space_occupancy"
+      ],
+      "driving_relevance": "supportive",
+      "visual_trigger_reason": "Parked bicycles screen the sidewalk and curb boundary, affecting observability of pedestrians.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E004",
+      "tc_eligibility": "audit_only",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "Truck",
+      "visual_state": "clear",
+      "candidate_mechanisms": [],
+      "candidate_functions": [],
+      "driving_relevance": "critical",
+      "visual_trigger_reason": "Clear leading vehicle, no specific perception-limiting condition observed.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E005",
+      "tc_eligibility": "audit_only",
+      "functional_entity_class": "road_structure",
+      "open_world_label": "Road surface",
+      "visual_state": "clear",
+      "candidate_mechanisms": [],
+      "candidate_functions": [],
+      "driving_relevance": "context_only",
+      "visual_trigger_reason": "Standard road surface features, no significant degradation or ambiguity affecting driving.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E006",
+      "tc_eligibility": "eligible",
+      "functional_entity_class": "traffic_control",
+      "open_world_label": "Overhead traffic sign",
+      "visual_state": "degraded",
+      "candidate_mechanisms": [
+        "far_distance",
+        "haze_visibility"
+      ],
+      "candidate_functions": [
+        "traffic_control_recognition"
+      ],
+      "driving_relevance": "critical",
+      "visual_trigger_reason": "Overhead sign is far away and visibility is degraded by haze, potentially affecting rule recognition.",
+      "review_confidence": "probable"
+    },
+    {
+      "evidence_id": "W1_E007",
+      "tc_eligibility": "eligible",
+      "functional_entity_class": "traffic_control",
+      "open_world_label": "Traffic cones",
+      "visual_state": "clear",
+      "candidate_mechanisms": [
+        "temporary_traffic_control",
+        "unusual_placement"
+      ],
+      "candidate_functions": [
+        "traffic_control_recognition",
+        "road_structure_boundary"
+      ],
+      "driving_relevance": "critical",
+      "visual_trigger_reason": "Cones indicate temporary traffic control and narrow the drivable lane, requiring recognition and path planning adjustment.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E008",
+      "tc_eligibility": "eligible",
+      "functional_entity_class": "vru",
+      "open_world_label": "Scooters and motorcycles",
+      "visual_state": "clear",
+      "candidate_mechanisms": [
+        "open_set_appearance",
+        "topology_complexity"
+      ],
+      "candidate_functions": [
+        "observability",
+        "classification"
+      ],
+      "driving_relevance": "critical",
+      "visual_trigger_reason": "Multiple VRUs (scooters/motorcycles) are present near the lane edge, creating a complex traffic environment requiring careful observability.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E009",
+      "tc_eligibility": "reject",
+      "functional_entity_class": "background_artifact",
+      "open_world_label": "Apartment buildings",
+      "visual_state": "clear",
+      "candidate_mechanisms": [],
+      "candidate_functions": [],
+      "driving_relevance": "context_only",
+      "visual_trigger_reason": "Background buildings do not directly impact driving perception or planning.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E010",
+      "tc_eligibility": "eligible",
+      "functional_entity_class": "vru",
+      "open_world_label": "Rider on scooter",
+      "visual_state": "clear",
+      "candidate_mechanisms": [
+        "open_set_appearance",
+        "lane_cue_weakness"
+      ],
+      "candidate_functions": [
+        "observability",
+        "classification",
+        "free_space_occupancy"
+      ],
+      "driving_relevance": "critical",
+      "visual_trigger_reason": "VRU (scooter rider) is occupying the driving lane, directly affecting free space and requiring tracking.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E011",
+      "tc_eligibility": "reject",
+      "functional_entity_class": "background_artifact",
+      "open_world_label": "Construction crane",
+      "visual_state": "low_detail",
+      "candidate_mechanisms": [],
+      "candidate_functions": [],
+      "driving_relevance": "context_only",
+      "visual_trigger_reason": "Distant construction crane is a background artifact with no direct impact on immediate driving tasks.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E012",
+      "tc_eligibility": "audit_only",
+      "functional_entity_class": "background_artifact",
+      "open_world_label": "Shop storefronts",
+      "visual_state": "clear",
+      "candidate_mechanisms": [],
+      "candidate_functions": [],
+      "driving_relevance": "context_only",
+      "visual_trigger_reason": "Shop storefronts provide environmental context but do not present a specific perception-limiting condition for driving.",
+      "review_confidence": "confirmed"
+    }
+  ],
+  "reviewed_w1_trace_items": [
+    {
+      "evidence_id": "W1_E001",
+      "source_ref": "image_direct_W1_E001",
+      "source_bucket": "direct_image",
+      "region": "left_roadside",
+      "raw_visual_claim": "An orange sedan and several white sedans are parked along the left roadside.",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "Parked vehicles",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "roadside_screening"
+      ],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [
+        "free_space_occupancy",
+        "observability"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "Parked vehicles",
+        "visible_state": "Parked in a row along the curb",
+        "visual_cues": [
+          "orange sedan",
+          "white sedans"
+        ],
+        "object_terms": [
+          "cars"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E001",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "vehicle",
+        "open_world_label": "Parked vehicles",
+        "visual_state": "clear",
+        "candidate_mechanisms": [
+          "roadside_screening"
+        ],
+        "candidate_functions": [
+          "free_space_occupancy",
+          "observability"
+        ],
+        "driving_relevance": "supportive",
+        "visual_trigger_reason": "Parked vehicles screen the curb and sidewalk area, potentially hiding pedestrians or cyclists entering the road.",
+        "review_confidence": "confirmed"
+      },
+      "area": "left_roadside",
+      "anchor_terms": [
+        "Parked vehicles",
+        "cars"
+      ],
+      "state_terms": [
+        "Parked in a row along the curb"
+      ],
+      "cue_terms": [
+        "orange sedan",
+        "white sedans"
+      ],
+      "entity_terms": [
+        "cars"
+      ],
+      "element_evidence": {
+        "area": "left_roadside",
+        "anchor_terms": [
+          "Parked vehicles",
+          "cars"
+        ],
+        "state_terms": [
+          "Parked in a row along the curb"
+        ],
+        "cue_terms": [
+          "orange sedan",
+          "white sedans"
+        ],
+        "entity_terms": [
+          "cars"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "Parked vehicles screen the curb and sidewalk area, potentially hiding pedestrians or cyclists entering the road."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "Parked vehicles screen the curb and sidewalk area, potentially hiding pedestrians or cyclists entering the road."
+    },
+    {
+      "evidence_id": "W1_E002",
+      "source_ref": "image_direct_W1_E002",
+      "source_bucket": "direct_image",
+      "region": "left_roadside",
+      "raw_visual_claim": "A person wearing an orange uniform is standing near the parked cars on the left.",
+      "functional_entity_class": "vru",
+      "open_world_label": "Person in orange uniform",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "partial_occlusion",
+        "open_set_appearance"
+      ],
+      "driving_relevance": "critical",
+      "affected_driving_question_candidates": [
+        "observability",
+        "classification"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "Person in orange uniform",
+        "visible_state": "Standing near the parked cars",
+        "visual_cues": [
+          "orange clothing",
+          "holding bag"
+        ],
+        "object_terms": [
+          "pedestrian"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E002",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "vru",
+        "open_world_label": "Person in orange uniform",
+        "visual_state": "clear",
+        "candidate_mechanisms": [
+          "partial_occlusion",
+          "open_set_appearance"
+        ],
+        "candidate_functions": [
+          "observability",
+          "classification"
+        ],
+        "driving_relevance": "critical",
+        "visual_trigger_reason": "VRU standing near the road edge, partially screened by parked vehicles, posing a potential hazard.",
+        "review_confidence": "confirmed"
+      },
+      "area": "left_roadside",
+      "anchor_terms": [
+        "Person in orange uniform",
+        "pedestrian"
+      ],
+      "state_terms": [
+        "Standing near the parked cars"
+      ],
+      "cue_terms": [
+        "orange clothing",
+        "holding bag"
+      ],
+      "entity_terms": [
+        "pedestrian"
+      ],
+      "element_evidence": {
+        "area": "left_roadside",
+        "anchor_terms": [
+          "Person in orange uniform",
+          "pedestrian"
+        ],
+        "state_terms": [
+          "Standing near the parked cars"
+        ],
+        "cue_terms": [
+          "orange clothing",
+          "holding bag"
+        ],
+        "entity_terms": [
+          "pedestrian"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "VRU standing near the road edge, partially screened by parked vehicles, posing a potential hazard."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "VRU standing near the road edge, partially screened by parked vehicles, posing a potential hazard."
+    },
+    {
+      "evidence_id": "W1_E003",
+      "source_ref": "image_direct_W1_E003",
+      "source_bucket": "direct_image",
+      "region": "left_roadside",
+      "raw_visual_claim": "A row of yellow bicycles is parked along the sidewalk on the left.",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "Bicycles",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "roadside_screening"
+      ],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [
+        "road_structure_boundary",
+        "free_space_occupancy"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "Bicycles",
+        "visible_state": "Parked in a row on the sidewalk",
+        "visual_cues": [
+          "yellow frames"
+        ],
+        "object_terms": [
+          "bicycles"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E003",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "vehicle",
+        "open_world_label": "Bicycles",
+        "visual_state": "clear",
+        "candidate_mechanisms": [
+          "roadside_screening"
+        ],
+        "candidate_functions": [
+          "road_structure_boundary",
+          "free_space_occupancy"
+        ],
+        "driving_relevance": "supportive",
+        "visual_trigger_reason": "Parked bicycles screen the sidewalk and curb boundary, affecting observability of pedestrians.",
+        "review_confidence": "confirmed"
+      },
+      "area": "left_roadside",
+      "anchor_terms": [
+        "Bicycles",
+        "bicycles"
+      ],
+      "state_terms": [
+        "Parked in a row on the sidewalk"
+      ],
+      "cue_terms": [
+        "yellow frames"
+      ],
+      "entity_terms": [
+        "bicycles"
+      ],
+      "element_evidence": {
+        "area": "left_roadside",
+        "anchor_terms": [
+          "Bicycles",
+          "bicycles"
+        ],
+        "state_terms": [
+          "Parked in a row on the sidewalk"
+        ],
+        "cue_terms": [
+          "yellow frames"
+        ],
+        "entity_terms": [
+          "bicycles"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "Parked bicycles screen the sidewalk and curb boundary, affecting observability of pedestrians."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "Parked bicycles screen the sidewalk and curb boundary, affecting observability of pedestrians."
+    },
+    {
+      "evidence_id": "W1_E004",
+      "source_ref": "image_direct_W1_E004",
+      "source_bucket": "direct_image",
+      "region": "front_center",
+      "raw_visual_claim": "A truck with a red cargo bed is driving away in the center lane.",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "Truck",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "critical",
+      "affected_driving_question_candidates": [],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "Truck",
+        "visible_state": "Driving away in the center lane",
+        "visual_cues": [
+          "red cargo bed",
+          "rear view"
+        ],
+        "object_terms": [
+          "truck"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E004",
+        "tc_eligibility": "audit_only",
+        "functional_entity_class": "vehicle",
+        "open_world_label": "Truck",
+        "visual_state": "clear",
+        "candidate_mechanisms": [],
+        "candidate_functions": [],
+        "driving_relevance": "critical",
+        "visual_trigger_reason": "Clear leading vehicle, no specific perception-limiting condition observed.",
+        "review_confidence": "confirmed"
+      },
+      "area": "front_center",
+      "anchor_terms": [
+        "Truck",
+        "truck"
+      ],
+      "state_terms": [
+        "Driving away in the center lane"
+      ],
+      "cue_terms": [
+        "red cargo bed",
+        "rear view"
+      ],
+      "entity_terms": [
+        "truck"
+      ],
+      "element_evidence": {
+        "area": "front_center",
+        "anchor_terms": [
+          "Truck",
+          "truck"
+        ],
+        "state_terms": [
+          "Driving away in the center lane"
+        ],
+        "cue_terms": [
+          "red cargo bed",
+          "rear view"
+        ],
+        "entity_terms": [
+          "truck"
+        ]
+      },
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "Clear leading vehicle, no specific perception-limiting condition observed."
+      ],
+      "eligible_for_tc": false,
+      "eligibility_reason": "Clear leading vehicle, no specific perception-limiting condition observed."
+    },
+    {
+      "evidence_id": "W1_E005",
+      "source_ref": "image_direct_W1_E005",
+      "source_bucket": "direct_image",
+      "region": "front_center",
+      "raw_visual_claim": "The road surface in the foreground features circular manhole covers and dark patches.",
+      "functional_entity_class": "road_structure",
+      "open_world_label": "Road surface",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "context_only",
+      "affected_driving_question_candidates": [],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "Road surface",
+        "visible_state": "Asphalt with circular manhole covers",
+        "visual_cues": [
+          "manholes",
+          "dark patches"
+        ],
+        "object_terms": [
+          "road"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E005",
+        "tc_eligibility": "audit_only",
+        "functional_entity_class": "road_structure",
+        "open_world_label": "Road surface",
+        "visual_state": "clear",
+        "candidate_mechanisms": [],
+        "candidate_functions": [],
+        "driving_relevance": "context_only",
+        "visual_trigger_reason": "Standard road surface features, no significant degradation or ambiguity affecting driving.",
+        "review_confidence": "confirmed"
+      },
+      "area": "front_center",
+      "anchor_terms": [
+        "Road surface",
+        "road"
+      ],
+      "state_terms": [
+        "Asphalt with circular manhole covers"
+      ],
+      "cue_terms": [
+        "manholes",
+        "dark patches"
+      ],
+      "entity_terms": [
+        "road"
+      ],
+      "element_evidence": {
+        "area": "front_center",
+        "anchor_terms": [
+          "Road surface",
+          "road"
+        ],
+        "state_terms": [
+          "Asphalt with circular manhole covers"
+        ],
+        "cue_terms": [
+          "manholes",
+          "dark patches"
+        ],
+        "entity_terms": [
+          "road"
+        ]
+      },
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "Standard road surface features, no significant degradation or ambiguity affecting driving."
+      ],
+      "eligible_for_tc": false,
+      "eligibility_reason": "Standard road surface features, no significant degradation or ambiguity affecting driving."
+    },
+    {
+      "evidence_id": "W1_E006",
+      "source_ref": "image_direct_W1_E006",
+      "source_bucket": "direct_image",
+      "region": "far_ahead",
+      "raw_visual_claim": "A blue overhead traffic sign is suspended over the road in the distance.",
+      "functional_entity_class": "traffic_control",
+      "open_world_label": "Overhead traffic sign",
+      "visual_state": "degraded",
+      "degradation_mechanisms": [
+        "far_distance",
+        "haze_visibility"
+      ],
+      "driving_relevance": "critical",
+      "affected_driving_question_candidates": [
+        "traffic_control_recognition"
+      ],
+      "confidence_label": "probable",
+      "w1_visual_evidence": {
+        "visible_anchor": "Overhead traffic sign",
+        "visible_state": "Blue rectangular sign suspended over the road",
+        "visual_cues": [
+          "blue background",
+          "white text"
+        ],
+        "object_terms": [
+          "traffic sign"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E006",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "traffic_control",
+        "open_world_label": "Overhead traffic sign",
+        "visual_state": "degraded",
+        "candidate_mechanisms": [
+          "far_distance",
+          "haze_visibility"
+        ],
+        "candidate_functions": [
+          "traffic_control_recognition"
+        ],
+        "driving_relevance": "critical",
+        "visual_trigger_reason": "Overhead sign is far away and visibility is degraded by haze, potentially affecting rule recognition.",
+        "review_confidence": "probable"
+      },
+      "area": "far_ahead",
+      "anchor_terms": [
+        "Overhead traffic sign",
+        "traffic sign"
+      ],
+      "state_terms": [
+        "Blue rectangular sign suspended over the road"
+      ],
+      "cue_terms": [
+        "blue background",
+        "white text"
+      ],
+      "entity_terms": [
+        "traffic sign"
+      ],
+      "element_evidence": {
+        "area": "far_ahead",
+        "anchor_terms": [
+          "Overhead traffic sign",
+          "traffic sign"
+        ],
+        "state_terms": [
+          "Blue rectangular sign suspended over the road"
+        ],
+        "cue_terms": [
+          "blue background",
+          "white text"
+        ],
+        "entity_terms": [
+          "traffic sign"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "Overhead sign is far away and visibility is degraded by haze, potentially affecting rule recognition."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "Overhead sign is far away and visibility is degraded by haze, potentially affecting rule recognition."
+    },
+    {
+      "evidence_id": "W1_E007",
+      "source_ref": "image_direct_W1_E007",
+      "source_bucket": "direct_image",
+      "region": "right_roadside",
+      "raw_visual_claim": "Several orange traffic cones, some with white stripes, are placed along the right side of the road.",
+      "functional_entity_class": "traffic_control",
+      "open_world_label": "Traffic cones",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "temporary_traffic_control",
+        "unusual_placement"
+      ],
+      "driving_relevance": "critical",
+      "affected_driving_question_candidates": [
+        "traffic_control_recognition",
+        "road_structure_boundary"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "Traffic cones",
+        "visible_state": "Placed along the right edge of the driving lane",
+        "visual_cues": [
+          "orange cones",
+          "white stripes"
+        ],
+        "object_terms": [
+          "traffic cones"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E007",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "traffic_control",
+        "open_world_label": "Traffic cones",
+        "visual_state": "clear",
+        "candidate_mechanisms": [
+          "temporary_traffic_control",
+          "unusual_placement"
+        ],
+        "candidate_functions": [
+          "traffic_control_recognition",
+          "road_structure_boundary"
+        ],
+        "driving_relevance": "critical",
+        "visual_trigger_reason": "Cones indicate temporary traffic control and narrow the drivable lane, requiring recognition and path planning adjustment.",
+        "review_confidence": "confirmed"
+      },
+      "area": "right_roadside",
+      "anchor_terms": [
+        "Traffic cones",
+        "traffic cones"
+      ],
+      "state_terms": [
+        "Placed along the right edge of the driving lane"
+      ],
+      "cue_terms": [
+        "orange cones",
+        "white stripes"
+      ],
+      "entity_terms": [
+        "traffic cones"
+      ],
+      "element_evidence": {
+        "area": "right_roadside",
+        "anchor_terms": [
+          "Traffic cones",
+          "traffic cones"
+        ],
+        "state_terms": [
+          "Placed along the right edge of the driving lane"
+        ],
+        "cue_terms": [
+          "orange cones",
+          "white stripes"
+        ],
+        "entity_terms": [
+          "traffic cones"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "Cones indicate temporary traffic control and narrow the drivable lane, requiring recognition and path planning adjustment."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "Cones indicate temporary traffic control and narrow the drivable lane, requiring recognition and path planning adjustment."
+    },
+    {
+      "evidence_id": "W1_E008",
+      "source_ref": "image_direct_W1_E008",
+      "source_bucket": "direct_image",
+      "region": "right_roadside",
+      "raw_visual_claim": "Several people on scooters and motorcycles are present on the right side of the road.",
+      "functional_entity_class": "vru",
+      "open_world_label": "Scooters and motorcycles",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "open_set_appearance",
+        "topology_complexity"
+      ],
+      "driving_relevance": "critical",
+      "affected_driving_question_candidates": [
+        "observability",
+        "classification"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "Scooters and motorcycles",
+        "visible_state": "Riders waiting or moving slowly on the right",
+        "visual_cues": [
+          "helmets",
+          "two-wheeled vehicles"
+        ],
+        "object_terms": [
+          "scooters",
+          "motorcycles"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E008",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "vru",
+        "open_world_label": "Scooters and motorcycles",
+        "visual_state": "clear",
+        "candidate_mechanisms": [
+          "open_set_appearance",
+          "topology_complexity"
+        ],
+        "candidate_functions": [
+          "observability",
+          "classification"
+        ],
+        "driving_relevance": "critical",
+        "visual_trigger_reason": "Multiple VRUs (scooters/motorcycles) are present near the lane edge, creating a complex traffic environment requiring careful observability.",
+        "review_confidence": "confirmed"
+      },
+      "area": "right_roadside",
+      "anchor_terms": [
+        "Scooters and motorcycles",
+        "scooters",
+        "motorcycles"
+      ],
+      "state_terms": [
+        "Riders waiting or moving slowly on the right"
+      ],
+      "cue_terms": [
+        "helmets",
+        "two-wheeled vehicles"
+      ],
+      "entity_terms": [
+        "scooters",
+        "motorcycles"
+      ],
+      "element_evidence": {
+        "area": "right_roadside",
+        "anchor_terms": [
+          "Scooters and motorcycles",
+          "scooters",
+          "motorcycles"
+        ],
+        "state_terms": [
+          "Riders waiting or moving slowly on the right"
+        ],
+        "cue_terms": [
+          "helmets",
+          "two-wheeled vehicles"
+        ],
+        "entity_terms": [
+          "scooters",
+          "motorcycles"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "Multiple VRUs (scooters/motorcycles) are present near the lane edge, creating a complex traffic environment requiring careful observability."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "Multiple VRUs (scooters/motorcycles) are present near the lane edge, creating a complex traffic environment requiring careful observability."
+    },
+    {
+      "evidence_id": "W1_E009",
+      "source_ref": "image_direct_W1_E009",
+      "source_bucket": "direct_image",
+      "region": "right_roadside",
+      "raw_visual_claim": "Tall residential apartment buildings with blue-grey facades line the right side of the street.",
+      "functional_entity_class": "background_artifact",
+      "open_world_label": "Apartment buildings",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "context_only",
+      "affected_driving_question_candidates": [],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "Apartment buildings",
+        "visible_state": "Tall multi-story buildings lining the street",
+        "visual_cues": [
+          "blue-grey facade",
+          "balconies"
+        ],
+        "object_terms": [
+          "buildings"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E009",
+        "tc_eligibility": "reject",
+        "functional_entity_class": "background_artifact",
+        "open_world_label": "Apartment buildings",
+        "visual_state": "clear",
+        "candidate_mechanisms": [],
+        "candidate_functions": [],
+        "driving_relevance": "context_only",
+        "visual_trigger_reason": "Background buildings do not directly impact driving perception or planning.",
+        "review_confidence": "confirmed"
+      },
+      "area": "right_roadside",
+      "anchor_terms": [
+        "Apartment buildings",
+        "buildings"
+      ],
+      "state_terms": [
+        "Tall multi-story buildings lining the street"
+      ],
+      "cue_terms": [
+        "blue-grey facade",
+        "balconies"
+      ],
+      "entity_terms": [
+        "buildings"
+      ],
+      "element_evidence": {
+        "area": "right_roadside",
+        "anchor_terms": [
+          "Apartment buildings",
+          "buildings"
+        ],
+        "state_terms": [
+          "Tall multi-story buildings lining the street"
+        ],
+        "cue_terms": [
+          "blue-grey facade",
+          "balconies"
+        ],
+        "entity_terms": [
+          "buildings"
+        ]
+      },
+      "w1_admissibility": "rejected",
+      "w1_admissibility_reasons": [
+        "Background buildings do not directly impact driving perception or planning."
+      ],
+      "eligible_for_tc": false,
+      "eligibility_reason": "Background buildings do not directly impact driving perception or planning."
+    },
+    {
+      "evidence_id": "W1_E010",
+      "source_ref": "image_direct_W1_E010",
+      "source_bucket": "direct_image",
+      "region": "front_center",
+      "raw_visual_claim": "A rider wearing a beige jacket and helmet is driving a scooter away in the center-right lane.",
+      "functional_entity_class": "vru",
+      "open_world_label": "Rider on scooter",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "open_set_appearance",
+        "lane_cue_weakness"
+      ],
+      "driving_relevance": "critical",
+      "affected_driving_question_candidates": [
+        "observability",
+        "classification",
+        "free_space_occupancy"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "Rider on scooter",
+        "visible_state": "Riding away from the camera in the lane",
+        "visual_cues": [
+          "helmet",
+          "beige jacket"
+        ],
+        "object_terms": [
+          "rider",
+          "scooter"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E010",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "vru",
+        "open_world_label": "Rider on scooter",
+        "visual_state": "clear",
+        "candidate_mechanisms": [
+          "open_set_appearance",
+          "lane_cue_weakness"
+        ],
+        "candidate_functions": [
+          "observability",
+          "classification",
+          "free_space_occupancy"
+        ],
+        "driving_relevance": "critical",
+        "visual_trigger_reason": "VRU (scooter rider) is occupying the driving lane, directly affecting free space and requiring tracking.",
+        "review_confidence": "confirmed"
+      },
+      "area": "front_center",
+      "anchor_terms": [
+        "Rider on scooter",
+        "rider",
+        "scooter"
+      ],
+      "state_terms": [
+        "Riding away from the camera in the lane"
+      ],
+      "cue_terms": [
+        "helmet",
+        "beige jacket"
+      ],
+      "entity_terms": [
+        "rider",
+        "scooter"
+      ],
+      "element_evidence": {
+        "area": "front_center",
+        "anchor_terms": [
+          "Rider on scooter",
+          "rider",
+          "scooter"
+        ],
+        "state_terms": [
+          "Riding away from the camera in the lane"
+        ],
+        "cue_terms": [
+          "helmet",
+          "beige jacket"
+        ],
+        "entity_terms": [
+          "rider",
+          "scooter"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "VRU (scooter rider) is occupying the driving lane, directly affecting free space and requiring tracking."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "VRU (scooter rider) is occupying the driving lane, directly affecting free space and requiring tracking."
+    },
+    {
+      "evidence_id": "W1_E011",
+      "source_ref": "image_direct_W1_E011",
+      "source_bucket": "direct_image",
+      "region": "far_ahead",
+      "raw_visual_claim": "A construction crane is visible in the distance against the hazy sky.",
+      "functional_entity_class": "background_artifact",
+      "open_world_label": "Construction crane",
+      "visual_state": "low_detail",
+      "degradation_mechanisms": [],
+      "driving_relevance": "context_only",
+      "affected_driving_question_candidates": [],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "Construction crane",
+        "visible_state": "Visible against the sky in the distance",
+        "visual_cues": [
+          "white structure",
+          "tall"
+        ],
+        "object_terms": [
+          "crane"
+        ],
+        "confidence": "medium"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E011",
+        "tc_eligibility": "reject",
+        "functional_entity_class": "background_artifact",
+        "open_world_label": "Construction crane",
+        "visual_state": "low_detail",
+        "candidate_mechanisms": [],
+        "candidate_functions": [],
+        "driving_relevance": "context_only",
+        "visual_trigger_reason": "Distant construction crane is a background artifact with no direct impact on immediate driving tasks.",
+        "review_confidence": "confirmed"
+      },
+      "area": "far_ahead",
+      "anchor_terms": [
+        "Construction crane",
+        "crane"
+      ],
+      "state_terms": [
+        "Visible against the sky in the distance"
+      ],
+      "cue_terms": [
+        "white structure",
+        "tall"
+      ],
+      "entity_terms": [
+        "crane"
+      ],
+      "element_evidence": {
+        "area": "far_ahead",
+        "anchor_terms": [
+          "Construction crane",
+          "crane"
+        ],
+        "state_terms": [
+          "Visible against the sky in the distance"
+        ],
+        "cue_terms": [
+          "white structure",
+          "tall"
+        ],
+        "entity_terms": [
+          "crane"
+        ]
+      },
+      "w1_admissibility": "rejected",
+      "w1_admissibility_reasons": [
+        "Distant construction crane is a background artifact with no direct impact on immediate driving tasks."
+      ],
+      "eligible_for_tc": false,
+      "eligibility_reason": "Distant construction crane is a background artifact with no direct impact on immediate driving tasks."
+    },
+    {
+      "evidence_id": "W1_E012",
+      "source_ref": "image_direct_W1_E012",
+      "source_bucket": "direct_image",
+      "region": "left_roadside",
+      "raw_visual_claim": "Shop storefronts with various signs are visible on the ground floor of the building on the left.",
+      "functional_entity_class": "background_artifact",
+      "open_world_label": "Shop storefronts",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "context_only",
+      "affected_driving_question_candidates": [],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "Shop storefronts",
+        "visible_state": "Visible on the ground floor of the building",
+        "visual_cues": [
+          "signs",
+          "awnings"
+        ],
+        "object_terms": [
+          "shops"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E012",
+        "tc_eligibility": "audit_only",
+        "functional_entity_class": "background_artifact",
+        "open_world_label": "Shop storefronts",
+        "visual_state": "clear",
+        "candidate_mechanisms": [],
+        "candidate_functions": [],
+        "driving_relevance": "context_only",
+        "visual_trigger_reason": "Shop storefronts provide environmental context but do not present a specific perception-limiting condition for driving.",
+        "review_confidence": "confirmed"
+      },
+      "area": "left_roadside",
+      "anchor_terms": [
+        "Shop storefronts",
+        "shops"
+      ],
+      "state_terms": [
+        "Visible on the ground floor of the building"
+      ],
+      "cue_terms": [
+        "signs",
+        "awnings"
+      ],
+      "entity_terms": [
+        "shops"
+      ],
+      "element_evidence": {
+        "area": "left_roadside",
+        "anchor_terms": [
+          "Shop storefronts",
+          "shops"
+        ],
+        "state_terms": [
+          "Visible on the ground floor of the building"
+        ],
+        "cue_terms": [
+          "signs",
+          "awnings"
+        ],
+        "entity_terms": [
+          "shops"
+        ]
+      },
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "Shop storefronts provide environmental context but do not present a specific perception-limiting condition for driving."
+      ],
+      "eligible_for_tc": false,
+      "eligibility_reason": "Shop storefronts provide environmental context but do not present a specific perception-limiting condition for driving."
+    }
+  ],
+  "w1_evidence_items": [
+    {
+      "evidence_id": "W1_E001",
+      "source_ref": "image_direct_W1_E001",
+      "source_bucket": "direct_image",
+      "region": "left_roadside",
+      "raw_visual_claim": "An orange sedan and several white sedans are parked along the left roadside.",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "Parked vehicles",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "roadside_screening"
+      ],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [
+        "free_space_occupancy",
+        "observability"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "Parked vehicles",
+        "visible_state": "Parked in a row along the curb",
+        "visual_cues": [
+          "orange sedan",
+          "white sedans"
+        ],
+        "object_terms": [
+          "cars"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E001",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "vehicle",
+        "open_world_label": "Parked vehicles",
+        "visual_state": "clear",
+        "candidate_mechanisms": [
+          "roadside_screening"
+        ],
+        "candidate_functions": [
+          "free_space_occupancy",
+          "observability"
+        ],
+        "driving_relevance": "supportive",
+        "visual_trigger_reason": "Parked vehicles screen the curb and sidewalk area, potentially hiding pedestrians or cyclists entering the road.",
+        "review_confidence": "confirmed"
+      },
+      "area": "left_roadside",
+      "anchor_terms": [
+        "Parked vehicles",
+        "cars"
+      ],
+      "state_terms": [
+        "Parked in a row along the curb"
+      ],
+      "cue_terms": [
+        "orange sedan",
+        "white sedans"
+      ],
+      "entity_terms": [
+        "cars"
+      ],
+      "element_evidence": {
+        "area": "left_roadside",
+        "anchor_terms": [
+          "Parked vehicles",
+          "cars"
+        ],
+        "state_terms": [
+          "Parked in a row along the curb"
+        ],
+        "cue_terms": [
+          "orange sedan",
+          "white sedans"
+        ],
+        "entity_terms": [
+          "cars"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "Parked vehicles screen the curb and sidewalk area, potentially hiding pedestrians or cyclists entering the road."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "Parked vehicles screen the curb and sidewalk area, potentially hiding pedestrians or cyclists entering the road."
+    },
+    {
+      "evidence_id": "W1_E002",
+      "source_ref": "image_direct_W1_E002",
+      "source_bucket": "direct_image",
+      "region": "left_roadside",
+      "raw_visual_claim": "A person wearing an orange uniform is standing near the parked cars on the left.",
+      "functional_entity_class": "vru",
+      "open_world_label": "Person in orange uniform",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "partial_occlusion",
+        "open_set_appearance"
+      ],
+      "driving_relevance": "critical",
+      "affected_driving_question_candidates": [
+        "observability",
+        "classification"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "Person in orange uniform",
+        "visible_state": "Standing near the parked cars",
+        "visual_cues": [
+          "orange clothing",
+          "holding bag"
+        ],
+        "object_terms": [
+          "pedestrian"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E002",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "vru",
+        "open_world_label": "Person in orange uniform",
+        "visual_state": "clear",
+        "candidate_mechanisms": [
+          "partial_occlusion",
+          "open_set_appearance"
+        ],
+        "candidate_functions": [
+          "observability",
+          "classification"
+        ],
+        "driving_relevance": "critical",
+        "visual_trigger_reason": "VRU standing near the road edge, partially screened by parked vehicles, posing a potential hazard.",
+        "review_confidence": "confirmed"
+      },
+      "area": "left_roadside",
+      "anchor_terms": [
+        "Person in orange uniform",
+        "pedestrian"
+      ],
+      "state_terms": [
+        "Standing near the parked cars"
+      ],
+      "cue_terms": [
+        "orange clothing",
+        "holding bag"
+      ],
+      "entity_terms": [
+        "pedestrian"
+      ],
+      "element_evidence": {
+        "area": "left_roadside",
+        "anchor_terms": [
+          "Person in orange uniform",
+          "pedestrian"
+        ],
+        "state_terms": [
+          "Standing near the parked cars"
+        ],
+        "cue_terms": [
+          "orange clothing",
+          "holding bag"
+        ],
+        "entity_terms": [
+          "pedestrian"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "VRU standing near the road edge, partially screened by parked vehicles, posing a potential hazard."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "VRU standing near the road edge, partially screened by parked vehicles, posing a potential hazard."
+    },
+    {
+      "evidence_id": "W1_E003",
+      "source_ref": "image_direct_W1_E003",
+      "source_bucket": "direct_image",
+      "region": "left_roadside",
+      "raw_visual_claim": "A row of yellow bicycles is parked along the sidewalk on the left.",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "Bicycles",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "roadside_screening"
+      ],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [
+        "road_structure_boundary",
+        "free_space_occupancy"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "Bicycles",
+        "visible_state": "Parked in a row on the sidewalk",
+        "visual_cues": [
+          "yellow frames"
+        ],
+        "object_terms": [
+          "bicycles"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E003",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "vehicle",
+        "open_world_label": "Bicycles",
+        "visual_state": "clear",
+        "candidate_mechanisms": [
+          "roadside_screening"
+        ],
+        "candidate_functions": [
+          "road_structure_boundary",
+          "free_space_occupancy"
+        ],
+        "driving_relevance": "supportive",
+        "visual_trigger_reason": "Parked bicycles screen the sidewalk and curb boundary, affecting observability of pedestrians.",
+        "review_confidence": "confirmed"
+      },
+      "area": "left_roadside",
+      "anchor_terms": [
+        "Bicycles",
+        "bicycles"
+      ],
+      "state_terms": [
+        "Parked in a row on the sidewalk"
+      ],
+      "cue_terms": [
+        "yellow frames"
+      ],
+      "entity_terms": [
+        "bicycles"
+      ],
+      "element_evidence": {
+        "area": "left_roadside",
+        "anchor_terms": [
+          "Bicycles",
+          "bicycles"
+        ],
+        "state_terms": [
+          "Parked in a row on the sidewalk"
+        ],
+        "cue_terms": [
+          "yellow frames"
+        ],
+        "entity_terms": [
+          "bicycles"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "Parked bicycles screen the sidewalk and curb boundary, affecting observability of pedestrians."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "Parked bicycles screen the sidewalk and curb boundary, affecting observability of pedestrians."
+    },
+    {
+      "evidence_id": "W1_E004",
+      "source_ref": "image_direct_W1_E004",
+      "source_bucket": "direct_image",
+      "region": "front_center",
+      "raw_visual_claim": "A truck with a red cargo bed is driving away in the center lane.",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "Truck",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "critical",
+      "affected_driving_question_candidates": [],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "Truck",
+        "visible_state": "Driving away in the center lane",
+        "visual_cues": [
+          "red cargo bed",
+          "rear view"
+        ],
+        "object_terms": [
+          "truck"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E004",
+        "tc_eligibility": "audit_only",
+        "functional_entity_class": "vehicle",
+        "open_world_label": "Truck",
+        "visual_state": "clear",
+        "candidate_mechanisms": [],
+        "candidate_functions": [],
+        "driving_relevance": "critical",
+        "visual_trigger_reason": "Clear leading vehicle, no specific perception-limiting condition observed.",
+        "review_confidence": "confirmed"
+      },
+      "area": "front_center",
+      "anchor_terms": [
+        "Truck",
+        "truck"
+      ],
+      "state_terms": [
+        "Driving away in the center lane"
+      ],
+      "cue_terms": [
+        "red cargo bed",
+        "rear view"
+      ],
+      "entity_terms": [
+        "truck"
+      ],
+      "element_evidence": {
+        "area": "front_center",
+        "anchor_terms": [
+          "Truck",
+          "truck"
+        ],
+        "state_terms": [
+          "Driving away in the center lane"
+        ],
+        "cue_terms": [
+          "red cargo bed",
+          "rear view"
+        ],
+        "entity_terms": [
+          "truck"
+        ]
+      },
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "Clear leading vehicle, no specific perception-limiting condition observed."
+      ],
+      "eligible_for_tc": false,
+      "eligibility_reason": "Clear leading vehicle, no specific perception-limiting condition observed."
+    },
+    {
+      "evidence_id": "W1_E005",
+      "source_ref": "image_direct_W1_E005",
+      "source_bucket": "direct_image",
+      "region": "front_center",
+      "raw_visual_claim": "The road surface in the foreground features circular manhole covers and dark patches.",
+      "functional_entity_class": "road_structure",
+      "open_world_label": "Road surface",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "context_only",
+      "affected_driving_question_candidates": [],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "Road surface",
+        "visible_state": "Asphalt with circular manhole covers",
+        "visual_cues": [
+          "manholes",
+          "dark patches"
+        ],
+        "object_terms": [
+          "road"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E005",
+        "tc_eligibility": "audit_only",
+        "functional_entity_class": "road_structure",
+        "open_world_label": "Road surface",
+        "visual_state": "clear",
+        "candidate_mechanisms": [],
+        "candidate_functions": [],
+        "driving_relevance": "context_only",
+        "visual_trigger_reason": "Standard road surface features, no significant degradation or ambiguity affecting driving.",
+        "review_confidence": "confirmed"
+      },
+      "area": "front_center",
+      "anchor_terms": [
+        "Road surface",
+        "road"
+      ],
+      "state_terms": [
+        "Asphalt with circular manhole covers"
+      ],
+      "cue_terms": [
+        "manholes",
+        "dark patches"
+      ],
+      "entity_terms": [
+        "road"
+      ],
+      "element_evidence": {
+        "area": "front_center",
+        "anchor_terms": [
+          "Road surface",
+          "road"
+        ],
+        "state_terms": [
+          "Asphalt with circular manhole covers"
+        ],
+        "cue_terms": [
+          "manholes",
+          "dark patches"
+        ],
+        "entity_terms": [
+          "road"
+        ]
+      },
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "Standard road surface features, no significant degradation or ambiguity affecting driving."
+      ],
+      "eligible_for_tc": false,
+      "eligibility_reason": "Standard road surface features, no significant degradation or ambiguity affecting driving."
+    },
+    {
+      "evidence_id": "W1_E006",
+      "source_ref": "image_direct_W1_E006",
+      "source_bucket": "direct_image",
+      "region": "far_ahead",
+      "raw_visual_claim": "A blue overhead traffic sign is suspended over the road in the distance.",
+      "functional_entity_class": "traffic_control",
+      "open_world_label": "Overhead traffic sign",
+      "visual_state": "degraded",
+      "degradation_mechanisms": [
+        "far_distance",
+        "haze_visibility"
+      ],
+      "driving_relevance": "critical",
+      "affected_driving_question_candidates": [
+        "traffic_control_recognition"
+      ],
+      "confidence_label": "probable",
+      "w1_visual_evidence": {
+        "visible_anchor": "Overhead traffic sign",
+        "visible_state": "Blue rectangular sign suspended over the road",
+        "visual_cues": [
+          "blue background",
+          "white text"
+        ],
+        "object_terms": [
+          "traffic sign"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E006",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "traffic_control",
+        "open_world_label": "Overhead traffic sign",
+        "visual_state": "degraded",
+        "candidate_mechanisms": [
+          "far_distance",
+          "haze_visibility"
+        ],
+        "candidate_functions": [
+          "traffic_control_recognition"
+        ],
+        "driving_relevance": "critical",
+        "visual_trigger_reason": "Overhead sign is far away and visibility is degraded by haze, potentially affecting rule recognition.",
+        "review_confidence": "probable"
+      },
+      "area": "far_ahead",
+      "anchor_terms": [
+        "Overhead traffic sign",
+        "traffic sign"
+      ],
+      "state_terms": [
+        "Blue rectangular sign suspended over the road"
+      ],
+      "cue_terms": [
+        "blue background",
+        "white text"
+      ],
+      "entity_terms": [
+        "traffic sign"
+      ],
+      "element_evidence": {
+        "area": "far_ahead",
+        "anchor_terms": [
+          "Overhead traffic sign",
+          "traffic sign"
+        ],
+        "state_terms": [
+          "Blue rectangular sign suspended over the road"
+        ],
+        "cue_terms": [
+          "blue background",
+          "white text"
+        ],
+        "entity_terms": [
+          "traffic sign"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "Overhead sign is far away and visibility is degraded by haze, potentially affecting rule recognition."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "Overhead sign is far away and visibility is degraded by haze, potentially affecting rule recognition."
+    },
+    {
+      "evidence_id": "W1_E007",
+      "source_ref": "image_direct_W1_E007",
+      "source_bucket": "direct_image",
+      "region": "right_roadside",
+      "raw_visual_claim": "Several orange traffic cones, some with white stripes, are placed along the right side of the road.",
+      "functional_entity_class": "traffic_control",
+      "open_world_label": "Traffic cones",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "temporary_traffic_control",
+        "unusual_placement"
+      ],
+      "driving_relevance": "critical",
+      "affected_driving_question_candidates": [
+        "traffic_control_recognition",
+        "road_structure_boundary"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "Traffic cones",
+        "visible_state": "Placed along the right edge of the driving lane",
+        "visual_cues": [
+          "orange cones",
+          "white stripes"
+        ],
+        "object_terms": [
+          "traffic cones"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E007",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "traffic_control",
+        "open_world_label": "Traffic cones",
+        "visual_state": "clear",
+        "candidate_mechanisms": [
+          "temporary_traffic_control",
+          "unusual_placement"
+        ],
+        "candidate_functions": [
+          "traffic_control_recognition",
+          "road_structure_boundary"
+        ],
+        "driving_relevance": "critical",
+        "visual_trigger_reason": "Cones indicate temporary traffic control and narrow the drivable lane, requiring recognition and path planning adjustment.",
+        "review_confidence": "confirmed"
+      },
+      "area": "right_roadside",
+      "anchor_terms": [
+        "Traffic cones",
+        "traffic cones"
+      ],
+      "state_terms": [
+        "Placed along the right edge of the driving lane"
+      ],
+      "cue_terms": [
+        "orange cones",
+        "white stripes"
+      ],
+      "entity_terms": [
+        "traffic cones"
+      ],
+      "element_evidence": {
+        "area": "right_roadside",
+        "anchor_terms": [
+          "Traffic cones",
+          "traffic cones"
+        ],
+        "state_terms": [
+          "Placed along the right edge of the driving lane"
+        ],
+        "cue_terms": [
+          "orange cones",
+          "white stripes"
+        ],
+        "entity_terms": [
+          "traffic cones"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "Cones indicate temporary traffic control and narrow the drivable lane, requiring recognition and path planning adjustment."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "Cones indicate temporary traffic control and narrow the drivable lane, requiring recognition and path planning adjustment."
+    },
+    {
+      "evidence_id": "W1_E008",
+      "source_ref": "image_direct_W1_E008",
+      "source_bucket": "direct_image",
+      "region": "right_roadside",
+      "raw_visual_claim": "Several people on scooters and motorcycles are present on the right side of the road.",
+      "functional_entity_class": "vru",
+      "open_world_label": "Scooters and motorcycles",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "open_set_appearance",
+        "topology_complexity"
+      ],
+      "driving_relevance": "critical",
+      "affected_driving_question_candidates": [
+        "observability",
+        "classification"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "Scooters and motorcycles",
+        "visible_state": "Riders waiting or moving slowly on the right",
+        "visual_cues": [
+          "helmets",
+          "two-wheeled vehicles"
+        ],
+        "object_terms": [
+          "scooters",
+          "motorcycles"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E008",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "vru",
+        "open_world_label": "Scooters and motorcycles",
+        "visual_state": "clear",
+        "candidate_mechanisms": [
+          "open_set_appearance",
+          "topology_complexity"
+        ],
+        "candidate_functions": [
+          "observability",
+          "classification"
+        ],
+        "driving_relevance": "critical",
+        "visual_trigger_reason": "Multiple VRUs (scooters/motorcycles) are present near the lane edge, creating a complex traffic environment requiring careful observability.",
+        "review_confidence": "confirmed"
+      },
+      "area": "right_roadside",
+      "anchor_terms": [
+        "Scooters and motorcycles",
+        "scooters",
+        "motorcycles"
+      ],
+      "state_terms": [
+        "Riders waiting or moving slowly on the right"
+      ],
+      "cue_terms": [
+        "helmets",
+        "two-wheeled vehicles"
+      ],
+      "entity_terms": [
+        "scooters",
+        "motorcycles"
+      ],
+      "element_evidence": {
+        "area": "right_roadside",
+        "anchor_terms": [
+          "Scooters and motorcycles",
+          "scooters",
+          "motorcycles"
+        ],
+        "state_terms": [
+          "Riders waiting or moving slowly on the right"
+        ],
+        "cue_terms": [
+          "helmets",
+          "two-wheeled vehicles"
+        ],
+        "entity_terms": [
+          "scooters",
+          "motorcycles"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "Multiple VRUs (scooters/motorcycles) are present near the lane edge, creating a complex traffic environment requiring careful observability."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "Multiple VRUs (scooters/motorcycles) are present near the lane edge, creating a complex traffic environment requiring careful observability."
+    },
+    {
+      "evidence_id": "W1_E009",
+      "source_ref": "image_direct_W1_E009",
+      "source_bucket": "direct_image",
+      "region": "right_roadside",
+      "raw_visual_claim": "Tall residential apartment buildings with blue-grey facades line the right side of the street.",
+      "functional_entity_class": "background_artifact",
+      "open_world_label": "Apartment buildings",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "context_only",
+      "affected_driving_question_candidates": [],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "Apartment buildings",
+        "visible_state": "Tall multi-story buildings lining the street",
+        "visual_cues": [
+          "blue-grey facade",
+          "balconies"
+        ],
+        "object_terms": [
+          "buildings"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E009",
+        "tc_eligibility": "reject",
+        "functional_entity_class": "background_artifact",
+        "open_world_label": "Apartment buildings",
+        "visual_state": "clear",
+        "candidate_mechanisms": [],
+        "candidate_functions": [],
+        "driving_relevance": "context_only",
+        "visual_trigger_reason": "Background buildings do not directly impact driving perception or planning.",
+        "review_confidence": "confirmed"
+      },
+      "area": "right_roadside",
+      "anchor_terms": [
+        "Apartment buildings",
+        "buildings"
+      ],
+      "state_terms": [
+        "Tall multi-story buildings lining the street"
+      ],
+      "cue_terms": [
+        "blue-grey facade",
+        "balconies"
+      ],
+      "entity_terms": [
+        "buildings"
+      ],
+      "element_evidence": {
+        "area": "right_roadside",
+        "anchor_terms": [
+          "Apartment buildings",
+          "buildings"
+        ],
+        "state_terms": [
+          "Tall multi-story buildings lining the street"
+        ],
+        "cue_terms": [
+          "blue-grey facade",
+          "balconies"
+        ],
+        "entity_terms": [
+          "buildings"
+        ]
+      },
+      "w1_admissibility": "rejected",
+      "w1_admissibility_reasons": [
+        "Background buildings do not directly impact driving perception or planning."
+      ],
+      "eligible_for_tc": false,
+      "eligibility_reason": "Background buildings do not directly impact driving perception or planning."
+    },
+    {
+      "evidence_id": "W1_E010",
+      "source_ref": "image_direct_W1_E010",
+      "source_bucket": "direct_image",
+      "region": "front_center",
+      "raw_visual_claim": "A rider wearing a beige jacket and helmet is driving a scooter away in the center-right lane.",
+      "functional_entity_class": "vru",
+      "open_world_label": "Rider on scooter",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "open_set_appearance",
+        "lane_cue_weakness"
+      ],
+      "driving_relevance": "critical",
+      "affected_driving_question_candidates": [
+        "observability",
+        "classification",
+        "free_space_occupancy"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "Rider on scooter",
+        "visible_state": "Riding away from the camera in the lane",
+        "visual_cues": [
+          "helmet",
+          "beige jacket"
+        ],
+        "object_terms": [
+          "rider",
+          "scooter"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E010",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "vru",
+        "open_world_label": "Rider on scooter",
+        "visual_state": "clear",
+        "candidate_mechanisms": [
+          "open_set_appearance",
+          "lane_cue_weakness"
+        ],
+        "candidate_functions": [
+          "observability",
+          "classification",
+          "free_space_occupancy"
+        ],
+        "driving_relevance": "critical",
+        "visual_trigger_reason": "VRU (scooter rider) is occupying the driving lane, directly affecting free space and requiring tracking.",
+        "review_confidence": "confirmed"
+      },
+      "area": "front_center",
+      "anchor_terms": [
+        "Rider on scooter",
+        "rider",
+        "scooter"
+      ],
+      "state_terms": [
+        "Riding away from the camera in the lane"
+      ],
+      "cue_terms": [
+        "helmet",
+        "beige jacket"
+      ],
+      "entity_terms": [
+        "rider",
+        "scooter"
+      ],
+      "element_evidence": {
+        "area": "front_center",
+        "anchor_terms": [
+          "Rider on scooter",
+          "rider",
+          "scooter"
+        ],
+        "state_terms": [
+          "Riding away from the camera in the lane"
+        ],
+        "cue_terms": [
+          "helmet",
+          "beige jacket"
+        ],
+        "entity_terms": [
+          "rider",
+          "scooter"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "VRU (scooter rider) is occupying the driving lane, directly affecting free space and requiring tracking."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "VRU (scooter rider) is occupying the driving lane, directly affecting free space and requiring tracking."
+    },
+    {
+      "evidence_id": "W1_E011",
+      "source_ref": "image_direct_W1_E011",
+      "source_bucket": "direct_image",
+      "region": "far_ahead",
+      "raw_visual_claim": "A construction crane is visible in the distance against the hazy sky.",
+      "functional_entity_class": "background_artifact",
+      "open_world_label": "Construction crane",
+      "visual_state": "low_detail",
+      "degradation_mechanisms": [],
+      "driving_relevance": "context_only",
+      "affected_driving_question_candidates": [],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "Construction crane",
+        "visible_state": "Visible against the sky in the distance",
+        "visual_cues": [
+          "white structure",
+          "tall"
+        ],
+        "object_terms": [
+          "crane"
+        ],
+        "confidence": "medium"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E011",
+        "tc_eligibility": "reject",
+        "functional_entity_class": "background_artifact",
+        "open_world_label": "Construction crane",
+        "visual_state": "low_detail",
+        "candidate_mechanisms": [],
+        "candidate_functions": [],
+        "driving_relevance": "context_only",
+        "visual_trigger_reason": "Distant construction crane is a background artifact with no direct impact on immediate driving tasks.",
+        "review_confidence": "confirmed"
+      },
+      "area": "far_ahead",
+      "anchor_terms": [
+        "Construction crane",
+        "crane"
+      ],
+      "state_terms": [
+        "Visible against the sky in the distance"
+      ],
+      "cue_terms": [
+        "white structure",
+        "tall"
+      ],
+      "entity_terms": [
+        "crane"
+      ],
+      "element_evidence": {
+        "area": "far_ahead",
+        "anchor_terms": [
+          "Construction crane",
+          "crane"
+        ],
+        "state_terms": [
+          "Visible against the sky in the distance"
+        ],
+        "cue_terms": [
+          "white structure",
+          "tall"
+        ],
+        "entity_terms": [
+          "crane"
+        ]
+      },
+      "w1_admissibility": "rejected",
+      "w1_admissibility_reasons": [
+        "Distant construction crane is a background artifact with no direct impact on immediate driving tasks."
+      ],
+      "eligible_for_tc": false,
+      "eligibility_reason": "Distant construction crane is a background artifact with no direct impact on immediate driving tasks."
+    },
+    {
+      "evidence_id": "W1_E012",
+      "source_ref": "image_direct_W1_E012",
+      "source_bucket": "direct_image",
+      "region": "left_roadside",
+      "raw_visual_claim": "Shop storefronts with various signs are visible on the ground floor of the building on the left.",
+      "functional_entity_class": "background_artifact",
+      "open_world_label": "Shop storefronts",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "context_only",
+      "affected_driving_question_candidates": [],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "Shop storefronts",
+        "visible_state": "Visible on the ground floor of the building",
+        "visual_cues": [
+          "signs",
+          "awnings"
+        ],
+        "object_terms": [
+          "shops"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E012",
+        "tc_eligibility": "audit_only",
+        "functional_entity_class": "background_artifact",
+        "open_world_label": "Shop storefronts",
+        "visual_state": "clear",
+        "candidate_mechanisms": [],
+        "candidate_functions": [],
+        "driving_relevance": "context_only",
+        "visual_trigger_reason": "Shop storefronts provide environmental context but do not present a specific perception-limiting condition for driving.",
+        "review_confidence": "confirmed"
+      },
+      "area": "left_roadside",
+      "anchor_terms": [
+        "Shop storefronts",
+        "shops"
+      ],
+      "state_terms": [
+        "Visible on the ground floor of the building"
+      ],
+      "cue_terms": [
+        "signs",
+        "awnings"
+      ],
+      "entity_terms": [
+        "shops"
+      ],
+      "element_evidence": {
+        "area": "left_roadside",
+        "anchor_terms": [
+          "Shop storefronts",
+          "shops"
+        ],
+        "state_terms": [
+          "Visible on the ground floor of the building"
+        ],
+        "cue_terms": [
+          "signs",
+          "awnings"
+        ],
+        "entity_terms": [
+          "shops"
+        ]
+      },
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "Shop storefronts provide environmental context but do not present a specific perception-limiting condition for driving."
+      ],
+      "eligible_for_tc": false,
+      "eligibility_reason": "Shop storefronts provide environmental context but do not present a specific perception-limiting condition for driving."
+    }
+  ],
+  "w1_element_evidence_items": [
+    {
+      "evidence_id": "W1_E001",
+      "area": "left_roadside",
+      "anchor_terms": [
+        "Parked vehicles",
+        "cars"
+      ],
+      "state_terms": [
+        "Parked in a row along the curb"
+      ],
+      "cue_terms": [
+        "orange sedan",
+        "white sedans"
+      ],
+      "entity_terms": [
+        "cars"
+      ]
+    },
+    {
+      "evidence_id": "W1_E002",
+      "area": "left_roadside",
+      "anchor_terms": [
+        "Person in orange uniform",
+        "pedestrian"
+      ],
+      "state_terms": [
+        "Standing near the parked cars"
+      ],
+      "cue_terms": [
+        "orange clothing",
+        "holding bag"
+      ],
+      "entity_terms": [
+        "pedestrian"
+      ]
+    },
+    {
+      "evidence_id": "W1_E003",
+      "area": "left_roadside",
+      "anchor_terms": [
+        "Bicycles",
+        "bicycles"
+      ],
+      "state_terms": [
+        "Parked in a row on the sidewalk"
+      ],
+      "cue_terms": [
+        "yellow frames"
+      ],
+      "entity_terms": [
+        "bicycles"
+      ]
+    },
+    {
+      "evidence_id": "W1_E004",
+      "area": "front_center",
+      "anchor_terms": [
+        "Truck",
+        "truck"
+      ],
+      "state_terms": [
+        "Driving away in the center lane"
+      ],
+      "cue_terms": [
+        "red cargo bed",
+        "rear view"
+      ],
+      "entity_terms": [
+        "truck"
+      ]
+    },
+    {
+      "evidence_id": "W1_E005",
+      "area": "front_center",
+      "anchor_terms": [
+        "Road surface",
+        "road"
+      ],
+      "state_terms": [
+        "Asphalt with circular manhole covers"
+      ],
+      "cue_terms": [
+        "manholes",
+        "dark patches"
+      ],
+      "entity_terms": [
+        "road"
+      ]
+    },
+    {
+      "evidence_id": "W1_E006",
+      "area": "far_ahead",
+      "anchor_terms": [
+        "Overhead traffic sign",
+        "traffic sign"
+      ],
+      "state_terms": [
+        "Blue rectangular sign suspended over the road"
+      ],
+      "cue_terms": [
+        "blue background",
+        "white text"
+      ],
+      "entity_terms": [
+        "traffic sign"
+      ]
+    },
+    {
+      "evidence_id": "W1_E007",
+      "area": "right_roadside",
+      "anchor_terms": [
+        "Traffic cones",
+        "traffic cones"
+      ],
+      "state_terms": [
+        "Placed along the right edge of the driving lane"
+      ],
+      "cue_terms": [
+        "orange cones",
+        "white stripes"
+      ],
+      "entity_terms": [
+        "traffic cones"
+      ]
+    },
+    {
+      "evidence_id": "W1_E008",
+      "area": "right_roadside",
+      "anchor_terms": [
+        "Scooters and motorcycles",
+        "scooters",
+        "motorcycles"
+      ],
+      "state_terms": [
+        "Riders waiting or moving slowly on the right"
+      ],
+      "cue_terms": [
+        "helmets",
+        "two-wheeled vehicles"
+      ],
+      "entity_terms": [
+        "scooters",
+        "motorcycles"
+      ]
+    },
+    {
+      "evidence_id": "W1_E009",
+      "area": "right_roadside",
+      "anchor_terms": [
+        "Apartment buildings",
+        "buildings"
+      ],
+      "state_terms": [
+        "Tall multi-story buildings lining the street"
+      ],
+      "cue_terms": [
+        "blue-grey facade",
+        "balconies"
+      ],
+      "entity_terms": [
+        "buildings"
+      ]
+    },
+    {
+      "evidence_id": "W1_E010",
+      "area": "front_center",
+      "anchor_terms": [
+        "Rider on scooter",
+        "rider",
+        "scooter"
+      ],
+      "state_terms": [
+        "Riding away from the camera in the lane"
+      ],
+      "cue_terms": [
+        "helmet",
+        "beige jacket"
+      ],
+      "entity_terms": [
+        "rider",
+        "scooter"
+      ]
+    },
+    {
+      "evidence_id": "W1_E011",
+      "area": "far_ahead",
+      "anchor_terms": [
+        "Construction crane",
+        "crane"
+      ],
+      "state_terms": [
+        "Visible against the sky in the distance"
+      ],
+      "cue_terms": [
+        "white structure",
+        "tall"
+      ],
+      "entity_terms": [
+        "crane"
+      ]
+    },
+    {
+      "evidence_id": "W1_E012",
+      "area": "left_roadside",
+      "anchor_terms": [
+        "Shop storefronts",
+        "shops"
+      ],
+      "state_terms": [
+        "Visible on the ground floor of the building"
+      ],
+      "cue_terms": [
+        "signs",
+        "awnings"
+      ],
+      "entity_terms": [
+        "shops"
+      ]
+    }
+  ],
+  "tc_eligible_evidence_items": [
+    {
+      "evidence_id": "W1_E001",
+      "source_ref": "image_direct_W1_E001",
+      "source_bucket": "direct_image",
+      "region": "left_roadside",
+      "raw_visual_claim": "An orange sedan and several white sedans are parked along the left roadside.",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "Parked vehicles",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "roadside_screening"
+      ],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [
+        "free_space_occupancy",
+        "observability"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "Parked vehicles",
+        "visible_state": "Parked in a row along the curb",
+        "visual_cues": [
+          "orange sedan",
+          "white sedans"
+        ],
+        "object_terms": [
+          "cars"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E001",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "vehicle",
+        "open_world_label": "Parked vehicles",
+        "visual_state": "clear",
+        "candidate_mechanisms": [
+          "roadside_screening"
+        ],
+        "candidate_functions": [
+          "free_space_occupancy",
+          "observability"
+        ],
+        "driving_relevance": "supportive",
+        "visual_trigger_reason": "Parked vehicles screen the curb and sidewalk area, potentially hiding pedestrians or cyclists entering the road.",
+        "review_confidence": "confirmed"
+      },
+      "area": "left_roadside",
+      "anchor_terms": [
+        "Parked vehicles",
+        "cars"
+      ],
+      "state_terms": [
+        "Parked in a row along the curb"
+      ],
+      "cue_terms": [
+        "orange sedan",
+        "white sedans"
+      ],
+      "entity_terms": [
+        "cars"
+      ],
+      "element_evidence": {
+        "area": "left_roadside",
+        "anchor_terms": [
+          "Parked vehicles",
+          "cars"
+        ],
+        "state_terms": [
+          "Parked in a row along the curb"
+        ],
+        "cue_terms": [
+          "orange sedan",
+          "white sedans"
+        ],
+        "entity_terms": [
+          "cars"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "Parked vehicles screen the curb and sidewalk area, potentially hiding pedestrians or cyclists entering the road."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "Parked vehicles screen the curb and sidewalk area, potentially hiding pedestrians or cyclists entering the road."
+    },
+    {
+      "evidence_id": "W1_E002",
+      "source_ref": "image_direct_W1_E002",
+      "source_bucket": "direct_image",
+      "region": "left_roadside",
+      "raw_visual_claim": "A person wearing an orange uniform is standing near the parked cars on the left.",
+      "functional_entity_class": "vru",
+      "open_world_label": "Person in orange uniform",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "partial_occlusion",
+        "open_set_appearance"
+      ],
+      "driving_relevance": "critical",
+      "affected_driving_question_candidates": [
+        "observability",
+        "classification"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "Person in orange uniform",
+        "visible_state": "Standing near the parked cars",
+        "visual_cues": [
+          "orange clothing",
+          "holding bag"
+        ],
+        "object_terms": [
+          "pedestrian"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E002",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "vru",
+        "open_world_label": "Person in orange uniform",
+        "visual_state": "clear",
+        "candidate_mechanisms": [
+          "partial_occlusion",
+          "open_set_appearance"
+        ],
+        "candidate_functions": [
+          "observability",
+          "classification"
+        ],
+        "driving_relevance": "critical",
+        "visual_trigger_reason": "VRU standing near the road edge, partially screened by parked vehicles, posing a potential hazard.",
+        "review_confidence": "confirmed"
+      },
+      "area": "left_roadside",
+      "anchor_terms": [
+        "Person in orange uniform",
+        "pedestrian"
+      ],
+      "state_terms": [
+        "Standing near the parked cars"
+      ],
+      "cue_terms": [
+        "orange clothing",
+        "holding bag"
+      ],
+      "entity_terms": [
+        "pedestrian"
+      ],
+      "element_evidence": {
+        "area": "left_roadside",
+        "anchor_terms": [
+          "Person in orange uniform",
+          "pedestrian"
+        ],
+        "state_terms": [
+          "Standing near the parked cars"
+        ],
+        "cue_terms": [
+          "orange clothing",
+          "holding bag"
+        ],
+        "entity_terms": [
+          "pedestrian"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "VRU standing near the road edge, partially screened by parked vehicles, posing a potential hazard."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "VRU standing near the road edge, partially screened by parked vehicles, posing a potential hazard."
+    },
+    {
+      "evidence_id": "W1_E003",
+      "source_ref": "image_direct_W1_E003",
+      "source_bucket": "direct_image",
+      "region": "left_roadside",
+      "raw_visual_claim": "A row of yellow bicycles is parked along the sidewalk on the left.",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "Bicycles",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "roadside_screening"
+      ],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [
+        "road_structure_boundary",
+        "free_space_occupancy"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "Bicycles",
+        "visible_state": "Parked in a row on the sidewalk",
+        "visual_cues": [
+          "yellow frames"
+        ],
+        "object_terms": [
+          "bicycles"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E003",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "vehicle",
+        "open_world_label": "Bicycles",
+        "visual_state": "clear",
+        "candidate_mechanisms": [
+          "roadside_screening"
+        ],
+        "candidate_functions": [
+          "road_structure_boundary",
+          "free_space_occupancy"
+        ],
+        "driving_relevance": "supportive",
+        "visual_trigger_reason": "Parked bicycles screen the sidewalk and curb boundary, affecting observability of pedestrians.",
+        "review_confidence": "confirmed"
+      },
+      "area": "left_roadside",
+      "anchor_terms": [
+        "Bicycles",
+        "bicycles"
+      ],
+      "state_terms": [
+        "Parked in a row on the sidewalk"
+      ],
+      "cue_terms": [
+        "yellow frames"
+      ],
+      "entity_terms": [
+        "bicycles"
+      ],
+      "element_evidence": {
+        "area": "left_roadside",
+        "anchor_terms": [
+          "Bicycles",
+          "bicycles"
+        ],
+        "state_terms": [
+          "Parked in a row on the sidewalk"
+        ],
+        "cue_terms": [
+          "yellow frames"
+        ],
+        "entity_terms": [
+          "bicycles"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "Parked bicycles screen the sidewalk and curb boundary, affecting observability of pedestrians."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "Parked bicycles screen the sidewalk and curb boundary, affecting observability of pedestrians."
+    },
+    {
+      "evidence_id": "W1_E006",
+      "source_ref": "image_direct_W1_E006",
+      "source_bucket": "direct_image",
+      "region": "far_ahead",
+      "raw_visual_claim": "A blue overhead traffic sign is suspended over the road in the distance.",
+      "functional_entity_class": "traffic_control",
+      "open_world_label": "Overhead traffic sign",
+      "visual_state": "degraded",
+      "degradation_mechanisms": [
+        "far_distance",
+        "haze_visibility"
+      ],
+      "driving_relevance": "critical",
+      "affected_driving_question_candidates": [
+        "traffic_control_recognition"
+      ],
+      "confidence_label": "probable",
+      "w1_visual_evidence": {
+        "visible_anchor": "Overhead traffic sign",
+        "visible_state": "Blue rectangular sign suspended over the road",
+        "visual_cues": [
+          "blue background",
+          "white text"
+        ],
+        "object_terms": [
+          "traffic sign"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E006",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "traffic_control",
+        "open_world_label": "Overhead traffic sign",
+        "visual_state": "degraded",
+        "candidate_mechanisms": [
+          "far_distance",
+          "haze_visibility"
+        ],
+        "candidate_functions": [
+          "traffic_control_recognition"
+        ],
+        "driving_relevance": "critical",
+        "visual_trigger_reason": "Overhead sign is far away and visibility is degraded by haze, potentially affecting rule recognition.",
+        "review_confidence": "probable"
+      },
+      "area": "far_ahead",
+      "anchor_terms": [
+        "Overhead traffic sign",
+        "traffic sign"
+      ],
+      "state_terms": [
+        "Blue rectangular sign suspended over the road"
+      ],
+      "cue_terms": [
+        "blue background",
+        "white text"
+      ],
+      "entity_terms": [
+        "traffic sign"
+      ],
+      "element_evidence": {
+        "area": "far_ahead",
+        "anchor_terms": [
+          "Overhead traffic sign",
+          "traffic sign"
+        ],
+        "state_terms": [
+          "Blue rectangular sign suspended over the road"
+        ],
+        "cue_terms": [
+          "blue background",
+          "white text"
+        ],
+        "entity_terms": [
+          "traffic sign"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "Overhead sign is far away and visibility is degraded by haze, potentially affecting rule recognition."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "Overhead sign is far away and visibility is degraded by haze, potentially affecting rule recognition."
+    },
+    {
+      "evidence_id": "W1_E007",
+      "source_ref": "image_direct_W1_E007",
+      "source_bucket": "direct_image",
+      "region": "right_roadside",
+      "raw_visual_claim": "Several orange traffic cones, some with white stripes, are placed along the right side of the road.",
+      "functional_entity_class": "traffic_control",
+      "open_world_label": "Traffic cones",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "temporary_traffic_control",
+        "unusual_placement"
+      ],
+      "driving_relevance": "critical",
+      "affected_driving_question_candidates": [
+        "traffic_control_recognition",
+        "road_structure_boundary"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "Traffic cones",
+        "visible_state": "Placed along the right edge of the driving lane",
+        "visual_cues": [
+          "orange cones",
+          "white stripes"
+        ],
+        "object_terms": [
+          "traffic cones"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E007",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "traffic_control",
+        "open_world_label": "Traffic cones",
+        "visual_state": "clear",
+        "candidate_mechanisms": [
+          "temporary_traffic_control",
+          "unusual_placement"
+        ],
+        "candidate_functions": [
+          "traffic_control_recognition",
+          "road_structure_boundary"
+        ],
+        "driving_relevance": "critical",
+        "visual_trigger_reason": "Cones indicate temporary traffic control and narrow the drivable lane, requiring recognition and path planning adjustment.",
+        "review_confidence": "confirmed"
+      },
+      "area": "right_roadside",
+      "anchor_terms": [
+        "Traffic cones",
+        "traffic cones"
+      ],
+      "state_terms": [
+        "Placed along the right edge of the driving lane"
+      ],
+      "cue_terms": [
+        "orange cones",
+        "white stripes"
+      ],
+      "entity_terms": [
+        "traffic cones"
+      ],
+      "element_evidence": {
+        "area": "right_roadside",
+        "anchor_terms": [
+          "Traffic cones",
+          "traffic cones"
+        ],
+        "state_terms": [
+          "Placed along the right edge of the driving lane"
+        ],
+        "cue_terms": [
+          "orange cones",
+          "white stripes"
+        ],
+        "entity_terms": [
+          "traffic cones"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "Cones indicate temporary traffic control and narrow the drivable lane, requiring recognition and path planning adjustment."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "Cones indicate temporary traffic control and narrow the drivable lane, requiring recognition and path planning adjustment."
+    },
+    {
+      "evidence_id": "W1_E008",
+      "source_ref": "image_direct_W1_E008",
+      "source_bucket": "direct_image",
+      "region": "right_roadside",
+      "raw_visual_claim": "Several people on scooters and motorcycles are present on the right side of the road.",
+      "functional_entity_class": "vru",
+      "open_world_label": "Scooters and motorcycles",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "open_set_appearance",
+        "topology_complexity"
+      ],
+      "driving_relevance": "critical",
+      "affected_driving_question_candidates": [
+        "observability",
+        "classification"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "Scooters and motorcycles",
+        "visible_state": "Riders waiting or moving slowly on the right",
+        "visual_cues": [
+          "helmets",
+          "two-wheeled vehicles"
+        ],
+        "object_terms": [
+          "scooters",
+          "motorcycles"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E008",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "vru",
+        "open_world_label": "Scooters and motorcycles",
+        "visual_state": "clear",
+        "candidate_mechanisms": [
+          "open_set_appearance",
+          "topology_complexity"
+        ],
+        "candidate_functions": [
+          "observability",
+          "classification"
+        ],
+        "driving_relevance": "critical",
+        "visual_trigger_reason": "Multiple VRUs (scooters/motorcycles) are present near the lane edge, creating a complex traffic environment requiring careful observability.",
+        "review_confidence": "confirmed"
+      },
+      "area": "right_roadside",
+      "anchor_terms": [
+        "Scooters and motorcycles",
+        "scooters",
+        "motorcycles"
+      ],
+      "state_terms": [
+        "Riders waiting or moving slowly on the right"
+      ],
+      "cue_terms": [
+        "helmets",
+        "two-wheeled vehicles"
+      ],
+      "entity_terms": [
+        "scooters",
+        "motorcycles"
+      ],
+      "element_evidence": {
+        "area": "right_roadside",
+        "anchor_terms": [
+          "Scooters and motorcycles",
+          "scooters",
+          "motorcycles"
+        ],
+        "state_terms": [
+          "Riders waiting or moving slowly on the right"
+        ],
+        "cue_terms": [
+          "helmets",
+          "two-wheeled vehicles"
+        ],
+        "entity_terms": [
+          "scooters",
+          "motorcycles"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "Multiple VRUs (scooters/motorcycles) are present near the lane edge, creating a complex traffic environment requiring careful observability."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "Multiple VRUs (scooters/motorcycles) are present near the lane edge, creating a complex traffic environment requiring careful observability."
+    },
+    {
+      "evidence_id": "W1_E010",
+      "source_ref": "image_direct_W1_E010",
+      "source_bucket": "direct_image",
+      "region": "front_center",
+      "raw_visual_claim": "A rider wearing a beige jacket and helmet is driving a scooter away in the center-right lane.",
+      "functional_entity_class": "vru",
+      "open_world_label": "Rider on scooter",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "open_set_appearance",
+        "lane_cue_weakness"
+      ],
+      "driving_relevance": "critical",
+      "affected_driving_question_candidates": [
+        "observability",
+        "classification",
+        "free_space_occupancy"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "Rider on scooter",
+        "visible_state": "Riding away from the camera in the lane",
+        "visual_cues": [
+          "helmet",
+          "beige jacket"
+        ],
+        "object_terms": [
+          "rider",
+          "scooter"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E010",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "vru",
+        "open_world_label": "Rider on scooter",
+        "visual_state": "clear",
+        "candidate_mechanisms": [
+          "open_set_appearance",
+          "lane_cue_weakness"
+        ],
+        "candidate_functions": [
+          "observability",
+          "classification",
+          "free_space_occupancy"
+        ],
+        "driving_relevance": "critical",
+        "visual_trigger_reason": "VRU (scooter rider) is occupying the driving lane, directly affecting free space and requiring tracking.",
+        "review_confidence": "confirmed"
+      },
+      "area": "front_center",
+      "anchor_terms": [
+        "Rider on scooter",
+        "rider",
+        "scooter"
+      ],
+      "state_terms": [
+        "Riding away from the camera in the lane"
+      ],
+      "cue_terms": [
+        "helmet",
+        "beige jacket"
+      ],
+      "entity_terms": [
+        "rider",
+        "scooter"
+      ],
+      "element_evidence": {
+        "area": "front_center",
+        "anchor_terms": [
+          "Rider on scooter",
+          "rider",
+          "scooter"
+        ],
+        "state_terms": [
+          "Riding away from the camera in the lane"
+        ],
+        "cue_terms": [
+          "helmet",
+          "beige jacket"
+        ],
+        "entity_terms": [
+          "rider",
+          "scooter"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "VRU (scooter rider) is occupying the driving lane, directly affecting free space and requiring tracking."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "VRU (scooter rider) is occupying the driving lane, directly affecting free space and requiring tracking."
+    }
+  ],
+  "w1_admissibility_audit": [
+    {
+      "evidence_id": "W1_E001",
+      "source_ref": "image_direct_W1_E001",
+      "region": "left_roadside",
+      "functional_entity_class": "vehicle",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "roadside_screening"
+      ],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [
+        "free_space_occupancy",
+        "observability"
+      ],
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "Parked vehicles screen the curb and sidewalk area, potentially hiding pedestrians or cyclists entering the road."
+      ],
+      "eligible_for_tc": true
+    },
+    {
+      "evidence_id": "W1_E002",
+      "source_ref": "image_direct_W1_E002",
+      "region": "left_roadside",
+      "functional_entity_class": "vru",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "partial_occlusion",
+        "open_set_appearance"
+      ],
+      "driving_relevance": "critical",
+      "affected_driving_question_candidates": [
+        "observability",
+        "classification"
+      ],
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "VRU standing near the road edge, partially screened by parked vehicles, posing a potential hazard."
+      ],
+      "eligible_for_tc": true
+    },
+    {
+      "evidence_id": "W1_E003",
+      "source_ref": "image_direct_W1_E003",
+      "region": "left_roadside",
+      "functional_entity_class": "vehicle",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "roadside_screening"
+      ],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [
+        "road_structure_boundary",
+        "free_space_occupancy"
+      ],
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "Parked bicycles screen the sidewalk and curb boundary, affecting observability of pedestrians."
+      ],
+      "eligible_for_tc": true
+    },
+    {
+      "evidence_id": "W1_E004",
+      "source_ref": "image_direct_W1_E004",
+      "region": "front_center",
+      "functional_entity_class": "vehicle",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "critical",
+      "affected_driving_question_candidates": [],
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "Clear leading vehicle, no specific perception-limiting condition observed."
+      ],
+      "eligible_for_tc": false
+    },
+    {
+      "evidence_id": "W1_E005",
+      "source_ref": "image_direct_W1_E005",
+      "region": "front_center",
+      "functional_entity_class": "road_structure",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "context_only",
+      "affected_driving_question_candidates": [],
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "Standard road surface features, no significant degradation or ambiguity affecting driving."
+      ],
+      "eligible_for_tc": false
+    },
+    {
+      "evidence_id": "W1_E006",
+      "source_ref": "image_direct_W1_E006",
+      "region": "far_ahead",
+      "functional_entity_class": "traffic_control",
+      "visual_state": "degraded",
+      "degradation_mechanisms": [
+        "far_distance",
+        "haze_visibility"
+      ],
+      "driving_relevance": "critical",
+      "affected_driving_question_candidates": [
+        "traffic_control_recognition"
+      ],
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "Overhead sign is far away and visibility is degraded by haze, potentially affecting rule recognition."
+      ],
+      "eligible_for_tc": true
+    },
+    {
+      "evidence_id": "W1_E007",
+      "source_ref": "image_direct_W1_E007",
+      "region": "right_roadside",
+      "functional_entity_class": "traffic_control",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "temporary_traffic_control",
+        "unusual_placement"
+      ],
+      "driving_relevance": "critical",
+      "affected_driving_question_candidates": [
+        "traffic_control_recognition",
+        "road_structure_boundary"
+      ],
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "Cones indicate temporary traffic control and narrow the drivable lane, requiring recognition and path planning adjustment."
+      ],
+      "eligible_for_tc": true
+    },
+    {
+      "evidence_id": "W1_E008",
+      "source_ref": "image_direct_W1_E008",
+      "region": "right_roadside",
+      "functional_entity_class": "vru",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "open_set_appearance",
+        "topology_complexity"
+      ],
+      "driving_relevance": "critical",
+      "affected_driving_question_candidates": [
+        "observability",
+        "classification"
+      ],
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "Multiple VRUs (scooters/motorcycles) are present near the lane edge, creating a complex traffic environment requiring careful observability."
+      ],
+      "eligible_for_tc": true
+    },
+    {
+      "evidence_id": "W1_E009",
+      "source_ref": "image_direct_W1_E009",
+      "region": "right_roadside",
+      "functional_entity_class": "background_artifact",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "context_only",
+      "affected_driving_question_candidates": [],
+      "w1_admissibility": "rejected",
+      "w1_admissibility_reasons": [
+        "Background buildings do not directly impact driving perception or planning."
+      ],
+      "eligible_for_tc": false
+    },
+    {
+      "evidence_id": "W1_E010",
+      "source_ref": "image_direct_W1_E010",
+      "region": "front_center",
+      "functional_entity_class": "vru",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "open_set_appearance",
+        "lane_cue_weakness"
+      ],
+      "driving_relevance": "critical",
+      "affected_driving_question_candidates": [
+        "observability",
+        "classification",
+        "free_space_occupancy"
+      ],
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "VRU (scooter rider) is occupying the driving lane, directly affecting free space and requiring tracking."
+      ],
+      "eligible_for_tc": true
+    },
+    {
+      "evidence_id": "W1_E011",
+      "source_ref": "image_direct_W1_E011",
+      "region": "far_ahead",
+      "functional_entity_class": "background_artifact",
+      "visual_state": "low_detail",
+      "degradation_mechanisms": [],
+      "driving_relevance": "context_only",
+      "affected_driving_question_candidates": [],
+      "w1_admissibility": "rejected",
+      "w1_admissibility_reasons": [
+        "Distant construction crane is a background artifact with no direct impact on immediate driving tasks."
+      ],
+      "eligible_for_tc": false
+    },
+    {
+      "evidence_id": "W1_E012",
+      "source_ref": "image_direct_W1_E012",
+      "region": "left_roadside",
+      "functional_entity_class": "background_artifact",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "context_only",
+      "affected_driving_question_candidates": [],
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "Shop storefronts provide environmental context but do not present a specific perception-limiting condition for driving."
+      ],
+      "eligible_for_tc": false
+    }
+  ],
+  "ledger_meta": {
+    "num_evidence": 12,
+    "num_tc_eligible": 7,
+    "num_context_only": 4,
+    "w1_admissibility_distribution": {
+      "admissible": 7,
+      "audit_only": 3,
+      "rejected": 2
+    },
+    "created_at_unix": 1781517047.599791,
+    "source": "direct_vlm_w1_evidence_ledger",
+    "primary_source": "image",
+    "legacy_python_semantic_conversion": false,
+    "w1_output_policy": "pure_visual_w1_plus_llm_tc_eligibility_review",
+    "w1_evidence_items_compat_alias": "reviewed_w1_trace_items",
+    "validation": {
+      "valid": true,
+      "issues": [],
+      "item_issues": [],
+      "num_items": 12
+    },
+    "eligibility_review_validation": {
+      "valid": true,
+      "issues": [],
+      "item_issues": [],
+      "num_items": 12
+    },
+    "num_generation_attempts": 1,
+    "repair_policy": "llm_retry_only_no_python_semantic_fill",
+    "w1_tc_eligibility_review_source": "llm"
+  }
+}

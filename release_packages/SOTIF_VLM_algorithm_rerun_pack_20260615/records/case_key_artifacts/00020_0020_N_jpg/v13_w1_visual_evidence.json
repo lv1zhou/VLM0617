@@ -1,0 +1,181 @@
+{
+  "schema_version": "v13_w1_visual_evidence_v1",
+  "sample_id": "00020_0020_N_jpg",
+  "records": [
+    {
+      "evidence_id": "W1_E001",
+      "region": "front_left",
+      "visible_anchor": "No-left-turn traffic sign",
+      "visible_state": "Mounted on a black pole, circular with red border and black arrow crossed out by a diagonal red slash.",
+      "visual_cues": [
+        "red circle",
+        "black arrow",
+        "diagonal slash",
+        "pole"
+      ],
+      "object_terms": [
+        "traffic sign",
+        "no-left-turn sign"
+      ],
+      "evidence_phrase": "A no-left-turn traffic sign is mounted on a pole on the upper left side.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E002",
+      "region": "front_center",
+      "visible_anchor": "Silver sedan",
+      "visible_state": "Directly in front, occupying the lane, rear brake lights are illuminated red.",
+      "visual_cues": [
+        "silver car",
+        "red taillights",
+        "illuminated brake lights"
+      ],
+      "object_terms": [
+        "vehicle",
+        "sedan",
+        "car"
+      ],
+      "evidence_phrase": "A silver sedan is positioned directly ahead with its red brake lights illuminated.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E003",
+      "region": "right_adjacent_lane",
+      "visible_anchor": "Orange traffic cones",
+      "visible_state": "Arranged in a line separating the driving lane from the right side area.",
+      "visual_cues": [
+        "orange cones",
+        "white reflective stripes",
+        "conical shape"
+      ],
+      "object_terms": [
+        "traffic cones",
+        "road barriers"
+      ],
+      "evidence_phrase": "A row of orange and white traffic cones is placed on the road to the right of the vehicle.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E004",
+      "region": "right_roadside",
+      "visible_anchor": "Group of people and workers",
+      "visible_state": "Standing and walking on the right side; some individuals wear bright yellow high-visibility vests and orange work uniforms.",
+      "visual_cues": [
+        "yellow vest",
+        "orange uniform",
+        "people standing",
+        "crowd"
+      ],
+      "object_terms": [
+        "pedestrians",
+        "workers",
+        "traffic control personnel"
+      ],
+      "evidence_phrase": "Several people, including workers in high-visibility yellow and orange clothing, are gathered on the right roadside.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E005",
+      "region": "left_roadside",
+      "visible_anchor": "Group of pedestrians",
+      "visible_state": "Walking along the sidewalk/path on the left, under the trees.",
+      "visual_cues": [
+        "people walking",
+        "sidewalk",
+        "trees"
+      ],
+      "object_terms": [
+        "pedestrians",
+        "people"
+      ],
+      "evidence_phrase": "A group of pedestrians is walking along the left roadside path.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E006",
+      "region": "global_scene",
+      "visible_anchor": "Tall trees",
+      "visible_state": "Lining both sides of the road, tall trunks with many branches, casting long shadows.",
+      "visual_cues": [
+        "tree trunks",
+        "branches",
+        "shadows",
+        "avenue"
+      ],
+      "object_terms": [
+        "trees",
+        "vegetation"
+      ],
+      "evidence_phrase": "Tall trees line both sides of the road, creating a canopy and casting shadows on the asphalt.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E007",
+      "region": "far_ahead",
+      "visible_anchor": "Blue traffic sign and striped marker",
+      "visible_state": "A blue circular sign with a white arrow pointing down-right and a red-and-white diagonal striped sign below it are visible in the distance.",
+      "visual_cues": [
+        "blue circle",
+        "white arrow",
+        "red and white stripes"
+      ],
+      "object_terms": [
+        "traffic sign",
+        "keep right sign",
+        "obstacle marker"
+      ],
+      "evidence_phrase": "A blue circular traffic sign with a white arrow and a red-and-white striped marker are visible further down the road center.",
+      "confidence": "medium"
+    },
+    {
+      "evidence_id": "W1_E008",
+      "region": "right_roadside",
+      "visible_anchor": "White information sign",
+      "visible_state": "Placed on the ground behind the cones, featuring a red circle symbol and text below.",
+      "visual_cues": [
+        "white board",
+        "red circle",
+        "text"
+      ],
+      "object_terms": [
+        "traffic sign",
+        "information board"
+      ],
+      "evidence_phrase": "A white sign with a red circle symbol is placed on the right side behind the traffic cones.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E009",
+      "region": "far_ahead",
+      "visible_anchor": "Bus",
+      "visible_state": "Visible in the distance, centered in the lane ahead of the silver car.",
+      "visual_cues": [
+        "large vehicle",
+        "bus shape"
+      ],
+      "object_terms": [
+        "bus",
+        "public transport vehicle"
+      ],
+      "evidence_phrase": "A bus is visible driving in the distance ahead of the silver sedan.",
+      "confidence": "medium"
+    },
+    {
+      "evidence_id": "W1_E010",
+      "region": "global_scene",
+      "visible_anchor": "Road surface shadows",
+      "visible_state": "Strong, dark shadows from the trees are cast across the road surface.",
+      "visual_cues": [
+        "shadows",
+        "asphalt",
+        "contrast"
+      ],
+      "object_terms": [
+        "road surface",
+        "shadows"
+      ],
+      "evidence_phrase": "The road surface is covered with dappled shadows from the overhead trees.",
+      "confidence": "high"
+    }
+  ]
+}

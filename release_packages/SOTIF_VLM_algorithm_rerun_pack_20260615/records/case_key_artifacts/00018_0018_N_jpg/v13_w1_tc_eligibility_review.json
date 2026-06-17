@@ -1,0 +1,175 @@
+{
+  "schema_version": "v13_w1_tc_eligibility_review_v1",
+  "sample_id": "00018_0018_N_jpg",
+  "records": [
+    {
+      "evidence_id": "W1_E001",
+      "tc_eligibility": "audit_only",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "White sedan",
+      "visual_state": "clear",
+      "candidate_mechanisms": [],
+      "candidate_functions": [],
+      "driving_relevance": "critical",
+      "visual_trigger_reason": "The white sedan is the primary lead vehicle and is clearly visible. While dappled shadows are present, the vehicle itself does not present a specific perception-limiting condition sufficient for a standalone SOTIF trigger condition beyond standard tracking.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E002",
+      "tc_eligibility": "eligible",
+      "functional_entity_class": "road_structure",
+      "open_world_label": "Yellow dashed lane marking",
+      "visual_state": "degraded",
+      "candidate_mechanisms": [
+        "lane_cue_weakness",
+        "low_contrast"
+      ],
+      "candidate_functions": [
+        "road_structure_boundary"
+      ],
+      "driving_relevance": "critical",
+      "visual_trigger_reason": "The dappled shadows from the overhead tree canopy create high-contrast patterns on the asphalt, which can interfere with the detection and continuity of the yellow dashed lane markings (lane cue weakness).",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E003",
+      "tc_eligibility": "eligible",
+      "functional_entity_class": "vru",
+      "open_world_label": "Parked scooter with purple cover",
+      "visual_state": "clear",
+      "candidate_mechanisms": [
+        "open_set_appearance"
+      ],
+      "candidate_functions": [
+        "classification",
+        "existence_identity"
+      ],
+      "driving_relevance": "supportive",
+      "visual_trigger_reason": "The purple windbreaker and blue delivery box significantly alter the scooter's silhouette, creating an open-set appearance that challenges standard object classification algorithms.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E004",
+      "tc_eligibility": "eligible",
+      "functional_entity_class": "vru",
+      "open_world_label": "Person sitting and child standing",
+      "visual_state": "clear",
+      "candidate_mechanisms": [
+        "small_object"
+      ],
+      "candidate_functions": [
+        "observability",
+        "classification"
+      ],
+      "driving_relevance": "critical",
+      "visual_trigger_reason": "A small child is standing very close to the roadway edge on the sidewalk. The small size of the child presents a critical observability challenge and potential hazard for sudden road entry.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E005",
+      "tc_eligibility": "eligible",
+      "functional_entity_class": "vru",
+      "open_world_label": "Parked scooter with green cover",
+      "visual_state": "clear",
+      "candidate_mechanisms": [
+        "open_set_appearance"
+      ],
+      "candidate_functions": [
+        "classification"
+      ],
+      "driving_relevance": "supportive",
+      "visual_trigger_reason": "The green tarp completely covers the scooter, creating an ambiguous blob shape that hinders immediate classification as a vehicle or VRU.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E006",
+      "tc_eligibility": "eligible",
+      "functional_entity_class": "road_structure",
+      "open_world_label": "Large trees",
+      "visual_state": "clear",
+      "candidate_mechanisms": [
+        "roadside_screening",
+        "low_contrast"
+      ],
+      "candidate_functions": [
+        "visual_quality",
+        "observability"
+      ],
+      "driving_relevance": "critical",
+      "visual_trigger_reason": "The dense tree canopy creates a tunnel effect with dappled shadows across the road and walls, significantly degrading visual quality and contrast for lane and object detection systems.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E007",
+      "tc_eligibility": "audit_only",
+      "functional_entity_class": "road_structure",
+      "open_world_label": "Long white wall",
+      "visual_state": "clear",
+      "candidate_mechanisms": [],
+      "candidate_functions": [
+        "road_structure_boundary"
+      ],
+      "driving_relevance": "supportive",
+      "visual_trigger_reason": "The wall provides a clear road boundary on the right. While shadows are cast upon it, the boundary itself remains distinct and does not present a primary SOTIF trigger.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E008",
+      "tc_eligibility": "audit_only",
+      "functional_entity_class": "background_artifact",
+      "open_world_label": "White buildings with dark roofs",
+      "visual_state": "clear",
+      "candidate_mechanisms": [],
+      "candidate_functions": [],
+      "driving_relevance": "context_only",
+      "visual_trigger_reason": "Static background buildings providing scene context but no direct driving-relevant triggers or ambiguities.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E009",
+      "tc_eligibility": "eligible",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "Silver vehicle",
+      "visual_state": "low_detail",
+      "candidate_mechanisms": [
+        "far_distance",
+        "small_object"
+      ],
+      "candidate_functions": [
+        "observability",
+        "classification"
+      ],
+      "driving_relevance": "supportive",
+      "visual_trigger_reason": "The vehicle is far ahead and appears small, making long-range detection and classification difficult, especially under the shadowed canopy.",
+      "review_confidence": "probable"
+    },
+    {
+      "evidence_id": "W1_E010",
+      "tc_eligibility": "eligible",
+      "functional_entity_class": "traffic_control",
+      "open_world_label": "Overhead black sign structure",
+      "visual_state": "ambiguous",
+      "candidate_mechanisms": [
+        "rule_semantics_ambiguity"
+      ],
+      "candidate_functions": [
+        "traffic_control_recognition"
+      ],
+      "driving_relevance": "supportive",
+      "visual_trigger_reason": "The overhead sign structure appears as a dark/black rectangle with no discernible face or text from this angle, creating ambiguity for traffic control rule recognition.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E011",
+      "tc_eligibility": "audit_only",
+      "functional_entity_class": "road_structure",
+      "open_world_label": "Black pole",
+      "visual_state": "clear",
+      "candidate_mechanisms": [],
+      "candidate_functions": [],
+      "driving_relevance": "context_only",
+      "visual_trigger_reason": "Vertical pole on sidewalk, clearly visible, no occlusion or ambiguity affecting driving tasks.",
+      "review_confidence": "confirmed"
+    }
+  ]
+}

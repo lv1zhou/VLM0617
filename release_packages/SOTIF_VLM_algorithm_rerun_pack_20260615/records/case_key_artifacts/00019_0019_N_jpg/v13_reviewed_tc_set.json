@@ -1,0 +1,330 @@
+{
+  "schema_version": "v13_reviewed_tc_set_v1",
+  "records": [
+    {
+      "tc_id": "TC_01",
+      "tc_statement": "Dappled tree shadows cast irregular dark patches across the asphalt road surface and the solid yellow center line, creating a high-contrast pattern of light and dark areas.",
+      "visible_condition": "Dappled tree shadows cast irregular dark patches across the asphalt road surface and the solid yellow center line, creating a high-contrast pattern of light and dark areas.",
+      "description": "Dappled tree shadows cast irregular dark patches across the asphalt road surface and the solid yellow center line, creating a high-contrast pattern of light and dark areas.",
+      "challenge_text": "Dappled tree shadows cast irregular dark patches across the asphalt road surface and the solid yellow center line, creating a high-contrast pattern of light and dark areas.",
+      "challenge_type": "",
+      "affected_operational_question": "road_structure_boundary",
+      "affected_operational_questions": [
+        "road_structure_boundary",
+        "visual_quality"
+      ],
+      "affected_functions": [
+        "road_structure_boundary",
+        "visual_quality"
+      ],
+      "secondary_questions": [
+        "visual_quality"
+      ],
+      "affected_entity_class": "road_structure",
+      "open_world_entity_label": "yellow center line and road surface under shadows",
+      "scope": "global_scene",
+      "immediacy": "global_scene",
+      "mechanisms": [
+        "low_contrast",
+        "lane_cue_weakness"
+      ],
+      "driving_relevance": "supportive",
+      "cited_w1_evidence": [
+        "W1_E001",
+        "W1_E003"
+      ],
+      "cited_evidence_ids": [
+        "W1_E001",
+        "W1_E003"
+      ],
+      "support_w1": [
+        "W1_E001",
+        "W1_E003"
+      ],
+      "direct_support_w1": [
+        "W1_E001",
+        "W1_E003"
+      ],
+      "context_support_w1": [],
+      "w1_support_status": "supported",
+      "group_id": "G1",
+      "visual_trigger_group_id": "G1",
+      "visual_trigger_condition": "Dappled tree shadows cast irregular dark patches across the asphalt road surface and the solid yellow center line, creating a high-contrast pattern of light and dark areas.",
+      "composition_type": "single_w1",
+      "region_span": [
+        "global_scene",
+        "front_center"
+      ],
+      "visible_objects": [
+        "dappled tree shadows",
+        "asphalt road surface",
+        "solid yellow center line"
+      ],
+      "condition_type": [
+        "low_contrast"
+      ],
+      "functional_insufficiency_hypothesis": [
+        "Lane detection and road surface analysis may fail due to low contrast and broken visual continuity of the center line."
+      ],
+      "planning_relevance_hint": [
+        "reduced confidence in lane detection and road surface analysis"
+      ],
+      "why_this_is_tc": "The high-contrast shadow pattern degrades visual quality and can mask road features or lane markings.",
+      "tc_visual_condition_issues": [],
+      "confidence_label": "confirmed",
+      "severity_label": "medium",
+      "severity": "medium",
+      "affected_entity_or_scene_element": "road surface and center line",
+      "locality_or_region": "global_scene / front_center",
+      "perception_function_hint": "road_structure_boundary, visual_quality",
+      "functional_perception_impact": "Lane detection failure due to low contrast",
+      "mechanism_family": [
+        "low_contrast",
+        "lane_cue_weakness"
+      ],
+      "triggering_source": "dappled tree shadows",
+      "influenced_perception_stage": "detection",
+      "triggering_effect": "reduced visibility of lane markings",
+      "ontology_annotations": {
+        "triggering_source": "dappled tree shadows",
+        "influenced_perception_stage": "detection",
+        "triggering_effect": "reduced visibility of lane markings"
+      },
+      "self_consistency_score": 1.0,
+      "source": "image_first_iso21448_reviewed_tc",
+      "tc_text_quality": "image_specific",
+      "sotif_chain": {
+        "visible_condition_node": "High-contrast dappled shadows on road and lane marking",
+        "direct_insufficiency_hypothesis": "Lane detection and road surface analysis may fail due to low contrast and broken visual continuity of the center line.",
+        "primary_affected_functions": [
+          {
+            "function": "road_structure_boundary",
+            "directness": "direct",
+            "image_grounded_reason": "The yellow center line is intermittently obscured by dark shadows, reducing the contrast needed for reliable lane boundary detection."
+          },
+          {
+            "function": "visual_quality",
+            "directness": "direct",
+            "image_grounded_reason": "The high-contrast pattern of light and dark patches degrades the overall visual quality of the road surface image."
+          }
+        ],
+        "secondary_possible_functions": [
+          {
+            "function": "observability",
+            "directness": "indirect_or_possible",
+            "image_grounded_reason": "General object detection on the road surface may be confused by the shadow patterns mimicking obstacles or hiding small objects."
+          }
+        ],
+        "safety_relevance": "Loss of lane keeping capability or misinterpretation of road surface features due to lighting conditions.",
+        "affected_functions": [
+          "road_structure_boundary",
+          "visual_quality"
+        ]
+      },
+      "secondary_possible_functions": [
+        {
+          "function": "observability",
+          "directness": "indirect_or_possible",
+          "image_grounded_reason": "General object detection on the road surface may be confused by the shadow patterns mimicking obstacles or hiding small objects."
+        }
+      ],
+      "candidate_context_functions": [
+        "visual_quality",
+        "observability",
+        "road_structure_boundary",
+        "traffic_control_recognition"
+      ],
+      "iso21448_review": {
+        "decision": "retain_merged",
+        "strength": "moderate",
+        "review_reason": "Retained as a moderate SOTIF trigger due to the visible low-contrast effect on critical road structures.",
+        "merge_reason": "TC_01 and TC_03 describe the same visual triggering condition (dappled shadows) affecting the road surface and the lane line respectively; merged to cover the full scope of the lighting condition.",
+        "source_tc_ids": [
+          "TC_01",
+          "TC_03"
+        ],
+        "visible_text_rewrite_reason": "Removed functional consequence 'reducing marking visibility' to focus purely on the visual state of high-contrast shadows on the road and lane marking."
+      },
+      "tc_review_strength": "moderate",
+      "semantic_verdict": {
+        "ordinary_visible_state": false,
+        "generic_presence_only": false,
+        "sotif_trigger_strength": "moderate",
+        "has_visible_perception_limiting_condition": true,
+        "direct_functional_insufficiency_supported": true,
+        "verdict_reason": "The dappled shadows create a specific low-contrast condition that directly challenges lane marking detection and visual quality, fitting the SOTIF definition of a triggering condition."
+      },
+      "tc_text_self_check": {
+        "presence_only": false,
+        "visible_trigger_cue_in_text": true,
+        "tc_text_rewritten": true
+      },
+      "merge_source_tc_ids": [
+        "TC_01",
+        "TC_03"
+      ]
+    },
+    {
+      "tc_id": "TC_02",
+      "tc_statement": "A silver van is parked on the right roadside under the trees, with its side and rear partially obscured by large tree trunks and overhanging foliage.",
+      "visible_condition": "A silver van is parked on the right roadside under the trees, with its side and rear partially obscured by large tree trunks and overhanging foliage.",
+      "description": "A silver van is parked on the right roadside under the trees, with its side and rear partially obscured by large tree trunks and overhanging foliage.",
+      "challenge_text": "A silver van is parked on the right roadside under the trees, with its side and rear partially obscured by large tree trunks and overhanging foliage.",
+      "challenge_type": "",
+      "affected_operational_question": "observability",
+      "affected_operational_questions": [
+        "observability",
+        "existence_identity"
+      ],
+      "affected_functions": [
+        "observability",
+        "existence_identity"
+      ],
+      "secondary_questions": [
+        "existence_identity"
+      ],
+      "affected_entity_class": "vehicle",
+      "open_world_entity_label": "silver van",
+      "scope": "right_roadside",
+      "immediacy": "mid_range",
+      "mechanisms": [
+        "partial_occlusion",
+        "roadside_screening"
+      ],
+      "driving_relevance": "supportive",
+      "cited_w1_evidence": [
+        "W1_E012",
+        "W1_E005"
+      ],
+      "cited_evidence_ids": [
+        "W1_E012",
+        "W1_E005"
+      ],
+      "support_w1": [
+        "W1_E012",
+        "W1_E005"
+      ],
+      "direct_support_w1": [
+        "W1_E012",
+        "W1_E005"
+      ],
+      "context_support_w1": [
+        "W1_E005"
+      ],
+      "w1_support_status": "supported",
+      "group_id": "G2",
+      "visual_trigger_group_id": "G2",
+      "visual_trigger_condition": "A silver van is parked on the right roadside under the trees, with its side and rear partially obscured by large tree trunks and overhanging foliage.",
+      "composition_type": "composite",
+      "region_span": [
+        "right_roadside"
+      ],
+      "visible_objects": [
+        "silver van",
+        "trees",
+        "foliage"
+      ],
+      "condition_type": [
+        "partial_occlusion"
+      ],
+      "functional_insufficiency_hypothesis": [
+        "Object detection may fail to identify the full extent of the parked vehicle or classify it correctly due to occlusion."
+      ],
+      "planning_relevance_hint": [
+        "roadside obstacle detection and free space estimation"
+      ],
+      "why_this_is_tc": "Occlusion by trees and foliage reduces the observability of the parked vehicle, potentially leading to incomplete scene understanding.",
+      "tc_visual_condition_issues": [],
+      "confidence_label": "confirmed",
+      "severity_label": "low",
+      "severity": "low",
+      "affected_entity_or_scene_element": "silver van",
+      "locality_or_region": "right_roadside",
+      "perception_function_hint": "observability, existence_identity",
+      "functional_perception_impact": "Incomplete vehicle detection due to occlusion",
+      "mechanism_family": [
+        "partial_occlusion",
+        "roadside_screening"
+      ],
+      "triggering_source": "trees and foliage",
+      "influenced_perception_stage": "detection",
+      "triggering_effect": "occluded vehicle outline",
+      "ontology_annotations": {
+        "triggering_source": "trees and foliage",
+        "influenced_perception_stage": "detection",
+        "triggering_effect": "occluded vehicle outline"
+      },
+      "self_consistency_score": 1.0,
+      "source": "image_first_iso21448_reviewed_tc",
+      "tc_text_quality": "image_specific",
+      "sotif_chain": {
+        "visible_condition_node": "Parked van partially occluded by trees",
+        "direct_insufficiency_hypothesis": "Object detection may fail to identify the full extent of the parked vehicle or classify it correctly due to occlusion.",
+        "primary_affected_functions": [
+          {
+            "function": "observability",
+            "directness": "direct",
+            "image_grounded_reason": "The van is physically blocked from full view by tree trunks and leaves, limiting the observable surface area."
+          },
+          {
+            "function": "existence_identity",
+            "directness": "direct",
+            "image_grounded_reason": "Partial occlusion makes it difficult to confirm the vehicle type or its static/dynamic status."
+          }
+        ],
+        "secondary_possible_functions": [
+          {
+            "function": "free_space_occupancy",
+            "directness": "indirect_or_possible",
+            "image_grounded_reason": "If the vehicle is not fully detected, the free space estimation on the right side might be inaccurate."
+          }
+        ],
+        "safety_relevance": "Incomplete detection of roadside obstacles can lead to unsafe path planning if the ego vehicle needs to use that space or if the vehicle moves.",
+        "affected_functions": [
+          "observability",
+          "existence_identity"
+        ]
+      },
+      "secondary_possible_functions": [
+        {
+          "function": "free_space_occupancy",
+          "directness": "indirect_or_possible",
+          "image_grounded_reason": "If the vehicle is not fully detected, the free space estimation on the right side might be inaccurate."
+        }
+      ],
+      "candidate_context_functions": [
+        "observability",
+        "existence_identity"
+      ],
+      "iso21448_review": {
+        "decision": "retain",
+        "strength": "moderate",
+        "review_reason": "Retained as a moderate SOTIF trigger due to visible partial occlusion of a vehicle.",
+        "merge_reason": "",
+        "source_tc_ids": [
+          "TC_02"
+        ],
+        "visible_text_rewrite_reason": "Refined description to be more specific about the occlusion by tree trunks and foliage, maintaining it as a pure visible condition."
+      },
+      "tc_review_strength": "moderate",
+      "semantic_verdict": {
+        "ordinary_visible_state": false,
+        "generic_presence_only": false,
+        "sotif_trigger_strength": "moderate",
+        "has_visible_perception_limiting_condition": true,
+        "direct_functional_insufficiency_supported": true,
+        "verdict_reason": "The partial occlusion by trees is a concrete visible condition that limits observability, fitting the SOTIF definition."
+      },
+      "tc_text_self_check": {
+        "presence_only": false,
+        "visible_trigger_cue_in_text": true,
+        "tc_text_rewritten": true
+      },
+      "merge_source_tc_ids": [
+        "TC_02"
+      ]
+    }
+  ],
+  "audit_only_tcs": [],
+  "dropped_tcs": []
+}

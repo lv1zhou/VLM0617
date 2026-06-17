@@ -1,0 +1,485 @@
+{
+  "schema_version": "v13_reviewed_tc_set_v1",
+  "records": [
+    {
+      "tc_id": "TC_01",
+      "tc_statement": "A silver van is positioned very close on the right adjacent lane, partially cut off by the camera frame edge.",
+      "visible_condition": "A silver van is positioned very close on the right adjacent lane, partially cut off by the camera frame edge.",
+      "description": "A silver van is positioned very close on the right adjacent lane, partially cut off by the camera frame edge.",
+      "challenge_text": "A silver van is positioned very close on the right adjacent lane, partially cut off by the camera frame edge.",
+      "challenge_type": "",
+      "affected_operational_question": "observability",
+      "affected_operational_questions": [
+        "observability",
+        "free_space_occupancy"
+      ],
+      "affected_functions": [
+        "observability",
+        "free_space_occupancy"
+      ],
+      "secondary_questions": [
+        "free_space_occupancy"
+      ],
+      "affected_entity_class": "vehicle",
+      "open_world_entity_label": "silver van",
+      "scope": "right_adjacent_lane",
+      "immediacy": "ego_proximal",
+      "mechanisms": [
+        "partial_occlusion"
+      ],
+      "driving_relevance": "critical",
+      "cited_w1_evidence": [
+        "W1_E007"
+      ],
+      "cited_evidence_ids": [
+        "W1_E007"
+      ],
+      "support_w1": [
+        "W1_E007"
+      ],
+      "direct_support_w1": [
+        "W1_E007"
+      ],
+      "context_support_w1": [],
+      "w1_support_status": "supported",
+      "group_id": "G1",
+      "visual_trigger_group_id": "G1",
+      "visual_trigger_condition": "A silver van is positioned very close on the right adjacent lane, partially cut off by the camera frame edge.",
+      "composition_type": "single_w1",
+      "region_span": [
+        "right_adjacent_lane"
+      ],
+      "visible_objects": [
+        "silver van",
+        "right frame edge"
+      ],
+      "condition_type": [
+        "partial_occlusion"
+      ],
+      "functional_insufficiency_hypothesis": [
+        "Full extent and trajectory of the van cannot be determined due to frame cutoff."
+      ],
+      "planning_relevance_hint": [
+        "proximity warning",
+        "lane keeping constraint"
+      ],
+      "why_this_is_tc": "The vehicle is cut off by the frame, limiting full observability of its position and extent.",
+      "tc_visual_condition_issues": [],
+      "confidence_label": "confirmed",
+      "severity_label": "medium",
+      "severity": "medium",
+      "affected_entity_or_scene_element": "silver van",
+      "locality_or_region": "right_adjacent_lane",
+      "perception_function_hint": "observability",
+      "functional_perception_impact": "Full extent of vehicle not observable",
+      "mechanism_family": [
+        "partial_occlusion"
+      ],
+      "triggering_source": "camera frame edge limitation",
+      "influenced_perception_stage": "detection",
+      "triggering_effect": "incomplete object bounding box",
+      "ontology_annotations": {
+        "triggering_source": "camera frame edge limitation",
+        "influenced_perception_stage": "detection",
+        "triggering_effect": "incomplete object bounding box"
+      },
+      "self_consistency_score": 1.0,
+      "source": "image_first_iso21448_reviewed_tc",
+      "tc_text_quality": "image_specific",
+      "sotif_chain": {
+        "visible_condition_node": "Silver van partially cut off by right frame edge.",
+        "direct_insufficiency_hypothesis": "Full extent and trajectory of the van cannot be determined due to frame cutoff.",
+        "primary_affected_functions": [
+          {
+            "function": "observability",
+            "directness": "direct",
+            "image_grounded_reason": "The vehicle is physically cut off by the sensor field of view boundary."
+          },
+          {
+            "function": "free_space_occupancy",
+            "directness": "direct",
+            "image_grounded_reason": "The unknown extent of the cut-off vehicle creates ambiguity in the drivable space on the right."
+          }
+        ],
+        "secondary_possible_functions": [
+          {
+            "function": "classification",
+            "directness": "indirect_or_possible",
+            "image_grounded_reason": "Partial view may hinder precise vehicle type classification if key features are obscured."
+          }
+        ],
+        "safety_relevance": "Proximity of a partially visible large vehicle creates a blind spot risk for lane changes or right-side maneuvers.",
+        "affected_functions": [
+          "observability",
+          "free_space_occupancy"
+        ]
+      },
+      "secondary_possible_functions": [
+        {
+          "function": "classification",
+          "directness": "indirect_or_possible",
+          "image_grounded_reason": "Partial view may hinder precise vehicle type classification if key features are obscured."
+        }
+      ],
+      "candidate_context_functions": [
+        "observability",
+        "free_space_occupancy"
+      ],
+      "iso21448_review": {
+        "decision": "retain",
+        "strength": "strong",
+        "review_reason": "Valid SOTIF trigger due to field-of-view limitation.",
+        "merge_reason": "",
+        "source_tc_ids": [
+          "TC_01"
+        ],
+        "visible_text_rewrite_reason": "Text already describes a concrete visual state with a clear trigger cue (frame cutoff). No functional consequences included."
+      },
+      "tc_review_strength": "strong",
+      "semantic_verdict": {
+        "ordinary_visible_state": false,
+        "generic_presence_only": false,
+        "sotif_trigger_strength": "strong",
+        "has_visible_perception_limiting_condition": true,
+        "direct_functional_insufficiency_supported": true,
+        "verdict_reason": "The frame-edge cutoff is a concrete visible limitation that directly impacts observability and free space estimation."
+      },
+      "tc_text_self_check": {
+        "presence_only": false,
+        "visible_trigger_cue_in_text": true,
+        "tc_text_rewritten": false
+      },
+      "merge_source_tc_ids": [
+        "TC_01"
+      ]
+    },
+    {
+      "tc_id": "TC_02",
+      "tc_statement": "A red truck cab is partially visible on the far left edge of the image, cut off by the camera frame.",
+      "visible_condition": "A red truck cab is partially visible on the far left edge of the image, cut off by the camera frame.",
+      "description": "A red truck cab is partially visible on the far left edge of the image, cut off by the camera frame.",
+      "challenge_text": "A red truck cab is partially visible on the far left edge of the image, cut off by the camera frame.",
+      "challenge_type": "",
+      "affected_operational_question": "observability",
+      "affected_operational_questions": [
+        "observability",
+        "free_space_occupancy"
+      ],
+      "affected_functions": [
+        "observability",
+        "free_space_occupancy"
+      ],
+      "secondary_questions": [
+        "free_space_occupancy"
+      ],
+      "affected_entity_class": "vehicle",
+      "open_world_entity_label": "red truck cab",
+      "scope": "left_adjacent_lane",
+      "immediacy": "ego_proximal",
+      "mechanisms": [
+        "partial_occlusion"
+      ],
+      "driving_relevance": "critical",
+      "cited_w1_evidence": [
+        "W1_E008"
+      ],
+      "cited_evidence_ids": [
+        "W1_E008"
+      ],
+      "support_w1": [
+        "W1_E008"
+      ],
+      "direct_support_w1": [
+        "W1_E008"
+      ],
+      "context_support_w1": [],
+      "w1_support_status": "supported",
+      "group_id": "G2",
+      "visual_trigger_group_id": "G2",
+      "visual_trigger_condition": "A red truck cab is partially visible on the far left edge of the image, cut off by the camera frame.",
+      "composition_type": "single_w1",
+      "region_span": [
+        "left_adjacent_lane"
+      ],
+      "visible_objects": [
+        "red truck cab",
+        "left frame edge"
+      ],
+      "condition_type": [
+        "partial_occlusion"
+      ],
+      "functional_insufficiency_hypothesis": [
+        "Full extent and position of the truck cannot be determined due to frame cutoff."
+      ],
+      "planning_relevance_hint": [
+        "side proximity monitoring"
+      ],
+      "why_this_is_tc": "The truck is cut off by the frame, limiting full observability.",
+      "tc_visual_condition_issues": [],
+      "confidence_label": "confirmed",
+      "severity_label": "medium",
+      "severity": "medium",
+      "affected_entity_or_scene_element": "red truck cab",
+      "locality_or_region": "left_adjacent_lane",
+      "perception_function_hint": "observability",
+      "functional_perception_impact": "Full extent of vehicle not observable",
+      "mechanism_family": [
+        "partial_occlusion"
+      ],
+      "triggering_source": "camera frame edge limitation",
+      "influenced_perception_stage": "detection",
+      "triggering_effect": "incomplete object bounding box",
+      "ontology_annotations": {
+        "triggering_source": "camera frame edge limitation",
+        "influenced_perception_stage": "detection",
+        "triggering_effect": "incomplete object bounding box"
+      },
+      "self_consistency_score": 1.0,
+      "source": "image_first_iso21448_reviewed_tc",
+      "tc_text_quality": "image_specific",
+      "sotif_chain": {
+        "visible_condition_node": "Red truck cab partially cut off by left frame edge.",
+        "direct_insufficiency_hypothesis": "Full extent and position of the truck cannot be determined due to frame cutoff.",
+        "primary_affected_functions": [
+          {
+            "function": "observability",
+            "directness": "direct",
+            "image_grounded_reason": "The vehicle is physically cut off by the sensor field of view boundary."
+          },
+          {
+            "function": "free_space_occupancy",
+            "directness": "direct",
+            "image_grounded_reason": "The unknown extent of the cut-off vehicle creates ambiguity in the drivable space on the left."
+          }
+        ],
+        "secondary_possible_functions": [
+          {
+            "function": "classification",
+            "directness": "indirect_or_possible",
+            "image_grounded_reason": "Partial view may hinder precise vehicle type classification."
+          }
+        ],
+        "safety_relevance": "Proximity of a partially visible large vehicle creates a blind spot risk for left-side monitoring.",
+        "affected_functions": [
+          "observability",
+          "free_space_occupancy"
+        ]
+      },
+      "secondary_possible_functions": [
+        {
+          "function": "classification",
+          "directness": "indirect_or_possible",
+          "image_grounded_reason": "Partial view may hinder precise vehicle type classification."
+        }
+      ],
+      "candidate_context_functions": [
+        "observability",
+        "free_space_occupancy"
+      ],
+      "iso21448_review": {
+        "decision": "retain",
+        "strength": "strong",
+        "review_reason": "Valid SOTIF trigger due to field-of-view limitation on the left side.",
+        "merge_reason": "",
+        "source_tc_ids": [
+          "TC_02"
+        ],
+        "visible_text_rewrite_reason": "Text describes a concrete visual state. Added 'cut off by the camera frame' to explicitly state the visible trigger cue for SOTIF relevance."
+      },
+      "tc_review_strength": "strong",
+      "semantic_verdict": {
+        "ordinary_visible_state": false,
+        "generic_presence_only": false,
+        "sotif_trigger_strength": "strong",
+        "has_visible_perception_limiting_condition": true,
+        "direct_functional_insufficiency_supported": true,
+        "verdict_reason": "The frame-edge cutoff is a concrete visible limitation that directly impacts observability."
+      },
+      "tc_text_self_check": {
+        "presence_only": false,
+        "visible_trigger_cue_in_text": true,
+        "tc_text_rewritten": true
+      },
+      "merge_source_tc_ids": [
+        "TC_02"
+      ]
+    },
+    {
+      "tc_id": "TC_03",
+      "tc_statement": "Distant high-rise buildings and traffic signals appear faint and low-contrast in hazy atmospheric conditions.",
+      "visible_condition": "Distant high-rise buildings and traffic signals appear faint and low-contrast in hazy atmospheric conditions.",
+      "description": "Distant high-rise buildings and traffic signals appear faint and low-contrast in hazy atmospheric conditions.",
+      "challenge_text": "Distant high-rise buildings and traffic signals appear faint and low-contrast in hazy atmospheric conditions.",
+      "challenge_type": "",
+      "affected_operational_question": "visual_quality",
+      "affected_operational_questions": [
+        "visual_quality",
+        "observability"
+      ],
+      "affected_functions": [
+        "visual_quality",
+        "observability"
+      ],
+      "secondary_questions": [
+        "observability"
+      ],
+      "affected_entity_class": "visibility_field",
+      "open_world_entity_label": "hazy atmosphere",
+      "scope": "global_scene",
+      "immediacy": "far_ahead",
+      "mechanisms": [
+        "haze",
+        "haze_visibility",
+        "low_contrast"
+      ],
+      "driving_relevance": "supportive",
+      "cited_w1_evidence": [
+        "W1_E013",
+        "W1_E009"
+      ],
+      "cited_evidence_ids": [
+        "W1_E013",
+        "W1_E009"
+      ],
+      "support_w1": [
+        "W1_E013",
+        "W1_E009"
+      ],
+      "direct_support_w1": [
+        "W1_E013",
+        "W1_E009"
+      ],
+      "context_support_w1": [
+        "W1_E009"
+      ],
+      "w1_support_status": "supported",
+      "group_id": "G3",
+      "visual_trigger_group_id": "G3",
+      "visual_trigger_condition": "Distant high-rise buildings and traffic signals appear faint and low-contrast in hazy atmospheric conditions.",
+      "composition_type": "composite",
+      "region_span": [
+        "far_ahead",
+        "global_scene"
+      ],
+      "visible_objects": [
+        "hazy sky",
+        "distant high-rise buildings",
+        "distant traffic signals",
+        "haze",
+        "high-rise buildings",
+        "traffic signals"
+      ],
+      "condition_type": [
+        "haze_visibility"
+      ],
+      "functional_insufficiency_hypothesis": [
+        "Detection range and classification accuracy for distant objects are reduced due to low contrast."
+      ],
+      "planning_relevance_hint": [
+        "reduced perception range"
+      ],
+      "why_this_is_tc": "The visible haze reduces contrast for distant objects, potentially triggering perception insufficiency for far-range detection.",
+      "tc_visual_condition_issues": [],
+      "confidence_label": "confirmed",
+      "severity_label": "medium",
+      "severity": "medium",
+      "affected_entity_or_scene_element": "distant scene elements",
+      "locality_or_region": "far_ahead",
+      "perception_function_hint": "visual_quality",
+      "functional_perception_impact": "Reduced contrast and visibility range",
+      "mechanism_family": [
+        "haze_visibility",
+        "low_contrast"
+      ],
+      "triggering_source": "atmospheric haze",
+      "influenced_perception_stage": "detection",
+      "triggering_effect": "reduced detection range",
+      "ontology_annotations": {
+        "triggering_source": "atmospheric haze",
+        "influenced_perception_stage": "detection",
+        "triggering_effect": "reduced detection range"
+      },
+      "self_consistency_score": 1.0,
+      "source": "image_first_iso21448_reviewed_tc",
+      "tc_text_quality": "image_specific",
+      "sotif_chain": {
+        "visible_condition_node": "Haze reducing contrast of distant objects.",
+        "direct_insufficiency_hypothesis": "Detection range and classification accuracy for distant objects are reduced due to low contrast.",
+        "primary_affected_functions": [
+          {
+            "function": "visual_quality",
+            "directness": "direct",
+            "image_grounded_reason": "Atmospheric haze physically scatters light, reducing image contrast."
+          },
+          {
+            "function": "observability",
+            "directness": "direct",
+            "image_grounded_reason": "Distant objects become harder to distinguish from the background."
+          }
+        ],
+        "secondary_possible_functions": [
+          {
+            "function": "traffic_control_recognition",
+            "directness": "indirect_or_possible",
+            "image_grounded_reason": "Distant traffic signals may be harder to detect or classify state."
+          },
+          {
+            "function": "classification",
+            "directness": "indirect_or_possible",
+            "image_grounded_reason": "Low contrast reduces feature distinctiveness for distant objects."
+          }
+        ],
+        "safety_relevance": "Reduced visibility range limits the system's ability to perceive hazards or traffic controls far ahead.",
+        "affected_functions": [
+          "visual_quality",
+          "observability"
+        ]
+      },
+      "secondary_possible_functions": [
+        {
+          "function": "traffic_control_recognition",
+          "directness": "indirect_or_possible",
+          "image_grounded_reason": "Distant traffic signals may be harder to detect or classify state."
+        },
+        {
+          "function": "classification",
+          "directness": "indirect_or_possible",
+          "image_grounded_reason": "Low contrast reduces feature distinctiveness for distant objects."
+        }
+      ],
+      "candidate_context_functions": [
+        "visual_quality",
+        "observability"
+      ],
+      "iso21448_review": {
+        "decision": "retain",
+        "strength": "moderate",
+        "review_reason": "Valid SOTIF trigger due to environmental degradation of visual quality.",
+        "merge_reason": "",
+        "source_tc_ids": [
+          "TC_03"
+        ],
+        "visible_text_rewrite_reason": "Rewrote from an effect sentence ('reduce the contrast and visibility') to a visual-state sentence ('appear faint and low-contrast') as per guidelines."
+      },
+      "tc_review_strength": "moderate",
+      "semantic_verdict": {
+        "ordinary_visible_state": false,
+        "generic_presence_only": false,
+        "sotif_trigger_strength": "moderate",
+        "has_visible_perception_limiting_condition": true,
+        "direct_functional_insufficiency_supported": true,
+        "verdict_reason": "Haze is a visible environmental condition that degrades visual quality and observability range."
+      },
+      "tc_text_self_check": {
+        "presence_only": false,
+        "visible_trigger_cue_in_text": true,
+        "tc_text_rewritten": true
+      },
+      "merge_source_tc_ids": [
+        "TC_03"
+      ]
+    }
+  ],
+  "audit_only_tcs": [],
+  "dropped_tcs": []
+}

@@ -1,0 +1,88 @@
+{
+  "schema_version": "tc_pl_mapping_llm_only_v1",
+  "tc_pl_mappings": [
+    {
+      "tc_id": "TC_01",
+      "tc_description": "A continuous green construction barrier with white text runs along the left roadside, creating a hard occlusion boundary that hides the curb and the area under the overpass pillars.",
+      "tc_confidence": "confirmed",
+      "mapped_pls": [
+        {
+          "pl_key": "PL_road_structure_limitation",
+          "relevance_label": "strong",
+          "reasoning": "The continuous green construction barrier creates a hard occlusion boundary that hides the curb and the area under the overpass pillars, directly limiting the perception of the drivable-area boundary and road edge.",
+          "role": "primary"
+        }
+      ]
+    }
+  ],
+  "tc_pl_links": [
+    {
+      "tc_id": "TC_01",
+      "pl_key": "PL_road_structure_limitation",
+      "canonical_pl_key": "PL_road_structure_perception_limitation",
+      "relevance_label": "strong",
+      "role": "primary",
+      "semantic_reason": "The continuous green construction barrier creates a hard occlusion boundary that hides the curb and the area under the overpass pillars, directly limiting the perception of the drivable-area boundary and road edge.",
+      "reasoning": "The continuous green construction barrier creates a hard occlusion boundary that hides the curb and the area under the overpass pillars, directly limiting the perception of the drivable-area boundary and road edge.",
+      "evidence_basis": [
+        "W1_E002",
+        "W1_E009",
+        "W1_E004"
+      ],
+      "precision_check": {
+        "directly_supported_by_tc_text": true,
+        "directly_supported_by_image": true,
+        "uses_primary_affected_function": true,
+        "not_only_secondary_or_downstream": true,
+        "reason": "The TC explicitly states the barrier hides the curb and roadside area, which directly maps to the road structure boundary limitation defined in the PL ontology."
+      },
+      "mapping_source": "llm_semantic_mapping"
+    }
+  ],
+  "rejected_tc_pl_links": [
+    {
+      "tc_id": "TC_01",
+      "pl_key": "PL_vru_observability_limitation",
+      "canonical_pl_key": "PL_vru_observability_limitation",
+      "relevance_label": "none",
+      "role": "rejected",
+      "rejection_reason": "VRUs are only mentioned as potential hazards in the functional insufficiency hypothesis, not directly named in the tc_statement or visible condition as a specific perceptual target.",
+      "rejection_type": "not_in_tc_text",
+      "mapping_source": "llm_semantic_mapping"
+    },
+    {
+      "tc_id": "TC_01",
+      "pl_key": "PL_object_detection_limitation",
+      "canonical_pl_key": "PL_object_existence_detection_limitation",
+      "relevance_label": "none",
+      "role": "rejected",
+      "rejection_reason": "The primary impact of the barrier occlusion is on the road structure boundary; general object detection behind the barrier is a secondary downstream effect.",
+      "rejection_type": "secondary_only",
+      "mapping_source": "llm_semantic_mapping"
+    },
+    {
+      "tc_id": "TC_01",
+      "pl_key": "PL_road_structure_limitation",
+      "canonical_pl_key": "PL_road_structure_perception_limitation",
+      "relevance_label": "none",
+      "role": "rejected",
+      "rejection_reason": "Free space occupancy is listed as an indirect or possible secondary function in the sotif_chain, and per rules, free-space ambiguity caused by barriers maps to PL_road_structure_limitation which is already captured as primary.",
+      "rejection_type": "secondary_only",
+      "mapping_source": "llm_semantic_mapping"
+    }
+  ],
+  "mapping_meta": {
+    "source": "llm_tc_pl_mapping_v1",
+    "num_links": 1,
+    "num_rejected_links": 3,
+    "validation": {
+      "valid": true,
+      "issues": [],
+      "item_issues": [],
+      "num_links": 1,
+      "num_rejected_links": 3
+    },
+    "pl_precision_required": true,
+    "semantic_fallback": false
+  }
+}

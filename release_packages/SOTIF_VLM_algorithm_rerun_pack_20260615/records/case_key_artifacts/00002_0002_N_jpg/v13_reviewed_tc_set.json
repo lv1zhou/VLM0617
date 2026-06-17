@@ -1,0 +1,445 @@
+{
+  "schema_version": "v13_reviewed_tc_set_v1",
+  "records": [
+    {
+      "tc_id": "TC_01",
+      "tc_statement": "Distant overhead traffic signals appear small against the grey sky, displaying a red light on the left and a green light on the right.",
+      "visible_condition": "Distant overhead traffic signals appear small against the grey sky, displaying a red light on the left and a green light on the right.",
+      "description": "Distant overhead traffic signals appear small against the grey sky, displaying a red light on the left and a green light on the right.",
+      "challenge_text": "Distant overhead traffic signals appear small against the grey sky, displaying a red light on the left and a green light on the right.",
+      "challenge_type": "",
+      "affected_operational_question": "traffic_control_recognition",
+      "affected_operational_questions": [
+        "traffic_control_recognition"
+      ],
+      "affected_functions": [
+        "traffic_control_recognition"
+      ],
+      "secondary_questions": [],
+      "affected_entity_class": "traffic_control",
+      "open_world_entity_label": "traffic signal gantry",
+      "scope": "far_ahead",
+      "immediacy": "far_ahead",
+      "mechanisms": [
+        "rule_semantics_ambiguity",
+        "far_distance"
+      ],
+      "driving_relevance": "critical",
+      "cited_w1_evidence": [
+        "W1_E005"
+      ],
+      "cited_evidence_ids": [
+        "W1_E005"
+      ],
+      "support_w1": [
+        "W1_E005"
+      ],
+      "direct_support_w1": [
+        "W1_E005"
+      ],
+      "context_support_w1": [],
+      "w1_support_status": "supported",
+      "group_id": "G1",
+      "visual_trigger_group_id": "G1",
+      "visual_trigger_condition": "Distant overhead traffic signals appear small against the grey sky, displaying a red light on the left and a green light on the right.",
+      "composition_type": "single_w1",
+      "region_span": [
+        "far_ahead"
+      ],
+      "visible_objects": [
+        "traffic signal gantry",
+        "red light",
+        "green light"
+      ],
+      "condition_type": [
+        "rule_semantics_ambiguity"
+      ],
+      "functional_insufficiency_hypothesis": [
+        "System may fail to correctly associate the specific signal color with the corresponding lane due to distance and complex lane geometry in the construction zone."
+      ],
+      "planning_relevance_hint": [
+        "lane-specific stopping/going"
+      ],
+      "why_this_is_tc": "Simultaneous red and green lights require lane-association logic which can be a perception challenge if lane mapping is not precise.",
+      "tc_visual_condition_issues": [],
+      "confidence_label": "confirmed",
+      "severity_label": "high",
+      "severity": "high",
+      "affected_entity_or_scene_element": "traffic signal gantry",
+      "locality_or_region": "far_ahead",
+      "perception_function_hint": "traffic_control_recognition",
+      "functional_perception_impact": "Difficulty associating split signal states with specific lanes due to distance and context.",
+      "mechanism_family": [
+        "rule_semantics_ambiguity",
+        "far_distance"
+      ],
+      "triggering_source": "Overhead traffic signals showing red and green simultaneously",
+      "influenced_perception_stage": "traffic_control_recognition",
+      "triggering_effect": "Potential misassociation of signal color to lane.",
+      "ontology_annotations": {
+        "triggering_source": "Overhead traffic signals showing red and green simultaneously",
+        "influenced_perception_stage": "traffic_control_recognition",
+        "triggering_effect": "Potential misassociation of signal color to lane."
+      },
+      "self_consistency_score": 1.0,
+      "source": "image_first_iso21448_reviewed_tc",
+      "tc_text_quality": "image_specific",
+      "sotif_chain": {
+        "visible_condition_node": "Split signal state (red left, green right) at distance",
+        "direct_insufficiency_hypothesis": "System may fail to correctly associate the specific signal color with the corresponding lane due to distance and complex lane geometry in the construction zone.",
+        "primary_affected_functions": [
+          {
+            "function": "traffic_control_recognition",
+            "directness": "direct",
+            "image_grounded_reason": "The simultaneous presence of conflicting signal colors (red and green) requires precise lane-to-signal mapping which is challenging given the distance and temporary road layout."
+          }
+        ],
+        "secondary_possible_functions": [
+          {
+            "function": "road_structure_boundary",
+            "directness": "indirect_or_possible",
+            "image_grounded_reason": "Correct interpretation of the signal depends on understanding the temporary lane boundaries created by the construction barriers."
+          }
+        ],
+        "safety_relevance": "Misinterpreting the lane-specific signal could lead to stopping in a moving lane or proceeding into a closed lane.",
+        "affected_functions": [
+          "traffic_control_recognition"
+        ]
+      },
+      "secondary_possible_functions": [
+        {
+          "function": "road_structure_boundary",
+          "directness": "indirect_or_possible",
+          "image_grounded_reason": "Correct interpretation of the signal depends on understanding the temporary lane boundaries created by the construction barriers."
+        }
+      ],
+      "candidate_context_functions": [
+        "traffic_control_recognition"
+      ],
+      "iso21448_review": {
+        "decision": "retain",
+        "strength": "moderate",
+        "review_reason": "Retained as a valid SOTIF trigger due to complex signal state and distance.",
+        "merge_reason": "",
+        "source_tc_ids": [
+          "TC_01"
+        ],
+        "visible_text_rewrite_reason": "Added distance and size cues to highlight SOTIF relevance regarding signal recognition at range."
+      },
+      "tc_review_strength": "moderate",
+      "semantic_verdict": {
+        "ordinary_visible_state": false,
+        "generic_presence_only": false,
+        "sotif_trigger_strength": "moderate",
+        "has_visible_perception_limiting_condition": true,
+        "direct_functional_insufficiency_supported": true,
+        "verdict_reason": "The specific configuration of simultaneous red and green lights at a distance creates a rule semantics ambiguity that challenges lane-association logic."
+      },
+      "tc_text_self_check": {
+        "presence_only": false,
+        "visible_trigger_cue_in_text": true,
+        "tc_text_rewritten": true
+      },
+      "merge_source_tc_ids": [
+        "TC_01"
+      ]
+    },
+    {
+      "tc_id": "TC_02",
+      "tc_statement": "Yellow temporary barriers form a continuous fence-like structure along the left side of the driving lanes, obscuring the standard road edge.",
+      "visible_condition": "Yellow temporary barriers form a continuous fence-like structure along the left side of the driving lanes, obscuring the standard road edge.",
+      "description": "Yellow temporary barriers form a continuous fence-like structure along the left side of the driving lanes, obscuring the standard road edge.",
+      "challenge_text": "Yellow temporary barriers form a continuous fence-like structure along the left side of the driving lanes, obscuring the standard road edge.",
+      "challenge_type": "",
+      "affected_operational_question": "road_structure_boundary",
+      "affected_operational_questions": [
+        "road_structure_boundary",
+        "free_space_occupancy"
+      ],
+      "affected_functions": [
+        "road_structure_boundary",
+        "free_space_occupancy"
+      ],
+      "secondary_questions": [
+        "free_space_occupancy"
+      ],
+      "affected_entity_class": "road_structure",
+      "open_world_entity_label": "yellow temporary barriers",
+      "scope": "left_roadside",
+      "immediacy": "roadside_near",
+      "mechanisms": [
+        "temporary_traffic_control"
+      ],
+      "driving_relevance": "critical",
+      "cited_w1_evidence": [
+        "W1_E006"
+      ],
+      "cited_evidence_ids": [
+        "W1_E006"
+      ],
+      "support_w1": [
+        "W1_E006"
+      ],
+      "direct_support_w1": [
+        "W1_E006"
+      ],
+      "context_support_w1": [
+        "W1_E007"
+      ],
+      "w1_support_status": "supported",
+      "group_id": "G2",
+      "visual_trigger_group_id": "G2",
+      "visual_trigger_condition": "Yellow temporary barriers form a continuous fence-like structure along the left side of the driving lanes, obscuring the standard road edge.",
+      "composition_type": "single_w1",
+      "region_span": [
+        "left_roadside"
+      ],
+      "visible_objects": [
+        "yellow temporary barriers",
+        "driving lanes"
+      ],
+      "condition_type": [
+        "temporary_traffic_control"
+      ],
+      "functional_insufficiency_hypothesis": [
+        "Perception system trained on standard curbs or lane markings may fail to classify temporary barriers as a hard drivable boundary."
+      ],
+      "planning_relevance_hint": [
+        "lane boundary definition",
+        "construction zone navigation"
+      ],
+      "why_this_is_tc": "Temporary barriers replace standard curbs/lanes, creating a non-standard road structure that requires specific classification.",
+      "tc_visual_condition_issues": [],
+      "confidence_label": "confirmed",
+      "severity_label": "medium",
+      "severity": "medium",
+      "affected_entity_or_scene_element": "yellow temporary barriers",
+      "locality_or_region": "left_roadside",
+      "perception_function_hint": "road_structure_boundary",
+      "functional_perception_impact": "Non-standard boundary detection challenge.",
+      "mechanism_family": [
+        "temporary_traffic_control"
+      ],
+      "triggering_source": "Yellow temporary barriers lining the road",
+      "influenced_perception_stage": "segmentation",
+      "triggering_effect": "Potential failure to recognize temporary barriers as drivable limits.",
+      "ontology_annotations": {
+        "triggering_source": "Yellow temporary barriers lining the road",
+        "influenced_perception_stage": "segmentation",
+        "triggering_effect": "Potential failure to recognize temporary barriers as drivable limits."
+      },
+      "self_consistency_score": 1.0,
+      "source": "image_first_iso21448_reviewed_tc",
+      "tc_text_quality": "image_specific",
+      "sotif_chain": {
+        "visible_condition_node": "Yellow temporary barriers acting as road boundary",
+        "direct_insufficiency_hypothesis": "Perception system trained on standard curbs or lane markings may fail to classify temporary barriers as a hard drivable boundary.",
+        "primary_affected_functions": [
+          {
+            "function": "road_structure_boundary",
+            "directness": "direct",
+            "image_grounded_reason": "The barriers physically replace the standard road edge, creating a non-standard boundary that must be detected to define the drivable area."
+          },
+          {
+            "function": "free_space_occupancy",
+            "directness": "direct",
+            "image_grounded_reason": "Failure to detect the barrier as an obstacle would incorrectly expand the calculated free space into the construction zone."
+          }
+        ],
+        "secondary_possible_functions": [
+          {
+            "function": "classification",
+            "directness": "indirect_or_possible",
+            "image_grounded_reason": "The system must distinguish between temporary construction barriers and other roadside objects."
+          }
+        ],
+        "safety_relevance": "Incorrect boundary detection could lead to the vehicle drifting into the construction zone.",
+        "affected_functions": [
+          "road_structure_boundary",
+          "free_space_occupancy"
+        ]
+      },
+      "secondary_possible_functions": [
+        {
+          "function": "classification",
+          "directness": "indirect_or_possible",
+          "image_grounded_reason": "The system must distinguish between temporary construction barriers and other roadside objects."
+        }
+      ],
+      "candidate_context_functions": [
+        "road_structure_boundary",
+        "free_space_occupancy"
+      ],
+      "iso21448_review": {
+        "decision": "retain",
+        "strength": "strong",
+        "review_reason": "Retained as a strong trigger for road structure boundary perception.",
+        "merge_reason": "",
+        "source_tc_ids": [
+          "TC_02"
+        ],
+        "visible_text_rewrite_reason": "Removed functional interpretation 'replacing standard lane boundaries' and replaced with visual description of the barrier structure and its occlusion of the road edge."
+      },
+      "tc_review_strength": "strong",
+      "semantic_verdict": {
+        "ordinary_visible_state": false,
+        "generic_presence_only": false,
+        "sotif_trigger_strength": "strong",
+        "has_visible_perception_limiting_condition": true,
+        "direct_functional_insufficiency_supported": true,
+        "verdict_reason": "Temporary barriers represent a non-standard road structure that directly challenges boundary detection and free space calculation."
+      },
+      "tc_text_self_check": {
+        "presence_only": false,
+        "visible_trigger_cue_in_text": true,
+        "tc_text_rewritten": true
+      },
+      "merge_source_tc_ids": [
+        "TC_02"
+      ]
+    },
+    {
+      "tc_id": "TC_03",
+      "tc_statement": "Red and white striped vertical bollards are positioned in the extreme bottom right foreground, near the edge of the camera frame.",
+      "visible_condition": "Red and white striped vertical bollards are positioned in the extreme bottom right foreground, near the edge of the camera frame.",
+      "description": "Red and white striped vertical bollards are positioned in the extreme bottom right foreground, near the edge of the camera frame.",
+      "challenge_text": "Red and white striped vertical bollards are positioned in the extreme bottom right foreground, near the edge of the camera frame.",
+      "challenge_type": "",
+      "affected_operational_question": "free_space_occupancy",
+      "affected_operational_questions": [
+        "free_space_occupancy"
+      ],
+      "affected_functions": [
+        "free_space_occupancy"
+      ],
+      "secondary_questions": [],
+      "affected_entity_class": "obstruction",
+      "open_world_entity_label": "red and white bollards",
+      "scope": "right_roadside",
+      "immediacy": "ego_proximal",
+      "mechanisms": [
+        "unusual_placement"
+      ],
+      "driving_relevance": "critical",
+      "cited_w1_evidence": [
+        "W1_E010"
+      ],
+      "cited_evidence_ids": [
+        "W1_E010"
+      ],
+      "support_w1": [
+        "W1_E010"
+      ],
+      "direct_support_w1": [
+        "W1_E010"
+      ],
+      "context_support_w1": [],
+      "w1_support_status": "supported",
+      "group_id": "G3",
+      "visual_trigger_group_id": "G3",
+      "visual_trigger_condition": "Red and white striped vertical bollards are positioned in the extreme bottom right foreground, near the edge of the camera frame.",
+      "composition_type": "single_w1",
+      "region_span": [
+        "right_roadside"
+      ],
+      "visible_objects": [
+        "red and white bollards"
+      ],
+      "condition_type": [
+        "unusual_placement"
+      ],
+      "functional_insufficiency_hypothesis": [
+        "Objects in the extreme near-field or frame edge may fall outside the primary detection zone or be clipped, leading to missed obstacles."
+      ],
+      "planning_relevance_hint": [
+        "immediate obstacle avoidance",
+        "right-side boundary constraint"
+      ],
+      "why_this_is_tc": "Objects in the immediate foreground require high-confidence detection for safety, and their placement suggests a temporary lane shift or hazard.",
+      "tc_visual_condition_issues": [],
+      "confidence_label": "confirmed",
+      "severity_label": "high",
+      "severity": "high",
+      "affected_entity_or_scene_element": "red and white bollards",
+      "locality_or_region": "right_roadside",
+      "perception_function_hint": "free_space_occupancy",
+      "functional_perception_impact": "Near-field detection challenge due to edge placement.",
+      "mechanism_family": [
+        "unusual_placement"
+      ],
+      "triggering_source": "Bollards in bottom right foreground",
+      "influenced_perception_stage": "detection",
+      "triggering_effect": "Risk of missing close-proximity obstacles.",
+      "ontology_annotations": {
+        "triggering_source": "Bollards in bottom right foreground",
+        "influenced_perception_stage": "detection",
+        "triggering_effect": "Risk of missing close-proximity obstacles."
+      },
+      "self_consistency_score": 1.0,
+      "source": "image_first_iso21448_reviewed_tc",
+      "tc_text_quality": "image_specific",
+      "sotif_chain": {
+        "visible_condition_node": "Bollards in immediate foreground/edge of frame",
+        "direct_insufficiency_hypothesis": "Objects in the extreme near-field or frame edge may fall outside the primary detection zone or be clipped, leading to missed obstacles.",
+        "primary_affected_functions": [
+          {
+            "function": "free_space_occupancy",
+            "directness": "direct",
+            "image_grounded_reason": "The bollards occupy space very close to the ego vehicle path; missing them creates a collision risk in the immediate vicinity."
+          }
+        ],
+        "secondary_possible_functions": [
+          {
+            "function": "road_structure_boundary",
+            "directness": "indirect_or_possible",
+            "image_grounded_reason": "The bollards likely mark a temporary boundary, so missing them affects boundary understanding."
+          }
+        ],
+        "safety_relevance": "Failure to detect close-proximity obstacles can lead to immediate collision during lane keeping or turning.",
+        "affected_functions": [
+          "free_space_occupancy"
+        ]
+      },
+      "secondary_possible_functions": [
+        {
+          "function": "road_structure_boundary",
+          "directness": "indirect_or_possible",
+          "image_grounded_reason": "The bollards likely mark a temporary boundary, so missing them affects boundary understanding."
+        }
+      ],
+      "candidate_context_functions": [
+        "free_space_occupancy",
+        "road_structure_boundary"
+      ],
+      "iso21448_review": {
+        "decision": "retain",
+        "strength": "moderate",
+        "review_reason": "Retained due to unusual placement challenging near-field detection.",
+        "merge_reason": "",
+        "source_tc_ids": [
+          "TC_03"
+        ],
+        "visible_text_rewrite_reason": "Enhanced description of near-field and frame-edge positioning to highlight the visual trigger for potential detection clipping."
+      },
+      "tc_review_strength": "moderate",
+      "semantic_verdict": {
+        "ordinary_visible_state": false,
+        "generic_presence_only": false,
+        "sotif_trigger_strength": "moderate",
+        "has_visible_perception_limiting_condition": true,
+        "direct_functional_insufficiency_supported": true,
+        "verdict_reason": "The placement in the immediate foreground/edge creates a detection challenge for near-field perception systems."
+      },
+      "tc_text_self_check": {
+        "presence_only": false,
+        "visible_trigger_cue_in_text": true,
+        "tc_text_rewritten": true
+      },
+      "merge_source_tc_ids": [
+        "TC_03"
+      ]
+    }
+  ],
+  "audit_only_tcs": [],
+  "dropped_tcs": []
+}

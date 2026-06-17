@@ -1,0 +1,30 @@
+{
+  "schema_version": "student_tc_priority_rank_v13",
+  "ranked_tcs": [
+    {
+      "tc_id": "TC_01",
+      "student_priority_rank": 1,
+      "student_keep": true,
+      "priority_reason": "Strong visible condition where dappled shadows intersect the yellow dashed lane marking, directly impacting road structure boundary detection and visual quality.",
+      "unique_pl_coverage": [
+        "PL_road_structure_limitation",
+        "PL_visual_quality_limitation"
+      ]
+    },
+    {
+      "tc_id": "TC_03",
+      "student_priority_rank": 2,
+      "student_keep": true,
+      "priority_reason": "Distinct visual anchor of tarps obscuring parked scooters on sidewalks, necessary to cover object classification limitations due to altered visual signature.",
+      "unique_pl_coverage": [
+        "PL_object_classification_limitation"
+      ]
+    }
+  ],
+  "ranking_notes": "TC_01 is prioritized as a strong SOTIF trigger affecting lane perception via high-contrast shadows. TC_03 is included to ensure coverage of the object classification PL, using the distinct visual cue of covered scooters. Together they cover all active PLs within the budget.",
+  "ranking_meta": {
+    "source": "llm_student_tc_priority_rank",
+    "num_active_tcs": 2,
+    "num_ranked_tcs": 2
+  }
+}

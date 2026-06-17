@@ -1,0 +1,206 @@
+{
+  "schema_version": "v13_w1_visual_evidence_v1",
+  "sample_id": "00004_0004_N_jpg",
+  "records": [
+    {
+      "evidence_id": "W1_E001",
+      "region": "front_center",
+      "visible_anchor": "white SUV",
+      "visible_state": "positioned in the center lane facing away, with a rear-mounted spare tire and green license plate",
+      "visual_cues": [
+        "rear view",
+        "spare tire",
+        "green plate",
+        "white body"
+      ],
+      "object_terms": [
+        "white SUV",
+        "vehicle"
+      ],
+      "evidence_phrase": "A white SUV with a rear-mounted spare tire is stopped or moving slowly in the center lane ahead of the crosswalk.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E002",
+      "region": "front_left",
+      "visible_anchor": "white patrol vehicle",
+      "visible_state": "facing the camera in the left lane with red emergency lights illuminated on the roof",
+      "visual_cues": [
+        "emergency lights",
+        "red lights",
+        "facing camera",
+        "text on hood"
+      ],
+      "object_terms": [
+        "patrol car",
+        "vehicle"
+      ],
+      "evidence_phrase": "A white patrol vehicle with illuminated red roof lights is approaching in the adjacent left lane.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E003",
+      "region": "front_right",
+      "visible_anchor": "pedestrians crossing road",
+      "visible_state": "group of people walking from right to left on the zebra crossing, one pushing a red stroller",
+      "visual_cues": [
+        "walking",
+        "red stroller",
+        "zebra crossing",
+        "group"
+      ],
+      "object_terms": [
+        "pedestrians",
+        "stroller",
+        "people"
+      ],
+      "evidence_phrase": "A group of pedestrians, including one pushing a red stroller, is crossing the street on the marked crosswalk from right to left.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E004",
+      "region": "left_roadside",
+      "visible_anchor": "couple in wedding attire",
+      "visible_state": "standing on the grassy area near the intersection, bride in white dress",
+      "visual_cues": [
+        "white dress",
+        "suit",
+        "standing",
+        "grass"
+      ],
+      "object_terms": [
+        "pedestrians",
+        "couple",
+        "bride",
+        "groom"
+      ],
+      "evidence_phrase": "A couple in wedding attire is standing on the left roadside near the intersection.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E005",
+      "region": "front_left",
+      "visible_anchor": "white SUV crossing intersection",
+      "visible_state": "moving from left to right in the background intersection",
+      "visual_cues": [
+        "side profile",
+        "white body",
+        "moving"
+      ],
+      "object_terms": [
+        "white SUV",
+        "vehicle"
+      ],
+      "evidence_phrase": "A white SUV is crossing the intersection in the background from left to right.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E006",
+      "region": "front_center",
+      "visible_anchor": "speed limit sign",
+      "visible_state": "circular sign with red border and number 30 visible in the distance",
+      "visual_cues": [
+        "red circle",
+        "number 30",
+        "traffic sign"
+      ],
+      "object_terms": [
+        "speed limit sign",
+        "traffic sign"
+      ],
+      "evidence_phrase": "A circular speed limit sign indicating 30 is visible in the distance behind the center vehicle.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E007",
+      "region": "front_center",
+      "visible_anchor": "road markings",
+      "visible_state": "white zebra crossing stripes and yellow center lane line on wet asphalt",
+      "visual_cues": [
+        "white stripes",
+        "yellow line",
+        "wet road",
+        "directional arrow"
+      ],
+      "object_terms": [
+        "crosswalk",
+        "lane markings",
+        "road surface"
+      ],
+      "evidence_phrase": "White zebra crossing markings and a yellow center lane line are visible on the wet road surface.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E008",
+      "region": "right_roadside",
+      "visible_anchor": "utility boxes",
+      "visible_state": "grey and green metal boxes situated on the grassy verge",
+      "visual_cues": [
+        "metal boxes",
+        "green grass",
+        "grey box",
+        "green box"
+      ],
+      "object_terms": [
+        "utility box",
+        "infrastructure"
+      ],
+      "evidence_phrase": "Grey and green utility boxes are situated on the grassy verge to the right.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E009",
+      "region": "global_scene",
+      "visible_anchor": "weather and road condition",
+      "visible_state": "overcast sky with grey clouds and wet road surface suggesting recent rain",
+      "visual_cues": [
+        "grey sky",
+        "clouds",
+        "wet asphalt",
+        "reflection"
+      ],
+      "object_terms": [
+        "sky",
+        "road",
+        "weather"
+      ],
+      "evidence_phrase": "The road surface appears wet and the sky is overcast with grey clouds.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E010",
+      "region": "global_scene",
+      "visible_anchor": "street light poles",
+      "visible_state": "tall black poles with lamp heads and mounted cameras lining the road",
+      "visual_cues": [
+        "tall pole",
+        "lamp head",
+        "camera",
+        "black metal"
+      ],
+      "object_terms": [
+        "street lamp",
+        "pole",
+        "camera"
+      ],
+      "evidence_phrase": "Tall black street light poles with mounted cameras line the road.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E011",
+      "region": "right_roadside",
+      "visible_anchor": "blue traffic sign",
+      "visible_state": "blue circular sign with red border mounted on a pole",
+      "visual_cues": [
+        "blue circle",
+        "red border",
+        "pole"
+      ],
+      "object_terms": [
+        "traffic sign"
+      ],
+      "evidence_phrase": "A blue circular traffic sign with a red border is visible on the right side.",
+      "confidence": "medium"
+    }
+  ]
+}

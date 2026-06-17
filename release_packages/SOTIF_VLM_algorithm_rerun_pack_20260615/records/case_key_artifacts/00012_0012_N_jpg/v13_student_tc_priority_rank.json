@@ -1,0 +1,20 @@
+{
+  "schema_version": "student_tc_priority_rank_v13",
+  "ranked_tcs": [
+    {
+      "tc_id": "TC_01",
+      "student_priority_rank": 1,
+      "student_keep": true,
+      "priority_reason": "Concrete visible anchor of a pedestrian crossing at a middle distance, directly impacting observability and covering the active PL for VRU detection limitations due to small object size.",
+      "unique_pl_coverage": [
+        "PL_vru_observability_limitation"
+      ]
+    }
+  ],
+  "ranking_notes": "Selected the only available active TC (TC_01) as it covers the sole active PL (PL_vru_observability_limitation) with a clear visual anchor (pedestrian crossing) relevant to SOTIF observability challenges.",
+  "ranking_meta": {
+    "source": "llm_student_tc_priority_rank",
+    "num_active_tcs": 1,
+    "num_ranked_tcs": 1
+  }
+}

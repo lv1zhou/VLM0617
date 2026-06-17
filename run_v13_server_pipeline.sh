@@ -8,6 +8,8 @@ OUTPUT_ROOT="${2:-${SCRIPT_DIR}/output_v13_server_run}"
 LIMIT="${LIMIT:-}"
 TIMEOUT="${TIMEOUT:-3600}"
 DOWNLOAD_DIR="${DOWNLOAD_DIR:-${OUTPUT_ROOT}/downloaded_images}"
+export QWEN_VL_MODEL="${QWEN_VL_MODEL:-qwen-vl-max}"
+export VLM0525_UNIFIED_ONLY="${VLM0525_UNIFIED_ONLY:-1}"
 
 if [[ ! -f "${CSV_PATH}" ]]; then
   echo "Usage: bash run_v13_server_pipeline.sh [csv_path] [output_root]"
@@ -17,6 +19,7 @@ if [[ ! -f "${CSV_PATH}" ]]; then
   echo ""
   echo "Environment:"
   echo "  DASHSCOPE_API_KEY=..."
+  echo "  QWEN_VL_MODEL=qwen-vl-max"
   echo "  LIMIT=20"
   echo "  TIMEOUT=3600"
   echo "  DOWNLOAD_DIR=<output_root>/downloaded_images"
@@ -31,11 +34,16 @@ fi
 mkdir -p "${DOWNLOAD_DIR}"
 
 echo "[1/4] Downloading CSV images to local server folder..."
-python tools/download_csv_images.py \
+DOWNLOAD_ARGS=(
   --csv "${CSV_PATH}" \
   --output-dir "${DOWNLOAD_DIR}" \
   --output-csv "${DOWNLOAD_DIR}/local_images_manifest.csv" \
   --fail-on-error
+)
+if [[ -n "${LIMIT}" ]]; then
+  DOWNLOAD_ARGS+=(--limit "${LIMIT}")
+fi
+python tools/download_csv_images.py "${DOWNLOAD_ARGS[@]}"
 
 echo "[2/4] Running V13 teacher pipeline from local image paths..."
 RUN_ARGS=(

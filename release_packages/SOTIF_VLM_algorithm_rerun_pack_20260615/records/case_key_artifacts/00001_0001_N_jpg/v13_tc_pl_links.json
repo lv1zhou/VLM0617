@@ -1,0 +1,113 @@
+{
+  "schema_version": "tc_pl_mapping_llm_only_v1",
+  "tc_pl_mappings": [
+    {
+      "tc_id": "TC_01",
+      "tc_description": "A large green bus occupies the center lane directly ahead, positioned beyond the white crosswalk markings in the foreground, with its large rear body physically occluding the road surface and the view of the lane further forward.",
+      "tc_confidence": "confirmed",
+      "mapped_pls": [
+        {
+          "pl_key": "PL_vru_observability_limitation",
+          "relevance_label": "strong",
+          "reasoning": "The large bus creates a significant occlusion (blind spot) directly ahead. The SOTIF chain's direct insufficiency hypothesis explicitly states that the perception system cannot observe potential pedestrians (VRUs) located beyond or behind the bus. This directly aligns with the limitation in observing VRUs due to occlusion.",
+          "role": "primary"
+        },
+        {
+          "pl_key": "PL_road_structure_limitation",
+          "relevance_label": "strong",
+          "reasoning": "The TC states the bus is 'occluding the road surface and the view of the lane further forward'. The SOTIF hypothesis mentions the inability to observe 'road geometry'. This corresponds to a limitation in perceiving lane boundaries and road topology (structure) ahead, which fits the PL definition.",
+          "role": "primary"
+        }
+      ]
+    }
+  ],
+  "tc_pl_links": [
+    {
+      "tc_id": "TC_01",
+      "pl_key": "PL_vru_observability_limitation",
+      "canonical_pl_key": "PL_vru_observability_limitation",
+      "relevance_label": "strong",
+      "role": "primary",
+      "semantic_reason": "The large bus creates a significant occlusion (blind spot) directly ahead. The SOTIF chain's direct insufficiency hypothesis explicitly states that the perception system cannot observe potential pedestrians (VRUs) located beyond or behind the bus. This directly aligns with the limitation in observing VRUs due to occlusion.",
+      "reasoning": "The large bus creates a significant occlusion (blind spot) directly ahead. The SOTIF chain's direct insufficiency hypothesis explicitly states that the perception system cannot observe potential pedestrians (VRUs) located beyond or behind the bus. This directly aligns with the limitation in observing VRUs due to occlusion.",
+      "evidence_basis": [
+        "W1_E001"
+      ],
+      "precision_check": {
+        "directly_supported_by_tc_text": true,
+        "directly_supported_by_image": true,
+        "uses_primary_affected_function": true,
+        "not_only_secondary_or_downstream": true,
+        "reason": "The TC text and SOTIF hypothesis explicitly name VRUs/pedestrians as being unobservable due to the bus's occlusion, which is the primary mechanism described."
+      },
+      "mapping_source": "llm_semantic_mapping"
+    },
+    {
+      "tc_id": "TC_01",
+      "pl_key": "PL_road_structure_limitation",
+      "canonical_pl_key": "PL_road_structure_perception_limitation",
+      "relevance_label": "strong",
+      "role": "primary",
+      "semantic_reason": "The TC states the bus is 'occluding the road surface and the view of the lane further forward'. The SOTIF hypothesis mentions the inability to observe 'road geometry'. This corresponds to a limitation in perceiving lane boundaries and road topology (structure) ahead, which fits the PL definition.",
+      "reasoning": "The TC states the bus is 'occluding the road surface and the view of the lane further forward'. The SOTIF hypothesis mentions the inability to observe 'road geometry'. This corresponds to a limitation in perceiving lane boundaries and road topology (structure) ahead, which fits the PL definition.",
+      "evidence_basis": [
+        "W1_E001",
+        "W1_E003"
+      ],
+      "precision_check": {
+        "directly_supported_by_tc_text": true,
+        "directly_supported_by_image": true,
+        "uses_primary_affected_function": true,
+        "not_only_secondary_or_downstream": true,
+        "reason": "The bus physically blocks the view of the lane and road geometry ahead. While 'free_space_occupancy' is affected, the occlusion of the 'lane' and 'road geometry' directly maps to road structure/topology limitations."
+      },
+      "mapping_source": "llm_semantic_mapping"
+    }
+  ],
+  "rejected_tc_pl_links": [
+    {
+      "tc_id": "TC_01",
+      "pl_key": "PL_traffic_control_limitation",
+      "canonical_pl_key": "PL_traffic_control_recognition_limitation",
+      "relevance_label": "none",
+      "role": "rejected",
+      "rejection_reason": "The SOTIF chain lists 'traffic_control_recognition' as 'indirect_or_possible' because traffic lights may be hidden. Rule 12 requires direct support for positive links.",
+      "rejection_type": "secondary_only",
+      "mapping_source": "llm_semantic_mapping"
+    },
+    {
+      "tc_id": "TC_01",
+      "pl_key": "PL_object_classification_limitation",
+      "canonical_pl_key": "PL_object_classification_limitation",
+      "relevance_label": "none",
+      "role": "rejected",
+      "rejection_reason": "The SOTIF chain lists 'classification' as 'indirect_or_possible' for objects beyond the bus. Rule 12 requires direct support.",
+      "rejection_type": "secondary_only",
+      "mapping_source": "llm_semantic_mapping"
+    },
+    {
+      "tc_id": "TC_01",
+      "pl_key": "PL_object_detection_limitation",
+      "canonical_pl_key": "PL_object_existence_detection_limitation",
+      "relevance_label": "none",
+      "role": "rejected",
+      "rejection_reason": "While occlusion generally affects detection, the TC hypothesis specifically names VRUs and road geometry/traffic signals. The specific PLs (PL_vru_observability_limitation, PL_road_structure_limitation) cover the named entities. Generic object detection is secondary to the specific observability limits described.",
+      "rejection_type": "too_broad",
+      "mapping_source": "llm_semantic_mapping"
+    }
+  ],
+  "mapping_meta": {
+    "source": "llm_tc_pl_mapping_v1",
+    "num_links": 2,
+    "num_rejected_links": 3,
+    "validation": {
+      "valid": true,
+      "issues": [],
+      "item_issues": [],
+      "num_links": 2,
+      "num_rejected_links": 3
+    },
+    "pl_precision_required": true,
+    "semantic_fallback": false
+  }
+}

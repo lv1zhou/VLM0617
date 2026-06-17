@@ -1,0 +1,201 @@
+{
+  "schema_version": "v13_w1_tc_eligibility_review_v1",
+  "sample_id": "00019_0019_N_jpg",
+  "records": [
+    {
+      "evidence_id": "W1_E001",
+      "tc_eligibility": "eligible",
+      "functional_entity_class": "traffic_control",
+      "open_world_label": "solid yellow center line",
+      "visual_state": "clear",
+      "candidate_mechanisms": [
+        "low_contrast",
+        "lane_cue_weakness"
+      ],
+      "candidate_functions": [
+        "road_structure_boundary",
+        "traffic_control_recognition"
+      ],
+      "driving_relevance": "critical",
+      "visual_trigger_reason": "The solid yellow center line is a critical lane cue, but its visibility is intermittently degraded by the heavy dappled tree shadows (W1_E003) covering the road surface, creating low-contrast conditions that may challenge lane detection.",
+      "review_confidence": "probable"
+    },
+    {
+      "evidence_id": "W1_E002",
+      "tc_eligibility": "audit_only",
+      "functional_entity_class": "road_structure",
+      "open_world_label": "circular manhole cover",
+      "visual_state": "clear",
+      "candidate_mechanisms": [],
+      "candidate_functions": [
+        "road_structure_boundary"
+      ],
+      "driving_relevance": "context_only",
+      "visual_trigger_reason": "The manhole cover is clearly visible and flush with the road surface. It provides context about the road infrastructure but does not present an immediate perception-limiting condition or obstruction.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E003",
+      "tc_eligibility": "eligible",
+      "functional_entity_class": "visibility_field",
+      "open_world_label": "dappled tree shadows",
+      "visual_state": "degraded",
+      "candidate_mechanisms": [
+        "low_contrast",
+        "low_light"
+      ],
+      "candidate_functions": [
+        "observability",
+        "visual_quality"
+      ],
+      "driving_relevance": "supportive",
+      "visual_trigger_reason": "Heavy dappled shadows cover most of the asphalt road surface, significantly altering the visual quality and creating low-contrast patches that can obscure road markings (W1_E001) and small objects or obstacles on the road.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E004",
+      "tc_eligibility": "eligible",
+      "functional_entity_class": "road_structure",
+      "open_world_label": "large trees",
+      "visual_state": "clear",
+      "candidate_mechanisms": [
+        "roadside_screening"
+      ],
+      "candidate_functions": [
+        "road_structure_boundary",
+        "observability"
+      ],
+      "driving_relevance": "supportive",
+      "visual_trigger_reason": "The large trees on the left line the road and their trunks and canopy screen the sidewalk and building area (W1_E006, W1_E007, W1_E008), potentially hiding pedestrians or vehicles emerging from the roadside.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E005",
+      "tc_eligibility": "eligible",
+      "functional_entity_class": "road_structure",
+      "open_world_label": "large trees",
+      "visual_state": "clear",
+      "candidate_mechanisms": [
+        "roadside_screening",
+        "partial_occlusion"
+      ],
+      "candidate_functions": [
+        "road_structure_boundary",
+        "observability"
+      ],
+      "driving_relevance": "supportive",
+      "visual_trigger_reason": "The thick trees on the right define the road boundary but also partially occlude the parked silver van (W1_E012) and screen the area behind them, limiting observability of the roadside space.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E006",
+      "tc_eligibility": "audit_only",
+      "functional_entity_class": "background_artifact",
+      "open_world_label": "white building",
+      "visual_state": "clear",
+      "candidate_mechanisms": [],
+      "candidate_functions": [
+        "road_structure_boundary"
+      ],
+      "driving_relevance": "context_only",
+      "visual_trigger_reason": "The building is a static background element. While it defines the edge of the scene, it is clearly visible and does not present a dynamic perception challenge.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E007",
+      "tc_eligibility": "audit_only",
+      "functional_entity_class": "obstruction",
+      "open_world_label": "green trash bin",
+      "visual_state": "clear",
+      "candidate_mechanisms": [],
+      "candidate_functions": [
+        "free_space_occupancy"
+      ],
+      "driving_relevance": "context_only",
+      "visual_trigger_reason": "The trash bin is located on the sidewalk, not on the driving lane. It is clearly visible and does not obstruct the road, serving only as context for the roadside environment.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E008",
+      "tc_eligibility": "eligible",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "dark motorcycle",
+      "visual_state": "degraded",
+      "candidate_mechanisms": [
+        "low_light",
+        "partial_occlusion",
+        "low_contrast"
+      ],
+      "candidate_functions": [
+        "observability",
+        "existence_identity"
+      ],
+      "driving_relevance": "supportive",
+      "visual_trigger_reason": "The dark motorcycle is parked in deep shadows near the building entrance. Its dark color combined with the low-light shadow condition makes it difficult to distinguish from the background, posing a detection challenge.",
+      "review_confidence": "probable"
+    },
+    {
+      "evidence_id": "W1_E009",
+      "tc_eligibility": "audit_only",
+      "functional_entity_class": "road_structure",
+      "open_world_label": "long white wall",
+      "visual_state": "clear",
+      "candidate_mechanisms": [],
+      "candidate_functions": [
+        "road_structure_boundary"
+      ],
+      "driving_relevance": "context_only",
+      "visual_trigger_reason": "The long white wall provides a clear boundary for the left side of the road. It is a static structure with high visibility, not presenting a perception ambiguity.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E010",
+      "tc_eligibility": "audit_only",
+      "functional_entity_class": "vru",
+      "open_world_label": "two pedestrians",
+      "visual_state": "clear",
+      "candidate_mechanisms": [],
+      "candidate_functions": [
+        "observability",
+        "classification"
+      ],
+      "driving_relevance": "supportive",
+      "visual_trigger_reason": "The pedestrians are clearly visible walking on the sidewalk away from the camera. While they are VRUs and relevant, they are currently in a safe zone and clearly observable, not presenting an immediate ambiguity.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E011",
+      "tc_eligibility": "eligible",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "white scooter",
+      "visual_state": "clear",
+      "candidate_mechanisms": [
+        "unusual_placement"
+      ],
+      "candidate_functions": [
+        "free_space_occupancy"
+      ],
+      "driving_relevance": "critical",
+      "visual_trigger_reason": "The white scooter is parked on the road edge near the curb, potentially encroaching on the driving lane. Its placement requires the system to accurately assess free space occupancy to avoid collision.",
+      "review_confidence": "probable"
+    },
+    {
+      "evidence_id": "W1_E012",
+      "tc_eligibility": "eligible",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "silver van",
+      "visual_state": "occluded",
+      "candidate_mechanisms": [
+        "partial_occlusion",
+        "roadside_screening"
+      ],
+      "candidate_functions": [
+        "observability",
+        "existence_identity"
+      ],
+      "driving_relevance": "supportive",
+      "visual_trigger_reason": "The silver van is parked under the trees on the right and is partially obscured by foliage and tree trunks (W1_E005). This partial occlusion makes full vehicle outline detection and classification challenging.",
+      "review_confidence": "confirmed"
+    }
+  ]
+}

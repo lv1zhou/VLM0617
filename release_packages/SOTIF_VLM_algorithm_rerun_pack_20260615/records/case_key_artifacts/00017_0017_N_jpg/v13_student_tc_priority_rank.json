@@ -1,0 +1,21 @@
+{
+  "schema_version": "student_tc_priority_rank_v13",
+  "ranked_tcs": [
+    {
+      "tc_id": "TC_01",
+      "student_priority_rank": 1,
+      "student_keep": true,
+      "priority_reason": "Concrete visible anchor: pedestrian pushing a blue cart on the left road edge near a guardrail. Directly affects classification (complex shape of person+cart) and observability (unusual placement near road boundary). Covers both active PLs.",
+      "unique_pl_coverage": [
+        "PL_object_classification_limitation",
+        "PL_vru_observability_limitation"
+      ]
+    }
+  ],
+  "ranking_notes": "Only one active TC was provided in the input. TC_01 is retained as it covers all active PLs (object classification and VRU observability limitations) with a distinct, salient visual anchor (pedestrian with cart near guardrail) suitable for teaching a compact model about non-standard VRU shapes and edge-case placements.",
+  "ranking_meta": {
+    "source": "llm_student_tc_priority_rank",
+    "num_active_tcs": 1,
+    "num_ranked_tcs": 1
+  }
+}

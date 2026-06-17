@@ -1,0 +1,39 @@
+{
+  "v": "stc6",
+  "decision": "activate",
+  "ve": [
+    {
+      "id": "E1",
+      "area": "front_center",
+      "obj": "Blue construction warning signs; traffic sign; construction sign; barrier",
+      "cue": "blue sign; yellow stripes; black stripes"
+    }
+  ],
+  "tc": [
+    {
+      "id": "T1",
+      "ve": [
+        "E1"
+      ],
+      "text": "Blue construction warning signs with white arrows, mounted on yellow-black striped bases, are placed directly on the road surface in the front-center lanes, overlapping the lane markings, with one sign displaying a circular speed limit 40 symbol.",
+      "func": [
+        "traffic_control_recognition",
+        "free_space_occupancy"
+      ]
+    }
+  ],
+  "pl": [
+    {
+      "key": "PL_road_structure_limitation",
+      "tc": [
+        "T1"
+      ]
+    },
+    {
+      "key": "PL_traffic_control_limitation",
+      "tc": [
+        "T1"
+      ]
+    }
+  ]
+}

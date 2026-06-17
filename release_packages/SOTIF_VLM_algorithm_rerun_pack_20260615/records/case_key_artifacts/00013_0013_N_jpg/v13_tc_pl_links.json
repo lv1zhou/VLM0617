@@ -1,0 +1,76 @@
+{
+  "schema_version": "tc_pl_mapping_llm_only_v1",
+  "tc_pl_mappings": [
+    {
+      "tc_id": "TC_01",
+      "tc_description": "Orange traffic cones and a tall red-and-white striped cone placed along the right edge of the driving lane, creating a discontinuous temporary boundary defined by isolated objects with gaps, distinct from continuous permanent lane markings.",
+      "tc_confidence": "confirmed",
+      "mapped_pls": [
+        {
+          "pl_key": "PL_road_structure_limitation",
+          "relevance_label": "strong",
+          "reasoning": "The TC describes traffic cones creating a discontinuous temporary boundary along the right lane edge. This directly challenges the perception of lane boundaries and the estimation of the drivable area (free space), which aligns perfectly with the definition of PL_road_structure_limitation.",
+          "role": "primary"
+        }
+      ]
+    }
+  ],
+  "tc_pl_links": [
+    {
+      "tc_id": "TC_01",
+      "pl_key": "PL_road_structure_limitation",
+      "canonical_pl_key": "PL_road_structure_perception_limitation",
+      "relevance_label": "strong",
+      "role": "primary",
+      "semantic_reason": "The TC describes traffic cones creating a discontinuous temporary boundary along the right lane edge. This directly challenges the perception of lane boundaries and the estimation of the drivable area (free space), which aligns perfectly with the definition of PL_road_structure_limitation.",
+      "reasoning": "The TC describes traffic cones creating a discontinuous temporary boundary along the right lane edge. This directly challenges the perception of lane boundaries and the estimation of the drivable area (free space), which aligns perfectly with the definition of PL_road_structure_limitation.",
+      "evidence_basis": [
+        "W1_E007"
+      ],
+      "precision_check": {
+        "directly_supported_by_tc_text": true,
+        "directly_supported_by_image": true,
+        "uses_primary_affected_function": true,
+        "not_only_secondary_or_downstream": true,
+        "reason": "The TC text explicitly states the cones create a 'temporary boundary' and the SOTIF chain identifies 'road_structure_boundary' and 'free_space_occupancy' as primary affected functions. Rule 10 dictates that free-space occupancy affected by lane boundary cues maps to PL_road_structure_limitation."
+      },
+      "mapping_source": "llm_semantic_mapping"
+    }
+  ],
+  "rejected_tc_pl_links": [
+    {
+      "tc_id": "TC_01",
+      "pl_key": "PL_traffic_control_limitation",
+      "canonical_pl_key": "PL_traffic_control_recognition_limitation",
+      "relevance_label": "none",
+      "role": "rejected",
+      "rejection_reason": "Although the cones are traffic control devices, the SOTIF chain lists 'traffic_control_recognition' as a secondary possible function. The primary functional impact described is on the road structure boundary.",
+      "rejection_type": "secondary_only",
+      "mapping_source": "llm_semantic_mapping"
+    },
+    {
+      "tc_id": "TC_01",
+      "pl_key": "PL_object_classification_limitation",
+      "canonical_pl_key": "PL_object_classification_limitation",
+      "relevance_label": "none",
+      "role": "rejected",
+      "rejection_reason": "The functional insufficiency hypothesis mentions confusing cones with static obstacles, which implies a classification issue. However, the primary affected functions are road_structure_boundary and free_space_occupancy. Classification is an intermediate step leading to the boundary estimation error, not the primary functional limitation defined in the SOTIF chain.",
+      "rejection_type": "secondary_only",
+      "mapping_source": "llm_semantic_mapping"
+    }
+  ],
+  "mapping_meta": {
+    "source": "llm_tc_pl_mapping_v1",
+    "num_links": 1,
+    "num_rejected_links": 2,
+    "validation": {
+      "valid": true,
+      "issues": [],
+      "item_issues": [],
+      "num_links": 1,
+      "num_rejected_links": 2
+    },
+    "pl_precision_required": true,
+    "semantic_fallback": false
+  }
+}

@@ -1,0 +1,2269 @@
+{
+  "schema_version": "w1_evidence_ledger_v3",
+  "w1_visual_evidence_items": [
+    {
+      "evidence_id": "W1_E001",
+      "region": "left_roadside",
+      "visible_anchor": "Pedestrian pushing a blue cart",
+      "visible_state": "Walking on the left edge of the road, facing away from the camera, near the guardrail.",
+      "visual_cues": [
+        "blue cart",
+        "dark clothing",
+        "walking away"
+      ],
+      "object_terms": [
+        "pedestrian",
+        "cart",
+        "luggage"
+      ],
+      "evidence_phrase": "A pedestrian pushing a blue cart is walking on the left edge of the road.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E002",
+      "region": "left_roadside",
+      "visible_anchor": "Blue metal guardrail",
+      "visible_state": "Running along the left side, separating the road from the vegetation.",
+      "visual_cues": [
+        "blue",
+        "metal",
+        "barrier"
+      ],
+      "object_terms": [
+        "guardrail",
+        "barrier"
+      ],
+      "evidence_phrase": "A blue metal guardrail runs along the left side of the road.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E003",
+      "region": "left_roadside",
+      "visible_anchor": "Pink flowering bushes",
+      "visible_state": "Dense bushes with pink flowers located on the far left beyond the guardrail.",
+      "visual_cues": [
+        "pink flowers",
+        "green leaves",
+        "dense vegetation"
+      ],
+      "object_terms": [
+        "bushes",
+        "vegetation"
+      ],
+      "evidence_phrase": "Dense bushes with pink flowers are visible on the far left.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E004",
+      "region": "front_center",
+      "visible_anchor": "Black sedan",
+      "visible_state": "Driving in the center lane, moving away from the camera.",
+      "visual_cues": [
+        "black",
+        "sedan",
+        "rear view",
+        "taillights"
+      ],
+      "object_terms": [
+        "car",
+        "vehicle",
+        "sedan"
+      ],
+      "evidence_phrase": "A black sedan is driving ahead in the center lane.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E005",
+      "region": "front_center",
+      "visible_anchor": "Dashed white lane markings",
+      "visible_state": "Separating the lanes on the asphalt road surface.",
+      "visual_cues": [
+        "white",
+        "dashed",
+        "lines"
+      ],
+      "object_terms": [
+        "lane markings",
+        "road lines"
+      ],
+      "evidence_phrase": "Dashed white lines mark the lanes on the road surface.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E006",
+      "region": "right_roadside",
+      "visible_anchor": "Red bollards",
+      "visible_state": "Lining the right side of the road, separating the driving lane from the side path.",
+      "visual_cues": [
+        "red",
+        "vertical posts",
+        "row"
+      ],
+      "object_terms": [
+        "bollards",
+        "posts"
+      ],
+      "evidence_phrase": "A row of red bollards lines the right side of the road.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E007",
+      "region": "global_scene",
+      "visible_anchor": "Roadside trees",
+      "visible_state": "Tall trees lining both sides of the road, casting shadows on the asphalt.",
+      "visual_cues": [
+        "green leaves",
+        "tall trunks",
+        "shadows"
+      ],
+      "object_terms": [
+        "trees",
+        "vegetation"
+      ],
+      "evidence_phrase": "Tall trees line both sides of the road under a clear sky.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E008",
+      "region": "left_roadside",
+      "visible_anchor": "High-rise building",
+      "visible_state": "Partially visible behind the trees in the upper left background.",
+      "visual_cues": [
+        "tall structure",
+        "windows",
+        "white facade"
+      ],
+      "object_terms": [
+        "building",
+        "skyscraper"
+      ],
+      "evidence_phrase": "A high-rise building is partially visible behind the trees on the left.",
+      "confidence": "medium"
+    }
+  ],
+  "w1_tc_eligibility_review": [
+    {
+      "evidence_id": "W1_E001",
+      "tc_eligibility": "eligible",
+      "functional_entity_class": "vru",
+      "open_world_label": "Pedestrian pushing a blue cart",
+      "visual_state": "clear",
+      "candidate_mechanisms": [
+        "unusual_placement",
+        "open_set_appearance"
+      ],
+      "candidate_functions": [
+        "observability",
+        "classification",
+        "free_space_occupancy"
+      ],
+      "driving_relevance": "critical",
+      "visual_trigger_reason": "The pedestrian is walking on the road edge (unusual placement) rather than a sidewalk, pushing a cart which alters their profile. This is a critical hazard requiring immediate detection and path planning adjustment.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E002",
+      "tc_eligibility": "audit_only",
+      "functional_entity_class": "road_structure",
+      "open_world_label": "Blue metal guardrail",
+      "visual_state": "clear",
+      "candidate_mechanisms": [],
+      "candidate_functions": [
+        "road_structure_boundary"
+      ],
+      "driving_relevance": "supportive",
+      "visual_trigger_reason": "The guardrail clearly defines the left road boundary. While it is a clear object, its spatial relation separates the road from the vegetation, providing context for the drivable area limit but not presenting a specific perception-limiting condition itself.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E003",
+      "tc_eligibility": "audit_only",
+      "functional_entity_class": "background_artifact",
+      "open_world_label": "Pink flowering bushes",
+      "visual_state": "clear",
+      "candidate_mechanisms": [],
+      "candidate_functions": [],
+      "driving_relevance": "context_only",
+      "visual_trigger_reason": "Dense vegetation on the far left. It serves as background context and does not directly impact driving decisions or obscure critical road features in this view.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E004",
+      "tc_eligibility": "audit_only",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "Black sedan",
+      "visual_state": "clear",
+      "candidate_mechanisms": [],
+      "candidate_functions": [
+        "observability",
+        "classification"
+      ],
+      "driving_relevance": "critical",
+      "visual_trigger_reason": "The lead vehicle is clearly visible and driving in the lane. While critical for longitudinal control, there are no immediate visual degradation factors (like severe occlusion or glare) making it a specific SOTIF trigger condition in this frame, other than being a standard dynamic obstacle.",
+      "review_confidence": "probable"
+    },
+    {
+      "evidence_id": "W1_E005",
+      "tc_eligibility": "audit_only",
+      "functional_entity_class": "road_structure",
+      "open_world_label": "Dashed white lane markings",
+      "visual_state": "clear",
+      "candidate_mechanisms": [],
+      "candidate_functions": [
+        "road_structure_boundary"
+      ],
+      "driving_relevance": "supportive",
+      "visual_trigger_reason": "Lane markings are clearly visible and define the lane structure. No ambiguity or degradation is observed.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E006",
+      "tc_eligibility": "audit_only",
+      "functional_entity_class": "road_structure",
+      "open_world_label": "Red bollards",
+      "visual_state": "clear",
+      "candidate_mechanisms": [],
+      "candidate_functions": [
+        "road_structure_boundary"
+      ],
+      "driving_relevance": "supportive",
+      "visual_trigger_reason": "The bollards clearly delineate the right road edge and separate the driving lane from the side path. They are distinct and do not present a perception challenge.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E007",
+      "tc_eligibility": "eligible",
+      "functional_entity_class": "background_artifact",
+      "open_world_label": "Roadside trees",
+      "visual_state": "clear",
+      "candidate_mechanisms": [
+        "roadside_screening"
+      ],
+      "candidate_functions": [
+        "observability",
+        "road_structure_boundary"
+      ],
+      "driving_relevance": "supportive",
+      "visual_trigger_reason": "The tall trees line both sides and cast shadows on the road. Their density screens the roadside areas (sidewalks/buildings), which could hide pedestrians or other hazards emerging from the side, creating a roadside screening condition relevant to SOTIF.",
+      "review_confidence": "probable"
+    },
+    {
+      "evidence_id": "W1_E008",
+      "tc_eligibility": "reject",
+      "functional_entity_class": "background_artifact",
+      "open_world_label": "High-rise building",
+      "visual_state": "occluded",
+      "candidate_mechanisms": [],
+      "candidate_functions": [],
+      "driving_relevance": "context_only",
+      "visual_trigger_reason": "The building is in the background and partially occluded by trees. It has no direct relevance to immediate driving decisions or path planning.",
+      "review_confidence": "confirmed"
+    }
+  ],
+  "reviewed_w1_trace_items": [
+    {
+      "evidence_id": "W1_E001",
+      "source_ref": "image_direct_W1_E001",
+      "source_bucket": "direct_image",
+      "region": "left_roadside",
+      "raw_visual_claim": "A pedestrian pushing a blue cart is walking on the left edge of the road.",
+      "functional_entity_class": "vru",
+      "open_world_label": "Pedestrian pushing a blue cart",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "unusual_placement",
+        "open_set_appearance"
+      ],
+      "driving_relevance": "critical",
+      "affected_driving_question_candidates": [
+        "observability",
+        "classification",
+        "free_space_occupancy"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "Pedestrian pushing a blue cart",
+        "visible_state": "Walking on the left edge of the road, facing away from the camera, near the guardrail.",
+        "visual_cues": [
+          "blue cart",
+          "dark clothing",
+          "walking away"
+        ],
+        "object_terms": [
+          "pedestrian",
+          "cart",
+          "luggage"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E001",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "vru",
+        "open_world_label": "Pedestrian pushing a blue cart",
+        "visual_state": "clear",
+        "candidate_mechanisms": [
+          "unusual_placement",
+          "open_set_appearance"
+        ],
+        "candidate_functions": [
+          "observability",
+          "classification",
+          "free_space_occupancy"
+        ],
+        "driving_relevance": "critical",
+        "visual_trigger_reason": "The pedestrian is walking on the road edge (unusual placement) rather than a sidewalk, pushing a cart which alters their profile. This is a critical hazard requiring immediate detection and path planning adjustment.",
+        "review_confidence": "confirmed"
+      },
+      "area": "left_roadside",
+      "anchor_terms": [
+        "Pedestrian pushing a blue cart",
+        "pedestrian",
+        "cart",
+        "luggage"
+      ],
+      "state_terms": [
+        "Walking on the left edge of the road, facing away from the camera, near the guardrail."
+      ],
+      "cue_terms": [
+        "blue cart",
+        "dark clothing",
+        "walking away"
+      ],
+      "entity_terms": [
+        "pedestrian",
+        "cart",
+        "luggage"
+      ],
+      "element_evidence": {
+        "area": "left_roadside",
+        "anchor_terms": [
+          "Pedestrian pushing a blue cart",
+          "pedestrian",
+          "cart",
+          "luggage"
+        ],
+        "state_terms": [
+          "Walking on the left edge of the road, facing away from the camera, near the guardrail."
+        ],
+        "cue_terms": [
+          "blue cart",
+          "dark clothing",
+          "walking away"
+        ],
+        "entity_terms": [
+          "pedestrian",
+          "cart",
+          "luggage"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "The pedestrian is walking on the road edge (unusual placement) rather than a sidewalk, pushing a cart which alters their profile. This is a critical hazard requiring immediate detection and path planning adjustment."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "The pedestrian is walking on the road edge (unusual placement) rather than a sidewalk, pushing a cart which alters their profile. This is a critical hazard requiring immediate detection and path planning adjustment."
+    },
+    {
+      "evidence_id": "W1_E002",
+      "source_ref": "image_direct_W1_E002",
+      "source_bucket": "direct_image",
+      "region": "left_roadside",
+      "raw_visual_claim": "A blue metal guardrail runs along the left side of the road.",
+      "functional_entity_class": "road_structure",
+      "open_world_label": "Blue metal guardrail",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [
+        "road_structure_boundary"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "Blue metal guardrail",
+        "visible_state": "Running along the left side, separating the road from the vegetation.",
+        "visual_cues": [
+          "blue",
+          "metal",
+          "barrier"
+        ],
+        "object_terms": [
+          "guardrail",
+          "barrier"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E002",
+        "tc_eligibility": "audit_only",
+        "functional_entity_class": "road_structure",
+        "open_world_label": "Blue metal guardrail",
+        "visual_state": "clear",
+        "candidate_mechanisms": [],
+        "candidate_functions": [
+          "road_structure_boundary"
+        ],
+        "driving_relevance": "supportive",
+        "visual_trigger_reason": "The guardrail clearly defines the left road boundary. While it is a clear object, its spatial relation separates the road from the vegetation, providing context for the drivable area limit but not presenting a specific perception-limiting condition itself.",
+        "review_confidence": "confirmed"
+      },
+      "area": "left_roadside",
+      "anchor_terms": [
+        "Blue metal guardrail",
+        "guardrail",
+        "barrier"
+      ],
+      "state_terms": [
+        "Running along the left side, separating the road from the vegetation."
+      ],
+      "cue_terms": [
+        "blue",
+        "metal",
+        "barrier"
+      ],
+      "entity_terms": [
+        "guardrail",
+        "barrier"
+      ],
+      "element_evidence": {
+        "area": "left_roadside",
+        "anchor_terms": [
+          "Blue metal guardrail",
+          "guardrail",
+          "barrier"
+        ],
+        "state_terms": [
+          "Running along the left side, separating the road from the vegetation."
+        ],
+        "cue_terms": [
+          "blue",
+          "metal",
+          "barrier"
+        ],
+        "entity_terms": [
+          "guardrail",
+          "barrier"
+        ]
+      },
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "The guardrail clearly defines the left road boundary. While it is a clear object, its spatial relation separates the road from the vegetation, providing context for the drivable area limit but not presenting a specific perception-limiting condition itself."
+      ],
+      "eligible_for_tc": false,
+      "eligibility_reason": "The guardrail clearly defines the left road boundary. While it is a clear object, its spatial relation separates the road from the vegetation, providing context for the drivable area limit but not presenting a specific perception-limiting condition itself."
+    },
+    {
+      "evidence_id": "W1_E003",
+      "source_ref": "image_direct_W1_E003",
+      "source_bucket": "direct_image",
+      "region": "left_roadside",
+      "raw_visual_claim": "Dense bushes with pink flowers are visible on the far left.",
+      "functional_entity_class": "background_artifact",
+      "open_world_label": "Pink flowering bushes",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "context_only",
+      "affected_driving_question_candidates": [],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "Pink flowering bushes",
+        "visible_state": "Dense bushes with pink flowers located on the far left beyond the guardrail.",
+        "visual_cues": [
+          "pink flowers",
+          "green leaves",
+          "dense vegetation"
+        ],
+        "object_terms": [
+          "bushes",
+          "vegetation"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E003",
+        "tc_eligibility": "audit_only",
+        "functional_entity_class": "background_artifact",
+        "open_world_label": "Pink flowering bushes",
+        "visual_state": "clear",
+        "candidate_mechanisms": [],
+        "candidate_functions": [],
+        "driving_relevance": "context_only",
+        "visual_trigger_reason": "Dense vegetation on the far left. It serves as background context and does not directly impact driving decisions or obscure critical road features in this view.",
+        "review_confidence": "confirmed"
+      },
+      "area": "left_roadside",
+      "anchor_terms": [
+        "Pink flowering bushes",
+        "bushes",
+        "vegetation"
+      ],
+      "state_terms": [
+        "Dense bushes with pink flowers located on the far left beyond the guardrail."
+      ],
+      "cue_terms": [
+        "pink flowers",
+        "green leaves",
+        "dense vegetation"
+      ],
+      "entity_terms": [
+        "bushes",
+        "vegetation"
+      ],
+      "element_evidence": {
+        "area": "left_roadside",
+        "anchor_terms": [
+          "Pink flowering bushes",
+          "bushes",
+          "vegetation"
+        ],
+        "state_terms": [
+          "Dense bushes with pink flowers located on the far left beyond the guardrail."
+        ],
+        "cue_terms": [
+          "pink flowers",
+          "green leaves",
+          "dense vegetation"
+        ],
+        "entity_terms": [
+          "bushes",
+          "vegetation"
+        ]
+      },
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "Dense vegetation on the far left. It serves as background context and does not directly impact driving decisions or obscure critical road features in this view."
+      ],
+      "eligible_for_tc": false,
+      "eligibility_reason": "Dense vegetation on the far left. It serves as background context and does not directly impact driving decisions or obscure critical road features in this view."
+    },
+    {
+      "evidence_id": "W1_E004",
+      "source_ref": "image_direct_W1_E004",
+      "source_bucket": "direct_image",
+      "region": "front_center",
+      "raw_visual_claim": "A black sedan is driving ahead in the center lane.",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "Black sedan",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "critical",
+      "affected_driving_question_candidates": [
+        "observability",
+        "classification"
+      ],
+      "confidence_label": "probable",
+      "w1_visual_evidence": {
+        "visible_anchor": "Black sedan",
+        "visible_state": "Driving in the center lane, moving away from the camera.",
+        "visual_cues": [
+          "black",
+          "sedan",
+          "rear view",
+          "taillights"
+        ],
+        "object_terms": [
+          "car",
+          "vehicle",
+          "sedan"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E004",
+        "tc_eligibility": "audit_only",
+        "functional_entity_class": "vehicle",
+        "open_world_label": "Black sedan",
+        "visual_state": "clear",
+        "candidate_mechanisms": [],
+        "candidate_functions": [
+          "observability",
+          "classification"
+        ],
+        "driving_relevance": "critical",
+        "visual_trigger_reason": "The lead vehicle is clearly visible and driving in the lane. While critical for longitudinal control, there are no immediate visual degradation factors (like severe occlusion or glare) making it a specific SOTIF trigger condition in this frame, other than being a standard dynamic obstacle.",
+        "review_confidence": "probable"
+      },
+      "area": "front_center",
+      "anchor_terms": [
+        "Black sedan",
+        "car",
+        "vehicle",
+        "sedan"
+      ],
+      "state_terms": [
+        "Driving in the center lane, moving away from the camera."
+      ],
+      "cue_terms": [
+        "black",
+        "sedan",
+        "rear view",
+        "taillights"
+      ],
+      "entity_terms": [
+        "car",
+        "vehicle",
+        "sedan"
+      ],
+      "element_evidence": {
+        "area": "front_center",
+        "anchor_terms": [
+          "Black sedan",
+          "car",
+          "vehicle",
+          "sedan"
+        ],
+        "state_terms": [
+          "Driving in the center lane, moving away from the camera."
+        ],
+        "cue_terms": [
+          "black",
+          "sedan",
+          "rear view",
+          "taillights"
+        ],
+        "entity_terms": [
+          "car",
+          "vehicle",
+          "sedan"
+        ]
+      },
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "The lead vehicle is clearly visible and driving in the lane. While critical for longitudinal control, there are no immediate visual degradation factors (like severe occlusion or glare) making it a specific SOTIF trigger condition in this frame, other than being a standard dynamic obstacle."
+      ],
+      "eligible_for_tc": false,
+      "eligibility_reason": "The lead vehicle is clearly visible and driving in the lane. While critical for longitudinal control, there are no immediate visual degradation factors (like severe occlusion or glare) making it a specific SOTIF trigger condition in this frame, other than being a standard dynamic obstacle."
+    },
+    {
+      "evidence_id": "W1_E005",
+      "source_ref": "image_direct_W1_E005",
+      "source_bucket": "direct_image",
+      "region": "front_center",
+      "raw_visual_claim": "Dashed white lines mark the lanes on the road surface.",
+      "functional_entity_class": "road_structure",
+      "open_world_label": "Dashed white lane markings",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [
+        "road_structure_boundary"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "Dashed white lane markings",
+        "visible_state": "Separating the lanes on the asphalt road surface.",
+        "visual_cues": [
+          "white",
+          "dashed",
+          "lines"
+        ],
+        "object_terms": [
+          "lane markings",
+          "road lines"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E005",
+        "tc_eligibility": "audit_only",
+        "functional_entity_class": "road_structure",
+        "open_world_label": "Dashed white lane markings",
+        "visual_state": "clear",
+        "candidate_mechanisms": [],
+        "candidate_functions": [
+          "road_structure_boundary"
+        ],
+        "driving_relevance": "supportive",
+        "visual_trigger_reason": "Lane markings are clearly visible and define the lane structure. No ambiguity or degradation is observed.",
+        "review_confidence": "confirmed"
+      },
+      "area": "front_center",
+      "anchor_terms": [
+        "Dashed white lane markings",
+        "lane markings",
+        "road lines"
+      ],
+      "state_terms": [
+        "Separating the lanes on the asphalt road surface."
+      ],
+      "cue_terms": [
+        "white",
+        "dashed",
+        "lines"
+      ],
+      "entity_terms": [
+        "lane markings",
+        "road lines"
+      ],
+      "element_evidence": {
+        "area": "front_center",
+        "anchor_terms": [
+          "Dashed white lane markings",
+          "lane markings",
+          "road lines"
+        ],
+        "state_terms": [
+          "Separating the lanes on the asphalt road surface."
+        ],
+        "cue_terms": [
+          "white",
+          "dashed",
+          "lines"
+        ],
+        "entity_terms": [
+          "lane markings",
+          "road lines"
+        ]
+      },
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "Lane markings are clearly visible and define the lane structure. No ambiguity or degradation is observed."
+      ],
+      "eligible_for_tc": false,
+      "eligibility_reason": "Lane markings are clearly visible and define the lane structure. No ambiguity or degradation is observed."
+    },
+    {
+      "evidence_id": "W1_E006",
+      "source_ref": "image_direct_W1_E006",
+      "source_bucket": "direct_image",
+      "region": "right_roadside",
+      "raw_visual_claim": "A row of red bollards lines the right side of the road.",
+      "functional_entity_class": "road_structure",
+      "open_world_label": "Red bollards",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [
+        "road_structure_boundary"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "Red bollards",
+        "visible_state": "Lining the right side of the road, separating the driving lane from the side path.",
+        "visual_cues": [
+          "red",
+          "vertical posts",
+          "row"
+        ],
+        "object_terms": [
+          "bollards",
+          "posts"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E006",
+        "tc_eligibility": "audit_only",
+        "functional_entity_class": "road_structure",
+        "open_world_label": "Red bollards",
+        "visual_state": "clear",
+        "candidate_mechanisms": [],
+        "candidate_functions": [
+          "road_structure_boundary"
+        ],
+        "driving_relevance": "supportive",
+        "visual_trigger_reason": "The bollards clearly delineate the right road edge and separate the driving lane from the side path. They are distinct and do not present a perception challenge.",
+        "review_confidence": "confirmed"
+      },
+      "area": "right_roadside",
+      "anchor_terms": [
+        "Red bollards",
+        "bollards",
+        "posts"
+      ],
+      "state_terms": [
+        "Lining the right side of the road, separating the driving lane from the side path."
+      ],
+      "cue_terms": [
+        "red",
+        "vertical posts",
+        "row"
+      ],
+      "entity_terms": [
+        "bollards",
+        "posts"
+      ],
+      "element_evidence": {
+        "area": "right_roadside",
+        "anchor_terms": [
+          "Red bollards",
+          "bollards",
+          "posts"
+        ],
+        "state_terms": [
+          "Lining the right side of the road, separating the driving lane from the side path."
+        ],
+        "cue_terms": [
+          "red",
+          "vertical posts",
+          "row"
+        ],
+        "entity_terms": [
+          "bollards",
+          "posts"
+        ]
+      },
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "The bollards clearly delineate the right road edge and separate the driving lane from the side path. They are distinct and do not present a perception challenge."
+      ],
+      "eligible_for_tc": false,
+      "eligibility_reason": "The bollards clearly delineate the right road edge and separate the driving lane from the side path. They are distinct and do not present a perception challenge."
+    },
+    {
+      "evidence_id": "W1_E007",
+      "source_ref": "image_direct_W1_E007",
+      "source_bucket": "direct_image",
+      "region": "global_scene",
+      "raw_visual_claim": "Tall trees line both sides of the road under a clear sky.",
+      "functional_entity_class": "background_artifact",
+      "open_world_label": "Roadside trees",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "roadside_screening"
+      ],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [
+        "observability",
+        "road_structure_boundary"
+      ],
+      "confidence_label": "probable",
+      "w1_visual_evidence": {
+        "visible_anchor": "Roadside trees",
+        "visible_state": "Tall trees lining both sides of the road, casting shadows on the asphalt.",
+        "visual_cues": [
+          "green leaves",
+          "tall trunks",
+          "shadows"
+        ],
+        "object_terms": [
+          "trees",
+          "vegetation"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E007",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "background_artifact",
+        "open_world_label": "Roadside trees",
+        "visual_state": "clear",
+        "candidate_mechanisms": [
+          "roadside_screening"
+        ],
+        "candidate_functions": [
+          "observability",
+          "road_structure_boundary"
+        ],
+        "driving_relevance": "supportive",
+        "visual_trigger_reason": "The tall trees line both sides and cast shadows on the road. Their density screens the roadside areas (sidewalks/buildings), which could hide pedestrians or other hazards emerging from the side, creating a roadside screening condition relevant to SOTIF.",
+        "review_confidence": "probable"
+      },
+      "area": "global_scene",
+      "anchor_terms": [
+        "Roadside trees",
+        "trees",
+        "vegetation"
+      ],
+      "state_terms": [
+        "Tall trees lining both sides of the road, casting shadows on the asphalt."
+      ],
+      "cue_terms": [
+        "green leaves",
+        "tall trunks",
+        "shadows"
+      ],
+      "entity_terms": [
+        "trees",
+        "vegetation"
+      ],
+      "element_evidence": {
+        "area": "global_scene",
+        "anchor_terms": [
+          "Roadside trees",
+          "trees",
+          "vegetation"
+        ],
+        "state_terms": [
+          "Tall trees lining both sides of the road, casting shadows on the asphalt."
+        ],
+        "cue_terms": [
+          "green leaves",
+          "tall trunks",
+          "shadows"
+        ],
+        "entity_terms": [
+          "trees",
+          "vegetation"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "The tall trees line both sides and cast shadows on the road. Their density screens the roadside areas (sidewalks/buildings), which could hide pedestrians or other hazards emerging from the side, creating a roadside screening condition relevant to SOTIF."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "The tall trees line both sides and cast shadows on the road. Their density screens the roadside areas (sidewalks/buildings), which could hide pedestrians or other hazards emerging from the side, creating a roadside screening condition relevant to SOTIF."
+    },
+    {
+      "evidence_id": "W1_E008",
+      "source_ref": "image_direct_W1_E008",
+      "source_bucket": "direct_image",
+      "region": "left_roadside",
+      "raw_visual_claim": "A high-rise building is partially visible behind the trees on the left.",
+      "functional_entity_class": "background_artifact",
+      "open_world_label": "High-rise building",
+      "visual_state": "occluded",
+      "degradation_mechanisms": [],
+      "driving_relevance": "context_only",
+      "affected_driving_question_candidates": [],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "High-rise building",
+        "visible_state": "Partially visible behind the trees in the upper left background.",
+        "visual_cues": [
+          "tall structure",
+          "windows",
+          "white facade"
+        ],
+        "object_terms": [
+          "building",
+          "skyscraper"
+        ],
+        "confidence": "medium"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E008",
+        "tc_eligibility": "reject",
+        "functional_entity_class": "background_artifact",
+        "open_world_label": "High-rise building",
+        "visual_state": "occluded",
+        "candidate_mechanisms": [],
+        "candidate_functions": [],
+        "driving_relevance": "context_only",
+        "visual_trigger_reason": "The building is in the background and partially occluded by trees. It has no direct relevance to immediate driving decisions or path planning.",
+        "review_confidence": "confirmed"
+      },
+      "area": "left_roadside",
+      "anchor_terms": [
+        "High-rise building",
+        "building",
+        "skyscraper"
+      ],
+      "state_terms": [
+        "Partially visible behind the trees in the upper left background."
+      ],
+      "cue_terms": [
+        "tall structure",
+        "windows",
+        "white facade"
+      ],
+      "entity_terms": [
+        "building",
+        "skyscraper"
+      ],
+      "element_evidence": {
+        "area": "left_roadside",
+        "anchor_terms": [
+          "High-rise building",
+          "building",
+          "skyscraper"
+        ],
+        "state_terms": [
+          "Partially visible behind the trees in the upper left background."
+        ],
+        "cue_terms": [
+          "tall structure",
+          "windows",
+          "white facade"
+        ],
+        "entity_terms": [
+          "building",
+          "skyscraper"
+        ]
+      },
+      "w1_admissibility": "rejected",
+      "w1_admissibility_reasons": [
+        "The building is in the background and partially occluded by trees. It has no direct relevance to immediate driving decisions or path planning."
+      ],
+      "eligible_for_tc": false,
+      "eligibility_reason": "The building is in the background and partially occluded by trees. It has no direct relevance to immediate driving decisions or path planning."
+    }
+  ],
+  "w1_evidence_items": [
+    {
+      "evidence_id": "W1_E001",
+      "source_ref": "image_direct_W1_E001",
+      "source_bucket": "direct_image",
+      "region": "left_roadside",
+      "raw_visual_claim": "A pedestrian pushing a blue cart is walking on the left edge of the road.",
+      "functional_entity_class": "vru",
+      "open_world_label": "Pedestrian pushing a blue cart",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "unusual_placement",
+        "open_set_appearance"
+      ],
+      "driving_relevance": "critical",
+      "affected_driving_question_candidates": [
+        "observability",
+        "classification",
+        "free_space_occupancy"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "Pedestrian pushing a blue cart",
+        "visible_state": "Walking on the left edge of the road, facing away from the camera, near the guardrail.",
+        "visual_cues": [
+          "blue cart",
+          "dark clothing",
+          "walking away"
+        ],
+        "object_terms": [
+          "pedestrian",
+          "cart",
+          "luggage"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E001",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "vru",
+        "open_world_label": "Pedestrian pushing a blue cart",
+        "visual_state": "clear",
+        "candidate_mechanisms": [
+          "unusual_placement",
+          "open_set_appearance"
+        ],
+        "candidate_functions": [
+          "observability",
+          "classification",
+          "free_space_occupancy"
+        ],
+        "driving_relevance": "critical",
+        "visual_trigger_reason": "The pedestrian is walking on the road edge (unusual placement) rather than a sidewalk, pushing a cart which alters their profile. This is a critical hazard requiring immediate detection and path planning adjustment.",
+        "review_confidence": "confirmed"
+      },
+      "area": "left_roadside",
+      "anchor_terms": [
+        "Pedestrian pushing a blue cart",
+        "pedestrian",
+        "cart",
+        "luggage"
+      ],
+      "state_terms": [
+        "Walking on the left edge of the road, facing away from the camera, near the guardrail."
+      ],
+      "cue_terms": [
+        "blue cart",
+        "dark clothing",
+        "walking away"
+      ],
+      "entity_terms": [
+        "pedestrian",
+        "cart",
+        "luggage"
+      ],
+      "element_evidence": {
+        "area": "left_roadside",
+        "anchor_terms": [
+          "Pedestrian pushing a blue cart",
+          "pedestrian",
+          "cart",
+          "luggage"
+        ],
+        "state_terms": [
+          "Walking on the left edge of the road, facing away from the camera, near the guardrail."
+        ],
+        "cue_terms": [
+          "blue cart",
+          "dark clothing",
+          "walking away"
+        ],
+        "entity_terms": [
+          "pedestrian",
+          "cart",
+          "luggage"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "The pedestrian is walking on the road edge (unusual placement) rather than a sidewalk, pushing a cart which alters their profile. This is a critical hazard requiring immediate detection and path planning adjustment."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "The pedestrian is walking on the road edge (unusual placement) rather than a sidewalk, pushing a cart which alters their profile. This is a critical hazard requiring immediate detection and path planning adjustment."
+    },
+    {
+      "evidence_id": "W1_E002",
+      "source_ref": "image_direct_W1_E002",
+      "source_bucket": "direct_image",
+      "region": "left_roadside",
+      "raw_visual_claim": "A blue metal guardrail runs along the left side of the road.",
+      "functional_entity_class": "road_structure",
+      "open_world_label": "Blue metal guardrail",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [
+        "road_structure_boundary"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "Blue metal guardrail",
+        "visible_state": "Running along the left side, separating the road from the vegetation.",
+        "visual_cues": [
+          "blue",
+          "metal",
+          "barrier"
+        ],
+        "object_terms": [
+          "guardrail",
+          "barrier"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E002",
+        "tc_eligibility": "audit_only",
+        "functional_entity_class": "road_structure",
+        "open_world_label": "Blue metal guardrail",
+        "visual_state": "clear",
+        "candidate_mechanisms": [],
+        "candidate_functions": [
+          "road_structure_boundary"
+        ],
+        "driving_relevance": "supportive",
+        "visual_trigger_reason": "The guardrail clearly defines the left road boundary. While it is a clear object, its spatial relation separates the road from the vegetation, providing context for the drivable area limit but not presenting a specific perception-limiting condition itself.",
+        "review_confidence": "confirmed"
+      },
+      "area": "left_roadside",
+      "anchor_terms": [
+        "Blue metal guardrail",
+        "guardrail",
+        "barrier"
+      ],
+      "state_terms": [
+        "Running along the left side, separating the road from the vegetation."
+      ],
+      "cue_terms": [
+        "blue",
+        "metal",
+        "barrier"
+      ],
+      "entity_terms": [
+        "guardrail",
+        "barrier"
+      ],
+      "element_evidence": {
+        "area": "left_roadside",
+        "anchor_terms": [
+          "Blue metal guardrail",
+          "guardrail",
+          "barrier"
+        ],
+        "state_terms": [
+          "Running along the left side, separating the road from the vegetation."
+        ],
+        "cue_terms": [
+          "blue",
+          "metal",
+          "barrier"
+        ],
+        "entity_terms": [
+          "guardrail",
+          "barrier"
+        ]
+      },
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "The guardrail clearly defines the left road boundary. While it is a clear object, its spatial relation separates the road from the vegetation, providing context for the drivable area limit but not presenting a specific perception-limiting condition itself."
+      ],
+      "eligible_for_tc": false,
+      "eligibility_reason": "The guardrail clearly defines the left road boundary. While it is a clear object, its spatial relation separates the road from the vegetation, providing context for the drivable area limit but not presenting a specific perception-limiting condition itself."
+    },
+    {
+      "evidence_id": "W1_E003",
+      "source_ref": "image_direct_W1_E003",
+      "source_bucket": "direct_image",
+      "region": "left_roadside",
+      "raw_visual_claim": "Dense bushes with pink flowers are visible on the far left.",
+      "functional_entity_class": "background_artifact",
+      "open_world_label": "Pink flowering bushes",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "context_only",
+      "affected_driving_question_candidates": [],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "Pink flowering bushes",
+        "visible_state": "Dense bushes with pink flowers located on the far left beyond the guardrail.",
+        "visual_cues": [
+          "pink flowers",
+          "green leaves",
+          "dense vegetation"
+        ],
+        "object_terms": [
+          "bushes",
+          "vegetation"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E003",
+        "tc_eligibility": "audit_only",
+        "functional_entity_class": "background_artifact",
+        "open_world_label": "Pink flowering bushes",
+        "visual_state": "clear",
+        "candidate_mechanisms": [],
+        "candidate_functions": [],
+        "driving_relevance": "context_only",
+        "visual_trigger_reason": "Dense vegetation on the far left. It serves as background context and does not directly impact driving decisions or obscure critical road features in this view.",
+        "review_confidence": "confirmed"
+      },
+      "area": "left_roadside",
+      "anchor_terms": [
+        "Pink flowering bushes",
+        "bushes",
+        "vegetation"
+      ],
+      "state_terms": [
+        "Dense bushes with pink flowers located on the far left beyond the guardrail."
+      ],
+      "cue_terms": [
+        "pink flowers",
+        "green leaves",
+        "dense vegetation"
+      ],
+      "entity_terms": [
+        "bushes",
+        "vegetation"
+      ],
+      "element_evidence": {
+        "area": "left_roadside",
+        "anchor_terms": [
+          "Pink flowering bushes",
+          "bushes",
+          "vegetation"
+        ],
+        "state_terms": [
+          "Dense bushes with pink flowers located on the far left beyond the guardrail."
+        ],
+        "cue_terms": [
+          "pink flowers",
+          "green leaves",
+          "dense vegetation"
+        ],
+        "entity_terms": [
+          "bushes",
+          "vegetation"
+        ]
+      },
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "Dense vegetation on the far left. It serves as background context and does not directly impact driving decisions or obscure critical road features in this view."
+      ],
+      "eligible_for_tc": false,
+      "eligibility_reason": "Dense vegetation on the far left. It serves as background context and does not directly impact driving decisions or obscure critical road features in this view."
+    },
+    {
+      "evidence_id": "W1_E004",
+      "source_ref": "image_direct_W1_E004",
+      "source_bucket": "direct_image",
+      "region": "front_center",
+      "raw_visual_claim": "A black sedan is driving ahead in the center lane.",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "Black sedan",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "critical",
+      "affected_driving_question_candidates": [
+        "observability",
+        "classification"
+      ],
+      "confidence_label": "probable",
+      "w1_visual_evidence": {
+        "visible_anchor": "Black sedan",
+        "visible_state": "Driving in the center lane, moving away from the camera.",
+        "visual_cues": [
+          "black",
+          "sedan",
+          "rear view",
+          "taillights"
+        ],
+        "object_terms": [
+          "car",
+          "vehicle",
+          "sedan"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E004",
+        "tc_eligibility": "audit_only",
+        "functional_entity_class": "vehicle",
+        "open_world_label": "Black sedan",
+        "visual_state": "clear",
+        "candidate_mechanisms": [],
+        "candidate_functions": [
+          "observability",
+          "classification"
+        ],
+        "driving_relevance": "critical",
+        "visual_trigger_reason": "The lead vehicle is clearly visible and driving in the lane. While critical for longitudinal control, there are no immediate visual degradation factors (like severe occlusion or glare) making it a specific SOTIF trigger condition in this frame, other than being a standard dynamic obstacle.",
+        "review_confidence": "probable"
+      },
+      "area": "front_center",
+      "anchor_terms": [
+        "Black sedan",
+        "car",
+        "vehicle",
+        "sedan"
+      ],
+      "state_terms": [
+        "Driving in the center lane, moving away from the camera."
+      ],
+      "cue_terms": [
+        "black",
+        "sedan",
+        "rear view",
+        "taillights"
+      ],
+      "entity_terms": [
+        "car",
+        "vehicle",
+        "sedan"
+      ],
+      "element_evidence": {
+        "area": "front_center",
+        "anchor_terms": [
+          "Black sedan",
+          "car",
+          "vehicle",
+          "sedan"
+        ],
+        "state_terms": [
+          "Driving in the center lane, moving away from the camera."
+        ],
+        "cue_terms": [
+          "black",
+          "sedan",
+          "rear view",
+          "taillights"
+        ],
+        "entity_terms": [
+          "car",
+          "vehicle",
+          "sedan"
+        ]
+      },
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "The lead vehicle is clearly visible and driving in the lane. While critical for longitudinal control, there are no immediate visual degradation factors (like severe occlusion or glare) making it a specific SOTIF trigger condition in this frame, other than being a standard dynamic obstacle."
+      ],
+      "eligible_for_tc": false,
+      "eligibility_reason": "The lead vehicle is clearly visible and driving in the lane. While critical for longitudinal control, there are no immediate visual degradation factors (like severe occlusion or glare) making it a specific SOTIF trigger condition in this frame, other than being a standard dynamic obstacle."
+    },
+    {
+      "evidence_id": "W1_E005",
+      "source_ref": "image_direct_W1_E005",
+      "source_bucket": "direct_image",
+      "region": "front_center",
+      "raw_visual_claim": "Dashed white lines mark the lanes on the road surface.",
+      "functional_entity_class": "road_structure",
+      "open_world_label": "Dashed white lane markings",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [
+        "road_structure_boundary"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "Dashed white lane markings",
+        "visible_state": "Separating the lanes on the asphalt road surface.",
+        "visual_cues": [
+          "white",
+          "dashed",
+          "lines"
+        ],
+        "object_terms": [
+          "lane markings",
+          "road lines"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E005",
+        "tc_eligibility": "audit_only",
+        "functional_entity_class": "road_structure",
+        "open_world_label": "Dashed white lane markings",
+        "visual_state": "clear",
+        "candidate_mechanisms": [],
+        "candidate_functions": [
+          "road_structure_boundary"
+        ],
+        "driving_relevance": "supportive",
+        "visual_trigger_reason": "Lane markings are clearly visible and define the lane structure. No ambiguity or degradation is observed.",
+        "review_confidence": "confirmed"
+      },
+      "area": "front_center",
+      "anchor_terms": [
+        "Dashed white lane markings",
+        "lane markings",
+        "road lines"
+      ],
+      "state_terms": [
+        "Separating the lanes on the asphalt road surface."
+      ],
+      "cue_terms": [
+        "white",
+        "dashed",
+        "lines"
+      ],
+      "entity_terms": [
+        "lane markings",
+        "road lines"
+      ],
+      "element_evidence": {
+        "area": "front_center",
+        "anchor_terms": [
+          "Dashed white lane markings",
+          "lane markings",
+          "road lines"
+        ],
+        "state_terms": [
+          "Separating the lanes on the asphalt road surface."
+        ],
+        "cue_terms": [
+          "white",
+          "dashed",
+          "lines"
+        ],
+        "entity_terms": [
+          "lane markings",
+          "road lines"
+        ]
+      },
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "Lane markings are clearly visible and define the lane structure. No ambiguity or degradation is observed."
+      ],
+      "eligible_for_tc": false,
+      "eligibility_reason": "Lane markings are clearly visible and define the lane structure. No ambiguity or degradation is observed."
+    },
+    {
+      "evidence_id": "W1_E006",
+      "source_ref": "image_direct_W1_E006",
+      "source_bucket": "direct_image",
+      "region": "right_roadside",
+      "raw_visual_claim": "A row of red bollards lines the right side of the road.",
+      "functional_entity_class": "road_structure",
+      "open_world_label": "Red bollards",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [
+        "road_structure_boundary"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "Red bollards",
+        "visible_state": "Lining the right side of the road, separating the driving lane from the side path.",
+        "visual_cues": [
+          "red",
+          "vertical posts",
+          "row"
+        ],
+        "object_terms": [
+          "bollards",
+          "posts"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E006",
+        "tc_eligibility": "audit_only",
+        "functional_entity_class": "road_structure",
+        "open_world_label": "Red bollards",
+        "visual_state": "clear",
+        "candidate_mechanisms": [],
+        "candidate_functions": [
+          "road_structure_boundary"
+        ],
+        "driving_relevance": "supportive",
+        "visual_trigger_reason": "The bollards clearly delineate the right road edge and separate the driving lane from the side path. They are distinct and do not present a perception challenge.",
+        "review_confidence": "confirmed"
+      },
+      "area": "right_roadside",
+      "anchor_terms": [
+        "Red bollards",
+        "bollards",
+        "posts"
+      ],
+      "state_terms": [
+        "Lining the right side of the road, separating the driving lane from the side path."
+      ],
+      "cue_terms": [
+        "red",
+        "vertical posts",
+        "row"
+      ],
+      "entity_terms": [
+        "bollards",
+        "posts"
+      ],
+      "element_evidence": {
+        "area": "right_roadside",
+        "anchor_terms": [
+          "Red bollards",
+          "bollards",
+          "posts"
+        ],
+        "state_terms": [
+          "Lining the right side of the road, separating the driving lane from the side path."
+        ],
+        "cue_terms": [
+          "red",
+          "vertical posts",
+          "row"
+        ],
+        "entity_terms": [
+          "bollards",
+          "posts"
+        ]
+      },
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "The bollards clearly delineate the right road edge and separate the driving lane from the side path. They are distinct and do not present a perception challenge."
+      ],
+      "eligible_for_tc": false,
+      "eligibility_reason": "The bollards clearly delineate the right road edge and separate the driving lane from the side path. They are distinct and do not present a perception challenge."
+    },
+    {
+      "evidence_id": "W1_E007",
+      "source_ref": "image_direct_W1_E007",
+      "source_bucket": "direct_image",
+      "region": "global_scene",
+      "raw_visual_claim": "Tall trees line both sides of the road under a clear sky.",
+      "functional_entity_class": "background_artifact",
+      "open_world_label": "Roadside trees",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "roadside_screening"
+      ],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [
+        "observability",
+        "road_structure_boundary"
+      ],
+      "confidence_label": "probable",
+      "w1_visual_evidence": {
+        "visible_anchor": "Roadside trees",
+        "visible_state": "Tall trees lining both sides of the road, casting shadows on the asphalt.",
+        "visual_cues": [
+          "green leaves",
+          "tall trunks",
+          "shadows"
+        ],
+        "object_terms": [
+          "trees",
+          "vegetation"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E007",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "background_artifact",
+        "open_world_label": "Roadside trees",
+        "visual_state": "clear",
+        "candidate_mechanisms": [
+          "roadside_screening"
+        ],
+        "candidate_functions": [
+          "observability",
+          "road_structure_boundary"
+        ],
+        "driving_relevance": "supportive",
+        "visual_trigger_reason": "The tall trees line both sides and cast shadows on the road. Their density screens the roadside areas (sidewalks/buildings), which could hide pedestrians or other hazards emerging from the side, creating a roadside screening condition relevant to SOTIF.",
+        "review_confidence": "probable"
+      },
+      "area": "global_scene",
+      "anchor_terms": [
+        "Roadside trees",
+        "trees",
+        "vegetation"
+      ],
+      "state_terms": [
+        "Tall trees lining both sides of the road, casting shadows on the asphalt."
+      ],
+      "cue_terms": [
+        "green leaves",
+        "tall trunks",
+        "shadows"
+      ],
+      "entity_terms": [
+        "trees",
+        "vegetation"
+      ],
+      "element_evidence": {
+        "area": "global_scene",
+        "anchor_terms": [
+          "Roadside trees",
+          "trees",
+          "vegetation"
+        ],
+        "state_terms": [
+          "Tall trees lining both sides of the road, casting shadows on the asphalt."
+        ],
+        "cue_terms": [
+          "green leaves",
+          "tall trunks",
+          "shadows"
+        ],
+        "entity_terms": [
+          "trees",
+          "vegetation"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "The tall trees line both sides and cast shadows on the road. Their density screens the roadside areas (sidewalks/buildings), which could hide pedestrians or other hazards emerging from the side, creating a roadside screening condition relevant to SOTIF."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "The tall trees line both sides and cast shadows on the road. Their density screens the roadside areas (sidewalks/buildings), which could hide pedestrians or other hazards emerging from the side, creating a roadside screening condition relevant to SOTIF."
+    },
+    {
+      "evidence_id": "W1_E008",
+      "source_ref": "image_direct_W1_E008",
+      "source_bucket": "direct_image",
+      "region": "left_roadside",
+      "raw_visual_claim": "A high-rise building is partially visible behind the trees on the left.",
+      "functional_entity_class": "background_artifact",
+      "open_world_label": "High-rise building",
+      "visual_state": "occluded",
+      "degradation_mechanisms": [],
+      "driving_relevance": "context_only",
+      "affected_driving_question_candidates": [],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "High-rise building",
+        "visible_state": "Partially visible behind the trees in the upper left background.",
+        "visual_cues": [
+          "tall structure",
+          "windows",
+          "white facade"
+        ],
+        "object_terms": [
+          "building",
+          "skyscraper"
+        ],
+        "confidence": "medium"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E008",
+        "tc_eligibility": "reject",
+        "functional_entity_class": "background_artifact",
+        "open_world_label": "High-rise building",
+        "visual_state": "occluded",
+        "candidate_mechanisms": [],
+        "candidate_functions": [],
+        "driving_relevance": "context_only",
+        "visual_trigger_reason": "The building is in the background and partially occluded by trees. It has no direct relevance to immediate driving decisions or path planning.",
+        "review_confidence": "confirmed"
+      },
+      "area": "left_roadside",
+      "anchor_terms": [
+        "High-rise building",
+        "building",
+        "skyscraper"
+      ],
+      "state_terms": [
+        "Partially visible behind the trees in the upper left background."
+      ],
+      "cue_terms": [
+        "tall structure",
+        "windows",
+        "white facade"
+      ],
+      "entity_terms": [
+        "building",
+        "skyscraper"
+      ],
+      "element_evidence": {
+        "area": "left_roadside",
+        "anchor_terms": [
+          "High-rise building",
+          "building",
+          "skyscraper"
+        ],
+        "state_terms": [
+          "Partially visible behind the trees in the upper left background."
+        ],
+        "cue_terms": [
+          "tall structure",
+          "windows",
+          "white facade"
+        ],
+        "entity_terms": [
+          "building",
+          "skyscraper"
+        ]
+      },
+      "w1_admissibility": "rejected",
+      "w1_admissibility_reasons": [
+        "The building is in the background and partially occluded by trees. It has no direct relevance to immediate driving decisions or path planning."
+      ],
+      "eligible_for_tc": false,
+      "eligibility_reason": "The building is in the background and partially occluded by trees. It has no direct relevance to immediate driving decisions or path planning."
+    }
+  ],
+  "w1_element_evidence_items": [
+    {
+      "evidence_id": "W1_E001",
+      "area": "left_roadside",
+      "anchor_terms": [
+        "Pedestrian pushing a blue cart",
+        "pedestrian",
+        "cart",
+        "luggage"
+      ],
+      "state_terms": [
+        "Walking on the left edge of the road, facing away from the camera, near the guardrail."
+      ],
+      "cue_terms": [
+        "blue cart",
+        "dark clothing",
+        "walking away"
+      ],
+      "entity_terms": [
+        "pedestrian",
+        "cart",
+        "luggage"
+      ]
+    },
+    {
+      "evidence_id": "W1_E002",
+      "area": "left_roadside",
+      "anchor_terms": [
+        "Blue metal guardrail",
+        "guardrail",
+        "barrier"
+      ],
+      "state_terms": [
+        "Running along the left side, separating the road from the vegetation."
+      ],
+      "cue_terms": [
+        "blue",
+        "metal",
+        "barrier"
+      ],
+      "entity_terms": [
+        "guardrail",
+        "barrier"
+      ]
+    },
+    {
+      "evidence_id": "W1_E003",
+      "area": "left_roadside",
+      "anchor_terms": [
+        "Pink flowering bushes",
+        "bushes",
+        "vegetation"
+      ],
+      "state_terms": [
+        "Dense bushes with pink flowers located on the far left beyond the guardrail."
+      ],
+      "cue_terms": [
+        "pink flowers",
+        "green leaves",
+        "dense vegetation"
+      ],
+      "entity_terms": [
+        "bushes",
+        "vegetation"
+      ]
+    },
+    {
+      "evidence_id": "W1_E004",
+      "area": "front_center",
+      "anchor_terms": [
+        "Black sedan",
+        "car",
+        "vehicle",
+        "sedan"
+      ],
+      "state_terms": [
+        "Driving in the center lane, moving away from the camera."
+      ],
+      "cue_terms": [
+        "black",
+        "sedan",
+        "rear view",
+        "taillights"
+      ],
+      "entity_terms": [
+        "car",
+        "vehicle",
+        "sedan"
+      ]
+    },
+    {
+      "evidence_id": "W1_E005",
+      "area": "front_center",
+      "anchor_terms": [
+        "Dashed white lane markings",
+        "lane markings",
+        "road lines"
+      ],
+      "state_terms": [
+        "Separating the lanes on the asphalt road surface."
+      ],
+      "cue_terms": [
+        "white",
+        "dashed",
+        "lines"
+      ],
+      "entity_terms": [
+        "lane markings",
+        "road lines"
+      ]
+    },
+    {
+      "evidence_id": "W1_E006",
+      "area": "right_roadside",
+      "anchor_terms": [
+        "Red bollards",
+        "bollards",
+        "posts"
+      ],
+      "state_terms": [
+        "Lining the right side of the road, separating the driving lane from the side path."
+      ],
+      "cue_terms": [
+        "red",
+        "vertical posts",
+        "row"
+      ],
+      "entity_terms": [
+        "bollards",
+        "posts"
+      ]
+    },
+    {
+      "evidence_id": "W1_E007",
+      "area": "global_scene",
+      "anchor_terms": [
+        "Roadside trees",
+        "trees",
+        "vegetation"
+      ],
+      "state_terms": [
+        "Tall trees lining both sides of the road, casting shadows on the asphalt."
+      ],
+      "cue_terms": [
+        "green leaves",
+        "tall trunks",
+        "shadows"
+      ],
+      "entity_terms": [
+        "trees",
+        "vegetation"
+      ]
+    },
+    {
+      "evidence_id": "W1_E008",
+      "area": "left_roadside",
+      "anchor_terms": [
+        "High-rise building",
+        "building",
+        "skyscraper"
+      ],
+      "state_terms": [
+        "Partially visible behind the trees in the upper left background."
+      ],
+      "cue_terms": [
+        "tall structure",
+        "windows",
+        "white facade"
+      ],
+      "entity_terms": [
+        "building",
+        "skyscraper"
+      ]
+    }
+  ],
+  "tc_eligible_evidence_items": [
+    {
+      "evidence_id": "W1_E001",
+      "source_ref": "image_direct_W1_E001",
+      "source_bucket": "direct_image",
+      "region": "left_roadside",
+      "raw_visual_claim": "A pedestrian pushing a blue cart is walking on the left edge of the road.",
+      "functional_entity_class": "vru",
+      "open_world_label": "Pedestrian pushing a blue cart",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "unusual_placement",
+        "open_set_appearance"
+      ],
+      "driving_relevance": "critical",
+      "affected_driving_question_candidates": [
+        "observability",
+        "classification",
+        "free_space_occupancy"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "Pedestrian pushing a blue cart",
+        "visible_state": "Walking on the left edge of the road, facing away from the camera, near the guardrail.",
+        "visual_cues": [
+          "blue cart",
+          "dark clothing",
+          "walking away"
+        ],
+        "object_terms": [
+          "pedestrian",
+          "cart",
+          "luggage"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E001",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "vru",
+        "open_world_label": "Pedestrian pushing a blue cart",
+        "visual_state": "clear",
+        "candidate_mechanisms": [
+          "unusual_placement",
+          "open_set_appearance"
+        ],
+        "candidate_functions": [
+          "observability",
+          "classification",
+          "free_space_occupancy"
+        ],
+        "driving_relevance": "critical",
+        "visual_trigger_reason": "The pedestrian is walking on the road edge (unusual placement) rather than a sidewalk, pushing a cart which alters their profile. This is a critical hazard requiring immediate detection and path planning adjustment.",
+        "review_confidence": "confirmed"
+      },
+      "area": "left_roadside",
+      "anchor_terms": [
+        "Pedestrian pushing a blue cart",
+        "pedestrian",
+        "cart",
+        "luggage"
+      ],
+      "state_terms": [
+        "Walking on the left edge of the road, facing away from the camera, near the guardrail."
+      ],
+      "cue_terms": [
+        "blue cart",
+        "dark clothing",
+        "walking away"
+      ],
+      "entity_terms": [
+        "pedestrian",
+        "cart",
+        "luggage"
+      ],
+      "element_evidence": {
+        "area": "left_roadside",
+        "anchor_terms": [
+          "Pedestrian pushing a blue cart",
+          "pedestrian",
+          "cart",
+          "luggage"
+        ],
+        "state_terms": [
+          "Walking on the left edge of the road, facing away from the camera, near the guardrail."
+        ],
+        "cue_terms": [
+          "blue cart",
+          "dark clothing",
+          "walking away"
+        ],
+        "entity_terms": [
+          "pedestrian",
+          "cart",
+          "luggage"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "The pedestrian is walking on the road edge (unusual placement) rather than a sidewalk, pushing a cart which alters their profile. This is a critical hazard requiring immediate detection and path planning adjustment."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "The pedestrian is walking on the road edge (unusual placement) rather than a sidewalk, pushing a cart which alters their profile. This is a critical hazard requiring immediate detection and path planning adjustment."
+    },
+    {
+      "evidence_id": "W1_E007",
+      "source_ref": "image_direct_W1_E007",
+      "source_bucket": "direct_image",
+      "region": "global_scene",
+      "raw_visual_claim": "Tall trees line both sides of the road under a clear sky.",
+      "functional_entity_class": "background_artifact",
+      "open_world_label": "Roadside trees",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "roadside_screening"
+      ],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [
+        "observability",
+        "road_structure_boundary"
+      ],
+      "confidence_label": "probable",
+      "w1_visual_evidence": {
+        "visible_anchor": "Roadside trees",
+        "visible_state": "Tall trees lining both sides of the road, casting shadows on the asphalt.",
+        "visual_cues": [
+          "green leaves",
+          "tall trunks",
+          "shadows"
+        ],
+        "object_terms": [
+          "trees",
+          "vegetation"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E007",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "background_artifact",
+        "open_world_label": "Roadside trees",
+        "visual_state": "clear",
+        "candidate_mechanisms": [
+          "roadside_screening"
+        ],
+        "candidate_functions": [
+          "observability",
+          "road_structure_boundary"
+        ],
+        "driving_relevance": "supportive",
+        "visual_trigger_reason": "The tall trees line both sides and cast shadows on the road. Their density screens the roadside areas (sidewalks/buildings), which could hide pedestrians or other hazards emerging from the side, creating a roadside screening condition relevant to SOTIF.",
+        "review_confidence": "probable"
+      },
+      "area": "global_scene",
+      "anchor_terms": [
+        "Roadside trees",
+        "trees",
+        "vegetation"
+      ],
+      "state_terms": [
+        "Tall trees lining both sides of the road, casting shadows on the asphalt."
+      ],
+      "cue_terms": [
+        "green leaves",
+        "tall trunks",
+        "shadows"
+      ],
+      "entity_terms": [
+        "trees",
+        "vegetation"
+      ],
+      "element_evidence": {
+        "area": "global_scene",
+        "anchor_terms": [
+          "Roadside trees",
+          "trees",
+          "vegetation"
+        ],
+        "state_terms": [
+          "Tall trees lining both sides of the road, casting shadows on the asphalt."
+        ],
+        "cue_terms": [
+          "green leaves",
+          "tall trunks",
+          "shadows"
+        ],
+        "entity_terms": [
+          "trees",
+          "vegetation"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "The tall trees line both sides and cast shadows on the road. Their density screens the roadside areas (sidewalks/buildings), which could hide pedestrians or other hazards emerging from the side, creating a roadside screening condition relevant to SOTIF."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "The tall trees line both sides and cast shadows on the road. Their density screens the roadside areas (sidewalks/buildings), which could hide pedestrians or other hazards emerging from the side, creating a roadside screening condition relevant to SOTIF."
+    }
+  ],
+  "w1_admissibility_audit": [
+    {
+      "evidence_id": "W1_E001",
+      "source_ref": "image_direct_W1_E001",
+      "region": "left_roadside",
+      "functional_entity_class": "vru",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "unusual_placement",
+        "open_set_appearance"
+      ],
+      "driving_relevance": "critical",
+      "affected_driving_question_candidates": [
+        "observability",
+        "classification",
+        "free_space_occupancy"
+      ],
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "The pedestrian is walking on the road edge (unusual placement) rather than a sidewalk, pushing a cart which alters their profile. This is a critical hazard requiring immediate detection and path planning adjustment."
+      ],
+      "eligible_for_tc": true
+    },
+    {
+      "evidence_id": "W1_E002",
+      "source_ref": "image_direct_W1_E002",
+      "region": "left_roadside",
+      "functional_entity_class": "road_structure",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [
+        "road_structure_boundary"
+      ],
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "The guardrail clearly defines the left road boundary. While it is a clear object, its spatial relation separates the road from the vegetation, providing context for the drivable area limit but not presenting a specific perception-limiting condition itself."
+      ],
+      "eligible_for_tc": false
+    },
+    {
+      "evidence_id": "W1_E003",
+      "source_ref": "image_direct_W1_E003",
+      "region": "left_roadside",
+      "functional_entity_class": "background_artifact",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "context_only",
+      "affected_driving_question_candidates": [],
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "Dense vegetation on the far left. It serves as background context and does not directly impact driving decisions or obscure critical road features in this view."
+      ],
+      "eligible_for_tc": false
+    },
+    {
+      "evidence_id": "W1_E004",
+      "source_ref": "image_direct_W1_E004",
+      "region": "front_center",
+      "functional_entity_class": "vehicle",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "critical",
+      "affected_driving_question_candidates": [
+        "observability",
+        "classification"
+      ],
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "The lead vehicle is clearly visible and driving in the lane. While critical for longitudinal control, there are no immediate visual degradation factors (like severe occlusion or glare) making it a specific SOTIF trigger condition in this frame, other than being a standard dynamic obstacle."
+      ],
+      "eligible_for_tc": false
+    },
+    {
+      "evidence_id": "W1_E005",
+      "source_ref": "image_direct_W1_E005",
+      "region": "front_center",
+      "functional_entity_class": "road_structure",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [
+        "road_structure_boundary"
+      ],
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "Lane markings are clearly visible and define the lane structure. No ambiguity or degradation is observed."
+      ],
+      "eligible_for_tc": false
+    },
+    {
+      "evidence_id": "W1_E006",
+      "source_ref": "image_direct_W1_E006",
+      "region": "right_roadside",
+      "functional_entity_class": "road_structure",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [
+        "road_structure_boundary"
+      ],
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "The bollards clearly delineate the right road edge and separate the driving lane from the side path. They are distinct and do not present a perception challenge."
+      ],
+      "eligible_for_tc": false
+    },
+    {
+      "evidence_id": "W1_E007",
+      "source_ref": "image_direct_W1_E007",
+      "region": "global_scene",
+      "functional_entity_class": "background_artifact",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "roadside_screening"
+      ],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [
+        "observability",
+        "road_structure_boundary"
+      ],
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "The tall trees line both sides and cast shadows on the road. Their density screens the roadside areas (sidewalks/buildings), which could hide pedestrians or other hazards emerging from the side, creating a roadside screening condition relevant to SOTIF."
+      ],
+      "eligible_for_tc": true
+    },
+    {
+      "evidence_id": "W1_E008",
+      "source_ref": "image_direct_W1_E008",
+      "region": "left_roadside",
+      "functional_entity_class": "background_artifact",
+      "visual_state": "occluded",
+      "degradation_mechanisms": [],
+      "driving_relevance": "context_only",
+      "affected_driving_question_candidates": [],
+      "w1_admissibility": "rejected",
+      "w1_admissibility_reasons": [
+        "The building is in the background and partially occluded by trees. It has no direct relevance to immediate driving decisions or path planning."
+      ],
+      "eligible_for_tc": false
+    }
+  ],
+  "ledger_meta": {
+    "num_evidence": 8,
+    "num_tc_eligible": 2,
+    "num_context_only": 2,
+    "w1_admissibility_distribution": {
+      "admissible": 2,
+      "audit_only": 5,
+      "rejected": 1
+    },
+    "created_at_unix": 1781523961.302879,
+    "source": "direct_vlm_w1_evidence_ledger",
+    "primary_source": "image",
+    "legacy_python_semantic_conversion": false,
+    "w1_output_policy": "pure_visual_w1_plus_llm_tc_eligibility_review",
+    "w1_evidence_items_compat_alias": "reviewed_w1_trace_items",
+    "validation": {
+      "valid": true,
+      "issues": [],
+      "item_issues": [],
+      "num_items": 8
+    },
+    "eligibility_review_validation": {
+      "valid": true,
+      "issues": [],
+      "item_issues": [],
+      "num_items": 8
+    },
+    "num_generation_attempts": 1,
+    "repair_policy": "llm_retry_only_no_python_semantic_fill",
+    "w1_tc_eligibility_review_source": "llm"
+  }
+}

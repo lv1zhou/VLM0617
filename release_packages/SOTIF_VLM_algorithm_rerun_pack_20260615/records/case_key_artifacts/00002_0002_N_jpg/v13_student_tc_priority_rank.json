@@ -1,0 +1,29 @@
+{
+  "schema_version": "student_tc_priority_rank_v13",
+  "ranked_tcs": [
+    {
+      "tc_id": "TC_02",
+      "student_priority_rank": 1,
+      "student_keep": true,
+      "priority_reason": "Strong review strength with concrete visual anchor (yellow temporary barriers) directly impacting road structure boundary and free space occupancy definitions in a construction zone.",
+      "unique_pl_coverage": [
+        "PL_road_structure_limitation"
+      ]
+    },
+    {
+      "tc_id": "TC_01",
+      "student_priority_rank": 2,
+      "student_keep": true,
+      "priority_reason": "Covers the remaining active PL regarding traffic control limitations; the split signal state (red left, green right) at distance creates a specific lane-mapping challenge.",
+      "unique_pl_coverage": [
+        "PL_traffic_control_limitation"
+      ]
+    }
+  ],
+  "ranking_notes": "Selected both available active TCs to ensure complete coverage of the two active PLs (road structure and traffic control limitations). TC_02 is ranked first due to its 'strong' review strength and critical role in defining the drivable area against construction barriers.",
+  "ranking_meta": {
+    "source": "llm_student_tc_priority_rank",
+    "num_active_tcs": 2,
+    "num_ranked_tcs": 2
+  }
+}

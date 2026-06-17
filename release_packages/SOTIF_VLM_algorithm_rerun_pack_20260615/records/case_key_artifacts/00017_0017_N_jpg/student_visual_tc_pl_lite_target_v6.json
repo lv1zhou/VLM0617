@@ -1,0 +1,39 @@
+{
+  "v": "stc6",
+  "decision": "activate",
+  "ve": [
+    {
+      "id": "E1",
+      "area": "left_roadside",
+      "obj": "Pedestrian pushing a blue cart; pedestrian; cart; luggage",
+      "cue": "blue cart; dark clothing; walking away"
+    }
+  ],
+  "tc": [
+    {
+      "id": "T1",
+      "ve": [
+        "E1"
+      ],
+      "text": "A pedestrian pushing a blue cart walks away from the camera on the left road edge, positioned in the narrow space between the driving lane and a blue metal guardrail.",
+      "func": [
+        "classification",
+        "observability"
+      ]
+    }
+  ],
+  "pl": [
+    {
+      "key": "PL_object_classification_limitation",
+      "tc": [
+        "T1"
+      ]
+    },
+    {
+      "key": "PL_vru_observability_limitation",
+      "tc": [
+        "T1"
+      ]
+    }
+  ]
+}

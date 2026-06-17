@@ -1,0 +1,31 @@
+{
+  "schema_version": "student_tc_priority_rank_v13",
+  "ranked_tcs": [
+    {
+      "tc_id": "TC_01",
+      "student_priority_rank": 1,
+      "student_keep": true,
+      "priority_reason": "Pervasive dappled shadows obscure the yellow center line and road surface, directly impacting lane boundary detection and visual quality; covers two critical PLs.",
+      "unique_pl_coverage": [
+        "PL_road_structure_limitation",
+        "PL_visual_quality_limitation"
+      ]
+    },
+    {
+      "tc_id": "TC_02",
+      "student_priority_rank": 2,
+      "student_keep": true,
+      "priority_reason": "Partial occlusion of the parked silver van by tree trunks creates a detection and classification challenge for roadside obstacles; covers remaining active PLs.",
+      "unique_pl_coverage": [
+        "PL_object_detection_limitation",
+        "PL_object_classification_limitation"
+      ]
+    }
+  ],
+  "ranking_notes": "Both active TCs are retained to ensure full coverage of all 4 active PLs. TC_01 is ranked first as the lighting condition (shadows) affects the entire drivable area and lane markings, which is fundamental for path planning. TC_02 is ranked second as it addresses a specific occlusion scenario on the roadside.",
+  "ranking_meta": {
+    "source": "llm_student_tc_priority_rank",
+    "num_active_tcs": 2,
+    "num_ranked_tcs": 2
+  }
+}

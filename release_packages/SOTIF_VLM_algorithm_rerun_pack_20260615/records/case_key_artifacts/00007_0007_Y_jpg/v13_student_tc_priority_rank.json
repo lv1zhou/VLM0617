@@ -1,0 +1,30 @@
+{
+  "schema_version": "student_tc_priority_rank_v13",
+  "ranked_tcs": [
+    {
+      "tc_id": "TC_01",
+      "student_priority_rank": 1,
+      "student_keep": true,
+      "priority_reason": "Strong SOTIF trigger: atmospheric haze reduces contrast of distant skyline and overhead gantry signs, directly limiting visual quality and traffic control recognition.",
+      "unique_pl_coverage": [
+        "PL_visual_quality_limitation",
+        "PL_traffic_control_limitation"
+      ]
+    },
+    {
+      "tc_id": "TC_02",
+      "student_priority_rank": 2,
+      "student_keep": true,
+      "priority_reason": "Distinct structural occlusion: continuous green barrier panels on the left block the curb and roadside area, limiting road structure boundary definition and free space observability.",
+      "unique_pl_coverage": [
+        "PL_road_structure_limitation"
+      ]
+    }
+  ],
+  "ranking_notes": "Selected both active TCs to cover all three active PLs. TC_01 is ranked first as it addresses global environmental conditions (haze) affecting multiple perception functions (visual quality, traffic control). TC_02 is ranked second to cover the remaining PL (road structure limitation) caused by the physical barrier on the left.",
+  "ranking_meta": {
+    "source": "llm_student_tc_priority_rank",
+    "num_active_tcs": 2,
+    "num_ranked_tcs": 2
+  }
+}

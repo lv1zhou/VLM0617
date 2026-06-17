@@ -1,0 +1,147 @@
+{
+  "schema_version": "v13_w1_tc_eligibility_review_v1",
+  "sample_id": "00010_0010_N_jpg",
+  "records": [
+    {
+      "evidence_id": "W1_E001",
+      "tc_eligibility": "audit_only",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "White sedan",
+      "visual_state": "clear",
+      "candidate_mechanisms": [],
+      "candidate_functions": [],
+      "driving_relevance": "context_only",
+      "visual_trigger_reason": "Parked vehicle on the side, clear visibility, no immediate occlusion of critical cues.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E002",
+      "tc_eligibility": "audit_only",
+      "functional_entity_class": "vru",
+      "open_world_label": "Two pedestrians",
+      "visual_state": "clear",
+      "candidate_mechanisms": [],
+      "candidate_functions": [],
+      "driving_relevance": "supportive",
+      "visual_trigger_reason": "Pedestrians standing near curb, clearly visible, no significant occlusion or perception degradation.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E003",
+      "tc_eligibility": "audit_only",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "White SUV",
+      "visual_state": "clear",
+      "candidate_mechanisms": [],
+      "candidate_functions": [],
+      "driving_relevance": "critical",
+      "visual_trigger_reason": "Lead vehicle in lane, clearly visible, standard driving scenario without specific perception limitations.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E004",
+      "tc_eligibility": "eligible",
+      "functional_entity_class": "traffic_control",
+      "open_world_label": "Traffic light gantry",
+      "visual_state": "low_detail",
+      "candidate_mechanisms": [
+        "far_distance",
+        "small_object"
+      ],
+      "candidate_functions": [
+        "traffic_control_recognition"
+      ],
+      "driving_relevance": "critical",
+      "visual_trigger_reason": "Traffic light is far ahead and appears small, which can challenge recognition algorithms at distance.",
+      "review_confidence": "probable"
+    },
+    {
+      "evidence_id": "W1_E005",
+      "tc_eligibility": "audit_only",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "Black sedan",
+      "visual_state": "low_detail",
+      "candidate_mechanisms": [
+        "far_distance"
+      ],
+      "candidate_functions": [
+        "observability"
+      ],
+      "driving_relevance": "supportive",
+      "visual_trigger_reason": "Vehicle further ahead in lane, distance may affect tracking but currently visible.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E006",
+      "tc_eligibility": "audit_only",
+      "functional_entity_class": "road_structure",
+      "open_world_label": "Green fence",
+      "visual_state": "clear",
+      "candidate_mechanisms": [],
+      "candidate_functions": [],
+      "driving_relevance": "context_only",
+      "visual_trigger_reason": "Continuous fence defining road edge, clear visibility, no immediate hazard screening.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E007",
+      "tc_eligibility": "eligible",
+      "functional_entity_class": "traffic_control",
+      "open_world_label": "Orange traffic cones",
+      "visual_state": "clear",
+      "candidate_mechanisms": [
+        "temporary_traffic_control",
+        "unusual_placement"
+      ],
+      "candidate_functions": [
+        "traffic_control_recognition",
+        "free_space_occupancy"
+      ],
+      "driving_relevance": "critical",
+      "visual_trigger_reason": "Temporary traffic control devices (cones) and barrier on road edge indicate a work zone or obstruction, requiring recognition and path planning adjustment.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E008",
+      "tc_eligibility": "audit_only",
+      "functional_entity_class": "road_structure",
+      "open_world_label": "Yellow dashed line",
+      "visual_state": "clear",
+      "candidate_mechanisms": [],
+      "candidate_functions": [],
+      "driving_relevance": "critical",
+      "visual_trigger_reason": "Standard lane marking, clearly visible, no degradation.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E009",
+      "tc_eligibility": "audit_only",
+      "functional_entity_class": "background_artifact",
+      "open_world_label": "High-rise residential buildings",
+      "visual_state": "clear",
+      "candidate_mechanisms": [],
+      "candidate_functions": [],
+      "driving_relevance": "context_only",
+      "visual_trigger_reason": "Background structures, not directly relevant to immediate driving decisions.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E010",
+      "tc_eligibility": "eligible",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "Row of parked cars",
+      "visual_state": "clear",
+      "candidate_mechanisms": [
+        "roadside_screening",
+        "partial_occlusion"
+      ],
+      "candidate_functions": [
+        "observability",
+        "free_space_occupancy"
+      ],
+      "driving_relevance": "supportive",
+      "visual_trigger_reason": "Parked vehicles on the roadside create screening effects, potentially hiding pedestrians or other hazards emerging from the sidewalk area.",
+      "review_confidence": "probable"
+    }
+  ]
+}

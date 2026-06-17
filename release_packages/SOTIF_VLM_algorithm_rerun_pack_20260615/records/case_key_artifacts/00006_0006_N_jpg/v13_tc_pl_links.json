@@ -1,0 +1,209 @@
+{
+  "schema_version": "tc_pl_mapping_llm_only_v1",
+  "tc_pl_mappings": [
+    {
+      "tc_id": "TC_01",
+      "tc_description": "A silver van is positioned very close on the right adjacent lane, partially cut off by the camera frame edge.",
+      "tc_confidence": "confirmed",
+      "mapped_pls": [
+        {
+          "pl_key": "PL_object_detection_limitation",
+          "relevance_label": "strong",
+          "reasoning": "The silver van is partially cut off by the camera frame edge, limiting the detection of its full extent and trajectory.",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "tc_id": "TC_02",
+      "tc_description": "A red truck cab is partially visible on the far left edge of the image, cut off by the camera frame.",
+      "tc_confidence": "confirmed",
+      "mapped_pls": [
+        {
+          "pl_key": "PL_object_detection_limitation",
+          "relevance_label": "strong",
+          "reasoning": "The red truck cab is partially cut off by the camera frame edge, limiting the detection of its full extent and position.",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "tc_id": "TC_03",
+      "tc_description": "Distant high-rise buildings and traffic signals appear faint and low-contrast in hazy atmospheric conditions.",
+      "tc_confidence": "confirmed",
+      "mapped_pls": [
+        {
+          "pl_key": "PL_visual_quality_limitation",
+          "relevance_label": "strong",
+          "reasoning": "Hazy atmospheric conditions reduce contrast and visual quality for distant objects, directly affecting the visibility field.",
+          "role": "primary"
+        },
+        {
+          "pl_key": "PL_traffic_control_limitation",
+          "relevance_label": "strong",
+          "reasoning": "The TC explicitly names distant traffic signals appearing faint and low-contrast due to haze, which directly limits the recognition of traffic control cues.",
+          "role": "primary"
+        }
+      ]
+    }
+  ],
+  "tc_pl_links": [
+    {
+      "tc_id": "TC_01",
+      "pl_key": "PL_object_detection_limitation",
+      "canonical_pl_key": "PL_object_existence_detection_limitation",
+      "relevance_label": "strong",
+      "role": "primary",
+      "semantic_reason": "The silver van is partially cut off by the camera frame edge, limiting the detection of its full extent and trajectory.",
+      "reasoning": "The silver van is partially cut off by the camera frame edge, limiting the detection of its full extent and trajectory.",
+      "evidence_basis": [
+        "W1_E007"
+      ],
+      "precision_check": {
+        "directly_supported_by_tc_text": true,
+        "directly_supported_by_image": true,
+        "uses_primary_affected_function": true,
+        "not_only_secondary_or_downstream": true,
+        "reason": "Frame cutoff directly limits the detection of the vehicle's full bounding box and extent."
+      },
+      "mapping_source": "llm_semantic_mapping"
+    },
+    {
+      "tc_id": "TC_02",
+      "pl_key": "PL_object_detection_limitation",
+      "canonical_pl_key": "PL_object_existence_detection_limitation",
+      "relevance_label": "strong",
+      "role": "primary",
+      "semantic_reason": "The red truck cab is partially cut off by the camera frame edge, limiting the detection of its full extent and position.",
+      "reasoning": "The red truck cab is partially cut off by the camera frame edge, limiting the detection of its full extent and position.",
+      "evidence_basis": [
+        "W1_E008"
+      ],
+      "precision_check": {
+        "directly_supported_by_tc_text": true,
+        "directly_supported_by_image": true,
+        "uses_primary_affected_function": true,
+        "not_only_secondary_or_downstream": true,
+        "reason": "Frame cutoff directly limits the detection of the vehicle's full bounding box and extent."
+      },
+      "mapping_source": "llm_semantic_mapping"
+    },
+    {
+      "tc_id": "TC_03",
+      "pl_key": "PL_visual_quality_limitation",
+      "canonical_pl_key": "PL_scene_visibility_quality_limitation",
+      "relevance_label": "strong",
+      "role": "primary",
+      "semantic_reason": "Hazy atmospheric conditions reduce contrast and visual quality for distant objects, directly affecting the visibility field.",
+      "reasoning": "Hazy atmospheric conditions reduce contrast and visual quality for distant objects, directly affecting the visibility field.",
+      "evidence_basis": [
+        "W1_E013",
+        "W1_E009"
+      ],
+      "precision_check": {
+        "directly_supported_by_tc_text": true,
+        "directly_supported_by_image": true,
+        "uses_primary_affected_function": true,
+        "not_only_secondary_or_downstream": true,
+        "reason": "Haze and low contrast are explicitly named as the visible condition degrading visual quality."
+      },
+      "mapping_source": "llm_semantic_mapping"
+    },
+    {
+      "tc_id": "TC_03",
+      "pl_key": "PL_traffic_control_limitation",
+      "canonical_pl_key": "PL_traffic_control_recognition_limitation",
+      "relevance_label": "strong",
+      "role": "primary",
+      "semantic_reason": "The TC explicitly names distant traffic signals appearing faint and low-contrast due to haze, which directly limits the recognition of traffic control cues.",
+      "reasoning": "The TC explicitly names distant traffic signals appearing faint and low-contrast due to haze, which directly limits the recognition of traffic control cues.",
+      "evidence_basis": [
+        "W1_E009"
+      ],
+      "precision_check": {
+        "directly_supported_by_tc_text": true,
+        "directly_supported_by_image": true,
+        "uses_primary_affected_function": true,
+        "not_only_secondary_or_downstream": true,
+        "reason": "Traffic signals are explicitly named in the TC text and the hazy low-contrast cue directly impacts their recognition."
+      },
+      "mapping_source": "llm_semantic_mapping"
+    }
+  ],
+  "rejected_tc_pl_links": [
+    {
+      "tc_id": "TC_01",
+      "pl_key": "PL_road_structure_limitation",
+      "canonical_pl_key": "PL_road_structure_perception_limitation",
+      "relevance_label": "none",
+      "role": "rejected",
+      "rejection_reason": "Free-space occupancy is affected by the cut-off vehicle, not by road edge, curb, barrier, or lane boundary ambiguity.",
+      "rejection_type": "wrong_pl_ontology",
+      "mapping_source": "llm_semantic_mapping"
+    },
+    {
+      "tc_id": "TC_01",
+      "pl_key": "PL_object_classification_limitation",
+      "canonical_pl_key": "PL_object_classification_limitation",
+      "relevance_label": "none",
+      "role": "rejected",
+      "rejection_reason": "Classification is listed as a secondary possible function in the TC; the primary impact is observability and detection extent.",
+      "rejection_type": "secondary_only",
+      "mapping_source": "llm_semantic_mapping"
+    },
+    {
+      "tc_id": "TC_02",
+      "pl_key": "PL_road_structure_limitation",
+      "canonical_pl_key": "PL_road_structure_perception_limitation",
+      "relevance_label": "none",
+      "role": "rejected",
+      "rejection_reason": "Free-space occupancy is affected by the cut-off vehicle, not by road structure ambiguity.",
+      "rejection_type": "wrong_pl_ontology",
+      "mapping_source": "llm_semantic_mapping"
+    },
+    {
+      "tc_id": "TC_02",
+      "pl_key": "PL_object_classification_limitation",
+      "canonical_pl_key": "PL_object_classification_limitation",
+      "relevance_label": "none",
+      "role": "rejected",
+      "rejection_reason": "Classification is listed as a secondary possible function in the TC.",
+      "rejection_type": "secondary_only",
+      "mapping_source": "llm_semantic_mapping"
+    },
+    {
+      "tc_id": "TC_03",
+      "pl_key": "PL_object_classification_limitation",
+      "canonical_pl_key": "PL_object_classification_limitation",
+      "relevance_label": "none",
+      "role": "rejected",
+      "rejection_reason": "Classification is listed as a secondary possible function in the TC; the primary impact is visual quality.",
+      "rejection_type": "secondary_only",
+      "mapping_source": "llm_semantic_mapping"
+    },
+    {
+      "tc_id": "TC_03",
+      "pl_key": "PL_object_detection_limitation",
+      "canonical_pl_key": "PL_object_existence_detection_limitation",
+      "relevance_label": "none",
+      "role": "rejected",
+      "rejection_reason": "Detection range reduction is a downstream effect of visual quality degradation; observability is primary but detection of specific objects is secondary unless explicitly named as the primary target.",
+      "rejection_type": "secondary_only",
+      "mapping_source": "llm_semantic_mapping"
+    }
+  ],
+  "mapping_meta": {
+    "source": "llm_tc_pl_mapping_v1",
+    "num_links": 4,
+    "num_rejected_links": 6,
+    "validation": {
+      "valid": true,
+      "issues": [],
+      "item_issues": [],
+      "num_links": 4,
+      "num_rejected_links": 6
+    },
+    "pl_precision_required": true,
+    "semantic_fallback": false
+  }
+}

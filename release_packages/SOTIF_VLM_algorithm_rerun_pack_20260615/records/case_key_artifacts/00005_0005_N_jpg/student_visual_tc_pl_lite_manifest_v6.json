@@ -1,0 +1,36 @@
+{
+  "schema_version": "student_visual_tc_pl_lite_manifest_v6",
+  "ranking_source": "student_tc_rank_unavailable_no_python_fallback",
+  "student_target_status": "blocked_no_llm_rank",
+  "not_for_training": true,
+  "blocked_reason": "student_tc_rank_unavailable_no_python_fallback",
+  "ranking_required": true,
+  "budgets": {
+    "ve": 3,
+    "tc": 3,
+    "tc_unique_pl_exception": 4,
+    "pl": 6
+  },
+  "quality": {
+    "valid": true,
+    "issues": [],
+    "num_ve": 0,
+    "num_tc": 0,
+    "num_pl": 0
+  },
+  "dropped_tcs": [
+    {
+      "tc_id": "TC_01",
+      "priority_reason": ""
+    }
+  ],
+  "dropped_unique_pl": [],
+  "kept_active_pl": [],
+  "tc_budget_exception_reason": "",
+  "compression": {
+    "reference_schema": "student_structured_reference_for_v6",
+    "reference_chars": 7388,
+    "v6_chars": 57,
+    "ratio": 0.0077
+  }
+}

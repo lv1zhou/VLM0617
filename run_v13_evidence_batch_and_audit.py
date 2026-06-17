@@ -40,29 +40,33 @@ OUTPUT_ROOT = PROJECT_DIR / "output_v13_evidence"
 LOG_DIR = OUTPUT_ROOT / "_logs"
 
 PY_FILES = [
-    "sotif_teacher_V11.py",
+    "run_v13_direct_sample.py",
     "sotif_teacher_V13_evidence_pipeline.py",
     "sotif_teacher_V13_challenge_module.py",
-    "sotif_teacher_V13_tc_pl_mapping.py",
     "sotif_teacher_V13_student_export.py",
     "test_v13_evidence_pipeline.py",
     "run_v13_evidence_batch_and_audit.py",
 ]
 
 REQUIRED_V13_FILES = [
-    "student_train_structured_v13.jsonl",
-    "student_train_reasoning_light_v13.jsonl",
-    "student_train_boundary_v13.jsonl",
-    "student_train_decision_compact_v13.jsonl",
-    "student_train_boundary_compact_v13.jsonl",
-    "student_train_tc_composition_compact_v13.jsonl",
-    "student_vlm_tc_pl_compact_sft_v13.jsonl",
-    "student_vlm_tc_pl_compact_target_v13.json",
-    "student_vlm_tc_pl_compact_manifest_v13.json",
-    "student_train_manifest_v13.json",
-    "student_train_sampling_manifest_v13.json",
+    "student_visual_tc_pl_lite_sft_v6.jsonl",
+    "student_visual_tc_pl_lite_target_v6.json",
+    "student_visual_tc_pl_lite_manifest_v6.json",
+    "v13_student_tc_priority_rank.json",
+    "v13_w1_element_evidence.json",
+    "v13_w1_element_evidence.jsonl",
+    "v13_visual_trigger_groups.json",
+    "v13_visual_trigger_group_quality.json",
+    "v13_image_first_tc_candidates.json",
+    "v13_iso21448_tc_review.json",
+    "v13_iso21448_tc_review.jsonl",
+    "v13_tc_merge_plan.json",
+    "v13_reviewed_tc_set.json",
     "audit_export_v13.jsonl",
     "v13_evidence_ledger.json",
+    "v13_w1_visual_evidence.json",
+    "v13_w1_tc_eligibility_review.json",
+    "v13_reviewed_w1_trace.json",
     "v13_w1_admissibility_audit.json",
     "v13_w1_admissibility_audit.jsonl",
     "v13_w1_regional_synthesis.json",
@@ -77,9 +81,20 @@ REQUIRED_V13_FILES = [
     "v13_tc_candidate_pool.jsonl",
     "v13_tc_verification_report.json",
     "v13_tc_reliability_gate.json",
-    "v13_pl_admissibility.json",
+    "v13_tc_pl_mapping_policy.json",
     "v13_tc_pl_links.json",
     "v13_evidence_pipeline_result.json",
+]
+
+OPTIONAL_STUDENT_TRACE_FILES = [
+    "student_train_structured_v13.jsonl",
+    "student_train_reasoning_light_v13.jsonl",
+    "student_train_boundary_v13.jsonl",
+    "student_train_decision_compact_v13.jsonl",
+    "student_train_boundary_compact_v13.jsonl",
+    "student_train_tc_composition_compact_v13.jsonl",
+    "student_train_manifest_v13.json",
+    "student_train_sampling_manifest_v13.json",
 ]
 
 ACTIVE_LINK_LABELS = {"strong", "moderate"}
@@ -87,118 +102,8 @@ ACTIVE_LINK_ROLES = {"primary", "secondary"}
 W1_ID_RE = re.compile(r"^W1_E\d{3,}$")
 LABEL_SOURCE = "assistant_expert_gold"
 
-STUDENT_MINIMAL_PROMPT_V15 = (
-    "<image>\n"
-    "Build a compact TRACE-SOTIF-Lite perception trace from this driving image. "
-    "First write Perceptual Evidence Units (PEUs), then TC perception triggers from PEUs, "
-    "then PL links from TCs. "
-    "Return exactly one JSON object for schema student_sotif_trace_v15. "
-    "Required keys exactly: schema_version, status, peu, tc, pl, abstain_code. "
-    "status is a trace status, not a driving action, and must be one of: active, abstain, boundary. "
-    "peu objects use only id, loc, obj, cue. "
-    "tc objects use only id, q, peu. "
-    "pl objects use only key, tc. "
-    "Allowed PL keys: PL_object_detection_limitation, PL_object_classification_limitation, "
-    "PL_road_structure_limitation, PL_vru_observability_limitation, PL_visual_quality_limitation, "
-    "PL_traffic_control_limitation. "
-    "Budgets: peu<=6, tc<=8, pl<=6. Include every visually supported active PL. "
-    "Every TC must cite existing PEU ids. Every PL must cite existing TC ids. "
-    "If no supported PL exists, use status abstain or boundary, pl=[], and a valid abstain_code. "
-    "Use short visible evidence cues only. "
-    "Do not output any other keys. Do not output keys named decision, action, recommendation, risk, confidence, "
-    "score, reason, camera, categories, student, w1, obs, text, or visibility. Do not output driving actions, control advice, "
-    "collision prediction, risk scores, or scene recommendations. JSON only."
-)
 
-STUDENT_MINIMAL_SYSTEM_V15 = (
-    "You are TRACE-SOTIF-Lite, a compact SOTIF perception-trace writer for driving images. "
-    "Convert visible image evidence into PEUs, TC triggers, and PL links. Output JSON only. "
-    "Never output driving actions, recommendations, "
-    "confidence, risk scores, or collision predictions."
-)
-
-STUDENT_FAST_1S_SYSTEM_V1 = (
-    "You are a TRACE-SOTIF-Fast-1S student model for driving-image perception analysis. "
-    "Output one coded JSON. PEU=loc|object|cue, TC=short condition from PEU, "
-    "PL=numbered perception-limitation code. JSON only."
-)
-
-STUDENT_FAST_1S_PROMPT_V1 = (
-    "<image>\n"
-    "Return exactly one TRACE-SOTIF-Fast JSON with keys v,peu,tc,pl,ab. "
-    "Format: {\"v\":\"f1d\",\"peu\":\"\",\"tc\":\"\",\"pl\":0,\"ab\":1}. "
-    "pl codes: 0 none, 1 object_detection, 2 object_classification, 3 road_structure, "
-    "4 vru_observability, 5 visual_quality, 6 traffic_control. "
-    "ab codes: 0 none, 1 clean_scene, 2 weak_evidence, 3 boundary_case. "
-    "If a perception limitation is supported, write one strongest PEU as loc|object|cue, "
-    "one short TC text derived from the PEU, pl in 1..6, and ab=0. "
-    "If no supported PL exists, use pl=0 and ab in 1..3. "
-    "Do not output label names, actions, risk, confidence, placeholders, or extra keys. JSON only."
-)
-
-STUDENT_FAST_TC_SYSTEM_V1 = (
-    "You are a TRACE-SOTIF-Fast-TC student model. Output important TC chains from a driving image. "
-    "Each TC chain has PEU evidence, short TC text, and a numbered PL code. JSON only."
-)
-
-STUDENT_FAST_TC_PROMPT_V1 = (
-    "<image>\n"
-    "Return exactly one TRACE-SOTIF-Fast-TC JSON with keys v,tc,ab. "
-    "Format: {\"v\":\"ftc2\",\"tc\":[{\"peu\":\"loc|object|cue\",\"text\":\"short TC text\",\"pl\":3}],\"ab\":0}. "
-    "Each tc item has exactly keys peu,text,pl. PEU must be loc|object|cue. "
-    "Text must be a short triggering condition derived from the PEU. "
-    "PL codes: 1 object_detection, 2 object_classification, 3 road_structure, "
-    "4 vru_observability, 5 visual_quality, 6 traffic_control. "
-    "Keep all important supported TC chains, not a fixed number. Important means strong support, "
-    "primary moderate support, unique PL coverage, or the only supported TC. Hard cap 6 chains. "
-    "If no supported PL exists, use tc=[] and ab in 1..3. If any TC is kept, use ab=0. "
-    "Do not output label names, actions, risk, confidence, placeholders, or extra keys. JSON only."
-)
-
-FAST_1S_PL_TO_CODE = {
-    "PL_object_detection_limitation": 1,
-    "PL_object_classification_limitation": 2,
-    "PL_road_structure_limitation": 3,
-    "PL_vru_observability_limitation": 4,
-    "PL_visual_quality_limitation": 5,
-    "PL_traffic_control_limitation": 6,
-}
-
-FAST_1S_AB_TO_CODE = {
-    "none": 0,
-    "clean_scene": 1,
-    "weak_evidence": 2,
-    "boundary_case": 3,
-    "all_tcs_audit_only_or_rejected": 2,
-    "no_generated_tc": 2,
-    "no_retained_tc": 2,
-}
-
-FAST_TC_COMPRESSION_MODEL = (os.getenv("FAST_TC_MODEL") or os.getenv("QWEN_VL_MODEL") or "qwen-vl-max-latest").strip()
-FAST_TC_COMPRESSION_TEMPERATURE = float(os.getenv("FAST_TC_TEMPERATURE", "0.2"))
-FAST_TC_COMPRESSION_MAX_TOKENS = int(os.getenv("FAST_TC_MAX_TOKENS", "512"))
-FAST_TC_COMPRESSION_MAX_ATTEMPTS = max(1, int(os.getenv("FAST_TC_MAX_ATTEMPTS", "2")))
-FAST_TC_COMPRESSION_MAX_LEN = int(os.getenv("FAST_TC_MAX_LEN", "120"))
-
-ALLOWED_STUDENT_PL_KEYS = {
-    "PL_object_detection_limitation",
-    "PL_object_classification_limitation",
-    "PL_road_structure_limitation",
-    "PL_vru_observability_limitation",
-    "PL_visual_quality_limitation",
-    "PL_traffic_control_limitation",
-}
-ALLOWED_STUDENT_STATUS = {"active", "abstain", "boundary"}
-ALLOWED_STUDENT_TC_QUESTIONS = {
-    "road_structure_boundary",
-    "free_space_occupancy",
-    "observability",
-    "existence_identity",
-    "classification",
-    "visual_quality",
-    "traffic_control_recognition",
-}
-LEGACY_LABEL_SOURCES = {"assistant_expert_prefill", "assistant_expert_gold"}
+ACCEPTED_LABEL_SOURCES = {"assistant_expert_prefill", "assistant_expert_gold"}
 EXPERT_ANNOTATOR_ID = "assistant_expert_gold_0"
 VERIFICATION_STATUS = "verified_by_assistant_expert"
 
@@ -365,6 +270,13 @@ def run_command(
     write_text(log_path, header, append=append)
     body_parts: List[str] = []
     code = 1
+
+    def safe_console_write(text: str) -> None:
+        try:
+            print(text, end="", flush=True)
+        except OSError:
+            pass
+
     try:
         proc = subprocess.Popen(
             cmd,
@@ -383,20 +295,20 @@ def run_command(
             if line:
                 body_parts.append(line)
                 write_text(log_path, line, append=True)
-                print(line, end="", flush=True)
+                safe_console_write(line)
             elif proc.poll() is not None:
                 remainder = proc.stdout.read() or ""
                 if remainder:
                     body_parts.append(remainder)
                     write_text(log_path, remainder, append=True)
-                    print(remainder, end="", flush=True)
+                    safe_console_write(remainder)
                 break
             if timeout is not None and (time.time() - start) > timeout:
                 proc.kill()
                 timeout_msg = f"\n[TIMEOUT] Command exceeded {timeout} seconds.\n"
                 body_parts.append(timeout_msg)
                 write_text(log_path, timeout_msg, append=True)
-                print(timeout_msg, end="", flush=True)
+                safe_console_write(timeout_msg)
                 code = 124
                 break
         if proc.poll() is not None and code not in {124}:
@@ -405,7 +317,7 @@ def run_command(
         error_msg = f"\n[ERROR] run_command failed: {exc}\n"
         body_parts.append(error_msg)
         write_text(log_path, error_msg, append=True)
-        print(error_msg, end="", flush=True)
+        safe_console_write(error_msg)
         code = 1
     elapsed = time.time() - start
     footer = f"\n[exit_code] {code}\n[elapsed_seconds] {elapsed:.3f}\n"
@@ -640,6 +552,7 @@ def audit_run(sample_id: str, run_dir: Path) -> Dict[str, Any]:
     boundary_compact_records = load_jsonl(run_dir / "student_train_boundary_compact_v13.jsonl") if (run_dir / "student_train_boundary_compact_v13.jsonl").exists() else []
     composition_compact_records = load_jsonl(run_dir / "student_train_tc_composition_compact_v13.jsonl") if (run_dir / "student_train_tc_composition_compact_v13.jsonl").exists() else []
     student_manifest = as_dict(load_json(run_dir / "student_train_manifest_v13.json")) if (run_dir / "student_train_manifest_v13.json").exists() else {}
+    optional_trace_present = any((run_dir / name).exists() for name in OPTIONAL_STUDENT_TRACE_FILES)
     w1_consumption = as_dict(load_json(run_dir / "v13_w1_tc_consumption.json")) if (run_dir / "v13_w1_tc_consumption.json").exists() else {}
     open_pl_audit = as_dict(load_json(run_dir / "v13_open_pl_candidate_audit.json")) if (run_dir / "v13_open_pl_candidate_audit.json").exists() else {}
 
@@ -733,14 +646,14 @@ def audit_run(sample_id: str, run_dir: Path) -> Dict[str, Any]:
                 "failure_type": "weak_or_none_link_activates_pl",
                 "detail": f"{clean_text(link.get('tc_id'))}->{pl_key}",
             })
-        if "admissibility_pass" not in link or not clean_text(link.get("gate_reason")):
+        if not clean_text(link.get("mapping_source")) or not clean_text(link.get("semantic_reason")):
             issues.append({
-                "failure_type": "link_missing_gate_trace",
+                "failure_type": "link_missing_llm_mapping_trace",
                 "detail": f"{clean_text(link.get('tc_id'))}->{pl_key}",
             })
-        if link_is_active(link) and not clean_text(link.get("functional_gate_reason")):
+        if link_is_active(link) and not as_list(link.get("evidence_basis")):
             issues.append({
-                "failure_type": "active_link_missing_functional_gate_trace",
+                "failure_type": "active_link_missing_evidence_basis",
                 "detail": f"{clean_text(link.get('tc_id'))}->{pl_key}",
             })
 
@@ -753,22 +666,15 @@ def audit_run(sample_id: str, run_dir: Path) -> Dict[str, Any]:
         elif clean_text(tuples[0].get("export_quality")) != "complete":
             issues.append({"failure_type": "active_pl_incomplete_export_tuple", "detail": f"{pl_key}: {tuples[0].get('export_quality')}"})
 
-    for link in links:
-        linkd = as_dict(link)
-        tc_id = clean_text(linkd.get("tc_id"))
-        tc = next((as_dict(x) for x in active_tcs if extract_tc_id(x) == tc_id), {})
-        if clean_text(tc.get("tc_activation_tier")) == "retain_secondary" and clean_text(linkd.get("relevance_label")) == "moderate":
-            issues.append({"failure_type": "retained_secondary_moderate_link_activated_pl", "detail": f"{tc_id}->{linkd.get('pl_key')}"})
-
     gate = as_dict(result.get("tc_reliability_gate"))
     mapping = as_dict(result.get("tc_pl_mapping"))
-    admissibility = as_dict(result.get("pl_admissibility"))
-    admissible_candidate_count = int(as_dict(admissibility.get("summary")).get("num_candidate_links", 0) or 0)
+    tc_pl_mapping_policy = as_dict(result.get("tc_pl_mapping_policy"))
+    policy_candidate_count = int(as_dict(tc_pl_mapping_policy.get("summary")).get("num_candidate_links", 0) or 0)
     retained_count = len(as_list(gate.get("retained_tcs")))
-    if retained_count and admissible_candidate_count and not links:
+    if retained_count and policy_candidate_count and not links:
         issues.append({
-            "failure_type": "retained_tcs_with_admissible_candidates_but_no_tc_pl_links",
-            "detail": f"retained={retained_count}, candidates={admissible_candidate_count}",
+            "failure_type": "retained_tcs_with_policy_candidates_but_no_tc_pl_links",
+            "detail": f"retained={retained_count}, candidates={policy_candidate_count}",
         })
     gate_rejected_count = len(as_list(gate.get("rejected_tcs")))
     mapping_rejected_count = len(as_list(mapping.get("rejected_tc_pl_links")))
@@ -808,32 +714,34 @@ def audit_run(sample_id: str, run_dir: Path) -> Dict[str, Any]:
     if active_tcs and not graph:
         issues.append({"failure_type": "evidence_graph_empty_with_active_tcs", "detail": sample_id})
 
-    reasoning_active_pls = {
-        clean_text(as_dict(x).get("unit_id"))
-        for x in reasoning_records
-        if clean_text(as_dict(x).get("unit_type")) == "active_pl"
-    }
-    for pl_key in active_pls:
-        if pl_key not in reasoning_active_pls:
-            issues.append({"failure_type": "student_reasoning_missing_active_pl", "detail": f"{sample_id}: {pl_key}"})
-    if bool(student.get("abstain")):
-        has_abstain_reasoning = any(clean_text(as_dict(x).get("unit_type")) == "abstention" for x in reasoning_records)
-        if not has_abstain_reasoning:
-            issues.append({"failure_type": "student_reasoning_missing_abstention", "detail": sample_id})
-    if (audit_only_tcs or rejected_tcs or rejected_links):
-        has_boundary_summary = any(clean_text(as_dict(x).get("unit_type")) == "boundary_summary" for x in reasoning_records)
-        if not has_boundary_summary:
-            issues.append({"failure_type": "student_reasoning_missing_boundary_summary", "detail": sample_id})
+    if optional_trace_present:
+        reasoning_active_pls = {
+            clean_text(as_dict(x).get("unit_id"))
+            for x in reasoning_records
+            if clean_text(as_dict(x).get("unit_type")) == "active_pl"
+        }
+        for pl_key in active_pls:
+            if pl_key not in reasoning_active_pls:
+                issues.append({"failure_type": "student_reasoning_missing_active_pl", "detail": f"{sample_id}: {pl_key}"})
+        if bool(student.get("abstain")):
+            has_abstain_reasoning = any(clean_text(as_dict(x).get("unit_type")) == "abstention" for x in reasoning_records)
+            if not has_abstain_reasoning:
+                issues.append({"failure_type": "student_reasoning_missing_abstention", "detail": sample_id})
+        if (audit_only_tcs or rejected_tcs or rejected_links):
+            has_boundary_summary = any(clean_text(as_dict(x).get("unit_type")) == "boundary_summary" for x in reasoning_records)
+            if not has_boundary_summary:
+                issues.append({"failure_type": "student_reasoning_missing_boundary_summary", "detail": sample_id})
 
     boundary_units = {clean_text(as_dict(x).get("unit_type")) for x in boundary_records}
-    if bool(student.get("abstain")) and "abstention_negative" not in boundary_units:
-        issues.append({"failure_type": "student_boundary_missing_abstention_negative", "detail": sample_id})
-    if audit_only_tcs and "audit_only_tc" not in boundary_units:
-        issues.append({"failure_type": "student_boundary_missing_audit_only_tc", "detail": sample_id})
-    if rejected_tcs and "rejected_tc" not in boundary_units:
-        issues.append({"failure_type": "student_boundary_missing_rejected_tc", "detail": sample_id})
-    if rejected_links and "rejected_tc_pl_link" not in boundary_units:
-        issues.append({"failure_type": "student_boundary_missing_rejected_link", "detail": sample_id})
+    if optional_trace_present:
+        if bool(student.get("abstain")) and "abstention_negative" not in boundary_units:
+            issues.append({"failure_type": "student_boundary_missing_abstention_negative", "detail": sample_id})
+        if audit_only_tcs and "audit_only_tc" not in boundary_units:
+            issues.append({"failure_type": "student_boundary_missing_audit_only_tc", "detail": sample_id})
+        if rejected_tcs and "rejected_tc" not in boundary_units:
+            issues.append({"failure_type": "student_boundary_missing_rejected_tc", "detail": sample_id})
+        if rejected_links and "rejected_tc_pl_link" not in boundary_units:
+            issues.append({"failure_type": "student_boundary_missing_rejected_link", "detail": sample_id})
     known_tc_ids = {extract_tc_id(x) for x in active_tcs + audit_only_tcs + rejected_tcs}
     for brec in boundary_records:
         bd = as_dict(brec)
@@ -855,11 +763,11 @@ def audit_run(sample_id: str, run_dir: Path) -> Dict[str, Any]:
             issues.append({"failure_type": "student_manifest_boundary_compact_count_mismatch", "detail": sample_id})
         if "num_tc_composition_compact_records" in student_manifest and int(student_manifest.get("num_tc_composition_compact_records", -1)) != len(composition_compact_records):
             issues.append({"failure_type": "student_manifest_tc_composition_count_mismatch", "detail": sample_id})
-    else:
+    elif optional_trace_present:
         issues.append({"failure_type": "student_manifest_missing", "detail": sample_id})
-    if not decision_compact_records:
+    if optional_trace_present and not decision_compact_records:
         issues.append({"failure_type": "student_decision_compact_missing", "detail": sample_id})
-    if (active_tcs or audit_only_tcs or rejected_tcs) and not composition_compact_records:
+    if optional_trace_present and (active_tcs or audit_only_tcs or rejected_tcs) and not composition_compact_records:
         issues.append({"failure_type": "student_tc_composition_compact_missing", "detail": sample_id})
 
     audit_record = {}
@@ -870,12 +778,12 @@ def audit_run(sample_id: str, run_dir: Path) -> Dict[str, Any]:
         human_label_fields = labels
         if not labels:
             issues.append({"failure_type": "audit_human_label_fields_missing", "detail": sample_id})
-        elif clean_text(labels.get("label_source")) not in LEGACY_LABEL_SOURCES:
+        elif clean_text(labels.get("label_source")) not in ACCEPTED_LABEL_SOURCES:
             issues.append({"failure_type": "audit_human_label_source_missing", "detail": sample_id})
 
     # For the batch-level review, use the assistant expert visual prefill rubric rather
     # than the conservative per-run placeholder labels written during pipeline execution.
-    if clean_text(human_label_fields.get("label_source")) in LEGACY_LABEL_SOURCES:
+    if clean_text(human_label_fields.get("label_source")) in ACCEPTED_LABEL_SOURCES:
         human_label_fields["label_source"] = LABEL_SOURCE
         human_label_fields["expert_annotator_id"] = EXPERT_ANNOTATOR_ID
         human_label_fields["verification_status"] = VERIFICATION_STATUS
@@ -993,7 +901,7 @@ def write_audit_summary(audits: List[Dict[str, Any]], output_root: Path) -> None
     if failure_counts.get("active_tc_without_citation") or failure_counts.get("active_tc_bad_citation"):
         recommended_changes.append("Tighten TC normalization/verification so active TCs always retain valid W1_E citations.")
     if failure_counts.get("active_pl_without_supporting_link") or failure_counts.get("weak_or_none_link_activates_pl"):
-        recommended_changes.append("Tighten PL activation to require strong/moderate admissible TC-PL links only.")
+        recommended_changes.append("Tighten PL activation to require LLM-accepted strong TC-PL semantic links only.")
     if failure_counts.get("retained_tcs_with_admissible_candidates_but_no_tc_pl_links"):
         recommended_changes.append("Fix TC-PL mapping so retained TCs with admissible candidates produce accepted or explicitly rejected links.")
     if failure_counts.get("context_only_evidence_activated"):
@@ -1001,7 +909,7 @@ def write_audit_summary(audits: List[Dict[str, Any]], output_root: Path) -> None
     if failure_counts.get("non_admissible_primary_w1_activated") or failure_counts.get("active_tc_without_admissible_primary_w1"):
         recommended_changes.append("Harden W1 admissibility so every active TC has at least one admissible primary W1; audit-only W1 may remain supporting context only.")
     if failure_counts.get("context_only_tc_retained"):
-        recommended_changes.append("Move context_only TCs to audit_only before PL admissibility and activation.")
+        recommended_changes.append("Move context_only TCs to audit_only before PL semantic mapping and activation.")
     if failure_counts.get("duplicate_active_tc_signature"):
         recommended_changes.append("Strengthen TC deduplication so duplicate signatures are demoted to audit_only before activation.")
     if failure_counts.get("missing_evidence_reliability") or failure_counts.get("evidence_graph_empty_with_active_tcs"):
@@ -1441,14 +1349,14 @@ PL_ONTOLOGY = [
     "PL_visual_quality_limitation",
 ]
 
-CANONICAL_TO_LEGACY_PL = {
+CANONICAL_TO_STUDENT_PL = {
     "PL_object_existence_detection_limitation": "PL_object_detection_limitation",
     "PL_scene_visibility_quality_limitation": "PL_visual_quality_limitation",
     "PL_road_structure_perception_limitation": "PL_road_structure_limitation",
     "PL_traffic_control_recognition_limitation": "PL_traffic_control_limitation",
 }
 
-QUESTION_TO_LEGACY_PL = {
+QUESTION_TO_STUDENT_PL = {
     "observability": ["PL_vru_observability_limitation", "PL_object_detection_limitation"],
     "existence_identity": ["PL_object_detection_limitation"],
     "classification": ["PL_object_classification_limitation"],
@@ -1458,10 +1366,9 @@ QUESTION_TO_LEGACY_PL = {
     "visual_quality": ["PL_visual_quality_limitation"],
 }
 
-
 def normalize_pl_key(pl_key: Any) -> str:
     key = clean_text(pl_key)
-    return CANONICAL_TO_LEGACY_PL.get(key, key)
+    return CANONICAL_TO_STUDENT_PL.get(key, key)
 
 
 def iter_run_records(audits: List[Dict[str, Any]]) -> Iterable[Tuple[Dict[str, Any], Dict[str, Any], Dict[str, Any]]]:
@@ -1502,8 +1409,8 @@ def write_pl_coverage_matrix(audits: List[Dict[str, Any]], output_root: Path) ->
                 matrix[pl]["positive_samples"].append(sample_id)
                 matrix[pl]["representative_good_case"] = matrix[pl]["representative_good_case"] or sample_id
 
-        admissibility = as_dict(result.get("pl_admissibility"))
-        for rec in as_list(admissibility.get("admissibility_by_tc")):
+        tc_pl_mapping_policy = as_dict(result.get("tc_pl_mapping_policy"))
+        for rec in as_list(tc_pl_mapping_policy.get("mapping_policy_by_tc")):
             for cand in as_list(as_dict(rec).get("candidate_pls")):
                 pl = normalize_pl_key(as_dict(cand).get("pl_key") or as_dict(cand).get("canonical_pl_key"))
                 if pl in matrix:
@@ -1511,7 +1418,7 @@ def write_pl_coverage_matrix(audits: List[Dict[str, Any]], output_root: Path) ->
             for rej in as_list(as_dict(rec).get("rejected_pls")):
                 pl = normalize_pl_key(as_dict(rej).get("pl_key") or as_dict(rej).get("canonical_pl_key"))
                 if pl in matrix:
-                    matrix[pl]["blocking_reasons"][clean_text(as_dict(rej).get("gate_reason")) or "admissibility_rejected"] += 1
+                    matrix[pl]["blocking_reasons"][clean_text(as_dict(rej).get("gate_reason")) or "mapping_policy_rejected"] += 1
 
         mapping = as_dict(result.get("tc_pl_mapping"))
         for link in as_list(mapping.get("tc_pl_links")):
@@ -1540,7 +1447,7 @@ def write_pl_coverage_matrix(audits: List[Dict[str, Any]], output_root: Path) ->
                     q = "visual_quality"
                 else:
                     q = "observability"
-            for pl in QUESTION_TO_LEGACY_PL.get(q, []):
+            for pl in QUESTION_TO_STUDENT_PL.get(q, []):
                 if pl in matrix:
                     matrix[pl]["audit_only_related_tc_count"] += 1
                     matrix[pl]["boundary_samples"].append(sample_id)
@@ -1630,7 +1537,15 @@ def expert_prelabel_record(audit: Dict[str, Any], result: Dict[str, Any]) -> Dic
         abstention_correctness = "not_applicable"
     elif abstain_reason == "clean_scene":
         abstention_correctness = "likely_correct_abstain"
-    elif abstain_reason in {"no_retained_tc", "all_tcs_audit_only_or_rejected", "no_accepted_tc_pl_link", "no_active_pl_after_final_gate"}:
+    elif abstain_reason in {
+        "no_retained_tc",
+        "all_tcs_audit_only_or_rejected",
+        "no_accepted_tc_pl_link",
+        "no_active_pl_after_final_gate",
+        "iso_review_contract_failed",
+        "all_raw_tcs_audit_or_dropped_by_iso_review",
+        "raw_tc_exists_but_no_reviewed_tc",
+    }:
         abstention_correctness = "conservative_abstain_needs_visual_check"
     else:
         abstention_correctness = "needs_review"
@@ -1930,6 +1845,8 @@ def diagnose_abstention_root_cause(result: Dict[str, Any]) -> Dict[str, Any]:
     ledger = as_dict(result.get("evidence_ledger"))
     gate = as_dict(result.get("tc_reliability_gate"))
     mapping = as_dict(result.get("tc_pl_mapping"))
+    tc_generation = as_dict(result.get("tc_generation"))
+    generation_meta = as_dict(tc_generation.get("generation_meta"))
     summary = as_dict(result.get("pipeline_summary"))
     disposition = as_dict(summary.get("w1_admissibility_distribution"))
     generated = int(summary.get("num_generated_tcs", 0) or 0)
@@ -1941,6 +1858,8 @@ def diagnose_abstention_root_cause(result: Dict[str, Any]) -> Dict[str, Any]:
     admissible_w1 = int(disposition.get("admissible", 0) or 0)
     audit_only_w1 = int(disposition.get("audit_only", 0) or 0)
     rejected_w1 = int(disposition.get("rejected", 0) or 0)
+    raw_tc_count = int(generation_meta.get("num_raw_aggregated_candidates", 0) or generation_meta.get("num_raw_valid_candidates", 0) or 0)
+    generation_source = clean_text(generation_meta.get("source"))
 
     if not bool(student.get("abstain")):
         stage = "not_abstained_control"
@@ -1948,9 +1867,18 @@ def diagnose_abstention_root_cause(result: Dict[str, Any]) -> Dict[str, Any]:
     elif admissible_w1 == 0:
         stage = "w1_admissibility_stage"
         action = "Inspect whether W1 missed TC-eligible visual anchors or correctly found no admissible evidence."
+    elif generated == 0 and raw_tc_count > 0 and generation_source == "iso_review_contract_failed_no_fallback":
+        stage = "iso_review_contract_stage"
+        action = "Raw TC candidates existed, but ISO21448 review failed the partition contract; inspect contract repair output."
+    elif generated == 0 and raw_tc_count > 0 and generation_source == "image_first_review_all_audit_or_dropped":
+        stage = "iso_review_all_audit_or_drop_stage"
+        action = "Raw TC candidates existed, but ISO21448 review assigned all to audit/drop; inspect review reasons visually."
+    elif generated == 0 and raw_tc_count > 0:
+        stage = "iso_review_empty_after_raw_tc_stage"
+        action = "Raw TC candidates existed, but no reviewed TC survived; inspect ISO review contract and audit/drop partition."
     elif generated == 0:
         stage = "tc_generation_stage"
-        action = "TC generation failed to convert admissible W1 evidence into candidates."
+        action = "TC generation failed to convert admissible W1 evidence into raw candidates."
     elif retained == 0:
         stage = "tc_retention_disposition_stage"
         action = "Generated TCs were audit-only or rejected; inspect TC disposition reasons before loosening any rule."
@@ -1973,6 +1901,8 @@ def diagnose_abstention_root_cause(result: Dict[str, Any]) -> Dict[str, Any]:
         "rejected_tcs": rejected,
         "accepted_tc_pl_links": accepted_links,
         "rejected_tc_pl_links": len(as_list(mapping.get("rejected_tc_pl_links"))),
+        "raw_tc_candidates": raw_tc_count,
+        "tc_generation_source": generation_source,
         "active_pls": active_pls,
         "sample_w1_reasons": [
             {
@@ -2131,7 +2061,7 @@ def write_ontology_annotation_quality_report(audits: List[Dict[str, Any]], outpu
         "missing_field_distribution": dict(missing_field_dist),
         "invalid_reason_distribution": dict(invalid_reason_dist),
         "records": records,
-        "claim_boundary": "Ontology annotations are explanatory TC metadata and never bypass W1, TC lifecycle, PL admissibility, or TC-PL relevance gates.",
+        "claim_boundary": "Ontology annotations are explanatory TC metadata and never bypass W1, TC lifecycle, LLM TC-PL semantic mapping, or activation gates.",
     }
     write_text(output_root / "ontology_annotation_quality_report.json", json.dumps(report, ensure_ascii=False, indent=2))
     lines = [
@@ -2149,90 +2079,6 @@ def write_ontology_annotation_quality_report(audits: List[Dict[str, Any]], outpu
     return report
 
 
-def write_student_minimal_baseline(audits: List[Dict[str, Any]], output_root: Path) -> Dict[str, Any]:
-    dataset: List[Dict[str, Any]] = []
-    predictions: List[Dict[str, Any]] = []
-    all_pls = list(PL_ONTOLOGY)
-    for audit, result, _ in iter_run_records(audits):
-        student = as_dict(result.get("student_structured"))
-        decision = as_dict(result.get("student_decision_compact"))
-        active_pls = [normalize_pl_key(pl) for pl in as_list(student.get("active_pls"))]
-        target_decision = "abstain" if bool(student.get("abstain")) else "activate"
-        item = {
-            "sample_id": clean_text(audit.get("sample_id")),
-            "input": {
-                "compact_w1_count": int(audit.get("num_w1_evidence", 0) or 0),
-                "active_tc_count": int(audit.get("num_retained_tcs", 0) or 0),
-                "audit_only_tc_count": int(audit.get("num_audit_only_tcs", 0) or 0),
-                "rejected_link_count": int(audit.get("num_rejected_tc_pl_links", 0) or 0),
-                "abstain_reason": clean_text(student.get("abstain_reason")) or "none",
-            },
-            "target": {
-                "decision": target_decision,
-                "active_pls": active_pls,
-                "boundary_present": bool(as_list(student.get("audit_only_tcs")) or as_list(student.get("rejected_tcs")) or as_list(student.get("rejected_tc_pl_links"))),
-            },
-        }
-        dataset.append(item)
-        pred_active = [normalize_pl_key(pl) for pl in as_list(decision.get("active_pls"))] or active_pls
-        pred_decision = clean_text(decision.get("decision")) or target_decision
-        predictions.append({
-            "sample_id": item["sample_id"],
-            "prediction_source": "teacher_export_minimal_baseline",
-            "decision": pred_decision,
-            "active_pls": pred_active,
-            "boundary_present": item["target"]["boundary_present"],
-        })
-
-    exact = 0
-    decision_correct = 0
-    tp = fp = fn = 0
-    false_activation_clean = 0
-    clean_count = 0
-    boundary_correct = 0
-    pred_by_id = {p["sample_id"]: p for p in predictions}
-    for item in dataset:
-        pred = pred_by_id[item["sample_id"]]
-        target_set = set(item["target"]["active_pls"])
-        pred_set = set(pred["active_pls"])
-        exact += int(target_set == pred_set)
-        decision_correct += int(clean_text(pred["decision"]) == clean_text(item["target"]["decision"]))
-        tp += len(target_set & pred_set)
-        fp += len(pred_set - target_set)
-        fn += len(target_set - pred_set)
-        if item["target"]["decision"] == "abstain":
-            clean_count += int(item["input"]["abstain_reason"] == "clean_scene")
-            false_activation_clean += int(bool(pred_set) and item["input"]["abstain_reason"] == "clean_scene")
-        boundary_correct += int(bool(pred.get("boundary_present")) == bool(item["target"]["boundary_present"]))
-    n = len(dataset)
-    precision = tp / (tp + fp) if tp + fp else 0.0
-    recall = tp / (tp + fn) if tp + fn else 0.0
-    f1 = (2 * precision * recall / (precision + recall)) if precision + recall else 0.0
-    metrics = {
-        "num_records": n,
-        "baseline_scope": "minimal closed-loop sanity check; not final 2B model performance",
-        "pl_exact_match": round(exact / n, 4) if n else 0.0,
-        "decision_accuracy": round(decision_correct / n, 4) if n else 0.0,
-        "pl_micro_precision": round(precision, 4),
-        "pl_micro_recall": round(recall, 4),
-        "pl_micro_f1": round(f1, 4),
-        "clean_false_activation_rate": round(false_activation_clean / clean_count, 4) if clean_count else None,
-        "boundary_decision_accuracy": round(boundary_correct / n, 4) if n else 0.0,
-    }
-    write_text(output_root / "student_minimal_eval_dataset.jsonl", "\n".join(json.dumps(x, ensure_ascii=False) for x in dataset) + ("\n" if dataset else ""))
-    write_text(output_root / "student_minimal_baseline_predictions.jsonl", "\n".join(json.dumps(x, ensure_ascii=False) for x in predictions) + ("\n" if predictions else ""))
-    write_text(output_root / "student_minimal_baseline_metrics.json", json.dumps(metrics, ensure_ascii=False, indent=2))
-    lines = [
-        "# Student Minimal Baseline Report",
-        "",
-        "This is a minimal closed-loop sanity check from teacher export records. It is not final 2B student model performance.",
-        "",
-    ]
-    lines.extend(f"- {k}: {v}" for k, v in metrics.items())
-    write_text(output_root / "student_minimal_baseline_report.md", "\n".join(lines) + "\n")
-    return metrics
-
-
 def _parse_assistant_content(record: Dict[str, Any]) -> Dict[str, Any]:
     for msg in as_list(record.get("messages")):
         d = as_dict(msg)
@@ -2244,101 +2090,150 @@ def _parse_assistant_content(record: Dict[str, Any]) -> Dict[str, Any]:
     return {}
 
 
-def validate_vlm_compact_sft_record(record: Dict[str, Any]) -> Dict[str, Any]:
+def validate_visual_tc_pl_lite_sft_record_v6(record: Dict[str, Any], manifest: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
     issues: List[str] = []
     target = _parse_assistant_content(record)
     if not target:
         issues.append("assistant_content_not_parseable")
-        return {"valid": False, "issues": issues, "num_evidence": 0, "num_tc": 0, "num_pl": 0, "budget_warnings": []}
-    if clean_text(target.get("schema_version")) != "student_vlm_tc_pl_compact_v13":
-        issues.append("invalid_target_schema")
+        return {"valid": False, "issues": issues, "decision": "", "num_ve": 0, "num_tc": 0, "num_pl": 0, "chars": 0}
+    if set(target.keys()) != {"v", "decision", "ve", "tc", "pl"}:
+        issues.append("invalid_top_level_keys")
+    if clean_text(target.get("v")) != "stc6":
+        issues.append("invalid_schema_version")
     decision = clean_text(target.get("decision"))
-    if decision not in {"activate", "abstain", "boundary"}:
+    if decision not in {"activate", "abstain"}:
         issues.append("invalid_decision")
-    evidence_ids = {clean_text(as_dict(x).get("id")) for x in as_list(target.get("evidence")) if clean_text(as_dict(x).get("id"))}
-    tc_ids = {clean_text(as_dict(x).get("id")) for x in as_list(target.get("tc")) if clean_text(as_dict(x).get("id"))}
-    valid_pls = set(PL_ONTOLOGY)
-    for tc in as_list(target.get("tc")):
-        td = as_dict(tc)
-        if not as_list(td.get("evidence")):
-            issues.append("tc_without_evidence")
-        for eid in as_list(td.get("evidence")):
-            if clean_text(eid) not in evidence_ids:
-                issues.append("tc_references_missing_evidence")
-    for pl in as_list(target.get("pl")):
-        pd = as_dict(pl)
-        if clean_text(pd.get("key")) not in valid_pls:
+    ve = [as_dict(x) for x in as_list(target.get("ve"))]
+    tcs = [as_dict(x) for x in as_list(target.get("tc"))]
+    pls = [as_dict(x) for x in as_list(target.get("pl"))]
+    allow_four = bool(clean_text(as_dict(manifest).get("tc_budget_exception_reason")))
+    if len(ve) > (4 if allow_four else 3):
+        issues.append("too_many_ve")
+    if len(tcs) > (4 if allow_four else 3):
+        issues.append("too_many_tc")
+    if len(pls) > 6:
+        issues.append("too_many_pl")
+    ve_ids = {clean_text(x.get("id")) for x in ve if clean_text(x.get("id"))}
+    tc_ids = {clean_text(x.get("id")) for x in tcs if clean_text(x.get("id"))}
+    for ev in ve:
+        if set(ev.keys()) != {"id", "area", "obj", "cue"}:
+            issues.append("invalid_ve_keys")
+        if not clean_text(ev.get("id")) or not clean_text(ev.get("obj")):
+            issues.append("invalid_ve_content")
+    for tc in tcs:
+        if set(tc.keys()) != {"id", "ve", "text", "func"}:
+            issues.append("invalid_tc_keys")
+        if not as_list(tc.get("ve")):
+            issues.append("tc_without_ve")
+        for ev_id in as_list(tc.get("ve")):
+            if clean_text(ev_id) not in ve_ids:
+                issues.append("tc_references_missing_ve")
+        text = clean_text(tc.get("text"))
+        if not text:
+            issues.append("tc_without_text")
+        if "..." in text or "…" in text:
+            issues.append("tc_text_contains_ellipsis")
+        if not as_list(tc.get("func")):
+            issues.append("tc_without_func")
+    for pl in pls:
+        if set(pl.keys()) != {"key", "tc"}:
+            issues.append("invalid_pl_keys")
+        key = clean_text(pl.get("key"))
+        if key not in PL_ONTOLOGY:
             issues.append("invalid_pl_key")
-        if not as_list(pd.get("tc")):
+        refs = [clean_text(x) for x in as_list(pl.get("tc")) if clean_text(x)]
+        if not refs:
             issues.append("pl_without_tc")
-        for tid in as_list(pd.get("tc")):
-            if clean_text(tid) not in tc_ids:
+        for tid in refs:
+            if tid not in tc_ids:
                 issues.append("pl_references_missing_tc")
-    if decision == "abstain" and as_list(target.get("pl")):
-        issues.append("abstain_with_pl")
-    if decision == "activate" and not as_list(target.get("pl")):
-        issues.append("activate_without_pl")
-    budget = as_dict(target.get("budget_info"))
+    if decision == "activate" and (not tcs or not pls):
+        issues.append("activate_without_tc_or_pl")
+    if decision == "abstain" and (ve or tcs or pls):
+        issues.append("abstain_with_trace_units")
+    content = json.dumps(target, ensure_ascii=False, separators=(",", ":"))
     return {
         "valid": not issues,
         "issues": sorted(set(issues)),
         "decision": decision,
-        "num_evidence": len(as_list(target.get("evidence"))),
-        "num_tc": len(as_list(target.get("tc"))),
-        "num_pl": len(as_list(target.get("pl"))),
-        "budget_warnings": as_list(budget.get("warnings")),
+        "num_ve": len(ve),
+        "num_tc": len(tcs),
+        "num_pl": len(pls),
+        "chars": len(content),
     }
 
 
-def write_student_vlm_compact_dataset(audits: List[Dict[str, Any]], output_root: Path) -> Dict[str, Any]:
+def write_student_visual_tc_pl_lite_dataset(audits: List[Dict[str, Any]], output_root: Path) -> Dict[str, Any]:
     records: List[Dict[str, Any]] = []
     quality_records: List[Dict[str, Any]] = []
     issue_dist: Counter[str] = Counter()
     decision_dist: Counter[str] = Counter()
-    budget_warning_dist: Counter[str] = Counter()
-    evidence_counts: List[int] = []
+    ranking_source_dist: Counter[str] = Counter()
+    ve_counts: List[int] = []
     tc_counts: List[int] = []
     pl_counts: List[int] = []
+    reference_chars: List[int] = []
+    v6_chars: List[int] = []
+    ratios: List[float] = []
+    dropped_unique_pl_count = 0
     for audit in audits:
         run_dir = audit_run_dir(audit)
         if not run_dir or not run_dir.exists():
             continue
-        path = run_dir / "student_vlm_tc_pl_compact_sft_v13.jsonl"
+        path = run_dir / "student_visual_tc_pl_lite_sft_v6.jsonl"
+        manifest_path = run_dir / "student_visual_tc_pl_lite_manifest_v6.json"
+        manifest = as_dict(load_json(manifest_path)) if manifest_path.exists() else {}
+        ranking_source_dist[clean_text(manifest.get("ranking_source")) or "missing"] += 1
+        if manifest.get("not_for_training") is True:
+            issue_dist["blocked_not_for_training"] += 1
+            continue
+        dropped_unique_pl_count += len(as_list(manifest.get("dropped_unique_pl")))
+        comp = as_dict(manifest.get("compression"))
+        if comp:
+            reference_chars.append(int(comp.get("reference_chars", 0) or 0))
+            v6_chars.append(int(comp.get("v6_chars", 0) or 0))
+            if comp.get("ratio") is not None:
+                try:
+                    ratios.append(float(comp.get("ratio")))
+                except Exception:
+                    pass
         if not path.exists():
-            issue_dist["missing_student_vlm_compact_sft"] += 1
+            issue_dist["missing_student_visual_tc_pl_lite_sft"] += 1
             continue
         for rec in load_jsonl(path):
             record = as_dict(rec)
             records.append(record)
-            quality = validate_vlm_compact_sft_record(record)
+            quality = validate_visual_tc_pl_lite_sft_record_v6(record, manifest=manifest)
             quality["sample_id"] = clean_text(record.get("sample_id")) or clean_text(audit.get("sample_id"))
             quality_records.append(quality)
             decision_dist[clean_text(quality.get("decision")) or "missing"] += 1
-            evidence_counts.append(int(quality.get("num_evidence", 0) or 0))
+            ve_counts.append(int(quality.get("num_ve", 0) or 0))
             tc_counts.append(int(quality.get("num_tc", 0) or 0))
             pl_counts.append(int(quality.get("num_pl", 0) or 0))
             for issue in as_list(quality.get("issues")):
                 issue_dist[clean_text(issue)] += 1
-            for warning in as_list(quality.get("budget_warnings")):
-                budget_warning_dist[clean_text(warning)] += 1
-    write_text(output_root / "student_vlm_tc_pl_compact_sft_v13.jsonl", "\n".join(json.dumps(x, ensure_ascii=False) for x in records) + ("\n" if records else ""))
+    write_text(output_root / "student_visual_tc_pl_lite_sft_v6.jsonl", "\n".join(json.dumps(x, ensure_ascii=False) for x in records) + ("\n" if records else ""))
     valid_count = sum(1 for q in quality_records if q.get("valid"))
     report = {
-        "schema_version": "student_vlm_tc_pl_compact_quality_report_v13",
+        "schema_version": "student_visual_tc_pl_lite_quality_report_v6",
         "num_records": len(records),
         "json_valid_rate": round(valid_count / len(quality_records), 4) if quality_records else 0.0,
         "issue_distribution": dict(issue_dist),
         "decision_distribution": dict(decision_dist),
-        "budget_warning_distribution": dict(budget_warning_dist),
-        "avg_evidence_count": round(sum(evidence_counts) / len(evidence_counts), 3) if evidence_counts else 0.0,
+        "ranking_source_distribution": dict(ranking_source_dist),
+        "avg_ve_count": round(sum(ve_counts) / len(ve_counts), 3) if ve_counts else 0.0,
         "avg_tc_count": round(sum(tc_counts) / len(tc_counts), 3) if tc_counts else 0.0,
         "avg_pl_count": round(sum(pl_counts) / len(pl_counts), 3) if pl_counts else 0.0,
+        "avg_reference_chars": round(sum(reference_chars) / len(reference_chars), 3) if reference_chars else 0.0,
+        "avg_v6_chars": round(sum(v6_chars) / len(v6_chars), 3) if v6_chars else 0.0,
+        "avg_compression_ratio": round(sum(ratios) / len(ratios), 4) if ratios else 0.0,
+        "dropped_unique_pl_count": dropped_unique_pl_count,
         "records": quality_records,
-        "claim_boundary": "Dataset trains image -> compact TC-PL trace with evidence. Budgets are output-size controls, not label rules.",
+        "claim_boundary": "Lite v6 is the compact Qwen 2B/3B training target; semantic TC selection comes from LLM ranking, while this report checks only schema and trace consistency.",
     }
-    write_text(output_root / "student_vlm_tc_pl_compact_quality_report.json", json.dumps(report, ensure_ascii=False, indent=2))
+    write_text(output_root / "student_visual_tc_pl_lite_quality_report_v6.json", json.dumps(report, ensure_ascii=False, indent=2))
     lines = [
-        "# Student VLM Compact TC-PL Quality Report",
+        "# Student Visual TC-PL Lite v6 Quality Report",
         "",
         report["claim_boundary"],
         "",
@@ -2346,927 +2241,43 @@ def write_student_vlm_compact_dataset(audits: List[Dict[str, Any]], output_root:
         f"JSON/schema valid rate: {report['json_valid_rate']}",
         f"Issue distribution: {report['issue_distribution']}",
         f"Decision distribution: {report['decision_distribution']}",
-        f"Budget warning distribution: {report['budget_warning_distribution']}",
-        f"Average evidence count: {report['avg_evidence_count']}",
+        f"Ranking source distribution: {report['ranking_source_distribution']}",
+        f"Average ve count: {report['avg_ve_count']}",
         f"Average TC count: {report['avg_tc_count']}",
         f"Average PL count: {report['avg_pl_count']}",
+        f"Average reference chars: {report['avg_reference_chars']}",
+        f"Average v6 chars: {report['avg_v6_chars']}",
+        f"Average compression ratio: {report['avg_compression_ratio']}",
+        f"Dropped unique PL count: {report['dropped_unique_pl_count']}",
     ]
-    write_text(output_root / "student_vlm_tc_pl_compact_quality_report.md", "\n".join(lines) + "\n")
+    write_text(output_root / "student_visual_tc_pl_lite_quality_report_v6.md", "\n".join(lines) + "\n")
     return report
 
 
-def validate_qwen_vl_sft_record(record: Dict[str, Any]) -> Dict[str, Any]:
+def validate_qwen_vl_sft_record(record: Dict[str, Any], manifest: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
     issues: List[str] = []
     if clean_text(record.get("schema_version")) != "student_qwen_vl_sft_v13":
         issues.append("invalid_qwen_record_schema")
     if not as_list(record.get("images")):
         issues.append("missing_images")
     messages = as_list(record.get("messages"))
-    if len(messages) != 2:
-        issues.append("messages_not_two_turns")
+    if len(messages) != 3:
+        issues.append("messages_not_three_turns")
     roles = [clean_text(as_dict(m).get("role")) for m in messages]
-    if roles != ["user", "assistant"]:
+    if roles != ["system", "user", "assistant"]:
         issues.append("invalid_message_roles")
     target: Dict[str, Any] = {}
-    if len(messages) >= 2:
+    if len(messages) >= 3:
         try:
-            target = as_dict(json.loads(clean_text(as_dict(messages[1]).get("content"))))
+            target = as_dict(json.loads(clean_text(as_dict(messages[2]).get("content"))))
         except Exception:
             issues.append("assistant_content_not_json")
     if target:
-        compact_quality = validate_vlm_compact_sft_record({
+        compact_quality = validate_visual_tc_pl_lite_sft_record_v6({
             "messages": [{"role": "assistant", "content": json.dumps(target, ensure_ascii=False)}]
-        })
+        }, manifest=manifest)
         issues.extend(as_list(compact_quality.get("issues")))
     return {"valid": not issues, "issues": sorted(set(issues))}
-
-
-def compact_phrase(value: Any, max_len: int = 96) -> str:
-    text = clean_text(value)
-    text = re.sub(r"\s+", " ", text)
-    if len(text) <= max_len:
-        return text
-    return text[: max_len - 3].rstrip() + "..."
-
-
-def _mm_content_to_text(content: Any) -> str:
-    if isinstance(content, str):
-        return content
-    if isinstance(content, list):
-        parts = []
-        for item in content:
-            d = as_dict(item)
-            text = clean_text(d.get("text"))
-            if text:
-                parts.append(text)
-        return "".join(parts)
-    if isinstance(content, dict):
-        text = clean_text(content.get("text"))
-        if text:
-            return text
-    return clean_text(content)
-
-
-def _parse_json_lenient(text: str) -> Dict[str, Any]:
-    raw = clean_text(text)
-    if not raw:
-        return {}
-    try:
-        obj = json.loads(raw)
-        return obj if isinstance(obj, dict) else {}
-    except Exception:
-        pass
-    match = re.search(r"\{.*\}", raw, flags=re.S)
-    if match:
-        try:
-            obj = json.loads(match.group(0))
-            return obj if isinstance(obj, dict) else {}
-        except Exception:
-            return {}
-    return {}
-
-
-def _call_fast_tc_llm(prompt: str, model: str = "", api_key: str = "", temperature: float = 0.2, max_tokens: int = 512) -> str:
-    if dashscope is None or MultiModalConversation is None or not clean_text(api_key):
-        raise RuntimeError("DashScope is unavailable or api_key is empty")
-    dashscope.api_key = api_key
-    resp = MultiModalConversation.call(
-        model=model or FAST_TC_COMPRESSION_MODEL,
-        messages=[
-            {"role": "system", "content": "Output one strict JSON object only."},
-            {"role": "user", "content": [{"text": prompt}]},
-        ],
-        temperature=temperature,
-        top_p=0.9,
-        max_tokens=max_tokens,
-        result_format="message",
-    )
-    if resp.status_code != 200:
-        raise RuntimeError(getattr(resp, "message", None) or str(resp))
-    return _mm_content_to_text(resp.output["choices"][0]["message"]["content"])
-
-
-def _fast_tc_compression_prompt(candidate: Dict[str, Any], teacher_text: str, critique: str = "") -> str:
-    d = as_dict(candidate)
-    payload = {
-        "teacher_tc_text": clean_text(teacher_text),
-        "peu": clean_text(d.get("peu")),
-        "question": clean_text(d.get("question")),
-        "pl_key": clean_text(d.get("pl_key")),
-        "evidence_summary": clean_text(d.get("evidence_summary")),
-        "previous_critique": clean_text(critique),
-    }
-    return (
-        "You compress one teacher TC into one short but complete driving-scene sentence for student training.\n"
-        "Preserve the visible object, region, mechanism, and functional effect.\n"
-        "Do not use ellipsis. Do not use PL names or codes. Do not use template wording.\n"
-        "If the meaning cannot be preserved, return status=\"revert_to_original\".\n"
-        "Return JSON only with keys status, compressed_text, reason.\n\n"
-        f"INPUT_JSON=\n{json.dumps(payload, ensure_ascii=False, indent=2)}"
-    )
-
-
-def _fast_tc_semantic_verifier_prompt(candidate: Dict[str, Any], compressed_text: str) -> str:
-    d = as_dict(candidate)
-    payload = {
-        "teacher_tc_text": clean_text(d.get("teacher_text") or d.get("tc_text")),
-        "candidate_text": clean_text(compressed_text),
-        "peu": clean_text(d.get("peu")),
-        "question": clean_text(d.get("question")),
-        "pl_key": clean_text(d.get("pl_key")),
-        "evidence_summary": clean_text(d.get("evidence_summary")),
-        "max_len": FAST_TC_COMPRESSION_MAX_LEN,
-    }
-    return (
-        "You are a semantic checker for a compressed student TC sentence.\n"
-        "Judge whether the candidate keeps enough teacher meaning: visible scene object, region, mechanism, and functional effect.\n"
-        "Return JSON only with keys verdict and reason.\n"
-        "verdict must be one of keep, recompress, revert_to_original.\n"
-        "Use keep only if the candidate is short, complete, non-template, and semantically faithful.\n\n"
-        f"INPUT_JSON=\n{json.dumps(payload, ensure_ascii=False, indent=2)}"
-    )
-
-
-def _compress_fast_tc_candidate(
-    candidate: Dict[str, Any],
-    api_key: str = "",
-    model: str = "",
-    max_attempts: int = FAST_TC_COMPRESSION_MAX_ATTEMPTS,
-) -> Optional[str]:
-    teacher_text = clean_text(as_dict(candidate).get("teacher_text") or as_dict(candidate).get("tc_text"))
-    if not teacher_text:
-        return None
-    if dashscope is None or MultiModalConversation is None or not clean_text(api_key):
-        return None
-
-    critique = ""
-    current = teacher_text
-    for _ in range(max(1, int(max_attempts))):
-        raw = _call_fast_tc_llm(
-            _fast_tc_compression_prompt(candidate, current, critique=critique),
-            model=model or FAST_TC_COMPRESSION_MODEL,
-            api_key=api_key,
-            temperature=FAST_TC_COMPRESSION_TEMPERATURE,
-            max_tokens=FAST_TC_COMPRESSION_MAX_TOKENS,
-        )
-        obj = _parse_json_lenient(raw)
-        status = clean_text(obj.get("status") or obj.get("verdict"))
-        compressed = clean_text(obj.get("compressed_text") or obj.get("text"))
-        if status == "revert_to_original":
-            return None
-        if not compressed or "..." in compressed or len(compressed) > FAST_TC_COMPRESSION_MAX_LEN:
-            critique = "Compressed text is incomplete, too long, or contains ellipsis."
-            current = teacher_text
-            continue
-
-        verdict_raw = _call_fast_tc_llm(
-            _fast_tc_semantic_verifier_prompt(candidate, compressed),
-            model=model or FAST_TC_COMPRESSION_MODEL,
-            api_key=api_key,
-            temperature=0.0,
-            max_tokens=256,
-        )
-        verdict_obj = _parse_json_lenient(verdict_raw)
-        verdict = clean_text(verdict_obj.get("verdict") or verdict_obj.get("status"))
-        critique = clean_text(verdict_obj.get("reason")) or "semantic verifier requested recompress"
-        if verdict == "keep":
-            return compressed
-        if verdict == "revert_to_original":
-            return None
-        current = compressed
-    return None
-
-
-def student_observation_text(e: Dict[str, Any], max_len: int = 48) -> str:
-    d = as_dict(e)
-    entity = clean_text(d.get("entity")) or "object"
-    state = clean_text(d.get("state")) or "ambiguous"
-    loc = clean_text(d.get("region")) or clean_text(d.get("loc")) or "scene"
-    mechanisms = [clean_text(x) for x in as_list(d.get("mechanism")) if clean_text(x)]
-    if mechanisms:
-        text = f"{loc} {entity} {state} {mechanisms[0]}"
-    else:
-        text = f"{loc} {entity} {state}"
-    return compact_phrase(text, max_len)
-
-
-def student_tc_text(question: str, evidence_aliases: List[str], max_len: int = 48) -> str:
-    q = clean_text(question) or "observability"
-    q_text = q.replace("_", " ")
-    suffix = " from " + ",".join(evidence_aliases[:3]) if evidence_aliases else ""
-    return compact_phrase(f"{q_text} limited{suffix}", max_len)
-
-
-def summarize_evidence_for_student(e: Dict[str, Any]) -> Dict[str, Any]:
-    d = as_dict(e)
-    out = {
-        "id": clean_text(d.get("source_peu_id")) or clean_text(d.get("source_w1_id")) or clean_text(d.get("id")),
-        "region": clean_text(d.get("region")),
-        "entity": clean_text(d.get("entity")),
-        "state": clean_text(d.get("visual_state")),
-    }
-    mechanism = [clean_text(x) for x in as_list(d.get("mechanism")) if clean_text(x)]
-    if mechanism:
-        out["mechanism"] = mechanism[:2]
-    return {k: v for k, v in out.items() if v not in ("", [], {})}
-
-
-def tc_question_for_student(tc: Dict[str, Any]) -> str:
-    d = as_dict(tc)
-    for key in ("question", "questions", "operational_question", "affected_operational_question"):
-        value = d.get(key)
-        values = value if isinstance(value, list) else [value]
-        for item in values:
-            text = clean_text(item)
-            if text in ALLOWED_STUDENT_TC_QUESTIONS:
-                return text
-            for allowed in ALLOWED_STUDENT_TC_QUESTIONS:
-                if allowed in text:
-                    return allowed
-    text = json.dumps(d, ensure_ascii=False)
-    for allowed in ALLOWED_STUDENT_TC_QUESTIONS:
-        if allowed in text:
-            return allowed
-    return "observability"
-
-
-def tc_evidence_ids_for_student(tc: Dict[str, Any]) -> List[str]:
-    d = as_dict(tc)
-    evidence_ids = []
-    for key in ("peu", "evidence", "supporting_w1", "supporting_w1_ids", "w1_ids", "evidence_ids"):
-        evidence_ids.extend(clean_text(x) for x in as_list(d.get(key)) if clean_text(x))
-    if not evidence_ids:
-        for key in ("peu", "w1", "evidence"):
-            for item in as_list(d.get(key)):
-                if isinstance(item, dict):
-                    wid = clean_text(item.get("source_peu_id")) or clean_text(item.get("source_w1_id")) or clean_text(item.get("id"))
-                    if wid:
-                        evidence_ids.append(wid)
-                elif clean_text(item):
-                    evidence_ids.append(clean_text(item))
-    return list(dict.fromkeys(evidence_ids))
-
-
-def summarize_tc_for_student(tc: Dict[str, Any]) -> Dict[str, Any]:
-    d = as_dict(tc)
-    evidence_ids = tc_evidence_ids_for_student(d)
-    question = tc_question_for_student(d)
-    return {
-        "id": clean_text(d.get("id")) or clean_text(d.get("tc_id")),
-        "q": question,
-        "text": student_tc_text(question, evidence_ids),
-        "w1": evidence_ids[:3],
-    }
-
-
-def build_student_minimal_target(target: Dict[str, Any]) -> Dict[str, Any]:
-    decision = clean_text(target.get("decision")) or "abstain"
-    if decision not in {"activate", "abstain", "boundary"}:
-        decision = "boundary"
-    status = {
-        "activate": "active",
-        "abstain": "abstain",
-        "boundary": "boundary",
-    }[decision]
-    evidence_source_to_alias: Dict[str, str] = {}
-    peu_items: List[Dict[str, Any]] = []
-    for raw in as_list(target.get("evidence")):
-        raw_d = as_dict(raw)
-        compact_id = clean_text(raw_d.get("id"))
-        source_peu_id = clean_text(raw_d.get("source_peu_id")) or clean_text(raw_d.get("source_w1_id"))
-        ev = summarize_evidence_for_student(raw_d)
-        source_id = source_peu_id or compact_id or clean_text(ev.get("id"))
-        if not source_id:
-            continue
-        alias = f"P{len(peu_items) + 1}"
-        evidence_source_to_alias[source_id] = alias
-        if compact_id:
-            evidence_source_to_alias[compact_id] = alias
-        cue = [clean_text(x) for x in as_list(ev.get("mechanism")) if clean_text(x)][:2]
-        if not cue:
-            state = clean_text(ev.get("state"))
-            cue = [state] if state and state != "clear" else []
-        peu_items.append({
-            "id": alias,
-            "loc": clean_text(ev.get("region")) or "scene",
-            "obj": clean_text(ev.get("entity")) or "unknown_relevant_object",
-            "cue": cue[:2],
-        })
-        if len(peu_items) >= 6:
-            break
-
-    tc_source_to_alias: Dict[str, str] = {}
-    tc_items: List[Dict[str, Any]] = []
-    for raw in as_list(target.get("tc")):
-        d = as_dict(raw)
-        source_tc_id = clean_text(d.get("source_tc_id")) or clean_text(d.get("id")) or clean_text(d.get("tc_id"))
-        evidence_aliases = [
-            evidence_source_to_alias[x]
-            for x in tc_evidence_ids_for_student(d)
-            if x in evidence_source_to_alias
-        ]
-        if not evidence_aliases:
-            continue
-        alias = f"TC{len(tc_items) + 1}"
-        if source_tc_id:
-            tc_source_to_alias[source_tc_id] = alias
-        compact_tc_id = clean_text(d.get("id"))
-        if compact_tc_id:
-            tc_source_to_alias[compact_tc_id] = alias
-        compact_tc = summarize_tc_for_student(d)
-        question = clean_text(compact_tc.get("q")) or "observability"
-        tc_items.append({
-            "id": alias,
-            "q": question,
-            "peu": evidence_aliases[:2],
-        })
-        if len(tc_items) >= 8:
-            break
-
-    pl_items: List[Dict[str, Any]] = []
-    for raw in as_list(target.get("pl")):
-        d = as_dict(raw)
-        key = clean_text(d.get("key")) or clean_text(d.get("pl_id")) or clean_text(d.get("id")) or clean_text(d.get("pl"))
-        if key not in ALLOWED_STUDENT_PL_KEYS or any(x.get("key") == key for x in pl_items):
-            continue
-        linked_tc = [
-            tc_source_to_alias[x]
-            for x in [clean_text(v) for v in as_list(d.get("tc"))]
-            if x in tc_source_to_alias
-        ]
-        if not linked_tc and tc_items:
-            linked_tc = [tc_items[0]["id"]]
-        if not linked_tc:
-            continue
-        pl_items.append({"key": key, "tc": linked_tc[:2]})
-        if len(pl_items) >= 6:
-            break
-
-    if decision == "activate" and not pl_items:
-        status = "boundary" if tc_items or peu_items else "abstain"
-    abstain_code = clean_text(target.get("abstain_reason")) or ("none" if pl_items else "weak_evidence")
-    if pl_items:
-        used_tc_old_ids = []
-        for pl in pl_items:
-            used_tc_old_ids.extend(clean_text(x) for x in as_list(pl.get("tc")) if clean_text(x))
-        used_tc_old_ids = list(dict.fromkeys(used_tc_old_ids))
-        tc_old_to_new: Dict[str, str] = {}
-        compact_tc_items: List[Dict[str, Any]] = []
-        for tc in tc_items:
-            old_id = clean_text(tc.get("id"))
-            if old_id not in used_tc_old_ids:
-                continue
-            new_id = f"TC{len(compact_tc_items) + 1}"
-            tc_old_to_new[old_id] = new_id
-            compact_tc_items.append({
-                "id": new_id,
-                "q": clean_text(tc.get("q")),
-                "peu": [clean_text(x) for x in as_list(tc.get("peu")) if clean_text(x)][:2],
-            })
-        pl_items = [
-            {
-                "key": clean_text(pl.get("key")),
-                "tc": [tc_old_to_new[x] for x in [clean_text(v) for v in as_list(pl.get("tc"))] if x in tc_old_to_new],
-            }
-            for pl in pl_items
-        ]
-        pl_items = [pl for pl in pl_items if clean_text(pl.get("key")) and as_list(pl.get("tc"))]
-        used_peu_old_ids = {
-            clean_text(pid)
-            for tc in compact_tc_items
-            for pid in as_list(tc.get("peu"))
-            if clean_text(pid)
-        }
-        peu_old_to_new: Dict[str, str] = {}
-        compact_peu_items: List[Dict[str, Any]] = []
-        for peu in peu_items:
-            old_id = clean_text(peu.get("id"))
-            if old_id not in used_peu_old_ids:
-                continue
-            new_id = f"P{len(compact_peu_items) + 1}"
-            peu_old_to_new[old_id] = new_id
-            compact_peu_items.append({
-                "id": new_id,
-                "loc": clean_text(peu.get("loc")),
-                "obj": clean_text(peu.get("obj")),
-                "cue": [clean_text(x) for x in as_list(peu.get("cue")) if clean_text(x)][:2],
-            })
-        for tc in compact_tc_items:
-            tc["peu"] = [peu_old_to_new[x] for x in [clean_text(v) for v in as_list(tc.get("peu"))] if x in peu_old_to_new]
-        tc_items = [tc for tc in compact_tc_items if as_list(tc.get("peu"))]
-        valid_tc_ids = {clean_text(tc.get("id")) for tc in tc_items}
-        pl_items = [
-            {"key": clean_text(pl.get("key")), "tc": [tid for tid in as_list(pl.get("tc")) if clean_text(tid) in valid_tc_ids]}
-            for pl in pl_items
-        ]
-        pl_items = [pl for pl in pl_items if as_list(pl.get("tc"))]
-        peu_items = compact_peu_items
-        if decision == "activate" and not pl_items:
-            status = "boundary" if tc_items or peu_items else "abstain"
-    return {
-        "schema_version": "student_sotif_trace_v15",
-        "status": status,
-        "peu": peu_items,
-        "tc": tc_items,
-        "pl": pl_items,
-        "abstain_code": abstain_code,
-    }
-
-
-def _fast_1s_peu_anchor(evidence: Dict[str, Any]) -> str:
-    d = as_dict(evidence)
-    loc = clean_text(d.get("region")) or clean_text(d.get("loc")) or "scene"
-    obj = clean_text(d.get("entity")) or clean_text(d.get("obj")) or "unknown_relevant_object"
-    cues = [clean_text(x) for x in as_list(d.get("mechanism")) if clean_text(x)]
-    if not cues:
-        cues = [clean_text(x) for x in as_list(d.get("cue")) if clean_text(x)]
-    cue = cues[0] if cues else clean_text(d.get("visual_state")) or clean_text(d.get("state")) or "none"
-    if cue == "clear":
-        cue = "none"
-    return compact_phrase(f"{loc}|{obj}|{cue}", 80)
-
-
-def _fast_1s_tc_text(tc: Dict[str, Any], fallback_peu: str = "", max_len: int = 88) -> str:
-    d = as_dict(tc)
-    for key in ("text", "tc_statement", "description", "challenge_text"):
-        text = clean_text(d.get(key))
-        if text:
-            text_norm = re.sub(r"\s+", " ", text).strip()
-            text_norm = re.sub(r"\bmay affect\b", "may limit", text_norm)
-            text_norm = re.sub(r"\baffects\b", "limits", text_norm)
-            if text_norm:
-                return text_norm
-    return ""
-
-
-def _fast_1s_chain_score(
-    pl_key: str,
-    tc: Dict[str, Any],
-    evidence_items: List[Dict[str, Any]],
-    link_label: str = "",
-    link_role: str = "",
-) -> Tuple[int, int, int, int, str]:
-    d = as_dict(tc)
-    label = clean_text(link_label or d.get("link_label") or d.get("admissibility_label") or d.get("strength"))
-    role = clean_text(link_role or d.get("role"))
-    mechanisms = [clean_text(x) for ev in evidence_items for x in as_list(as_dict(ev).get("mechanism")) if clean_text(x)]
-    if not mechanisms:
-        mechanisms = [clean_text(x) for ev in evidence_items for x in as_list(as_dict(ev).get("cue")) if clean_text(x)]
-    tc_text = clean_text(d.get("tc_statement") or d.get("description") or d.get("text"))
-    return (
-        2 if label == "strong" else 1 if label == "moderate" else 0,
-        1 if role == "primary" else 0,
-        min(len(mechanisms), 3),
-        1 if tc_text else 0,
-        pl_key,
-    )
-
-
-def _fast_1s_pl_link_meta(pl: Dict[str, Any], tc_id: str) -> Tuple[str, str]:
-    d = as_dict(pl)
-    label = clean_text(d.get("link_label") or d.get("label") or d.get("strength") or d.get("admissibility_label"))
-    role = clean_text(d.get("role") or d.get("link_role"))
-    for key in ("tc_link_labels", "tc_labels", "link_labels"):
-        table = d.get(key)
-        if isinstance(table, dict):
-            label = clean_text(table.get(tc_id)) or label
-    for key in ("tc_link_roles", "tc_roles", "link_roles"):
-        table = d.get(key)
-        if isinstance(table, dict):
-            role = clean_text(table.get(tc_id)) or role
-    for link in as_list(d.get("links")) + as_list(d.get("tc_links")):
-        ld = as_dict(link)
-        link_tc = clean_text(ld.get("tc") or ld.get("tc_id") or ld.get("id"))
-        if link_tc == tc_id:
-            label = clean_text(ld.get("label") or ld.get("link_label") or ld.get("strength")) or label
-            role = clean_text(ld.get("role") or ld.get("link_role")) or role
-    return label, role
-
-
-def _structured_tc_by_source_id(structured: Optional[Dict[str, Any]]) -> Dict[str, Dict[str, Any]]:
-    out: Dict[str, Dict[str, Any]] = {}
-    if not structured:
-        return out
-    for key in ("active_tcs", "audit_only_tcs", "rejected_tcs"):
-        for raw in as_list(structured.get(key)):
-            d = as_dict(raw)
-            ids = [
-                clean_text(d.get("source_tc_id")),
-                clean_text(d.get("tc_id")),
-                clean_text(d.get("id")),
-            ]
-            for tid in ids:
-                if tid:
-                    out[tid] = d
-    return out
-
-
-def _enrich_compact_tc_from_structured(tc: Dict[str, Any], structured_by_tc: Dict[str, Dict[str, Any]]) -> Dict[str, Any]:
-    if not structured_by_tc:
-        return tc
-    d = dict(as_dict(tc))
-    ids = [
-        clean_text(d.get("source_tc_id")),
-        clean_text(d.get("tc_id")),
-        clean_text(d.get("id")),
-    ]
-    richer = next((structured_by_tc[tid] for tid in ids if tid in structured_by_tc), {})
-    if not richer:
-        return d
-    field_map = {
-        "description": "description",
-        "tc_statement": "description",
-        "challenge_text": "description",
-        "affected_operational_question": "question",
-        "affected_entity_class": "affected_entity_class",
-        "open_world_entity_label": "open_world_entity_label",
-        "scope": "scope",
-        "mechanisms": "mechanisms",
-        "confidence": "confidence",
-        "tc_text_quality": "tc_text_quality",
-        "source": "source",
-    }
-    for dst, src in field_map.items():
-        if dst == "mechanisms":
-            value = as_list(richer.get(src))
-            if value and not as_list(d.get(dst)):
-                d[dst] = value
-            continue
-        value = clean_text(richer.get(src))
-        if value and not clean_text(d.get(dst)):
-            d[dst] = value
-    cited = as_list(richer.get("cited_w1_evidence") or richer.get("cited_evidence_ids"))
-    if cited and not tc_evidence_ids_for_student(d):
-        d["evidence"] = cited
-    return d
-
-
-def collect_fast_tc_candidates(
-    target: Dict[str, Any],
-    minimal: Optional[Dict[str, Any]] = None,
-    structured: Optional[Dict[str, Any]] = None,
-) -> List[Dict[str, Any]]:
-    """Collect compact PEU-TC-PL chains from teacher output.
-
-    Strong and primary-supported links are preferred when teacher metadata exposes
-    them. This function does not synthesize fallback chains.
-    """
-    if minimal is None:
-        minimal = build_student_minimal_target(target)
-    status = clean_text(minimal.get("status"))
-    if status != "active":
-        return []
-
-    evidence_by_source: Dict[str, Dict[str, Any]] = {}
-    for raw in as_list(target.get("evidence")):
-        d = as_dict(raw)
-        ids = [
-            clean_text(d.get("source_peu_id")),
-            clean_text(d.get("source_w1_id")),
-            clean_text(d.get("id")),
-        ]
-        for eid in ids:
-            if eid:
-                evidence_by_source[eid] = d
-
-    tc_by_source: Dict[str, Dict[str, Any]] = {}
-    structured_by_tc = _structured_tc_by_source_id(structured)
-    for raw in as_list(target.get("tc")):
-        d = _enrich_compact_tc_from_structured(as_dict(raw), structured_by_tc)
-        ids = [
-            clean_text(d.get("source_tc_id")),
-            clean_text(d.get("tc_id")),
-            clean_text(d.get("id")),
-        ]
-        for tid in ids:
-            if tid:
-                tc_by_source[tid] = d
-
-    candidates: List[Dict[str, Any]] = []
-    for raw_pl in as_list(target.get("pl")):
-        pl = as_dict(raw_pl)
-        pl_key = clean_text(pl.get("key")) or clean_text(pl.get("pl_id")) or clean_text(pl.get("id")) or clean_text(pl.get("pl"))
-        if pl_key not in ALLOWED_STUDENT_PL_KEYS:
-            continue
-        for tc_id in [clean_text(x) for x in as_list(pl.get("tc")) if clean_text(x)]:
-            tc = tc_by_source.get(tc_id)
-            if not tc:
-                continue
-            if clean_text(tc.get("tc_text_quality")) in {"missing", "template_like"}:
-                continue
-            if clean_text(tc.get("source")) in {"deterministic_from_evidence_ledger", "deterministic_tc_fallback", "expert_sotif_tc_enumerator"}:
-                continue
-            evidence_ids = tc_evidence_ids_for_student(tc)
-            evs = [evidence_by_source[eid] for eid in evidence_ids if eid in evidence_by_source]
-            if not evs:
-                continue
-            link_label, link_role = _fast_1s_pl_link_meta(pl, tc_id)
-            evs_ranked = sorted(
-                evs,
-                key=lambda ev: (
-                    len(as_list(as_dict(ev).get("mechanism"))),
-                    1 if clean_text(as_dict(ev).get("entity")) not in {"background_artifact", ""} else 0,
-                    clean_text(as_dict(ev).get("region")),
-                ),
-                reverse=True,
-            )
-            p_anchor = _fast_1s_peu_anchor(evs_ranked[0])
-            candidates.append({
-                "score": _fast_1s_chain_score(pl_key, tc, evs, link_label, link_role),
-                "pl_key": pl_key,
-                "pl_code": FAST_1S_PL_TO_CODE.get(pl_key, 0),
-                "peu": p_anchor,
-                "teacher_text": _fast_1s_tc_text(tc, p_anchor),
-                "label": link_label,
-                "role": link_role,
-                "source": "teacher",
-                "question": clean_text(tc.get("question") or tc.get("affected_operational_question")),
-                "evidence_summary": clean_text(tc.get("description") or tc.get("tc_statement") or tc.get("challenge_text")),
-            })
-
-    return candidates
-
-
-def select_important_fast_tc_chains(candidates: List[Dict[str, Any]], hard_cap: int = 6) -> List[Dict[str, Any]]:
-    if not candidates:
-        return []
-    ranked = sorted(candidates, key=lambda x: x.get("score", ()), reverse=True)
-    best_by_chain: Dict[Tuple[str, str], Dict[str, Any]] = {}
-    for c in ranked:
-        chain_key = (clean_text(c.get("peu")), clean_text(c.get("teacher_text") or c.get("tc_text")))
-        if not chain_key[0] or not chain_key[1]:
-            continue
-        if chain_key not in best_by_chain:
-            best_by_chain[chain_key] = c
-    ranked = sorted(best_by_chain.values(), key=lambda x: x.get("score", ()), reverse=True)
-    kept: List[Dict[str, Any]] = []
-    covered_pl: set[int] = set()
-
-    strong = [c for c in ranked if clean_text(c.get("label")) == "strong"]
-    moderate_primary = [
-        c for c in ranked
-        if clean_text(c.get("label")) == "moderate" and clean_text(c.get("role")) == "primary"
-    ]
-    for c in strong + moderate_primary:
-        key = (clean_text(c.get("peu")), clean_text(c.get("teacher_text") or c.get("tc_text")), int(c.get("pl_code") or 0))
-        if int(c.get("pl_code") or 0) > 0 and key not in {
-            (clean_text(x.get("peu")), clean_text(x.get("teacher_text") or x.get("tc_text")), int(x.get("pl_code") or 0)) for x in kept
-        }:
-            kept.append(c)
-            covered_pl.add(int(c.get("pl_code") or 0))
-
-    for c in ranked:
-        pl_code = int(c.get("pl_code") or 0)
-        if pl_code > 0 and pl_code not in covered_pl:
-            kept.append(c)
-            covered_pl.add(pl_code)
-        if len(kept) >= hard_cap:
-            break
-
-    return kept[:hard_cap]
-
-
-def _finalize_fast_tc_candidate(candidate: Dict[str, Any]) -> Optional[Dict[str, Any]]:
-    d = as_dict(candidate)
-    teacher_text = clean_text(d.get("teacher_text") or d.get("tc_text"))
-    if not teacher_text:
-        return None
-    api_key = clean_text(os.getenv("DASHSCOPE_API_KEY"))
-    model = clean_text(os.getenv("FAST_TC_MODEL") or os.getenv("QWEN_VL_MODEL") or FAST_TC_COMPRESSION_MODEL)
-    compressed = _compress_fast_tc_candidate(d, api_key=api_key, model=model, max_attempts=FAST_TC_COMPRESSION_MAX_ATTEMPTS)
-    out = dict(d)
-    if compressed and "..." not in compressed and len(compressed.split()) >= 3:
-        out["text"] = compressed
-        out["compression_mode"] = "llm_compressed"
-    else:
-        out["text"] = teacher_text
-        out["compression_mode"] = "original_preserved"
-    out["teacher_text"] = teacher_text
-    return out
-
-
-def build_student_fast_1s_target(target: Dict[str, Any], structured: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
-    minimal = build_student_minimal_target(target)
-    status = clean_text(minimal.get("status")) or "abstain"
-    ab_text = clean_text(minimal.get("abstain_code")) or ("none" if status == "active" else "weak_evidence")
-    out = {
-        "v": "f1d",
-        "peu": "",
-        "tc": "",
-        "pl": 0,
-        "ab": FAST_1S_AB_TO_CODE.get(ab_text, 2),
-    }
-    selected = select_important_fast_tc_chains(collect_fast_tc_candidates(target, minimal, structured), hard_cap=1)
-    if not selected:
-        if status == "active":
-            out["ab"] = FAST_1S_AB_TO_CODE.get("weak_evidence", 2)
-        return out
-    best = _finalize_fast_tc_candidate(selected[0])
-    if not best:
-        if status == "active":
-            out["ab"] = FAST_1S_AB_TO_CODE.get("weak_evidence", 2)
-        return out
-    out["peu"] = clean_text(best.get("peu"))
-    out["tc"] = clean_text(best.get("text"))
-    out["pl"] = int(best.get("pl_code") or 0)
-    out["ab"] = 0 if int(best.get("pl_code") or 0) > 0 else out["ab"]
-    return out
-
-
-def build_student_fast_tc_target(target: Dict[str, Any], structured: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
-    minimal = build_student_minimal_target(target)
-    status = clean_text(minimal.get("status")) or "abstain"
-    ab_text = clean_text(minimal.get("abstain_code")) or ("none" if status == "active" else "weak_evidence")
-    out = {"v": "ftc2", "tc": [], "ab": FAST_1S_AB_TO_CODE.get(ab_text, 2)}
-    selected = select_important_fast_tc_chains(collect_fast_tc_candidates(target, minimal, structured), hard_cap=6)
-    chains: List[List[Any]] = []
-    seen: set[Tuple[str, str, int]] = set()
-    for c in selected:
-        final = _finalize_fast_tc_candidate(c)
-        if not final:
-            continue
-        pl_code = int(final.get("pl_code") or 0)
-        peu = clean_text(final.get("peu"))
-        tc_text = clean_text(final.get("text"))
-        key = (peu, tc_text, pl_code)
-        if pl_code <= 0 or not peu or not tc_text or key in seen:
-            continue
-        chains.append({"peu": peu, "text": tc_text, "pl": pl_code})
-        seen.add(key)
-    if chains:
-        out["tc"] = chains
-        out["ab"] = 0
-    elif status == "active":
-        out["ab"] = FAST_1S_AB_TO_CODE.get("weak_evidence", 2)
-    return out
-
-
-def validate_student_fast_1s_target(target: Dict[str, Any]) -> List[str]:
-    issues: List[str] = []
-    required = {"v", "peu", "tc", "pl", "ab"}
-    if set(target.keys()) != required:
-        issues.append("invalid_fast_keys")
-    if clean_text(target.get("v")) != "f1d":
-        issues.append("invalid_fast_version")
-    try:
-        pl = int(target.get("pl"))
-        ab = int(target.get("ab"))
-    except Exception:
-        issues.append("fast_code_not_integer")
-        return sorted(set(issues))
-    if pl not in set(FAST_1S_PL_TO_CODE.values()).union({0}):
-        issues.append("invalid_fast_pl")
-    if ab not in {0, 1, 2, 3}:
-        issues.append("invalid_fast_abstain")
-    peu = clean_text(target.get("peu"))
-    tc = clean_text(target.get("tc"))
-    if pl > 0:
-        if not peu or peu.count("|") != 2:
-            issues.append("active_fast_missing_peu")
-        if not tc:
-            issues.append("active_fast_missing_tc")
-        if "..." in tc or "…" in tc:
-            issues.append("active_fast_tc_has_ellipsis")
-        if ab != 0:
-            issues.append("active_fast_abstain_not_none")
-    else:
-        if ab == 0:
-            issues.append("inactive_fast_missing_abstain")
-        if pl != 0:
-            issues.append("inactive_fast_has_pl")
-    return sorted(set(issues))
-
-
-def validate_student_fast_tc_target(target: Dict[str, Any]) -> List[str]:
-    issues: List[str] = []
-    required = {"v", "tc", "ab"}
-    if set(target.keys()) != required:
-        issues.append("invalid_fast_tc_keys")
-    if clean_text(target.get("v")) != "ftc2":
-        issues.append("invalid_fast_tc_version")
-    chains = as_list(target.get("tc"))
-    try:
-        ab = int(target.get("ab"))
-    except Exception:
-        issues.append("fast_tc_ab_not_integer")
-        return sorted(set(issues))
-    if ab not in {0, 1, 2, 3}:
-        issues.append("invalid_fast_tc_abstain")
-    if len(chains) > 6:
-        issues.append("fast_tc_budget_exceeded")
-    for item in chains:
-        if not isinstance(item, dict) or set(item.keys()) != {"peu", "text", "pl"}:
-            issues.append("invalid_fast_tc_item")
-            continue
-        peu, tc_text, pl_code = item.get("peu"), item.get("text"), item.get("pl")
-        if not clean_text(peu) or clean_text(peu).count("|") != 2:
-            issues.append("invalid_fast_tc_peu")
-        if not clean_text(tc_text):
-            issues.append("missing_fast_tc_text")
-        if "..." in clean_text(tc_text) or "…" in clean_text(tc_text):
-            issues.append("fast_tc_text_has_ellipsis")
-        try:
-            code = int(pl_code)
-        except Exception:
-            issues.append("fast_tc_pl_not_integer")
-            continue
-        if code not in set(FAST_1S_PL_TO_CODE.values()):
-            issues.append("invalid_fast_tc_pl")
-    if chains and ab != 0:
-        issues.append("active_fast_tc_abstain_not_none")
-    if not chains and ab == 0:
-        issues.append("inactive_fast_tc_missing_abstain")
-    return sorted(set(issues))
-
-
-def validate_student_minimal_target(target: Dict[str, Any]) -> List[str]:
-    issues: List[str] = []
-    required = {"schema_version", "status", "peu", "tc", "pl", "abstain_code"}
-    missing = required - set(target.keys())
-    if missing:
-        issues.append("missing_required_keys")
-    extra = set(target.keys()) - required
-    if extra:
-        issues.append("extra_keys")
-    if clean_text(target.get("schema_version")) != "student_sotif_trace_v15":
-        issues.append("invalid_schema_version")
-    if clean_text(target.get("status")) not in ALLOWED_STUDENT_STATUS:
-        issues.append("invalid_status")
-    status = clean_text(target.get("status"))
-    peu = as_list(target.get("peu"))
-    if len(peu) > 6:
-        issues.append("peu_budget_exceeded")
-    peu_ids = {clean_text(as_dict(item).get("id")) for item in peu if clean_text(as_dict(item).get("id"))}
-    for item in peu:
-        d = as_dict(item)
-        if set(d.keys()) - {"id", "loc", "obj", "cue"}:
-            issues.append("invalid_peu_keys")
-        for key in ("id", "loc", "obj"):
-            if not isinstance(d.get(key), str):
-                issues.append(f"peu_{key}_not_string")
-        if not isinstance(d.get("cue"), list):
-            issues.append("peu_cue_not_list")
-        if clean_text(d.get("id")) not in peu_ids:
-            issues.append("invalid_peu_id")
-        if len(as_list(d.get("cue"))) > 2:
-            issues.append("peu_cue_budget_exceeded")
-    tc_items = as_list(target.get("tc"))
-    if len(tc_items) > 8:
-        issues.append("tc_budget_exceeded")
-    tc_ids = {clean_text(as_dict(item).get("id")) for item in tc_items if clean_text(as_dict(item).get("id"))}
-    for item in tc_items:
-        d = as_dict(item)
-        if set(d.keys()) - {"id", "q", "peu"}:
-            issues.append("invalid_tc_keys")
-        for key in ("id", "q"):
-            if not isinstance(d.get(key), str):
-                issues.append(f"tc_{key}_not_string")
-        if clean_text(d.get("q")) not in ALLOWED_STUDENT_TC_QUESTIONS:
-            issues.append("invalid_tc_question")
-        if not isinstance(d.get("peu"), list):
-            issues.append("tc_peu_not_list")
-        cited_peu = [clean_text(x) for x in as_list(d.get("peu")) if clean_text(x)]
-        if not cited_peu:
-            issues.append("tc_missing_peu_link")
-        for pid in cited_peu:
-            if pid not in peu_ids:
-                issues.append("tc_unknown_peu_link")
-    pl = as_list(target.get("pl"))
-    if len(pl) > 6:
-        issues.append("pl_budget_exceeded")
-    for item in pl:
-        d = as_dict(item)
-        if set(d.keys()) - {"key", "tc"}:
-            issues.append("invalid_pl_keys")
-        if not isinstance(d.get("key"), str):
-            issues.append("pl_key_not_string")
-        if clean_text(d.get("key")) not in ALLOWED_STUDENT_PL_KEYS:
-            issues.append("invalid_pl_key")
-        if not isinstance(d.get("tc"), list):
-            issues.append("pl_tc_not_list")
-        linked_tc = [clean_text(x) for x in as_list(d.get("tc")) if clean_text(x)]
-        if not linked_tc:
-            issues.append("pl_missing_tc_link")
-        for tid in linked_tc:
-            if tid not in tc_ids:
-                issues.append("pl_unknown_tc_link")
-    if status == "active":
-        if not tc_items:
-            issues.append("active_missing_tc")
-        if not pl:
-            issues.append("active_missing_pl")
-    if status == "abstain" and pl:
-        issues.append("abstain_has_pl")
-    if status == "boundary" and pl:
-        issues.append("boundary_has_pl")
-    if len(json.dumps(target, ensure_ascii=False, separators=(",", ":"))) > 1400:
-        issues.append("target_too_long")
-    lowered = json.dumps(target, ensure_ascii=False).lower()
-    for term in ("decision", "confidence", "continue", "stop", "parking", "keep", "slow down", "recommendation", "risk", "score", "collision", "\"w1\"", "\"obs\"", "\"text\""):
-        if term in lowered:
-            issues.append("forbidden_decision_confidence_or_control_text")
-            break
-    return sorted(set(issues))
 
 
 def write_student_qwen_vl_dataset(audits: List[Dict[str, Any]], output_root: Path) -> Dict[str, Any]:
@@ -3279,11 +2290,12 @@ def write_student_qwen_vl_dataset(audits: List[Dict[str, Any]], output_root: Pat
         run_dir = audit_run_dir(audit)
         if not run_dir or not run_dir.exists():
             continue
-        target_path = run_dir / "student_vlm_tc_pl_compact_target_v13.json"
+        target_path = run_dir / "student_visual_tc_pl_lite_target_v6.json"
         if not target_path.exists():
-            issue_dist["missing_compact_target"] += 1
+            issue_dist["missing_visual_tc_pl_target"] += 1
             continue
         target = as_dict(load_json(target_path))
+        manifest = as_dict(load_json(run_dir / "student_visual_tc_pl_lite_manifest_v6.json")) if (run_dir / "student_visual_tc_pl_lite_manifest_v6.json").exists() else {}
         image_url = clean_text(as_dict(load_json(run_dir / "v13_evidence_pipeline_result.json")).get("image_url")) if (run_dir / "v13_evidence_pipeline_result.json").exists() else ""
         image_ref = image_url or clean_text(audit.get("image_url")) or clean_text(audit.get("sample_id"))
         sample_id = clean_text(audit.get("sample_id")) or clean_text(target.get("sample_id"))
@@ -3293,8 +2305,31 @@ def write_student_qwen_vl_dataset(audits: List[Dict[str, Any]], output_root: Pat
             "images": [image_ref],
             "messages": [
                 {
+                    "role": "system",
+                    "content": (
+                        "You are a SOTIF visual evidence tracing model. "
+                        "TC means SOTIF Trigger Condition: a visible scenario condition that may trigger perception or planning insufficiency. "
+                        "ve means phrase-level visual evidence. func means directly affected perception/planning function. "
+                        "Write tc.text as a concrete visible condition only; put functional alignment in tc.func and pl. "
+                        "PL means Perception Limitation: the perception capability linked to one or more TCs. "
+                        "Keep only compact region, object/category, visible trigger cue, direct functions, and PL links. "
+                        "Output compact stc6 JSON only."
+                    ),
+                },
+                {
                     "role": "user",
-                    "content": "<image>\nAnalyze this driving scene and output a compact SOTIF TC-PL trace JSON.",
+                    "content": (
+                        "<image>\nFrom the driving image, output one compact JSON trace: visual_evidence -> tc -> pl. "
+                        "Use schema keys v,decision,ve,tc,pl. Generate TC directly from visible image conditions. "
+                        "Use concrete objects and locations. ve contains phrase-level element evidence, not full TC sentences. "
+                        "Do not write PL consequences inside tc.text. "
+                        "Omit irrelevant exact identifiers, random OCR, license plate strings, brand names, advertisement text, "
+                        "decorative text, long background labels, and non-driving details unless they are themselves traffic-control "
+                        "evidence or necessary for the TC. "
+                        "Do not infer actions, collision risk, or control advice. "
+                        "One TC may support multiple PLs; do not duplicate a TC only because several PLs apply. "
+                        "If no supported TC exists, set decision=\"abstain\", tc=[], pl=[]. Return JSON only."
+                    ),
                 },
                 {
                     "role": "assistant",
@@ -3303,12 +2338,12 @@ def write_student_qwen_vl_dataset(audits: List[Dict[str, Any]], output_root: Pat
             ],
             "metadata": {
                 "label_source": LABEL_SOURCE,
-                "task": "image_to_compact_tc_pl_trace",
-                "paper_narrative": "W1-TC-PL evidence graph distillation",
+                "task": "image_to_visual_evidence_tc_pl_trace",
+                "paper_narrative": "Visual-evidence to Trigger-Condition to Perception-Limitation trace distillation",
                 "source_run_dir": str(run_dir),
             },
         }
-        quality = validate_qwen_vl_sft_record(record)
+        quality = validate_qwen_vl_sft_record(record, manifest=manifest)
         quality["sample_id"] = sample_id
         quality_records.append(quality)
         records.append(record)
@@ -3328,11 +2363,11 @@ def write_student_qwen_vl_dataset(audits: List[Dict[str, Any]], output_root: Pat
         "schema_version": "student_qwen_vl_dataset_manifest_v13",
         "num_records": len(records),
         "label_source": LABEL_SOURCE,
-        "task": "image_to_compact_tc_pl_trace",
-        "format": "Qwen-VL-style two-turn SFT JSONL",
+        "task": "image_to_visual_evidence_tc_pl_trace",
+        "format": "Qwen-VL-style three-turn SFT JSONL with TC/PL definitions in system role",
         "image_path_policy": "URL or local path in images[0]; local/OSS mirroring recommended before training",
         "recommended_training": "LoRA/QLoRA SFT with Qwen2.5-VL-3B-Instruct or Qwen2-VL-2B-Instruct",
-        "claim_boundary": "Export is training data readiness, not trained student performance.",
+        "claim_boundary": "Export is visual_evidence -> TC -> PL training data readiness, not trained student performance.",
         "split": split,
     }
     valid_count = sum(1 for q in quality_records if q.get("valid"))
@@ -3350,7 +2385,7 @@ def write_student_qwen_vl_dataset(audits: List[Dict[str, Any]], output_root: Pat
     lines = [
         "# Student Qwen-VL SFT Quality Report",
         "",
-        "Task: image -> compact TC-PL trace with evidence.",
+        "Task: image -> visual_evidence -> TC -> PL trace.",
         "",
         f"Records: {report['num_records']}",
         f"Valid rate: {report['valid_rate']}",
@@ -3418,13 +2453,13 @@ def write_journal_consistency_report(audits: List[Dict[str, Any]], output_root: 
                 add("active_tc_primary_w1_admissible", "fail", "blocking_issue", sample_id, {tc_id: bad_primary})
             else:
                 add("active_tc_primary_w1_admissible", "pass", "pass", sample_id, tc_id)
-        compact = as_dict(load_json(run_dir / "student_vlm_tc_pl_compact_target_v13.json"))
+        compact = as_dict(load_json(run_dir / "student_visual_tc_pl_lite_target_v6.json"))
         compact_pls = {clean_text(as_dict(x).get("key")) for x in as_list(compact.get("pl")) if clean_text(as_dict(x).get("key"))}
         missing_compact = [pl for pl in active_pls if pl not in compact_pls]
         if missing_compact:
-            add("compact_target_contains_all_active_pl", "fail", "blocking_issue", sample_id, missing_compact)
+            add("visual_target_contains_all_active_pl", "fail", "blocking_issue", sample_id, missing_compact)
         else:
-            add("compact_target_contains_all_active_pl", "pass", "pass", sample_id, active_pls)
+            add("visual_target_contains_all_active_pl", "pass", "pass", sample_id, active_pls)
         consumption = as_dict(load_json(run_dir / "v13_w1_tc_consumption.json"))
         consumption_by_id = {clean_text(as_dict(x).get("w1_id")): as_dict(x) for x in as_list(consumption.get("records"))}
         for item in evidence_items:
@@ -3528,7 +2563,7 @@ def write_gate_calibration_report(audits: List[Dict[str, Any]], output_root: Pat
     if int(stage_dist.get("tc_retention_disposition_stage", 0) or 0):
         recommendations.append("Inspect TC disposition reasons for over-conservative treatment of structurally specific single-evidence TCs.")
     if int(stage_dist.get("tc_pl_mapping_stage", 0) or 0):
-        recommendations.append("Inspect PL admissibility/relevance boundaries for ontology coverage gaps.")
+        recommendations.append("Inspect LLM TC-PL semantic mapping boundaries for ontology coverage gaps.")
     if not recommendations:
         recommendations.append("No immediate gate calibration required from the bounded pilot; proceed with manual visual audit.")
     report = {
@@ -3667,7 +2702,7 @@ def write_boss_demo_summary(audits: List[Dict[str, Any]], output_root: Path, cov
         "",
         json_summary["paper_narrative"],
         "",
-        "We do not ask the VLM to directly output autonomous-driving risk conclusions. The pipeline builds a SOTIF evidence graph: open W1 visual evidence is transformed into constrained perception-triggering conditions, mapped through a fixed PL ontology, and exported with active/abstain/boundary supervision.",
+        "We do not ask the VLM to directly output autonomous-driving risk conclusions. The pipeline builds a SOTIF evidence graph: image-first visible triggering conditions are grounded against W1 evidence indexes, mapped through a fixed PL ontology, and exported with active/abstain/boundary supervision.",
         "",
         "## Demo Positioning",
         "",
@@ -3701,9 +2736,9 @@ def write_closed_loop_word_report(audits: List[Dict[str, Any]], output_root: Pat
     audit_summary = load_json(output_root / "v13_evidence_pipeline_audit_summary.json") if (output_root / "v13_evidence_pipeline_audit_summary.json").exists() else {}
     coverage = load_json(output_root / "v13_pl_coverage_matrix.json") if (output_root / "v13_pl_coverage_matrix.json").exists() else {}
     ontology = load_json(output_root / "ontology_annotation_quality_report.json") if (output_root / "ontology_annotation_quality_report.json").exists() else {}
-    student = load_json(output_root / "student_minimal_baseline_metrics.json") if (output_root / "student_minimal_baseline_metrics.json").exists() else {}
+    student = {}
     pl_prefill = load_json(output_root / "pl_level_assistant_prefill.json") if (output_root / "pl_level_assistant_prefill.json").exists() else {}
-    student_vlm = load_json(output_root / "student_vlm_tc_pl_compact_quality_report.json") if (output_root / "student_vlm_tc_pl_compact_quality_report.json").exists() else {}
+    student_lite = load_json(output_root / "student_visual_tc_pl_lite_quality_report_v6.json") if (output_root / "student_visual_tc_pl_lite_quality_report_v6.json").exists() else {}
     qwen_vl = load_json(output_root / "student_qwen_vl_quality_report_v13.json") if (output_root / "student_qwen_vl_quality_report_v13.json").exists() else {}
     consistency = load_json(output_root / "v13_journal_consistency_report.json") if (output_root / "v13_journal_consistency_report.json").exists() else {}
     active_pl_distribution = as_dict(audit_summary.get("active_pl_distribution"))
@@ -3729,7 +2764,7 @@ def write_closed_loop_word_report(audits: List[Dict[str, Any]], output_root: Pat
         f"- Active PL 分布: {active_pl_distribution}",
         f"- Ontology annotation 分布: {as_dict(ontology.get('status_distribution'))}",
         f"- PL-level prefill records: {len(as_list(pl_prefill.get('records')))}",
-        f"- Student VLM compact quality: records={student_vlm.get('num_records')}, issues={as_dict(student_vlm.get('issue_distribution'))}, decisions={as_dict(student_vlm.get('decision_distribution'))}",
+        f"- Student lite stc6 quality: records={student_lite.get('num_records')}, issues={as_dict(student_lite.get('issue_distribution'))}, decisions={as_dict(student_lite.get('decision_distribution'))}",
         f"- Qwen-VL SFT quality: records={qwen_vl.get('num_records')}, issues={as_dict(qwen_vl.get('issue_distribution'))}",
         f"- Journal consistency: readiness={clean_text(consistency.get('readiness'))}, severity={as_dict(consistency.get('severity_distribution'))}",
         f"- Student minimal sanity metrics: {student}",
@@ -3832,6 +2867,7 @@ def run_pipeline_rows(
     skip_existing: bool,
     row_indices: Optional[List[int]] = None,
     image_root: Optional[Path] = None,
+    ablation_mode: str = "full",
 ) -> List[Dict[str, Any]]:
     selected = selected_row_items(rows, start, limit, row_indices)
     LOG_DIR.mkdir(parents=True, exist_ok=True)
@@ -3867,9 +2903,12 @@ def run_pipeline_rows(
             "OUTPUT_DIR": str(sample_dir),
             "ENABLE_V13_OUTPUT": "1",
             "ENABLE_V13_EVIDENCE_PIPELINE": "1",
+            "VLM0525_UNIFIED_ONLY": os.getenv("VLM0525_UNIFIED_ONLY", "1"),
+            "V13_ABLATION_MODE": ablation_mode,
             "PYTHONUNBUFFERED": "1",
         })
-        code, _ = run_command([sys.executable, "sotif_teacher_V11.py"], run_log, env=env, timeout=timeout, append=True)
+        entrypoint = "run_v13_direct_sample.py"
+        code, _ = run_command([sys.executable, entrypoint], run_log, env=env, timeout=timeout, append=True)
         run_dir = latest_run_dir(sample_dir)
         results.append({
             "sample_id": sample_id,
@@ -3879,6 +2918,7 @@ def run_pipeline_rows(
             "run_dir": str(run_dir) if run_dir else "",
             "exit_code": code,
             "skipped_existing": False,
+            "ablation_mode": ablation_mode,
         })
         write_text(OUTPUT_ROOT / "v13_batch_run_manifest.json", json.dumps(results, ensure_ascii=False, indent=2))
         if code != 0:
@@ -3928,8 +2968,7 @@ def audit_existing_runs(
     write_ontology_annotation_quality_report(audits, OUTPUT_ROOT)
     write_false_abstain_root_cause_report(audits, OUTPUT_ROOT)
     write_student_export_quality_report(audits, OUTPUT_ROOT)
-    write_student_minimal_baseline(audits, OUTPUT_ROOT)
-    write_student_vlm_compact_dataset(audits, OUTPUT_ROOT)
+    write_student_visual_tc_pl_lite_dataset(audits, OUTPUT_ROOT)
     write_student_qwen_vl_dataset(audits, OUTPUT_ROOT)
     require_local_images = os.getenv("V13_REQUIRE_LOCAL_STUDENT_IMAGES", "0").strip().lower() in {"1", "true", "yes"}
     write_student_dataset_package(audits, OUTPUT_ROOT, require_local_images=require_local_images)
@@ -3947,24 +2986,9 @@ def write_student_dataset_package(audits: List[Dict[str, Any]], output_root: Pat
     images_dir = dataset_dir / "images"
     images_dir.mkdir(parents=True, exist_ok=True)
     records: List[Dict[str, Any]] = []
-    minimal_records: List[Dict[str, Any]] = []
-    fast_1s_records: List[Dict[str, Any]] = []
-    fast_tc_records: List[Dict[str, Any]] = []
     image_manifest: List[Dict[str, Any]] = []
     issue_dist: Counter[str] = Counter()
-    minimal_issue_dist: Counter[str] = Counter()
-    fast_1s_issue_dist: Counter[str] = Counter()
-    fast_tc_issue_dist: Counter[str] = Counter()
     decision_dist: Counter[str] = Counter()
-    status_dist: Counter[str] = Counter()
-    fast_1s_status_dist: Counter[str] = Counter()
-    fast_tc_status_dist: Counter[str] = Counter()
-    minimal_chain_dist: Counter[str] = Counter()
-    fast_1s_chain_dist: Counter[str] = Counter()
-    fast_tc_chain_dist: Counter[str] = Counter()
-    minimal_lengths: List[int] = []
-    fast_1s_lengths: List[int] = []
-    fast_tc_lengths: List[int] = []
     token_lengths: List[int] = []
     batch_manifest = as_list(load_json(output_root / "v13_batch_run_manifest.json")) if (output_root / "v13_batch_run_manifest.json").exists() else []
     batch_by_run = {
@@ -3984,7 +3008,7 @@ def write_student_dataset_package(audits: List[Dict[str, Any]], output_root: Pat
         run_dir = audit_run_dir(audit)
         if not run_dir or not run_dir.exists():
             continue
-        target = as_dict(load_json(run_dir / "student_vlm_tc_pl_compact_target_v13.json")) if (run_dir / "student_vlm_tc_pl_compact_target_v13.json").exists() else {}
+        target = as_dict(load_json(run_dir / "student_visual_tc_pl_lite_target_v6.json")) if (run_dir / "student_visual_tc_pl_lite_target_v6.json").exists() else {}
         result = as_dict(load_json(run_dir / "v13_evidence_pipeline_result.json")) if (run_dir / "v13_evidence_pipeline_result.json").exists() else {}
         sample_id = clean_text(audit.get("sample_id")) or clean_text(result.get("sample_id")) or safe_name(str(run_dir.parent.name), "sample")
         audit_export = first_jsonl_record(run_dir, "audit_export_v13.jsonl") if (run_dir / "audit_export_v13.jsonl").exists() else {}
@@ -4027,9 +3051,12 @@ def write_student_dataset_package(audits: List[Dict[str, Any]], output_root: Pat
             image_status = "missing_image_reference"
             issue_dist["missing_image_reference"] += 1
         if not target:
-            issue_dist["missing_compact_target"] += 1
+            issue_dist["missing_visual_tc_pl_target"] += 1
             continue
-        structured = first_jsonl_record(run_dir, "student_train_structured_v13.jsonl") if (run_dir / "student_train_structured_v13.jsonl").exists() else {}
+        manifest = as_dict(load_json(run_dir / "student_visual_tc_pl_lite_manifest_v6.json")) if (run_dir / "student_visual_tc_pl_lite_manifest_v6.json").exists() else {}
+        if manifest.get("not_for_training") is True:
+            issue_dist["blocked_not_for_training"] += 1
+            continue
         assistant_content = json.dumps(target, ensure_ascii=False, separators=(",", ":"))
         token_lengths.append(len(assistant_content))
         decision_dist[clean_text(target.get("decision")) or "missing"] += 1
@@ -4038,120 +3065,45 @@ def write_student_dataset_package(audits: List[Dict[str, Any]], output_root: Pat
             "id": sample_id,
             "images": [packaged_image],
             "messages": [
-                {"role": "user", "content": "<image>\nAnalyze this driving scene and output a compact SOTIF TC-PL trace JSON."},
+                {
+                    "role": "system",
+                    "content": (
+                        "You are a SOTIF visual evidence tracing model. "
+                        "TC means SOTIF Trigger Condition: a visible scenario condition that may trigger perception or planning insufficiency. "
+                        "ve means phrase-level visual evidence. func means directly affected perception/planning function. "
+                        "Write tc.text as a concrete visible condition only; put functional alignment in tc.func and pl. "
+                        "PL means Perception Limitation: the perception capability linked to one or more TCs. "
+                        "Keep only compact region, object/category, visible trigger cue, direct functions, and PL links. "
+                        "Output compact stc6 JSON only."
+                    ),
+                },
+                {
+                    "role": "user",
+                    "content": (
+                        "<image>\nFrom the driving image, output one compact JSON trace with keys v,decision,ve,tc,pl. "
+                        "Generate TC directly from visible image conditions. Use concrete objects and locations. "
+                        "Do not write PL consequences inside tc.text. Do not infer actions, collision risk, or control advice. "
+                        "Omit irrelevant exact identifiers, random OCR, license plate strings, brand names, advertisement text, "
+                        "decorative text, long background labels, and non-driving details unless they are themselves traffic-control "
+                        "evidence or necessary for the TC. "
+                        "One TC may support multiple PLs; do not duplicate a TC only because several PLs apply. "
+                        "If no supported TC exists, set decision=\"abstain\", tc=[], pl=[]. Return JSON only."
+                    ),
+                },
                 {"role": "assistant", "content": assistant_content},
             ],
             "metadata": {
                 "label_source": LABEL_SOURCE,
-                "task": "image_to_compact_tc_pl_trace",
-                "paper_narrative": "W1-TC-PL evidence graph distillation",
+                "task": "image_to_visual_evidence_tc_pl_trace",
+                "paper_narrative": "Visual-evidence to Trigger-Condition to Perception-Limitation trace distillation",
                 "source_run_dir": str(run_dir),
                 "image_status": image_status,
-                "pl_code_map": FAST_1S_PL_TO_CODE,
             },
         }
-        quality = validate_qwen_vl_sft_record(rec)
+        quality = validate_qwen_vl_sft_record(rec, manifest=manifest)
         for issue in as_list(quality.get("issues")):
             issue_dist[clean_text(issue)] += 1
         records.append(rec)
-        minimal_target = build_student_minimal_target(target)
-        minimal_content = json.dumps(minimal_target, ensure_ascii=False, separators=(",", ":"))
-        minimal_lengths.append(len(minimal_content))
-        status_dist[clean_text(minimal_target.get("status")) or "missing"] += 1
-        minimal_status = clean_text(minimal_target.get("status"))
-        if minimal_status == "active" and as_list(minimal_target.get("tc")) and as_list(minimal_target.get("pl")):
-            minimal_chain_dist["active_with_tc_pl"] += 1
-        elif minimal_status == "active":
-            minimal_chain_dist["active_missing_tc_or_pl"] += 1
-        elif minimal_status == "abstain" and not as_list(minimal_target.get("pl")):
-            minimal_chain_dist["abstain_without_pl"] += 1
-        else:
-            minimal_chain_dist[minimal_status or "missing"] += 1
-        minimal_issues = validate_student_minimal_target(minimal_target)
-        for issue in minimal_issues:
-            minimal_issue_dist[issue] += 1
-        minimal_records.append({
-            "schema_version": "student_qwen_vl_sft_minimal_v15",
-            "id": sample_id,
-            "images": [packaged_image],
-            "messages": [
-                {"role": "system", "content": STUDENT_MINIMAL_SYSTEM_V15},
-                {"role": "user", "content": STUDENT_MINIMAL_PROMPT_V15},
-                {"role": "assistant", "content": minimal_content},
-            ],
-            "metadata": {
-                "label_source": LABEL_SOURCE,
-                "task": "image_to_trace_sotif_lite_peu_tc_pl_trace",
-                "paper_narrative": "Full teacher PEU-TC-PL graph distilled into activation-preserving compact TRACE-SOTIF-Lite target",
-                "source_run_dir": str(run_dir),
-                "image_status": image_status,
-                "source_full_schema": "student_vlm_tc_pl_compact_v13",
-                "target_schema": "student_sotif_trace_v15",
-            },
-        })
-        fast_1s_target = build_student_fast_1s_target(target, structured)
-        fast_1s_content = json.dumps(fast_1s_target, ensure_ascii=False, separators=(",", ":"))
-        fast_1s_lengths.append(len(fast_1s_content))
-        fast_1s_status_dist["pl_positive" if int(fast_1s_target.get("pl") or 0) > 0 else "pl_zero"] += 1
-        if clean_text(fast_1s_target.get("peu")) and clean_text(fast_1s_target.get("tc")) and int(fast_1s_target.get("pl") or 0) > 0:
-            fast_1s_chain_dist["with_one_coded_chain"] += 1
-        else:
-            fast_1s_chain_dist["empty_or_inactive_chain"] += 1
-        for issue in validate_student_fast_1s_target(fast_1s_target):
-            fast_1s_issue_dist[issue] += 1
-        fast_1s_records.append({
-            "schema_version": "student_qwen_vl_sft_fast_1s_v4",
-            "id": sample_id,
-            "images": [packaged_image],
-            "messages": [
-                {"role": "system", "content": STUDENT_FAST_1S_SYSTEM_V1},
-                {"role": "user", "content": STUDENT_FAST_1S_PROMPT_V1},
-                {"role": "assistant", "content": fast_1s_content},
-            ],
-            "metadata": {
-                "label_source": LABEL_SOURCE,
-                "task": "image_to_trace_sotif_fast_1s_single_chain",
-                "paper_narrative": "Deployment upper-bound TRACE-SOTIF-Fast-1S target preserving one PEU-TC-PL chain",
-                "source_run_dir": str(run_dir),
-                "image_status": image_status,
-                "source_full_schema": "student_vlm_tc_pl_compact_v13_plus_structured_tc_text",
-                "target_schema": "student_sotif_fast_1s_v4",
-                "capability_boundary": "single strongest chain only; not a complete multi-PL audit trace",
-                "pl_code_map": FAST_1S_PL_TO_CODE,
-                "compression_policy": "llm_semantic_compress_then_verify",
-                "compression_mode": "llm_compressed" if clean_text(fast_1s_target.get("tc")) else "omitted",
-            },
-        })
-        fast_tc_target = build_student_fast_tc_target(target, structured)
-        fast_tc_content = json.dumps(fast_tc_target, ensure_ascii=False, separators=(",", ":"))
-        fast_tc_lengths.append(len(fast_tc_content))
-        fast_tc_status_dist["tc_positive" if as_list(fast_tc_target.get("tc")) else "tc_empty"] += 1
-        fast_tc_chain_dist[str(len(as_list(fast_tc_target.get("tc"))))] += 1
-        for issue in validate_student_fast_tc_target(fast_tc_target):
-            fast_tc_issue_dist[issue] += 1
-        fast_tc_records.append({
-            "schema_version": "student_qwen_vl_sft_fast_tc_v1",
-            "id": sample_id,
-            "images": [packaged_image],
-            "messages": [
-                {"role": "system", "content": STUDENT_FAST_TC_SYSTEM_V1},
-                {"role": "user", "content": STUDENT_FAST_TC_PROMPT_V1},
-                {"role": "assistant", "content": fast_tc_content},
-            ],
-            "metadata": {
-                "label_source": LABEL_SOURCE,
-                "task": "image_to_trace_sotif_fast_tc_important_set",
-                "paper_narrative": "Deployment-oriented important TC set preserving threshold-selected PEU-TC-PL chains",
-                "source_run_dir": str(run_dir),
-                "image_status": image_status,
-                "source_full_schema": "student_vlm_tc_pl_compact_v13_plus_structured_tc_text",
-                "target_schema": "student_sotif_fast_tc_v1",
-                "capability_boundary": "important TC set with hard cap 6; not a complete full audit trace",
-                "pl_code_map": FAST_1S_PL_TO_CODE,
-                "compression_policy": "llm_semantic_compress_then_verify",
-                "compression_mode": "llm_compressed" if as_list(fast_tc_target.get("tc")) else "omitted",
-            },
-        })
         image_manifest.append({
             "sample_id": sample_id,
             "image": packaged_image,
@@ -4161,9 +3113,14 @@ def write_student_dataset_package(audits: List[Dict[str, Any]], output_root: Pat
             "sha256": checksum,
         })
     write_text(dataset_dir / "student_qwen_vl_sft_v13.jsonl", "\n".join(json.dumps(x, ensure_ascii=False) for x in records) + ("\n" if records else ""))
-    write_text(dataset_dir / "student_qwen_vl_sft_minimal_v15.jsonl", "\n".join(json.dumps(x, ensure_ascii=False) for x in minimal_records) + ("\n" if minimal_records else ""))
-    write_text(dataset_dir / "student_qwen_vl_sft_fast_1s_v4.jsonl", "\n".join(json.dumps(x, ensure_ascii=False) for x in fast_1s_records) + ("\n" if fast_1s_records else ""))
-    write_text(dataset_dir / "student_qwen_vl_sft_fast_tc_v1.jsonl", "\n".join(json.dumps(x, ensure_ascii=False) for x in fast_tc_records) + ("\n" if fast_tc_records else ""))
+    for stale_name in (
+        "student_qwen_vl_sft_minimal_v15.jsonl",
+        "student_qwen_vl_sft_fast_1s_v4.jsonl",
+        "student_qwen_vl_sft_fast_tc_v1.jsonl",
+    ):
+        stale_path = dataset_dir / stale_name
+        if stale_path.exists():
+            stale_path.unlink()
     split = {
         "schema_version": "student_dataset_split_v13",
         "policy": "deterministic order split for deployment packaging; use stratified split for paper-scale training",
@@ -4176,43 +3133,19 @@ def write_student_dataset_package(audits: List[Dict[str, Any]], output_root: Pat
         "num_records": len(records),
         "num_images": len(image_manifest),
         "label_source": LABEL_SOURCE,
-        "task": "image_to_compact_tc_pl_trace",
-        "format": "Qwen-VL two-turn SFT JSONL",
-        "minimal_format": "student_qwen_vl_sft_minimal_v15.jsonl is the default deployable TRACE-SOTIF-Lite target.",
-        "fast_1s_format": "student_qwen_vl_sft_fast_1s_v4.jsonl is a deployment upper-bound coded TC-first TRACE-SOTIF-Fast-1S target.",
-        "fast_tc_format": "student_qwen_vl_sft_fast_tc_v1.jsonl is a deployment-oriented important-TC-set target.",
+        "task": "image_to_visual_evidence_tc_pl_trace",
+        "format": "Qwen-VL three-turn SFT JSONL with TC/PL definitions in system role",
+        "default_training_file": "student_qwen_vl_sft_v13.jsonl",
+        "available_training_files": ["student_qwen_vl_sft_v13.jsonl"],
+        "visual_tc_pl_format": "student_qwen_vl_sft_v13.jsonl is the visual_evidence -> TC -> PL training target.",
         "image_policy": "Local relative paths when available; URL-only records are flagged and should be mirrored before production training.",
         "require_local_images": require_local_images,
         "decision_distribution": dict(decision_dist),
-        "minimal_status_distribution": dict(status_dist),
-        "fast_1s_status_distribution": dict(fast_1s_status_dist),
-        "fast_tc_status_distribution": dict(fast_tc_status_dist),
-        "minimal_chain_distribution": dict(minimal_chain_dist),
-        "fast_1s_chain_distribution": dict(fast_1s_chain_dist),
-        "fast_tc_chain_distribution": dict(fast_tc_chain_dist),
         "issue_distribution": dict(issue_dist),
-        "minimal_issue_distribution": dict(minimal_issue_dist),
-        "fast_1s_issue_distribution": dict(fast_1s_issue_dist),
-        "fast_tc_issue_distribution": dict(fast_tc_issue_dist),
         "target_length_chars": {
             "min": min(token_lengths) if token_lengths else 0,
             "max": max(token_lengths) if token_lengths else 0,
             "avg": round(sum(token_lengths) / len(token_lengths), 2) if token_lengths else 0,
-        },
-        "minimal_target_length_chars": {
-            "min": min(minimal_lengths) if minimal_lengths else 0,
-            "max": max(minimal_lengths) if minimal_lengths else 0,
-            "avg": round(sum(minimal_lengths) / len(minimal_lengths), 2) if minimal_lengths else 0,
-        },
-        "fast_1s_target_length_chars": {
-            "min": min(fast_1s_lengths) if fast_1s_lengths else 0,
-            "max": max(fast_1s_lengths) if fast_1s_lengths else 0,
-            "avg": round(sum(fast_1s_lengths) / len(fast_1s_lengths), 2) if fast_1s_lengths else 0,
-        },
-        "fast_tc_target_length_chars": {
-            "min": min(fast_tc_lengths) if fast_tc_lengths else 0,
-            "max": max(fast_tc_lengths) if fast_tc_lengths else 0,
-            "avg": round(sum(fast_tc_lengths) / len(fast_tc_lengths), 2) if fast_tc_lengths else 0,
         },
         "split": split,
     }
@@ -4231,25 +3164,12 @@ def write_student_dataset_package(audits: List[Dict[str, Any]], output_root: Pat
         f"Records: {manifest['num_records']}",
         f"Image records: {manifest['num_images']}",
         f"Issue distribution: {manifest['issue_distribution']}",
-        f"Minimal issue distribution: {manifest['minimal_issue_distribution']}",
-        f"Fast-1S issue distribution: {manifest['fast_1s_issue_distribution']}",
-        f"Fast-TC issue distribution: {manifest['fast_tc_issue_distribution']}",
         f"Decision distribution: {manifest['decision_distribution']}",
-        f"Minimal status distribution: {manifest['minimal_status_distribution']}",
-        f"Fast-1S status distribution: {manifest['fast_1s_status_distribution']}",
-        f"Fast-TC status distribution: {manifest['fast_tc_status_distribution']}",
-        f"Minimal chain distribution: {manifest['minimal_chain_distribution']}",
-        f"Fast-1S chain distribution: {manifest['fast_1s_chain_distribution']}",
-        f"Fast-TC chain distribution: {manifest['fast_tc_chain_distribution']}",
         f"Target length chars: {manifest['target_length_chars']}",
-        f"Minimal target length chars: {manifest['minimal_target_length_chars']}",
-        f"Fast-1S target length chars: {manifest['fast_1s_target_length_chars']}",
-        f"Fast-TC target length chars: {manifest['fast_tc_target_length_chars']}",
         "",
-        "Default training file: student_qwen_vl_sft_minimal_v15.jsonl",
-        "Fast-1S upper-bound training file: student_qwen_vl_sft_fast_1s_v4.jsonl",
-        "Fast-TC important-set training file: student_qwen_vl_sft_fast_tc_v1.jsonl",
-        "Full trace artifact: student_qwen_vl_sft_v13.jsonl",
+        "Default training file: student_qwen_vl_sft_v13.jsonl",
+        "Default target: student_visual_tc_pl_lite_v6 with phrase-level ve -> TC -> PL.",
+        "Only student_qwen_vl_sft_v13.jsonl is generated by this unified flow.",
         "",
         "Production note: URL-only records should be mirrored to local storage or OSS before training.",
     ]
@@ -4270,6 +3190,12 @@ def main() -> int:
     parser.add_argument("--image-root", default="", help="Resolve relative image_file/path columns against this local folder")
     parser.add_argument("--require-local-student-images", action="store_true", help="Mark student dataset packaging as blocking if images are URL-only")
     parser.add_argument("--timeout", type=int, default=1800, help="seconds per real pipeline sample")
+    parser.add_argument(
+        "--ablation",
+        default="full",
+        choices=["full", "no_iso_review", "no_pl_precision", "student_answer_only", "student_no_salient_overlap"],
+        help="Run a configured ablation without changing the full pipeline default.",
+    )
     parser.add_argument("--skip-existing", action="store_true")
     parser.add_argument("--checks-only", action="store_true")
     parser.add_argument("--audit-only", action="store_true")
@@ -4298,7 +3224,16 @@ def main() -> int:
         return 0
 
     if not args.audit_only:
-        run_results = run_pipeline_rows(rows, args.start, args.limit, args.timeout, args.skip_existing, row_indices=row_indices, image_root=image_root)
+        run_results = run_pipeline_rows(
+            rows,
+            args.start,
+            args.limit,
+            args.timeout,
+            args.skip_existing,
+            row_indices=row_indices,
+            image_root=image_root,
+            ablation_mode=args.ablation,
+        )
         failures = [r for r in run_results if int(r.get("exit_code", 1)) != 0]
         if failures:
             print(f"Pipeline stopped after failure: {failures[-1]}")

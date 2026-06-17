@@ -1,0 +1,77 @@
+{
+  "schema_version": "tc_pl_mapping_llm_only_v1",
+  "tc_pl_mappings": [
+    {
+      "tc_id": "TC_02",
+      "tc_description": "A pedestrian wearing black clothing walks across the crosswalk within a large shadowed area, appearing as a dark figure against the shadowed asphalt.",
+      "tc_confidence": "confirmed",
+      "mapped_pls": [
+        {
+          "pl_key": "PL_vru_observability_limitation",
+          "relevance_label": "strong",
+          "reasoning": "The TC describes a pedestrian wearing black clothing in a shadowed area, creating low contrast that directly challenges the observability of this vulnerable road user. The primary affected function in the sotif_chain is observability for a VRU entity.",
+          "role": "primary"
+        }
+      ]
+    }
+  ],
+  "tc_pl_links": [
+    {
+      "tc_id": "TC_02",
+      "pl_key": "PL_vru_observability_limitation",
+      "canonical_pl_key": "PL_vru_observability_limitation",
+      "relevance_label": "strong",
+      "role": "primary",
+      "semantic_reason": "The TC describes a pedestrian wearing black clothing in a shadowed area, creating low contrast that directly challenges the observability of this vulnerable road user. The primary affected function in the sotif_chain is observability for a VRU entity.",
+      "reasoning": "The TC describes a pedestrian wearing black clothing in a shadowed area, creating low contrast that directly challenges the observability of this vulnerable road user. The primary affected function in the sotif_chain is observability for a VRU entity.",
+      "evidence_basis": [
+        "W1_E002",
+        "W1_E011"
+      ],
+      "precision_check": {
+        "directly_supported_by_tc_text": true,
+        "directly_supported_by_image": true,
+        "uses_primary_affected_function": true,
+        "not_only_secondary_or_downstream": true,
+        "reason": "The TC explicitly names a VRU (pedestrian in black) and the mechanism (low contrast due to shadows) directly impacts its observability, which is the primary affected function."
+      },
+      "mapping_source": "llm_semantic_mapping"
+    }
+  ],
+  "rejected_tc_pl_links": [
+    {
+      "tc_id": "TC_02",
+      "pl_key": "PL_object_classification_limitation",
+      "canonical_pl_key": "PL_object_classification_limitation",
+      "relevance_label": "none",
+      "role": "rejected",
+      "rejection_reason": "Classification is listed in the sotif_chain as a secondary possible function with indirect_or_possible directness, failing the precision check for primary affected function.",
+      "rejection_type": "secondary_only",
+      "mapping_source": "llm_semantic_mapping"
+    },
+    {
+      "tc_id": "TC_02",
+      "pl_key": "PL_visual_quality_limitation",
+      "canonical_pl_key": "PL_scene_visibility_quality_limitation",
+      "relevance_label": "none",
+      "role": "rejected",
+      "rejection_reason": "While shadows degrade visual quality, the TC specifically targets a concrete VRU with a direct limiting cue. Per rules, this should map to the specific VRU observability PL rather than the broad visual quality PL.",
+      "rejection_type": "too_broad",
+      "mapping_source": "llm_semantic_mapping"
+    }
+  ],
+  "mapping_meta": {
+    "source": "llm_tc_pl_mapping_v1",
+    "num_links": 1,
+    "num_rejected_links": 2,
+    "validation": {
+      "valid": true,
+      "issues": [],
+      "item_issues": [],
+      "num_links": 1,
+      "num_rejected_links": 2
+    },
+    "pl_precision_required": true,
+    "semantic_fallback": false
+  }
+}

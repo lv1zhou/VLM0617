@@ -1,0 +1,20 @@
+{
+  "schema_version": "student_tc_priority_rank_v13",
+  "ranked_tcs": [
+    {
+      "tc_id": "TC_01",
+      "student_priority_rank": 1,
+      "student_keep": true,
+      "priority_reason": "Visible temporary cone boundary on the right directly impacts road structure boundary and free space occupancy.",
+      "unique_pl_coverage": [
+        "PL_road_structure_limitation"
+      ]
+    }
+  ],
+  "ranking_notes": "TC_01 is the only active TC and covers the sole active PL (PL_road_structure_limitation) with a clear visual anchor (traffic cones) affecting road structure boundary and free space occupancy.",
+  "ranking_meta": {
+    "source": "llm_student_tc_priority_rank",
+    "num_active_tcs": 1,
+    "num_ranked_tcs": 1
+  }
+}

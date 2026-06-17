@@ -1,0 +1,802 @@
+[
+  {
+    "sample": "00001_0001_N_jpg",
+    "source_run_dir": "release_packages\\SOTIF_VLM_migration_20260615_20case_qwen37\\output_v13_live_20case_qwen37_20260615\\001_00001_0001_N.jpg\\2026-06-15_155153_strict_run",
+    "pack_case_dir": "records\\case_key_artifacts\\00001_0001_N_jpg",
+    "teacher": {
+      "w1": 10,
+      "tc_eligible": 4,
+      "generated_tcs": 1,
+      "retained_tcs": 1,
+      "tc_pl_links": 2,
+      "abstain": false,
+      "abstain_reason": "none"
+    },
+    "student": {
+      "decision": "activate",
+      "num_ve": 1,
+      "num_tc": 1,
+      "num_pl": 2,
+      "student_target_status": "eligible_for_training",
+      "not_for_training": false,
+      "ranking_source": "llm_student_tc_priority_rank",
+      "ranked_tcs": 1,
+      "dropped_tcs": 0,
+      "dropped_unique_pl": 0
+    },
+    "copied_files": [
+      "run_manifest_v13_direct.json",
+      "v13_evidence_ledger.json",
+      "v13_w1_visual_evidence.json",
+      "v13_w1_tc_eligibility_review.json",
+      "v13_reviewed_tc_set.json",
+      "v13_tc_pl_links.json",
+      "v13_student_tc_priority_rank.json",
+      "student_visual_tc_pl_lite_target_v6.json",
+      "student_visual_tc_pl_lite_manifest_v6.json",
+      "student_visual_tc_pl_lite_sft_v6.jsonl",
+      "audit_export_v13.jsonl"
+    ],
+    "missing_key_files": []
+  },
+  {
+    "sample": "00002_0002_N_jpg",
+    "source_run_dir": "release_packages\\SOTIF_VLM_migration_20260615_20case_qwen37\\output_v13_live_20case_qwen37_20260615\\002_00002_0002_N.jpg\\2026-06-15_160408_strict_run",
+    "pack_case_dir": "records\\case_key_artifacts\\00002_0002_N_jpg",
+    "teacher": {
+      "w1": 12,
+      "tc_eligible": 4,
+      "generated_tcs": 3,
+      "retained_tcs": 2,
+      "tc_pl_links": 2,
+      "abstain": false,
+      "abstain_reason": "none"
+    },
+    "student": {
+      "decision": "activate",
+      "num_ve": 2,
+      "num_tc": 2,
+      "num_pl": 2,
+      "student_target_status": "eligible_for_training",
+      "not_for_training": false,
+      "ranking_source": "llm_student_tc_priority_rank",
+      "ranked_tcs": 2,
+      "dropped_tcs": 0,
+      "dropped_unique_pl": 0
+    },
+    "copied_files": [
+      "run_manifest_v13_direct.json",
+      "v13_evidence_ledger.json",
+      "v13_w1_visual_evidence.json",
+      "v13_w1_tc_eligibility_review.json",
+      "v13_reviewed_tc_set.json",
+      "v13_tc_pl_links.json",
+      "v13_student_tc_priority_rank.json",
+      "student_visual_tc_pl_lite_target_v6.json",
+      "student_visual_tc_pl_lite_manifest_v6.json",
+      "student_visual_tc_pl_lite_sft_v6.jsonl",
+      "audit_export_v13.jsonl"
+    ],
+    "missing_key_files": []
+  },
+  {
+    "sample": "00003_0003_N_jpg",
+    "source_run_dir": "release_packages\\SOTIF_VLM_migration_20260615_20case_qwen37\\output_v13_live_20case_qwen37_20260615\\003_00003_0003_N.jpg\\2026-06-15_161327_strict_run",
+    "pack_case_dir": "records\\case_key_artifacts\\00003_0003_N_jpg",
+    "teacher": {
+      "w1": 10,
+      "tc_eligible": 7,
+      "generated_tcs": 3,
+      "retained_tcs": 1,
+      "tc_pl_links": 1,
+      "abstain": false,
+      "abstain_reason": "none"
+    },
+    "student": {
+      "decision": "activate",
+      "num_ve": 1,
+      "num_tc": 1,
+      "num_pl": 1,
+      "student_target_status": "eligible_for_training",
+      "not_for_training": false,
+      "ranking_source": "llm_student_tc_priority_rank",
+      "ranked_tcs": 1,
+      "dropped_tcs": 0,
+      "dropped_unique_pl": 0
+    },
+    "copied_files": [
+      "run_manifest_v13_direct.json",
+      "v13_evidence_ledger.json",
+      "v13_w1_visual_evidence.json",
+      "v13_w1_tc_eligibility_review.json",
+      "v13_reviewed_tc_set.json",
+      "v13_tc_pl_links.json",
+      "v13_student_tc_priority_rank.json",
+      "student_visual_tc_pl_lite_target_v6.json",
+      "student_visual_tc_pl_lite_manifest_v6.json",
+      "student_visual_tc_pl_lite_sft_v6.jsonl",
+      "audit_export_v13.jsonl"
+    ],
+    "missing_key_files": []
+  },
+  {
+    "sample": "00004_0004_N_jpg",
+    "source_run_dir": "release_packages\\SOTIF_VLM_migration_20260615_20case_qwen37\\output_v13_live_20case_qwen37_20260615\\004_00004_0004_N.jpg\\2026-06-15_162138_strict_run",
+    "pack_case_dir": "records\\case_key_artifacts\\00004_0004_N_jpg",
+    "teacher": {
+      "w1": 11,
+      "tc_eligible": 5,
+      "generated_tcs": 3,
+      "retained_tcs": 3,
+      "tc_pl_links": 5,
+      "abstain": false,
+      "abstain_reason": "none"
+    },
+    "student": {
+      "decision": "activate",
+      "num_ve": 3,
+      "num_tc": 3,
+      "num_pl": 4,
+      "student_target_status": "eligible_for_training",
+      "not_for_training": false,
+      "ranking_source": "llm_student_tc_priority_rank",
+      "ranked_tcs": 3,
+      "dropped_tcs": 0,
+      "dropped_unique_pl": 0
+    },
+    "copied_files": [
+      "run_manifest_v13_direct.json",
+      "v13_evidence_ledger.json",
+      "v13_w1_visual_evidence.json",
+      "v13_w1_tc_eligibility_review.json",
+      "v13_reviewed_tc_set.json",
+      "v13_tc_pl_links.json",
+      "v13_student_tc_priority_rank.json",
+      "student_visual_tc_pl_lite_target_v6.json",
+      "student_visual_tc_pl_lite_manifest_v6.json",
+      "student_visual_tc_pl_lite_sft_v6.jsonl",
+      "audit_export_v13.jsonl"
+    ],
+    "missing_key_files": []
+  },
+  {
+    "sample": "00005_0005_N_jpg",
+    "source_run_dir": "release_packages\\SOTIF_VLM_migration_20260615_20case_qwen37\\output_v13_live_20case_qwen37_20260615\\005_00005_0005_N.jpg\\2026-06-15_163149_strict_run",
+    "pack_case_dir": "records\\case_key_artifacts\\00005_0005_N_jpg",
+    "teacher": {
+      "w1": 11,
+      "tc_eligible": 1,
+      "generated_tcs": 2,
+      "retained_tcs": 1,
+      "tc_pl_links": 2,
+      "abstain": false,
+      "abstain_reason": "none"
+    },
+    "student": {
+      "decision": "abstain",
+      "num_ve": 0,
+      "num_tc": 0,
+      "num_pl": 0,
+      "student_target_status": "blocked_no_llm_rank",
+      "not_for_training": true,
+      "ranking_source": "student_tc_rank_unavailable_no_python_fallback",
+      "ranked_tcs": 0,
+      "dropped_tcs": 1,
+      "dropped_unique_pl": 0
+    },
+    "copied_files": [
+      "run_manifest_v13_direct.json",
+      "v13_evidence_ledger.json",
+      "v13_w1_visual_evidence.json",
+      "v13_w1_tc_eligibility_review.json",
+      "v13_reviewed_tc_set.json",
+      "v13_tc_pl_links.json",
+      "v13_student_tc_priority_rank.json",
+      "student_visual_tc_pl_lite_target_v6.json",
+      "student_visual_tc_pl_lite_manifest_v6.json",
+      "student_visual_tc_pl_lite_sft_v6.jsonl",
+      "audit_export_v13.jsonl"
+    ],
+    "missing_key_files": []
+  },
+  {
+    "sample": "00006_0006_N_jpg",
+    "source_run_dir": "release_packages\\SOTIF_VLM_migration_20260615_20case_qwen37\\output_v13_live_20case_qwen37_20260615\\006_00006_0006_N.jpg\\2026-06-15_164502_strict_run",
+    "pack_case_dir": "records\\case_key_artifacts\\00006_0006_N_jpg",
+    "teacher": {
+      "w1": 13,
+      "tc_eligible": 4,
+      "generated_tcs": 3,
+      "retained_tcs": 3,
+      "tc_pl_links": 4,
+      "abstain": false,
+      "abstain_reason": "none"
+    },
+    "student": {
+      "decision": "activate",
+      "num_ve": 3,
+      "num_tc": 3,
+      "num_pl": 3,
+      "student_target_status": "eligible_for_training",
+      "not_for_training": false,
+      "ranking_source": "llm_student_tc_priority_rank",
+      "ranked_tcs": 3,
+      "dropped_tcs": 0,
+      "dropped_unique_pl": 0
+    },
+    "copied_files": [
+      "run_manifest_v13_direct.json",
+      "v13_evidence_ledger.json",
+      "v13_w1_visual_evidence.json",
+      "v13_w1_tc_eligibility_review.json",
+      "v13_reviewed_tc_set.json",
+      "v13_tc_pl_links.json",
+      "v13_student_tc_priority_rank.json",
+      "student_visual_tc_pl_lite_target_v6.json",
+      "student_visual_tc_pl_lite_manifest_v6.json",
+      "student_visual_tc_pl_lite_sft_v6.jsonl",
+      "audit_export_v13.jsonl"
+    ],
+    "missing_key_files": []
+  },
+  {
+    "sample": "00007_0007_Y_jpg",
+    "source_run_dir": "release_packages\\SOTIF_VLM_migration_20260615_20case_qwen37\\output_v13_live_20case_qwen37_20260615\\007_00007_0007_Y.jpg\\2026-06-15_165704_strict_run",
+    "pack_case_dir": "records\\case_key_artifacts\\00007_0007_Y_jpg",
+    "teacher": {
+      "w1": 14,
+      "tc_eligible": 8,
+      "generated_tcs": 2,
+      "retained_tcs": 2,
+      "tc_pl_links": 3,
+      "abstain": false,
+      "abstain_reason": "none"
+    },
+    "student": {
+      "decision": "activate",
+      "num_ve": 2,
+      "num_tc": 2,
+      "num_pl": 3,
+      "student_target_status": "eligible_for_training",
+      "not_for_training": false,
+      "ranking_source": "llm_student_tc_priority_rank",
+      "ranked_tcs": 2,
+      "dropped_tcs": 0,
+      "dropped_unique_pl": 0
+    },
+    "copied_files": [
+      "run_manifest_v13_direct.json",
+      "v13_evidence_ledger.json",
+      "v13_w1_visual_evidence.json",
+      "v13_w1_tc_eligibility_review.json",
+      "v13_reviewed_tc_set.json",
+      "v13_tc_pl_links.json",
+      "v13_student_tc_priority_rank.json",
+      "student_visual_tc_pl_lite_target_v6.json",
+      "student_visual_tc_pl_lite_manifest_v6.json",
+      "student_visual_tc_pl_lite_sft_v6.jsonl",
+      "audit_export_v13.jsonl"
+    ],
+    "missing_key_files": []
+  },
+  {
+    "sample": "00008_0008_N_jpg",
+    "source_run_dir": "release_packages\\SOTIF_VLM_migration_20260615_20case_qwen37\\output_v13_live_20case_qwen37_20260615\\008_00008_0008_N.jpg\\2026-06-15_170516_strict_run",
+    "pack_case_dir": "records\\case_key_artifacts\\00008_0008_N_jpg",
+    "teacher": {
+      "w1": 12,
+      "tc_eligible": 2,
+      "generated_tcs": 2,
+      "retained_tcs": 1,
+      "tc_pl_links": 1,
+      "abstain": false,
+      "abstain_reason": "none"
+    },
+    "student": {
+      "decision": "activate",
+      "num_ve": 1,
+      "num_tc": 1,
+      "num_pl": 1,
+      "student_target_status": "eligible_for_training",
+      "not_for_training": false,
+      "ranking_source": "llm_student_tc_priority_rank",
+      "ranked_tcs": 1,
+      "dropped_tcs": 0,
+      "dropped_unique_pl": 0
+    },
+    "copied_files": [
+      "run_manifest_v13_direct.json",
+      "v13_evidence_ledger.json",
+      "v13_w1_visual_evidence.json",
+      "v13_w1_tc_eligibility_review.json",
+      "v13_reviewed_tc_set.json",
+      "v13_tc_pl_links.json",
+      "v13_student_tc_priority_rank.json",
+      "student_visual_tc_pl_lite_target_v6.json",
+      "student_visual_tc_pl_lite_manifest_v6.json",
+      "student_visual_tc_pl_lite_sft_v6.jsonl",
+      "audit_export_v13.jsonl"
+    ],
+    "missing_key_files": []
+  },
+  {
+    "sample": "00009_0009_N_jpg",
+    "source_run_dir": "release_packages\\SOTIF_VLM_migration_20260615_20case_qwen37\\output_v13_live_20case_qwen37_20260615\\009_00009_0009_N.jpg\\2026-06-15_171428_strict_run",
+    "pack_case_dir": "records\\case_key_artifacts\\00009_0009_N_jpg",
+    "teacher": {
+      "w1": 15,
+      "tc_eligible": 4,
+      "generated_tcs": 3,
+      "retained_tcs": 1,
+      "tc_pl_links": 2,
+      "abstain": false,
+      "abstain_reason": "none"
+    },
+    "student": {
+      "decision": "activate",
+      "num_ve": 1,
+      "num_tc": 1,
+      "num_pl": 2,
+      "student_target_status": "eligible_for_training",
+      "not_for_training": false,
+      "ranking_source": "llm_student_tc_priority_rank",
+      "ranked_tcs": 1,
+      "dropped_tcs": 0,
+      "dropped_unique_pl": 0
+    },
+    "copied_files": [
+      "run_manifest_v13_direct.json",
+      "v13_evidence_ledger.json",
+      "v13_w1_visual_evidence.json",
+      "v13_w1_tc_eligibility_review.json",
+      "v13_reviewed_tc_set.json",
+      "v13_tc_pl_links.json",
+      "v13_student_tc_priority_rank.json",
+      "student_visual_tc_pl_lite_target_v6.json",
+      "student_visual_tc_pl_lite_manifest_v6.json",
+      "student_visual_tc_pl_lite_sft_v6.jsonl",
+      "audit_export_v13.jsonl"
+    ],
+    "missing_key_files": []
+  },
+  {
+    "sample": "00010_0010_N_jpg",
+    "source_run_dir": "release_packages\\SOTIF_VLM_migration_20260615_20case_qwen37\\output_v13_live_20case_qwen37_20260615\\010_00010_0010_N.jpg\\2026-06-15_172302_strict_run",
+    "pack_case_dir": "records\\case_key_artifacts\\00010_0010_N_jpg",
+    "teacher": {
+      "w1": 10,
+      "tc_eligible": 3,
+      "generated_tcs": 2,
+      "retained_tcs": 1,
+      "tc_pl_links": 1,
+      "abstain": false,
+      "abstain_reason": "none"
+    },
+    "student": {
+      "decision": "activate",
+      "num_ve": 1,
+      "num_tc": 1,
+      "num_pl": 1,
+      "student_target_status": "eligible_for_training",
+      "not_for_training": false,
+      "ranking_source": "llm_student_tc_priority_rank",
+      "ranked_tcs": 1,
+      "dropped_tcs": 0,
+      "dropped_unique_pl": 0
+    },
+    "copied_files": [
+      "run_manifest_v13_direct.json",
+      "v13_evidence_ledger.json",
+      "v13_w1_visual_evidence.json",
+      "v13_w1_tc_eligibility_review.json",
+      "v13_reviewed_tc_set.json",
+      "v13_tc_pl_links.json",
+      "v13_student_tc_priority_rank.json",
+      "student_visual_tc_pl_lite_target_v6.json",
+      "student_visual_tc_pl_lite_manifest_v6.json",
+      "student_visual_tc_pl_lite_sft_v6.jsonl",
+      "audit_export_v13.jsonl"
+    ],
+    "missing_key_files": []
+  },
+  {
+    "sample": "00011_0011_N_jpg",
+    "source_run_dir": "release_packages\\SOTIF_VLM_migration_20260615_20case_qwen37\\output_v13_live_20case_qwen37_20260615\\011_00011_0011_N.jpg\\2026-06-15_172927_strict_run",
+    "pack_case_dir": "records\\case_key_artifacts\\00011_0011_N_jpg",
+    "teacher": {
+      "w1": 12,
+      "tc_eligible": 8,
+      "generated_tcs": 4,
+      "retained_tcs": 2,
+      "tc_pl_links": 3,
+      "abstain": false,
+      "abstain_reason": "none"
+    },
+    "student": {
+      "decision": "activate",
+      "num_ve": 2,
+      "num_tc": 2,
+      "num_pl": 2,
+      "student_target_status": "eligible_for_training",
+      "not_for_training": false,
+      "ranking_source": "llm_student_tc_priority_rank",
+      "ranked_tcs": 2,
+      "dropped_tcs": 0,
+      "dropped_unique_pl": 0
+    },
+    "copied_files": [
+      "run_manifest_v13_direct.json",
+      "v13_evidence_ledger.json",
+      "v13_w1_visual_evidence.json",
+      "v13_w1_tc_eligibility_review.json",
+      "v13_reviewed_tc_set.json",
+      "v13_tc_pl_links.json",
+      "v13_student_tc_priority_rank.json",
+      "student_visual_tc_pl_lite_target_v6.json",
+      "student_visual_tc_pl_lite_manifest_v6.json",
+      "student_visual_tc_pl_lite_sft_v6.jsonl",
+      "audit_export_v13.jsonl"
+    ],
+    "missing_key_files": []
+  },
+  {
+    "sample": "00012_0012_N_jpg",
+    "source_run_dir": "release_packages\\SOTIF_VLM_migration_20260615_20case_qwen37\\output_v13_live_20case_qwen37_20260615\\012_00012_0012_N.jpg\\2026-06-15_173901_strict_run",
+    "pack_case_dir": "records\\case_key_artifacts\\00012_0012_N_jpg",
+    "teacher": {
+      "w1": 10,
+      "tc_eligible": 3,
+      "generated_tcs": 3,
+      "retained_tcs": 1,
+      "tc_pl_links": 1,
+      "abstain": false,
+      "abstain_reason": "none"
+    },
+    "student": {
+      "decision": "activate",
+      "num_ve": 1,
+      "num_tc": 1,
+      "num_pl": 1,
+      "student_target_status": "eligible_for_training",
+      "not_for_training": false,
+      "ranking_source": "llm_student_tc_priority_rank",
+      "ranked_tcs": 1,
+      "dropped_tcs": 0,
+      "dropped_unique_pl": 0
+    },
+    "copied_files": [
+      "run_manifest_v13_direct.json",
+      "v13_evidence_ledger.json",
+      "v13_w1_visual_evidence.json",
+      "v13_w1_tc_eligibility_review.json",
+      "v13_reviewed_tc_set.json",
+      "v13_tc_pl_links.json",
+      "v13_student_tc_priority_rank.json",
+      "student_visual_tc_pl_lite_target_v6.json",
+      "student_visual_tc_pl_lite_manifest_v6.json",
+      "student_visual_tc_pl_lite_sft_v6.jsonl",
+      "audit_export_v13.jsonl"
+    ],
+    "missing_key_files": []
+  },
+  {
+    "sample": "00013_0013_N_jpg",
+    "source_run_dir": "release_packages\\SOTIF_VLM_migration_20260615_20case_qwen37\\output_v13_live_20case_qwen37_20260615\\013_00013_0013_N.jpg\\2026-06-15_174739_strict_run",
+    "pack_case_dir": "records\\case_key_artifacts\\00013_0013_N_jpg",
+    "teacher": {
+      "w1": 12,
+      "tc_eligible": 7,
+      "generated_tcs": 3,
+      "retained_tcs": 1,
+      "tc_pl_links": 1,
+      "abstain": false,
+      "abstain_reason": "none"
+    },
+    "student": {
+      "decision": "activate",
+      "num_ve": 1,
+      "num_tc": 1,
+      "num_pl": 1,
+      "student_target_status": "eligible_for_training",
+      "not_for_training": false,
+      "ranking_source": "llm_student_tc_priority_rank",
+      "ranked_tcs": 1,
+      "dropped_tcs": 0,
+      "dropped_unique_pl": 0
+    },
+    "copied_files": [
+      "run_manifest_v13_direct.json",
+      "v13_evidence_ledger.json",
+      "v13_w1_visual_evidence.json",
+      "v13_w1_tc_eligibility_review.json",
+      "v13_reviewed_tc_set.json",
+      "v13_tc_pl_links.json",
+      "v13_student_tc_priority_rank.json",
+      "student_visual_tc_pl_lite_target_v6.json",
+      "student_visual_tc_pl_lite_manifest_v6.json",
+      "student_visual_tc_pl_lite_sft_v6.jsonl",
+      "audit_export_v13.jsonl"
+    ],
+    "missing_key_files": []
+  },
+  {
+    "sample": "00014_0014_N_jpg",
+    "source_run_dir": "release_packages\\SOTIF_VLM_migration_20260615_20case_qwen37\\output_v13_live_20case_qwen37_20260615\\014_00014_0014_N.jpg\\2026-06-15_175647_strict_run",
+    "pack_case_dir": "records\\case_key_artifacts\\00014_0014_N_jpg",
+    "teacher": {
+      "w1": 13,
+      "tc_eligible": 3,
+      "generated_tcs": 3,
+      "retained_tcs": 1,
+      "tc_pl_links": 1,
+      "abstain": false,
+      "abstain_reason": "none"
+    },
+    "student": {
+      "decision": "activate",
+      "num_ve": 1,
+      "num_tc": 1,
+      "num_pl": 1,
+      "student_target_status": "eligible_for_training",
+      "not_for_training": false,
+      "ranking_source": "llm_student_tc_priority_rank",
+      "ranked_tcs": 1,
+      "dropped_tcs": 0,
+      "dropped_unique_pl": 0
+    },
+    "copied_files": [
+      "run_manifest_v13_direct.json",
+      "v13_evidence_ledger.json",
+      "v13_w1_visual_evidence.json",
+      "v13_w1_tc_eligibility_review.json",
+      "v13_reviewed_tc_set.json",
+      "v13_tc_pl_links.json",
+      "v13_student_tc_priority_rank.json",
+      "student_visual_tc_pl_lite_target_v6.json",
+      "student_visual_tc_pl_lite_manifest_v6.json",
+      "student_visual_tc_pl_lite_sft_v6.jsonl",
+      "audit_export_v13.jsonl"
+    ],
+    "missing_key_files": []
+  },
+  {
+    "sample": "00015_0015_N_jpg",
+    "source_run_dir": "release_packages\\SOTIF_VLM_migration_20260615_20case_qwen37\\rerun_15_20\\015_00015_0015_N.jpg\\2026-06-15_192640_strict_run",
+    "pack_case_dir": "records\\case_key_artifacts\\00015_0015_N_jpg",
+    "teacher": {
+      "w1": 12,
+      "tc_eligible": 8,
+      "generated_tcs": 4,
+      "retained_tcs": 2,
+      "tc_pl_links": 2,
+      "abstain": false,
+      "abstain_reason": "none"
+    },
+    "student": {
+      "decision": "activate",
+      "num_ve": 2,
+      "num_tc": 2,
+      "num_pl": 2,
+      "student_target_status": "eligible_for_training",
+      "not_for_training": false,
+      "ranking_source": "llm_student_tc_priority_rank",
+      "ranked_tcs": 2,
+      "dropped_tcs": 0,
+      "dropped_unique_pl": 0
+    },
+    "copied_files": [
+      "run_manifest_v13_direct.json",
+      "v13_evidence_ledger.json",
+      "v13_w1_visual_evidence.json",
+      "v13_w1_tc_eligibility_review.json",
+      "v13_reviewed_tc_set.json",
+      "v13_tc_pl_links.json",
+      "v13_student_tc_priority_rank.json",
+      "student_visual_tc_pl_lite_target_v6.json",
+      "student_visual_tc_pl_lite_manifest_v6.json",
+      "student_visual_tc_pl_lite_sft_v6.jsonl",
+      "audit_export_v13.jsonl"
+    ],
+    "missing_key_files": []
+  },
+  {
+    "sample": "00016_0016_Y_jpg",
+    "source_run_dir": "release_packages\\SOTIF_VLM_migration_20260615_20case_qwen37\\rerun_15_20\\016_00016_0016_Y.jpg\\2026-06-15_193530_strict_run",
+    "pack_case_dir": "records\\case_key_artifacts\\00016_0016_Y_jpg",
+    "teacher": {
+      "w1": 11,
+      "tc_eligible": 5,
+      "generated_tcs": 3,
+      "retained_tcs": 1,
+      "tc_pl_links": 1,
+      "abstain": false,
+      "abstain_reason": "none"
+    },
+    "student": {
+      "decision": "activate",
+      "num_ve": 1,
+      "num_tc": 1,
+      "num_pl": 1,
+      "student_target_status": "eligible_for_training",
+      "not_for_training": false,
+      "ranking_source": "llm_student_tc_priority_rank",
+      "ranked_tcs": 1,
+      "dropped_tcs": 0,
+      "dropped_unique_pl": 0
+    },
+    "copied_files": [
+      "run_manifest_v13_direct.json",
+      "v13_evidence_ledger.json",
+      "v13_w1_visual_evidence.json",
+      "v13_w1_tc_eligibility_review.json",
+      "v13_reviewed_tc_set.json",
+      "v13_tc_pl_links.json",
+      "v13_student_tc_priority_rank.json",
+      "student_visual_tc_pl_lite_target_v6.json",
+      "student_visual_tc_pl_lite_manifest_v6.json",
+      "student_visual_tc_pl_lite_sft_v6.jsonl",
+      "audit_export_v13.jsonl"
+    ],
+    "missing_key_files": []
+  },
+  {
+    "sample": "00017_0017_N_jpg",
+    "source_run_dir": "release_packages\\SOTIF_VLM_migration_20260615_20case_qwen37\\rerun_15_20\\017_00017_0017_N.jpg\\2026-06-15_194321_strict_run",
+    "pack_case_dir": "records\\case_key_artifacts\\00017_0017_N_jpg",
+    "teacher": {
+      "w1": 8,
+      "tc_eligible": 2,
+      "generated_tcs": 2,
+      "retained_tcs": 1,
+      "tc_pl_links": 2,
+      "abstain": false,
+      "abstain_reason": "none"
+    },
+    "student": {
+      "decision": "activate",
+      "num_ve": 1,
+      "num_tc": 1,
+      "num_pl": 2,
+      "student_target_status": "eligible_for_training",
+      "not_for_training": false,
+      "ranking_source": "llm_student_tc_priority_rank",
+      "ranked_tcs": 1,
+      "dropped_tcs": 0,
+      "dropped_unique_pl": 0
+    },
+    "copied_files": [
+      "run_manifest_v13_direct.json",
+      "v13_evidence_ledger.json",
+      "v13_w1_visual_evidence.json",
+      "v13_w1_tc_eligibility_review.json",
+      "v13_reviewed_tc_set.json",
+      "v13_tc_pl_links.json",
+      "v13_student_tc_priority_rank.json",
+      "student_visual_tc_pl_lite_target_v6.json",
+      "student_visual_tc_pl_lite_manifest_v6.json",
+      "student_visual_tc_pl_lite_sft_v6.jsonl",
+      "audit_export_v13.jsonl"
+    ],
+    "missing_key_files": []
+  },
+  {
+    "sample": "00018_0018_N_jpg",
+    "source_run_dir": "release_packages\\SOTIF_VLM_migration_20260615_20case_qwen37\\rerun_15_20\\018_00018_0018_N.jpg\\2026-06-15_195313_strict_run",
+    "pack_case_dir": "records\\case_key_artifacts\\00018_0018_N_jpg",
+    "teacher": {
+      "w1": 11,
+      "tc_eligible": 7,
+      "generated_tcs": 3,
+      "retained_tcs": 2,
+      "tc_pl_links": 3,
+      "abstain": false,
+      "abstain_reason": "none"
+    },
+    "student": {
+      "decision": "activate",
+      "num_ve": 2,
+      "num_tc": 2,
+      "num_pl": 3,
+      "student_target_status": "eligible_for_training",
+      "not_for_training": false,
+      "ranking_source": "llm_student_tc_priority_rank",
+      "ranked_tcs": 2,
+      "dropped_tcs": 0,
+      "dropped_unique_pl": 0
+    },
+    "copied_files": [
+      "run_manifest_v13_direct.json",
+      "v13_evidence_ledger.json",
+      "v13_w1_visual_evidence.json",
+      "v13_w1_tc_eligibility_review.json",
+      "v13_reviewed_tc_set.json",
+      "v13_tc_pl_links.json",
+      "v13_student_tc_priority_rank.json",
+      "student_visual_tc_pl_lite_target_v6.json",
+      "student_visual_tc_pl_lite_manifest_v6.json",
+      "student_visual_tc_pl_lite_sft_v6.jsonl",
+      "audit_export_v13.jsonl"
+    ],
+    "missing_key_files": []
+  },
+  {
+    "sample": "00019_0019_N_jpg",
+    "source_run_dir": "release_packages\\SOTIF_VLM_migration_20260615_20case_qwen37\\rerun_15_20\\019_00019_0019_N.jpg\\2026-06-15_200353_strict_run",
+    "pack_case_dir": "records\\case_key_artifacts\\00019_0019_N_jpg",
+    "teacher": {
+      "w1": 12,
+      "tc_eligible": 7,
+      "generated_tcs": 2,
+      "retained_tcs": 2,
+      "tc_pl_links": 4,
+      "abstain": false,
+      "abstain_reason": "none"
+    },
+    "student": {
+      "decision": "activate",
+      "num_ve": 2,
+      "num_tc": 2,
+      "num_pl": 4,
+      "student_target_status": "eligible_for_training",
+      "not_for_training": false,
+      "ranking_source": "llm_student_tc_priority_rank",
+      "ranked_tcs": 2,
+      "dropped_tcs": 0,
+      "dropped_unique_pl": 0
+    },
+    "copied_files": [
+      "run_manifest_v13_direct.json",
+      "v13_evidence_ledger.json",
+      "v13_w1_visual_evidence.json",
+      "v13_w1_tc_eligibility_review.json",
+      "v13_reviewed_tc_set.json",
+      "v13_tc_pl_links.json",
+      "v13_student_tc_priority_rank.json",
+      "student_visual_tc_pl_lite_target_v6.json",
+      "student_visual_tc_pl_lite_manifest_v6.json",
+      "student_visual_tc_pl_lite_sft_v6.jsonl",
+      "audit_export_v13.jsonl"
+    ],
+    "missing_key_files": []
+  },
+  {
+    "sample": "00020_0020_N_jpg",
+    "source_run_dir": "release_packages\\SOTIF_VLM_migration_20260615_20case_qwen37\\rerun_15_20\\020_00020_0020_N.jpg\\2026-06-15_201345_strict_run",
+    "pack_case_dir": "records\\case_key_artifacts\\00020_0020_N_jpg",
+    "teacher": {
+      "w1": 10,
+      "tc_eligible": 5,
+      "generated_tcs": 3,
+      "retained_tcs": 1,
+      "tc_pl_links": 2,
+      "abstain": false,
+      "abstain_reason": "none"
+    },
+    "student": {
+      "decision": "activate",
+      "num_ve": 1,
+      "num_tc": 1,
+      "num_pl": 2,
+      "student_target_status": "eligible_for_training",
+      "not_for_training": false,
+      "ranking_source": "llm_student_tc_priority_rank",
+      "ranked_tcs": 1,
+      "dropped_tcs": 0,
+      "dropped_unique_pl": 0
+    },
+    "copied_files": [
+      "run_manifest_v13_direct.json",
+      "v13_evidence_ledger.json",
+      "v13_w1_visual_evidence.json",
+      "v13_w1_tc_eligibility_review.json",
+      "v13_reviewed_tc_set.json",
+      "v13_tc_pl_links.json",
+      "v13_student_tc_priority_rank.json",
+      "student_visual_tc_pl_lite_target_v6.json",
+      "student_visual_tc_pl_lite_manifest_v6.json",
+      "student_visual_tc_pl_lite_sft_v6.jsonl",
+      "audit_export_v13.jsonl"
+    ],
+    "missing_key_files": []
+  }
+]

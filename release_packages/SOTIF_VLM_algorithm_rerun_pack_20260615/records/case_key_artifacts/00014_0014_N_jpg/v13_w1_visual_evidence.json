@@ -1,0 +1,204 @@
+{
+  "schema_version": "v13_w1_visual_evidence_v1",
+  "sample_id": "00014_0014_N_jpg",
+  "records": [
+    {
+      "evidence_id": "W1_E001",
+      "region": "front_center",
+      "visible_anchor": "zebra crossing markings",
+      "visible_state": "white stripes on asphalt spanning the width of the road in the immediate foreground",
+      "visual_cues": [
+        "white stripes",
+        "road marking"
+      ],
+      "object_terms": [
+        "crosswalk"
+      ],
+      "evidence_phrase": "A white zebra crossing marking spans the road in the immediate foreground.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E002",
+      "region": "front_center",
+      "visible_anchor": "white arrow road marking",
+      "visible_state": "pointing straight ahead in the center lane",
+      "visual_cues": [
+        "white arrow",
+        "straight direction"
+      ],
+      "object_terms": [
+        "lane marking"
+      ],
+      "evidence_phrase": "A white straight-arrow road marking is visible in the center lane.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E003",
+      "region": "front_left",
+      "visible_anchor": "black SUV",
+      "visible_state": "driving in the left lane facing the camera with headlights on",
+      "visual_cues": [
+        "black vehicle",
+        "headlights"
+      ],
+      "object_terms": [
+        "car",
+        "SUV"
+      ],
+      "evidence_phrase": "A black SUV is driving in the left lane facing the camera.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E004",
+      "region": "left_roadside",
+      "visible_anchor": "silver sedan",
+      "visible_state": "parked on the left side with rear visible",
+      "visual_cues": [
+        "silver car",
+        "rear view"
+      ],
+      "object_terms": [
+        "car"
+      ],
+      "evidence_phrase": "A silver sedan is parked on the left side of the road.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E005",
+      "region": "left_roadside",
+      "visible_anchor": "yellow bicycles",
+      "visible_state": "parked in a row on the sidewalk",
+      "visual_cues": [
+        "yellow bikes",
+        "shared bikes"
+      ],
+      "object_terms": [
+        "bicycle"
+      ],
+      "evidence_phrase": "A row of yellow shared bicycles is parked on the left sidewalk.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E006",
+      "region": "front_left",
+      "visible_anchor": "yellow car",
+      "visible_state": "positioned behind the black SUV facing the camera",
+      "visual_cues": [
+        "yellow vehicle"
+      ],
+      "object_terms": [
+        "car",
+        "taxi"
+      ],
+      "evidence_phrase": "A yellow car is positioned behind the black SUV in the left lane.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E007",
+      "region": "far_ahead",
+      "visible_anchor": "truck",
+      "visible_state": "driving away in the center distance",
+      "visual_cues": [
+        "large vehicle",
+        "cargo bed"
+      ],
+      "object_terms": [
+        "truck"
+      ],
+      "evidence_phrase": "A truck is driving away in the distance in the center lane.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E008",
+      "region": "far_ahead",
+      "visible_anchor": "blue overhead traffic sign",
+      "visible_state": "hanging over the road showing lane directions",
+      "visual_cues": [
+        "blue sign",
+        "white arrows"
+      ],
+      "object_terms": [
+        "traffic sign"
+      ],
+      "evidence_phrase": "A blue overhead traffic sign displays lane direction arrows in the distance.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E009",
+      "region": "front_center",
+      "visible_anchor": "person on a scooter",
+      "visible_state": "riding away from the camera wearing a brown jacket",
+      "visual_cues": [
+        "rider",
+        "scooter"
+      ],
+      "object_terms": [
+        "motorcycle",
+        "scooter",
+        "person"
+      ],
+      "evidence_phrase": "A person on a scooter is riding away from the camera in the center lane.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E010",
+      "region": "front_right",
+      "visible_anchor": "person on a white scooter",
+      "visible_state": "riding away wearing a helmet and brown jacket",
+      "visual_cues": [
+        "white scooter",
+        "helmet"
+      ],
+      "object_terms": [
+        "scooter",
+        "person"
+      ],
+      "evidence_phrase": "A rider on a white scooter is moving away in the right lane.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E011",
+      "region": "right_adjacent_lane",
+      "visible_anchor": "white sedan and red sedan",
+      "visible_state": "parked along the right side of the road",
+      "visual_cues": [
+        "parked cars"
+      ],
+      "object_terms": [
+        "car"
+      ],
+      "evidence_phrase": "A white sedan and a red sedan are parked along the right side of the road.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E012",
+      "region": "right_roadside",
+      "visible_anchor": "red and yellow traffic cones",
+      "visible_state": "placed on the road edge near the parked white car",
+      "visual_cues": [
+        "red cones",
+        "yellow text"
+      ],
+      "object_terms": [
+        "traffic cone"
+      ],
+      "evidence_phrase": "Two red and yellow traffic cones are placed on the road surface near the right curb.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E013",
+      "region": "right_roadside",
+      "visible_anchor": "person standing",
+      "visible_state": "standing on the sidewalk wearing dark clothes",
+      "visual_cues": [
+        "pedestrian",
+        "dark clothing"
+      ],
+      "object_terms": [
+        "person"
+      ],
+      "evidence_phrase": "A person in dark clothing is standing on the right sidewalk.",
+      "confidence": "high"
+    }
+  ]
+}

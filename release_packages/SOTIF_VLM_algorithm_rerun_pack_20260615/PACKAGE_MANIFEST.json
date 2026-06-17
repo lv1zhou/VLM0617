@@ -1,0 +1,1312 @@
+{
+  "schema_version": "sotif_vlm_algorithm_rerun_pack_manifest_v1",
+  "created_at": "2026-06-17T14:18:10",
+  "package_name": "SOTIF_VLM_algorithm_rerun_pack_20260615",
+  "purpose": "Algorithm code, 20case records, and rerun/incoming-data scaffolding for SOTIF VLM server migration.",
+  "contains_api_keys": false,
+  "validation": {
+    "py_compile": "pass",
+    "test_v13_evidence_pipeline": "31/31 pass",
+    "sk_like_secret_scan": "0 hits"
+  },
+  "known_blocked_case": {
+    "sample": "00005_0005_N_jpg",
+    "status": "blocked_no_llm_rank",
+    "ranking_source": "student_tc_rank_unavailable_no_python_fallback",
+    "not_for_training": true
+  },
+  "file_count_excluding_manifest": 258,
+  "total_bytes_excluding_manifest": 6537712,
+  "files": [
+    {
+      "path": "algorithm/output_v13_latest_clean_50case_input.csv",
+      "bytes": 15331,
+      "sha256": "ac16b90efa9280c8000291b4a518e7d1c85eb497f3fd045cd22f4bff88de5737"
+    },
+    {
+      "path": "algorithm/README.md",
+      "bytes": 9491,
+      "sha256": "86c9764e5b667ffd6e270e7e6536a7c28bae63c3dc1b7c7e0503337b58c3a9f1"
+    },
+    {
+      "path": "algorithm/requirements.txt",
+      "bytes": 28,
+      "sha256": "19aab2a37af8e4f3e795b90e196f10a7efa8cce82cd95e973405188a941f82b6"
+    },
+    {
+      "path": "algorithm/run_v13_ablation_10case.ps1",
+      "bytes": 1458,
+      "sha256": "283c21254cf1411b09390304445c78878618bb5e2ba259e6d38aecf6638ad6a7"
+    },
+    {
+      "path": "algorithm/run_v13_ablation_10case.sh",
+      "bytes": 1606,
+      "sha256": "eb70756605f9d6c142f1e989cdde337b5acf504e460cc0d4b7b9be2d7a31b20a"
+    },
+    {
+      "path": "algorithm/run_v13_ablation_replay.py",
+      "bytes": 6115,
+      "sha256": "de30d9cc71ed0a02563267c55b90a841091bf51556d76a6ef1ce4ba6e844e0d0"
+    },
+    {
+      "path": "algorithm/run_v13_direct_sample.py",
+      "bytes": 3368,
+      "sha256": "5367b48790e43dee2cc6ac7fe3181aff73b718c12c53b18923d9f943a51404b0"
+    },
+    {
+      "path": "algorithm/run_v13_direct_vlm_baseline.py",
+      "bytes": 10399,
+      "sha256": "324b5627afb3479dce073bd55a08607cf33285bdb93420b01493eacd62dbe97e"
+    },
+    {
+      "path": "algorithm/run_v13_evidence_batch_and_audit.py",
+      "bytes": 174284,
+      "sha256": "fe9ed98523e8078668d2b32f14817065cb149b59fb6467a9474d51e57952e96d"
+    },
+    {
+      "path": "algorithm/run_v13_server_pipeline.sh",
+      "bytes": 2371,
+      "sha256": "6fb2f515a4db45587d3c854499ccb72a6b87cc0792e9d61eff192fde1ebc80e7"
+    },
+    {
+      "path": "algorithm/sotif_teacher_V13_challenge_module.py",
+      "bytes": 108023,
+      "sha256": "c4e3044b20dffcfcc4ea500a4b550af9d8d4b83a32e79829fcd3213120dbf474"
+    },
+    {
+      "path": "algorithm/sotif_teacher_V13_evidence_pipeline.py",
+      "bytes": 296932,
+      "sha256": "cb31235c069a1f9cc870cafaf7d2d6b7ce0c7a84eebbb8a16f51b7f2826e4288"
+    },
+    {
+      "path": "algorithm/sotif_teacher_V13_student_export.py",
+      "bytes": 18854,
+      "sha256": "e56235dee9a35a015e32f3ad8074c0fdfa865522bfe4c77cc4acab43ff2936e8"
+    },
+    {
+      "path": "algorithm/test_v13_evidence_pipeline.py",
+      "bytes": 41169,
+      "sha256": "6208c0f8df2c09e32e96c3f6c7f943b7ae3d9bb56d3694b36bdaf3f38b194e1d"
+    },
+    {
+      "path": "algorithm/tools/aggregate_v13_ablation_results.py",
+      "bytes": 8494,
+      "sha256": "19f8c69e4f5076280fdcfe63ca73bd99ec9ae45856d0725b1424828328e30f6f"
+    },
+    {
+      "path": "algorithm/tools/audit_v13_teacher_quality.py",
+      "bytes": 43094,
+      "sha256": "1c162a516ac3963c227fb1eb61a17ecc1e3b1ab28ba373ab108670f534bc51c5"
+    },
+    {
+      "path": "algorithm/tools/check_teacher_tc_specificity.py",
+      "bytes": 5223,
+      "sha256": "6f55f464f469330095bfed1836b4dc33365f89d27782d70f0e9c06e4ec44fb1a"
+    },
+    {
+      "path": "algorithm/tools/direct_qwen2vl_fast_infer.py",
+      "bytes": 6052,
+      "sha256": "9f1595d8e0aa4edaec9d853a892e846a448277d51b70b72bb50b9673836f4e50"
+    },
+    {
+      "path": "algorithm/tools/download_csv_images.py",
+      "bytes": 6519,
+      "sha256": "6614e32a3b0ac159f0a806a0b56068b92cb63fd5bcb67ddd843ba07fdef305ff"
+    },
+    {
+      "path": "algorithm/tools/dump_student_infer_outputs.py",
+      "bytes": 1947,
+      "sha256": "648bb2d7de685a7440070af8de4a4f34f623d457d687f01544ac45595d23d581"
+    },
+    {
+      "path": "algorithm/tools/merge_qwen2vl_lora.py",
+      "bytes": 1440,
+      "sha256": "895da28e15c950a0b862f9ddbe4271adf9e92b7b301b5ccb5ac2fe64241929ac"
+    },
+    {
+      "path": "algorithm/VLM-0525_docs/README.md",
+      "bytes": 3394,
+      "sha256": "7373f7457da06bf616b423b2432993542bf6e12e8e5fa0ea9633a22782685043"
+    },
+    {
+      "path": "algorithm/VLM-0525_docs/UNIFIED_REFACTOR_AUDIT.md",
+      "bytes": 1457,
+      "sha256": "4e603e8fbf4873a8c6336149cd980f53ed90222a216fa3b32f64ae1d40e578a0"
+    },
+    {
+      "path": "incoming_data/NEW_DATA_TEMPLATE.csv",
+      "bytes": 216,
+      "sha256": "e3bbe7c0f9cb34fa8999a683267f61e209b5526a8af2e6348ed96e87f128f34d"
+    },
+    {
+      "path": "incoming_data/README_INCOMING_DATA.md",
+      "bytes": 861,
+      "sha256": "2ef12a843ea39e55e950a263459f654f9e348cac13c95c30dd124f942105edd1"
+    },
+    {
+      "path": "logs/PACKAGE_NOTES.md",
+      "bytes": 577,
+      "sha256": "4bab7189c80baacee33b43398dc0c1ff7e813aa2d0acab080078558eecf8fa80"
+    },
+    {
+      "path": "README.md",
+      "bytes": 3322,
+      "sha256": "e42db3fd1185ab601f7b76bb98601d6d3e819d8f62f696950fcb19d70ef3bf11"
+    },
+    {
+      "path": "records/case_index_20case.csv",
+      "bytes": 4957,
+      "sha256": "3bb1861ca9bc6153c78c14d5ce9b4d01667bf77980eb7bd638d8a136cd2bc6a0"
+    },
+    {
+      "path": "records/case_index_20case.json",
+      "bytes": 26934,
+      "sha256": "5ccbfb9e71c0f215cb27f77b79f57b3ab049006bd2913dce28586f5721270114"
+    },
+    {
+      "path": "records/case_key_artifacts/00001_0001_N_jpg/audit_export_v13.jsonl",
+      "bytes": 86259,
+      "sha256": "018ce1e1cf848cced4bee8a0c43aa631402601a65bd1b4a5ccba8f74ef8dbf39"
+    },
+    {
+      "path": "records/case_key_artifacts/00001_0001_N_jpg/run_manifest_v13_direct.json",
+      "bytes": 3267,
+      "sha256": "ad23200f6359bfdae550193a126727f0551fcd82b5d1d35af84af06ab2742d29"
+    },
+    {
+      "path": "records/case_key_artifacts/00001_0001_N_jpg/student_visual_tc_pl_lite_manifest_v6.json",
+      "bytes": 821,
+      "sha256": "9bb07bb4eeda820344d8f0656ac8d0d9756b2a08e23c210c089fc82380c4374e"
+    },
+    {
+      "path": "records/case_key_artifacts/00001_0001_N_jpg/student_visual_tc_pl_lite_sft_v6.jsonl",
+      "bytes": 3396,
+      "sha256": "c5888c96389dd74fe13abb7011fd3b1e9b7c998b0c8568e1e71594a8852f8dcd"
+    },
+    {
+      "path": "records/case_key_artifacts/00001_0001_N_jpg/student_visual_tc_pl_lite_target_v6.json",
+      "bytes": 869,
+      "sha256": "0792a2a943d3116f895bc9555c693db8d2425ba7bb16deb59b03523d641fd152"
+    },
+    {
+      "path": "records/case_key_artifacts/00001_0001_N_jpg/v13_evidence_ledger.json",
+      "bytes": 95932,
+      "sha256": "4a9442006f262b024e3bac19c5f1bd8c36496432000b117f01334d1ca3d67413"
+    },
+    {
+      "path": "records/case_key_artifacts/00001_0001_N_jpg/v13_reviewed_tc_set.json",
+      "bytes": 8180,
+      "sha256": "6bc82bae6613eb7d8a814d08213f71326f61d5db704b3136e5a880e09c4c6ad3"
+    },
+    {
+      "path": "records/case_key_artifacts/00001_0001_N_jpg/v13_student_tc_priority_rank.json",
+      "bytes": 945,
+      "sha256": "ec072d4fcaf917650c165b1c14922d4c1c27d6a5d4a130a0fa6231e55f7964d8"
+    },
+    {
+      "path": "records/case_key_artifacts/00001_0001_N_jpg/v13_tc_pl_links.json",
+      "bytes": 6344,
+      "sha256": "c1a5214d11f084bdec47d447ed21507966eb05bb498d219e4b0aab6b21b1981a"
+    },
+    {
+      "path": "records/case_key_artifacts/00001_0001_N_jpg/v13_w1_tc_eligibility_review.json",
+      "bytes": 6277,
+      "sha256": "94cd2d7593cc6eea1e7627bc4d22985700c8012f0a12d1fc4d057f73fc5a52ad"
+    },
+    {
+      "path": "records/case_key_artifacts/00001_0001_N_jpg/v13_w1_visual_evidence.json",
+      "bytes": 4955,
+      "sha256": "40688de0b8ecbacdfb54e5a714e9dc1e7bc90c9f60c697f4052a0f94160cb7e7"
+    },
+    {
+      "path": "records/case_key_artifacts/00002_0002_N_jpg/audit_export_v13.jsonl",
+      "bytes": 130369,
+      "sha256": "3e45dfc42ce694ccf0ddcbe4f7c08ecec51148f63caa16563b5e040670316a20"
+    },
+    {
+      "path": "records/case_key_artifacts/00002_0002_N_jpg/run_manifest_v13_direct.json",
+      "bytes": 3245,
+      "sha256": "3003e76729027af82960ad0ecdef13718ab0df46ee45103be8256e80d90f1d78"
+    },
+    {
+      "path": "records/case_key_artifacts/00002_0002_N_jpg/student_visual_tc_pl_lite_manifest_v6.json",
+      "bytes": 820,
+      "sha256": "2bb27233c7eeb70d8b33266b5ea4b849e06e158ecfe8ff5994ab7e1d6743945c"
+    },
+    {
+      "path": "records/case_key_artifacts/00002_0002_N_jpg/student_visual_tc_pl_lite_sft_v6.jsonl",
+      "bytes": 3687,
+      "sha256": "33d43ee1c27424cb0ba204954230ce28acce6c1da217f7a2a7f2c5ba99e723b1"
+    },
+    {
+      "path": "records/case_key_artifacts/00002_0002_N_jpg/student_visual_tc_pl_lite_target_v6.json",
+      "bytes": 1260,
+      "sha256": "85291fbcbb1875f92b2e7624269e9fa1d45dc2a1892e62835f3d3541b88c8397"
+    },
+    {
+      "path": "records/case_key_artifacts/00002_0002_N_jpg/v13_evidence_ledger.json",
+      "bytes": 108529,
+      "sha256": "85432cf118e20ae0e107ac287b0099354ea87fcd0670b637097b79ad58a283e6"
+    },
+    {
+      "path": "records/case_key_artifacts/00002_0002_N_jpg/v13_reviewed_tc_set.json",
+      "bytes": 20085,
+      "sha256": "527ac93fd0eda522896053273f7abb31a79878c5236c4bc9ff10e501b8516a06"
+    },
+    {
+      "path": "records/case_key_artifacts/00002_0002_N_jpg/v13_student_tc_priority_rank.json",
+      "bytes": 1282,
+      "sha256": "3600eb3d299c41b7edfda9b9025276de2d3c7060d1e90fabc822e001f454323a"
+    },
+    {
+      "path": "records/case_key_artifacts/00002_0002_N_jpg/v13_tc_pl_links.json",
+      "bytes": 5816,
+      "sha256": "3741bf15298cfd5975687b7551577d298967e5a688c092942977013122bc28eb"
+    },
+    {
+      "path": "records/case_key_artifacts/00002_0002_N_jpg/v13_w1_tc_eligibility_review.json",
+      "bytes": 6885,
+      "sha256": "4befc010a6d3a01e804cc764870b2ca6d70a71bbff36acc590b000548cb28f7c"
+    },
+    {
+      "path": "records/case_key_artifacts/00002_0002_N_jpg/v13_w1_visual_evidence.json",
+      "bytes": 6101,
+      "sha256": "a6e93a28e0388515950ebdfe4a601553450c79daeaa09407fa33dd392df0013e"
+    },
+    {
+      "path": "records/case_key_artifacts/00003_0003_N_jpg/audit_export_v13.jsonl",
+      "bytes": 120871,
+      "sha256": "fdee3fd1b3a3aa747448666f0099c3465c4c0d869d8a235fca9f391fda56e8f7"
+    },
+    {
+      "path": "records/case_key_artifacts/00003_0003_N_jpg/run_manifest_v13_direct.json",
+      "bytes": 3245,
+      "sha256": "54867f3171016225fd3d155bf60046e78e2ae8d28e02e293a73f04745a95316a"
+    },
+    {
+      "path": "records/case_key_artifacts/00003_0003_N_jpg/student_visual_tc_pl_lite_manifest_v6.json",
+      "bytes": 781,
+      "sha256": "bd58996719cf950a94f3e6b9b74d1bace9b310abf412534b8a590f8a80b11815"
+    },
+    {
+      "path": "records/case_key_artifacts/00003_0003_N_jpg/student_visual_tc_pl_lite_sft_v6.jsonl",
+      "bytes": 3287,
+      "sha256": "de0b77d0710c41be7258f63526241fc9604b6327d89948498ef905106bcf7aeb"
+    },
+    {
+      "path": "records/case_key_artifacts/00003_0003_N_jpg/student_visual_tc_pl_lite_target_v6.json",
+      "bytes": 720,
+      "sha256": "16be3122d4bde801a24deec305a84b8ef7e21d3eb60e8aa820f9fe3efad7cff6"
+    },
+    {
+      "path": "records/case_key_artifacts/00003_0003_N_jpg/v13_evidence_ledger.json",
+      "bytes": 110969,
+      "sha256": "99877423700f9c39dd15b4b15a0c3d2ae568396a1c2873cd664e3d9d64e74112"
+    },
+    {
+      "path": "records/case_key_artifacts/00003_0003_N_jpg/v13_reviewed_tc_set.json",
+      "bytes": 21192,
+      "sha256": "56f2fc2ef002513ff5520f16ac7c5ba6a3ed4b009a12de5b4de2a4fadfd74988"
+    },
+    {
+      "path": "records/case_key_artifacts/00003_0003_N_jpg/v13_student_tc_priority_rank.json",
+      "bytes": 857,
+      "sha256": "b2069e44cfde1645a364891177dbc363bea65cff4b32f7b9261ab45ea631243e"
+    },
+    {
+      "path": "records/case_key_artifacts/00003_0003_N_jpg/v13_tc_pl_links.json",
+      "bytes": 4030,
+      "sha256": "8dc66d1632452a3d335af34313db8adbad0f260d6ed13b41c293099bbb378d9d"
+    },
+    {
+      "path": "records/case_key_artifacts/00003_0003_N_jpg/v13_w1_tc_eligibility_review.json",
+      "bytes": 6424,
+      "sha256": "66e5dbc20feb544119604d01a8704feecf59fcff2bfa12a8203c4575257e59bc"
+    },
+    {
+      "path": "records/case_key_artifacts/00003_0003_N_jpg/v13_w1_visual_evidence.json",
+      "bytes": 5529,
+      "sha256": "8607e687d0d2b37d562e5d81579c507413b5aea94f58006c7d690e2cb8ecd1ba"
+    },
+    {
+      "path": "records/case_key_artifacts/00004_0004_N_jpg/audit_export_v13.jsonl",
+      "bytes": 140235,
+      "sha256": "0f9a31a6c47e7ce26c6e06dcf1e757d742f931a937ed630ef42f8f0838489a45"
+    },
+    {
+      "path": "records/case_key_artifacts/00004_0004_N_jpg/run_manifest_v13_direct.json",
+      "bytes": 3267,
+      "sha256": "4f26f25de44c5e79e5cdea08f7631946c135965be564c3aac001de1a79dc7b0e"
+    },
+    {
+      "path": "records/case_key_artifacts/00004_0004_N_jpg/student_visual_tc_pl_lite_manifest_v6.json",
+      "bytes": 902,
+      "sha256": "8a51ca21022eeab7f64caf63a0ca26df3d80b3b9b35013ee89858bc910ed72e5"
+    },
+    {
+      "path": "records/case_key_artifacts/00004_0004_N_jpg/student_visual_tc_pl_lite_sft_v6.jsonl",
+      "bytes": 4233,
+      "sha256": "af29f0be6e6accb911fe1e1838eda013cf678181d9207251a95123adbf672fc0"
+    },
+    {
+      "path": "records/case_key_artifacts/00004_0004_N_jpg/student_visual_tc_pl_lite_target_v6.json",
+      "bytes": 2010,
+      "sha256": "257635f10606e390151c1cad117df3268664039ead3837d7d9c10d75cc0b50d4"
+    },
+    {
+      "path": "records/case_key_artifacts/00004_0004_N_jpg/v13_evidence_ledger.json",
+      "bytes": 114920,
+      "sha256": "82ae42c37a881630f6241d45c25db3088b88a76a9a60a3fdcf5dc53796de4ae5"
+    },
+    {
+      "path": "records/case_key_artifacts/00004_0004_N_jpg/v13_reviewed_tc_set.json",
+      "bytes": 20783,
+      "sha256": "6bef2605d8e8a1beefd532290ce06b709d4a067faa178a3bd6f299eca603d889"
+    },
+    {
+      "path": "records/case_key_artifacts/00004_0004_N_jpg/v13_student_tc_priority_rank.json",
+      "bytes": 1861,
+      "sha256": "929845e1efaa0196279fb271ebb42d0189e6b03151a91324744acbda2ec8a650"
+    },
+    {
+      "path": "records/case_key_artifacts/00004_0004_N_jpg/v13_tc_pl_links.json",
+      "bytes": 10820,
+      "sha256": "a04ab0cafa4ec52f58fba7bb665b6eb3403977394290762a9d40b92be7cebbd1"
+    },
+    {
+      "path": "records/case_key_artifacts/00004_0004_N_jpg/v13_w1_tc_eligibility_review.json",
+      "bytes": 6813,
+      "sha256": "66ff43b008b581f08c38e451fe6500943dc12bbb5ce1f989404ab65a581807b2"
+    },
+    {
+      "path": "records/case_key_artifacts/00004_0004_N_jpg/v13_w1_visual_evidence.json",
+      "bytes": 6496,
+      "sha256": "84daa823dc499c1609667bf1ba1fd9a8a514e1372ea635e96589b731495d661b"
+    },
+    {
+      "path": "records/case_key_artifacts/00005_0005_N_jpg/audit_export_v13.jsonl",
+      "bytes": 108286,
+      "sha256": "5e0cc33f14bc611f51c3dcabf7b38c83611522949371417a54962df788f17045"
+    },
+    {
+      "path": "records/case_key_artifacts/00005_0005_N_jpg/run_manifest_v13_direct.json",
+      "bytes": 3266,
+      "sha256": "80892b332cb21da4db8ea264ff644ed3cee31bf64202f3ac3e0be8d74ae70c01"
+    },
+    {
+      "path": "records/case_key_artifacts/00005_0005_N_jpg/student_visual_tc_pl_lite_manifest_v6.json",
+      "bytes": 873,
+      "sha256": "a26e5ab5acbd40ea0378563b62348ec598aa134caf60964f0eea769515fcc90b"
+    },
+    {
+      "path": "records/case_key_artifacts/00005_0005_N_jpg/student_visual_tc_pl_lite_sft_v6.jsonl",
+      "bytes": 2811,
+      "sha256": "82beeb4cf53d2099fbb89c29e5d390b08ff26e51057dcdd2389da93760de6aa2"
+    },
+    {
+      "path": "records/case_key_artifacts/00005_0005_N_jpg/student_visual_tc_pl_lite_target_v6.json",
+      "bytes": 84,
+      "sha256": "48cf6255b88caa51c50a7dca9bc8454aabfb7d65c5e85c66a78c100f93bcd313"
+    },
+    {
+      "path": "records/case_key_artifacts/00005_0005_N_jpg/v13_evidence_ledger.json",
+      "bytes": 97288,
+      "sha256": "9904dbe40075cb7b124bf862f3906b22e4b5c9bb8015421bf108b55ea1ae56d6"
+    },
+    {
+      "path": "records/case_key_artifacts/00005_0005_N_jpg/v13_reviewed_tc_set.json",
+      "bytes": 14369,
+      "sha256": "27192b477980fec706f064836b6320c39e3089f8dc8077e48ff8c92265fde891"
+    },
+    {
+      "path": "records/case_key_artifacts/00005_0005_N_jpg/v13_student_tc_priority_rank.json",
+      "bytes": 226,
+      "sha256": "a61e8dda8c173576a0410a5b0bc60254d3f8b5b697ae60059cf1c3978a7bae92"
+    },
+    {
+      "path": "records/case_key_artifacts/00005_0005_N_jpg/v13_tc_pl_links.json",
+      "bytes": 6145,
+      "sha256": "44543a18266aa0122b91222935b5eddec632a3f8195d95df22b5f6dba41b7127"
+    },
+    {
+      "path": "records/case_key_artifacts/00005_0005_N_jpg/v13_w1_tc_eligibility_review.json",
+      "bytes": 7043,
+      "sha256": "6bfdf4d459abe3ce4495fc556d7a13c6a93de0827caa5347fcae739e204efde3"
+    },
+    {
+      "path": "records/case_key_artifacts/00005_0005_N_jpg/v13_w1_visual_evidence.json",
+      "bytes": 5572,
+      "sha256": "ccb0baaac2df4adbab49a41938aa8b15b59e9523d66c36bfff236b19722570f8"
+    },
+    {
+      "path": "records/case_key_artifacts/00006_0006_N_jpg/audit_export_v13.jsonl",
+      "bytes": 137399,
+      "sha256": "c7c7f3626b17edc7a1172796ffd1e31f0c67c9f32588c752cc0cc0056a49548d"
+    },
+    {
+      "path": "records/case_key_artifacts/00006_0006_N_jpg/run_manifest_v13_direct.json",
+      "bytes": 3267,
+      "sha256": "62d978f7079c7392207e831a457651ab93544af13cd28873838dc15649f747e5"
+    },
+    {
+      "path": "records/case_key_artifacts/00006_0006_N_jpg/student_visual_tc_pl_lite_manifest_v6.json",
+      "bytes": 860,
+      "sha256": "6149f0a82be77ecec3a3d43b8716b6e5e7f237a00dc2c0437389eb009e53f41b"
+    },
+    {
+      "path": "records/case_key_artifacts/00006_0006_N_jpg/student_visual_tc_pl_lite_sft_v6.jsonl",
+      "bytes": 3985,
+      "sha256": "33d98e1460935f868a45c4c7a68ea68c02c7b7c3e83307948a429519adfacda5"
+    },
+    {
+      "path": "records/case_key_artifacts/00006_0006_N_jpg/student_visual_tc_pl_lite_target_v6.json",
+      "bytes": 1722,
+      "sha256": "1fe30e9cda191a4d50aeaac10f18c095b2a60727cc6e71e9a75072919f1da35f"
+    },
+    {
+      "path": "records/case_key_artifacts/00006_0006_N_jpg/v13_evidence_ledger.json",
+      "bytes": 122942,
+      "sha256": "e178d18a852e4f5ebd35f78b5641f8ea28e3b01b18c0860fa8054511c0e5b65f"
+    },
+    {
+      "path": "records/case_key_artifacts/00006_0006_N_jpg/v13_reviewed_tc_set.json",
+      "bytes": 19289,
+      "sha256": "7730ca2e6a9a087aa19e83a8c25729a1da35de85f4cb1fbcc58be9707dd9df99"
+    },
+    {
+      "path": "records/case_key_artifacts/00006_0006_N_jpg/v13_student_tc_priority_rank.json",
+      "bytes": 1637,
+      "sha256": "6d9ad0d35774e6f92f95cce874b7ac876a2ad5c1896a4832ab812c9b96cd5475"
+    },
+    {
+      "path": "records/case_key_artifacts/00006_0006_N_jpg/v13_tc_pl_links.json",
+      "bytes": 9182,
+      "sha256": "5d5287347a04052b17dd269dd078269a447a94eb9ce169419e9488c8247e96fc"
+    },
+    {
+      "path": "records/case_key_artifacts/00006_0006_N_jpg/v13_w1_tc_eligibility_review.json",
+      "bytes": 7621,
+      "sha256": "1557ee6bb611e570e614d03c36061352e227702080334bc2a30775daf55311b2"
+    },
+    {
+      "path": "records/case_key_artifacts/00006_0006_N_jpg/v13_w1_visual_evidence.json",
+      "bytes": 7339,
+      "sha256": "20e5cf03ff6f460fefc5a97dbf375a89af3aa28bf15702caa9fe93da6bfa94b2"
+    },
+    {
+      "path": "records/case_key_artifacts/00007_0007_Y_jpg/audit_export_v13.jsonl",
+      "bytes": 121196,
+      "sha256": "4613420b87af447d47e8253f019833bac774398b7afb4cf67fde2c0a7642910e"
+    },
+    {
+      "path": "records/case_key_artifacts/00007_0007_Y_jpg/run_manifest_v13_direct.json",
+      "bytes": 3245,
+      "sha256": "053cc2d2ddafd49572fbe880ced2b8b0e469869abf2c07209d54211d1c315a09"
+    },
+    {
+      "path": "records/case_key_artifacts/00007_0007_Y_jpg/student_visual_tc_pl_lite_manifest_v6.json",
+      "bytes": 857,
+      "sha256": "9636b59bde1d2be3e904b7c3a8f86065d14d6bc416fa555d353884ae5f6fb354"
+    },
+    {
+      "path": "records/case_key_artifacts/00007_0007_Y_jpg/student_visual_tc_pl_lite_sft_v6.jsonl",
+      "bytes": 3760,
+      "sha256": "73c2c20020d9c33e18725df48d95aed3438af17f1f80929aed03f584803ca3d9"
+    },
+    {
+      "path": "records/case_key_artifacts/00007_0007_Y_jpg/student_visual_tc_pl_lite_target_v6.json",
+      "bytes": 1381,
+      "sha256": "ad58773134ce50b6f398015e5674c201f2061bbcca4029080598a54c25527cfc"
+    },
+    {
+      "path": "records/case_key_artifacts/00007_0007_Y_jpg/v13_evidence_ledger.json",
+      "bytes": 139707,
+      "sha256": "a308d7e75711390b2e119e3ad08a06b3f1c1f75eea6090ded09b2d36b71e0602"
+    },
+    {
+      "path": "records/case_key_artifacts/00007_0007_Y_jpg/v13_reviewed_tc_set.json",
+      "bytes": 14295,
+      "sha256": "792ceff62284c5f9907816f42e428e4d5e0c44b9c58359644d2c47444e3e8d9e"
+    },
+    {
+      "path": "records/case_key_artifacts/00007_0007_Y_jpg/v13_student_tc_priority_rank.json",
+      "bytes": 1376,
+      "sha256": "47d68dc153918d2df0af061edb9dece3ead8a447427aa5b5c49d147742a64a8c"
+    },
+    {
+      "path": "records/case_key_artifacts/00007_0007_Y_jpg/v13_tc_pl_links.json",
+      "bytes": 5304,
+      "sha256": "737b11339e25db27efecf4f8588f549674ce88ab57643a6d681aa7ee59fd8fbc"
+    },
+    {
+      "path": "records/case_key_artifacts/00007_0007_Y_jpg/v13_w1_tc_eligibility_review.json",
+      "bytes": 8375,
+      "sha256": "6c6becb6a9f7cdc2b2d23b82c744df729121281ecde9948efffd3c69f133b060"
+    },
+    {
+      "path": "records/case_key_artifacts/00007_0007_Y_jpg/v13_w1_visual_evidence.json",
+      "bytes": 7111,
+      "sha256": "45da839afa95f8320bbbadebaa770eeaff23695847f5ab6e6a0a669b5c1584ad"
+    },
+    {
+      "path": "records/case_key_artifacts/00008_0008_N_jpg/audit_export_v13.jsonl",
+      "bytes": 107569,
+      "sha256": "41673c7308f05c4f62a4825a58cfec722439118b8a9ecbfe6f335f5fca4c7874"
+    },
+    {
+      "path": "records/case_key_artifacts/00008_0008_N_jpg/run_manifest_v13_direct.json",
+      "bytes": 3267,
+      "sha256": "edc2878be373c377be8b663900c43fb1695f72e21f64e8abe0bca157f09215b5"
+    },
+    {
+      "path": "records/case_key_artifacts/00008_0008_N_jpg/student_visual_tc_pl_lite_manifest_v6.json",
+      "bytes": 782,
+      "sha256": "4537cf4a5d3aebb3ac1717966ba74bc360586f7f3d8d66a19377c5a28a86ef9c"
+    },
+    {
+      "path": "records/case_key_artifacts/00008_0008_N_jpg/student_visual_tc_pl_lite_sft_v6.jsonl",
+      "bytes": 3330,
+      "sha256": "f1848e4b5cf7d3674f199db4f3bf346444ff6a76a58fc283a37128af9eb393ff"
+    },
+    {
+      "path": "records/case_key_artifacts/00008_0008_N_jpg/student_visual_tc_pl_lite_target_v6.json",
+      "bytes": 755,
+      "sha256": "fbc60ff6983858826a873d9d01bcf1e3eee046ab0b8419bdcf16e0de492b1e03"
+    },
+    {
+      "path": "records/case_key_artifacts/00008_0008_N_jpg/v13_evidence_ledger.json",
+      "bytes": 106121,
+      "sha256": "6c3a656ba5d28f3941062570f54eacdc6cd06554ca6c773e18e69c295d4f9468"
+    },
+    {
+      "path": "records/case_key_artifacts/00008_0008_N_jpg/v13_reviewed_tc_set.json",
+      "bytes": 14867,
+      "sha256": "a240b16b82ed6bdf9ca40d89da66febcea2c149dfa13da81d1ac04c286bc4164"
+    },
+    {
+      "path": "records/case_key_artifacts/00008_0008_N_jpg/v13_student_tc_priority_rank.json",
+      "bytes": 900,
+      "sha256": "9a19c222f5908753a12c8159ad2ae4addf0608ecd0389ecdb3ee8d09985cae2a"
+    },
+    {
+      "path": "records/case_key_artifacts/00008_0008_N_jpg/v13_tc_pl_links.json",
+      "bytes": 3300,
+      "sha256": "799e8eb9c23f00f8fc3bf7b901f64ce8d75ac0397b564c077def85aa379587f0"
+    },
+    {
+      "path": "records/case_key_artifacts/00008_0008_N_jpg/v13_w1_tc_eligibility_review.json",
+      "bytes": 7032,
+      "sha256": "ac5cb8f5c27ba28c2ac6999f5ca1b147d326b5da21d335cc63cfe3cf2b46c49f"
+    },
+    {
+      "path": "records/case_key_artifacts/00008_0008_N_jpg/v13_w1_visual_evidence.json",
+      "bytes": 6484,
+      "sha256": "aec4e597c46da61a81273172e211453fa1d0024a3e8dc8c079c5d3bf0582030a"
+    },
+    {
+      "path": "records/case_key_artifacts/00009_0009_N_jpg/audit_export_v13.jsonl",
+      "bytes": 142113,
+      "sha256": "3f069b9bf326331b9da27ce809d856e58daa0daae1b0447d6446390646031b78"
+    },
+    {
+      "path": "records/case_key_artifacts/00009_0009_N_jpg/run_manifest_v13_direct.json",
+      "bytes": 3267,
+      "sha256": "d67ea77bc293f053bb7f231694718db50d1bb17bc707ca43c71c37de010130c9"
+    },
+    {
+      "path": "records/case_key_artifacts/00009_0009_N_jpg/student_visual_tc_pl_lite_manifest_v6.json",
+      "bytes": 819,
+      "sha256": "d7f4f53fbedcde4ddcd58ecc3de7b432b398972ec7210c0c557c340ee6e4ca2f"
+    },
+    {
+      "path": "records/case_key_artifacts/00009_0009_N_jpg/student_visual_tc_pl_lite_sft_v6.jsonl",
+      "bytes": 3469,
+      "sha256": "4f87a0eb240e23b2ce8317958284f671f2cd650b5eb8ab969bf5c605582f9e72"
+    },
+    {
+      "path": "records/case_key_artifacts/00009_0009_N_jpg/student_visual_tc_pl_lite_target_v6.json",
+      "bytes": 942,
+      "sha256": "c945aaf09c75123ef6fa3fe21c2da6104536579892a0483f7c520adc7fca9465"
+    },
+    {
+      "path": "records/case_key_artifacts/00009_0009_N_jpg/v13_evidence_ledger.json",
+      "bytes": 141942,
+      "sha256": "c0c7772bc0fc94b9da34e6c299ba5d789662fae3a7192defbf52b065765e6e3e"
+    },
+    {
+      "path": "records/case_key_artifacts/00009_0009_N_jpg/v13_reviewed_tc_set.json",
+      "bytes": 22515,
+      "sha256": "2cef302d224edad24d418c18ad16ff683202ddbf37a84245737da1ddd79f6234"
+    },
+    {
+      "path": "records/case_key_artifacts/00009_0009_N_jpg/v13_student_tc_priority_rank.json",
+      "bytes": 902,
+      "sha256": "0129254dda4197597997174d1146c99ddbd306274f2edf98a4b1ea612f3920ca"
+    },
+    {
+      "path": "records/case_key_artifacts/00009_0009_N_jpg/v13_tc_pl_links.json",
+      "bytes": 5520,
+      "sha256": "0f57168945ae168f62985f59a2c13e62c9906949088e7caf24f1f6de9fcd53bd"
+    },
+    {
+      "path": "records/case_key_artifacts/00009_0009_N_jpg/v13_w1_tc_eligibility_review.json",
+      "bytes": 8541,
+      "sha256": "07956a0de2e3af0018ce6a815b98901be8bc1bc3f4b716c037db0e45d131bce0"
+    },
+    {
+      "path": "records/case_key_artifacts/00009_0009_N_jpg/v13_w1_visual_evidence.json",
+      "bytes": 8778,
+      "sha256": "3fdd0f50a983f2ef3360a70dbb3a2fe982375aac92fd17f3be842f80b5c864fb"
+    },
+    {
+      "path": "records/case_key_artifacts/00010_0010_N_jpg/audit_export_v13.jsonl",
+      "bytes": 88561,
+      "sha256": "fdf4ff14669f654de510981d322f2585ffed9b8b04e394530e138c74a43d713f"
+    },
+    {
+      "path": "records/case_key_artifacts/00010_0010_N_jpg/run_manifest_v13_direct.json",
+      "bytes": 3245,
+      "sha256": "553ff9be311d7981279f6beb56e1f09751eb0dabe59d4c5351b898be5ab06818"
+    },
+    {
+      "path": "records/case_key_artifacts/00010_0010_N_jpg/student_visual_tc_pl_lite_manifest_v6.json",
+      "bytes": 781,
+      "sha256": "ced906e33f840f40c462c816645080a69f40af3bd746e63c65be2b35c3cd219b"
+    },
+    {
+      "path": "records/case_key_artifacts/00010_0010_N_jpg/student_visual_tc_pl_lite_sft_v6.jsonl",
+      "bytes": 3227,
+      "sha256": "bf214381edaf81da83e6b4d29a55dbc852873587c8b94536df186162dd038a21"
+    },
+    {
+      "path": "records/case_key_artifacts/00010_0010_N_jpg/student_visual_tc_pl_lite_target_v6.json",
+      "bytes": 660,
+      "sha256": "b22dde623e69261e7fa6614de1de98dad6fe890676120d1459089ee155c25a00"
+    },
+    {
+      "path": "records/case_key_artifacts/00010_0010_N_jpg/v13_evidence_ledger.json",
+      "bytes": 90035,
+      "sha256": "91f2cc7005a349023f6b4fe7353232de71330b970015d652fb6a0fd487d0efd4"
+    },
+    {
+      "path": "records/case_key_artifacts/00010_0010_N_jpg/v13_reviewed_tc_set.json",
+      "bytes": 13666,
+      "sha256": "e2060c3d318fbe04d1c4314b5a4410b66e50d78c3d95391753602627d3ac1ae2"
+    },
+    {
+      "path": "records/case_key_artifacts/00010_0010_N_jpg/v13_student_tc_priority_rank.json",
+      "bytes": 733,
+      "sha256": "e7085bf7f9055e35fbe8731e5761d6d0469ffc70e09402b341b171a86deae469"
+    },
+    {
+      "path": "records/case_key_artifacts/00010_0010_N_jpg/v13_tc_pl_links.json",
+      "bytes": 3523,
+      "sha256": "c42be0410836cb2867db69d81201af931199137b996a1647c74981c0aeca7251"
+    },
+    {
+      "path": "records/case_key_artifacts/00010_0010_N_jpg/v13_w1_tc_eligibility_review.json",
+      "bytes": 5579,
+      "sha256": "d13d99f0edbd843a230c5ac97e135a64352ae633feb3fc3731ff8f525a09edcc"
+    },
+    {
+      "path": "records/case_key_artifacts/00010_0010_N_jpg/v13_w1_visual_evidence.json",
+      "bytes": 5291,
+      "sha256": "bb0e496e484bced8c7e158d4a02a9dec01e16556f017f7bfe71064eab6715c10"
+    },
+    {
+      "path": "records/case_key_artifacts/00011_0011_N_jpg/audit_export_v13.jsonl",
+      "bytes": 154756,
+      "sha256": "6d0121aaecb84e20355d46ba7119cbf08e6fc71aa8912b0100294d001a79e971"
+    },
+    {
+      "path": "records/case_key_artifacts/00011_0011_N_jpg/run_manifest_v13_direct.json",
+      "bytes": 3245,
+      "sha256": "8a8f877d8895609995152fa6b306f3ca5b4d756c0022aaed2c0fd2dcf7345716"
+    },
+    {
+      "path": "records/case_key_artifacts/00011_0011_N_jpg/student_visual_tc_pl_lite_manifest_v6.json",
+      "bytes": 829,
+      "sha256": "5ae1444d192ccdaf7e09111f89657a275c7343b046294ea599eeee1f9b6dd329"
+    },
+    {
+      "path": "records/case_key_artifacts/00011_0011_N_jpg/student_visual_tc_pl_lite_sft_v6.jsonl",
+      "bytes": 3732,
+      "sha256": "c957b68187ae35ebc0572505d3f824de3b9ca7718b154b638dbcaa34f9afa456"
+    },
+    {
+      "path": "records/case_key_artifacts/00011_0011_N_jpg/student_visual_tc_pl_lite_target_v6.json",
+      "bytes": 1321,
+      "sha256": "edbe370542cdb31937d2752cae122ceac712baea926fc7689cf3e90086b4d961"
+    },
+    {
+      "path": "records/case_key_artifacts/00011_0011_N_jpg/v13_evidence_ledger.json",
+      "bytes": 132639,
+      "sha256": "de53b69195439ec055e14cc719ae19f263ae2f62fedf9defc24cecaaacb86395"
+    },
+    {
+      "path": "records/case_key_artifacts/00011_0011_N_jpg/v13_reviewed_tc_set.json",
+      "bytes": 27278,
+      "sha256": "f485baf3e3995bb0ae91026aab289332f9a3d3c722e7b3652f518dd4d72c8e34"
+    },
+    {
+      "path": "records/case_key_artifacts/00011_0011_N_jpg/v13_student_tc_priority_rank.json",
+      "bytes": 1405,
+      "sha256": "1d7506ed3e7683c50934a3b3e2a4bcc7914c66e5ee30558cce8106b44aca43e9"
+    },
+    {
+      "path": "records/case_key_artifacts/00011_0011_N_jpg/v13_tc_pl_links.json",
+      "bytes": 7504,
+      "sha256": "e22b81c94e82179d86b9c7f2aadd874bb6164d4e1e8aa1f2d57259e19f572617"
+    },
+    {
+      "path": "records/case_key_artifacts/00011_0011_N_jpg/v13_w1_tc_eligibility_review.json",
+      "bytes": 8149,
+      "sha256": "caf1419aa9674c86d775f254e9a7db77f54bd51c2639176b6df07416ae23c4d0"
+    },
+    {
+      "path": "records/case_key_artifacts/00011_0011_N_jpg/v13_w1_visual_evidence.json",
+      "bytes": 6203,
+      "sha256": "5794a803b14011685483b906a0c3864247acf122d4a744c0daaaf34ae5a6cdae"
+    },
+    {
+      "path": "records/case_key_artifacts/00012_0012_N_jpg/audit_export_v13.jsonl",
+      "bytes": 118422,
+      "sha256": "8989cce0fd375bc0aa147f398e256a3ffba8cb93ac514e83aa96024c083b0bff"
+    },
+    {
+      "path": "records/case_key_artifacts/00012_0012_N_jpg/run_manifest_v13_direct.json",
+      "bytes": 3267,
+      "sha256": "811bcceecffe7a7d712ce61de609725e3aabebd5f9b42497e6253c8cd69fdd77"
+    },
+    {
+      "path": "records/case_key_artifacts/00012_0012_N_jpg/student_visual_tc_pl_lite_manifest_v6.json",
+      "bytes": 784,
+      "sha256": "cddbe6cef0e836da978c32bdc176769366b583c1cbd50a79ed95dd6fe4002b06"
+    },
+    {
+      "path": "records/case_key_artifacts/00012_0012_N_jpg/student_visual_tc_pl_lite_sft_v6.jsonl",
+      "bytes": 3189,
+      "sha256": "7878524ee1bd3f871c4a5781b86079347cc13c1f607984682646b22531a2966c"
+    },
+    {
+      "path": "records/case_key_artifacts/00012_0012_N_jpg/student_visual_tc_pl_lite_target_v6.json",
+      "bytes": 614,
+      "sha256": "43d068985f2bfb7e558c51e3de4805627fe18de03551a509457f3adac13e211f"
+    },
+    {
+      "path": "records/case_key_artifacts/00012_0012_N_jpg/v13_evidence_ledger.json",
+      "bytes": 102969,
+      "sha256": "0f4a7c4ab30ac1e0d57b6194a24ba3bb91583384e5abcbf38d836163e42c1029"
+    },
+    {
+      "path": "records/case_key_artifacts/00012_0012_N_jpg/v13_reviewed_tc_set.json",
+      "bytes": 18401,
+      "sha256": "668c450b34e0653298108a84cba57a889da12eed9c077b7981b1a39e49aba7f1"
+    },
+    {
+      "path": "records/case_key_artifacts/00012_0012_N_jpg/v13_student_tc_priority_rank.json",
+      "bytes": 836,
+      "sha256": "f2a50d919892e54a761c82b7ea721dc129634b031d23af618aee9574d9600bcf"
+    },
+    {
+      "path": "records/case_key_artifacts/00012_0012_N_jpg/v13_tc_pl_links.json",
+      "bytes": 4868,
+      "sha256": "b22826afb7aa269a903c4c1aedf18ff3308466fed9d1feabc1de61182c04b281"
+    },
+    {
+      "path": "records/case_key_artifacts/00012_0012_N_jpg/v13_w1_tc_eligibility_review.json",
+      "bytes": 6615,
+      "sha256": "df752c268712988827fd6490838cab7536d5aab95071b95a6d80b1027a76ac05"
+    },
+    {
+      "path": "records/case_key_artifacts/00012_0012_N_jpg/v13_w1_visual_evidence.json",
+      "bytes": 5771,
+      "sha256": "5a59d50b64909a5b64cd9f6154ff8ecbe098d37bd6688bb8eedbeba70803ba59"
+    },
+    {
+      "path": "records/case_key_artifacts/00013_0013_N_jpg/audit_export_v13.jsonl",
+      "bytes": 126562,
+      "sha256": "2ff68fa2bfc32150b9bc43733db68795e946708efa2068ec1ba639e05c869edd"
+    },
+    {
+      "path": "records/case_key_artifacts/00013_0013_N_jpg/run_manifest_v13_direct.json",
+      "bytes": 3267,
+      "sha256": "e20ef79790b7e136ba67337839bbc5f3b64ebcc42f63a91a94fca5daa4518fa5"
+    },
+    {
+      "path": "records/case_key_artifacts/00013_0013_N_jpg/student_visual_tc_pl_lite_manifest_v6.json",
+      "bytes": 781,
+      "sha256": "0ccf4ea57b04e9c78ab7414bb2543df872b29e1b31d5d48605abcbe74e90f9c6"
+    },
+    {
+      "path": "records/case_key_artifacts/00013_0013_N_jpg/student_visual_tc_pl_lite_sft_v6.jsonl",
+      "bytes": 3343,
+      "sha256": "41ca1b15e800f4dd8debcddee85363dbec0d10b55594485841516695e30d7083"
+    },
+    {
+      "path": "records/case_key_artifacts/00013_0013_N_jpg/student_visual_tc_pl_lite_target_v6.json",
+      "bytes": 776,
+      "sha256": "d9a5fc5345c7802c2c15a11813cb98dda2f8e59b0f9920aa88b4788f557c08da"
+    },
+    {
+      "path": "records/case_key_artifacts/00013_0013_N_jpg/v13_evidence_ledger.json",
+      "bytes": 112203,
+      "sha256": "ac97a0978c1d7dd69be02c7501f75978ebba4db1041c302cc5d5c978b5695f41"
+    },
+    {
+      "path": "records/case_key_artifacts/00013_0013_N_jpg/v13_reviewed_tc_set.json",
+      "bytes": 21520,
+      "sha256": "7297553ff6f081c9f008b31be0275f075d476da878a073c60df64e9da79a326b"
+    },
+    {
+      "path": "records/case_key_artifacts/00013_0013_N_jpg/v13_student_tc_priority_rank.json",
+      "bytes": 745,
+      "sha256": "91e4b59ecfbb68a79a94e2faa479ee5a3e4f3592a41498e40b5557f72811751d"
+    },
+    {
+      "path": "records/case_key_artifacts/00013_0013_N_jpg/v13_tc_pl_links.json",
+      "bytes": 4090,
+      "sha256": "8135e3457d927d8b24108405072a0c4183356e2131604d5b8fb3c3f9deba9a32"
+    },
+    {
+      "path": "records/case_key_artifacts/00013_0013_N_jpg/v13_w1_tc_eligibility_review.json",
+      "bytes": 7054,
+      "sha256": "45f62864f12901f81f390390c7eb3affb3ef8ce9418f0b2a1b44fb44d86a5ff1"
+    },
+    {
+      "path": "records/case_key_artifacts/00013_0013_N_jpg/v13_w1_visual_evidence.json",
+      "bytes": 5743,
+      "sha256": "2abdb4fcc58e220f290a68d9a90fc6266da507fa8665ed4f0f5c489c9bf7f56e"
+    },
+    {
+      "path": "records/case_key_artifacts/00014_0014_N_jpg/audit_export_v13.jsonl",
+      "bytes": 126575,
+      "sha256": "1b85ba03d8d121be87615ef15fe0aad82b530b377ec3c564b183fd4897b146b2"
+    },
+    {
+      "path": "records/case_key_artifacts/00014_0014_N_jpg/run_manifest_v13_direct.json",
+      "bytes": 3246,
+      "sha256": "8911a36631e1d42faf752f601ae2b49410078d38e61c6a2ecc47d4dd74500df0"
+    },
+    {
+      "path": "records/case_key_artifacts/00014_0014_N_jpg/student_visual_tc_pl_lite_manifest_v6.json",
+      "bytes": 781,
+      "sha256": "bd3a9bff2721e1c88145d37868b09d178370efac32f80d5967ebb32baddb6f90"
+    },
+    {
+      "path": "records/case_key_artifacts/00014_0014_N_jpg/student_visual_tc_pl_lite_sft_v6.jsonl",
+      "bytes": 3225,
+      "sha256": "c39bb70c14948147ed5774b16eb2d4ff2fc0cf1d95e1b0dff1ccb45bbdfc7478"
+    },
+    {
+      "path": "records/case_key_artifacts/00014_0014_N_jpg/student_visual_tc_pl_lite_target_v6.json",
+      "bytes": 658,
+      "sha256": "cf59581e5c5bab385fef029430d65420f1a4e8cca2680de51fc6f1df02a06179"
+    },
+    {
+      "path": "records/case_key_artifacts/00014_0014_N_jpg/v13_evidence_ledger.json",
+      "bytes": 105189,
+      "sha256": "75c069954feeadf44b1d9b82e89e7f8c81d092a7918bb632b6ec1019295ac685"
+    },
+    {
+      "path": "records/case_key_artifacts/00014_0014_N_jpg/v13_reviewed_tc_set.json",
+      "bytes": 22589,
+      "sha256": "ca1f5a80dc7fb24f50a8033c261c4d163af8f1d97d7ed22bc8383ed2f238a2b6"
+    },
+    {
+      "path": "records/case_key_artifacts/00014_0014_N_jpg/v13_student_tc_priority_rank.json",
+      "bytes": 736,
+      "sha256": "be529026bb31b076bec52f1e391fbcf33dc1f5f1ab3a9928fcf80dcf48f18cf6"
+    },
+    {
+      "path": "records/case_key_artifacts/00014_0014_N_jpg/v13_tc_pl_links.json",
+      "bytes": 4127,
+      "sha256": "d6b7dd569a1692d58ebe19759388aa352149ec584ea3724c933f53a2af0dd8b4"
+    },
+    {
+      "path": "records/case_key_artifacts/00014_0014_N_jpg/v13_w1_tc_eligibility_review.json",
+      "bytes": 7132,
+      "sha256": "350f11b87f313bc56b63e1def7e7ed1c708c30396e461193c776514157977644"
+    },
+    {
+      "path": "records/case_key_artifacts/00014_0014_N_jpg/v13_w1_visual_evidence.json",
+      "bytes": 6173,
+      "sha256": "3d0c64d77ca4a33dd058a64fc9c31be06a452e60ea602bf4dc043fd5348f0ac5"
+    },
+    {
+      "path": "records/case_key_artifacts/00015_0015_N_jpg/audit_export_v13.jsonl",
+      "bytes": 161558,
+      "sha256": "cb8a7ea11adb444d560221962bad046cbc1cef5d294e242bb325a6def6f61485"
+    },
+    {
+      "path": "records/case_key_artifacts/00015_0015_N_jpg/run_manifest_v13_direct.json",
+      "bytes": 3218,
+      "sha256": "fe813878df1b94978e21bcdd4fa545808514216849fc2d78f8f23854aff6498a"
+    },
+    {
+      "path": "records/case_key_artifacts/00015_0015_N_jpg/student_visual_tc_pl_lite_manifest_v6.json",
+      "bytes": 829,
+      "sha256": "4bc8ac43bd34cfcb78960a71b6bc730e2a2a80985edf2c5e13e3c8766ccdb58e"
+    },
+    {
+      "path": "records/case_key_artifacts/00015_0015_N_jpg/student_visual_tc_pl_lite_sft_v6.jsonl",
+      "bytes": 3805,
+      "sha256": "b20b45c63ebd50a8757789d2d0c06f9bd32a0a5d0b1aea120e092b0c908b1411"
+    },
+    {
+      "path": "records/case_key_artifacts/00015_0015_N_jpg/student_visual_tc_pl_lite_target_v6.json",
+      "bytes": 1413,
+      "sha256": "ef7c170b81a7f06d5044f6cc71046d17cd27c3f9825a655dcb6bf4f6aa1bb928"
+    },
+    {
+      "path": "records/case_key_artifacts/00015_0015_N_jpg/v13_evidence_ledger.json",
+      "bytes": 132532,
+      "sha256": "c2708a3b5dfe2e45ce7204fc8124a7ecb4212fc8512216d49bfd141ae87234ec"
+    },
+    {
+      "path": "records/case_key_artifacts/00015_0015_N_jpg/v13_reviewed_tc_set.json",
+      "bytes": 27766,
+      "sha256": "cfaedde2d9dd9a7e835dd195f95bd05c6611bc36f876fc883ff9683c727390a4"
+    },
+    {
+      "path": "records/case_key_artifacts/00015_0015_N_jpg/v13_student_tc_priority_rank.json",
+      "bytes": 1346,
+      "sha256": "1543bea65fc8a34e060c8842abee97c6d88f1e307f9d51e479a00f74fbe4a1a4"
+    },
+    {
+      "path": "records/case_key_artifacts/00015_0015_N_jpg/v13_tc_pl_links.json",
+      "bytes": 6076,
+      "sha256": "cb13f3987d328df682adfc061f1d358a3f05672da4e6a747893c224f72647cf6"
+    },
+    {
+      "path": "records/case_key_artifacts/00015_0015_N_jpg/v13_w1_tc_eligibility_review.json",
+      "bytes": 7865,
+      "sha256": "24e584275aeb2b91842b91155d64ea68d72d2f8809155baeda70066ffa2d1954"
+    },
+    {
+      "path": "records/case_key_artifacts/00015_0015_N_jpg/v13_w1_visual_evidence.json",
+      "bytes": 6603,
+      "sha256": "a182e0f0b2b07fa2b17f42968a4846fc2432c1e0d8f4848aa91e05b1a8a58ed2"
+    },
+    {
+      "path": "records/case_key_artifacts/00016_0016_Y_jpg/audit_export_v13.jsonl",
+      "bytes": 127463,
+      "sha256": "8d2d8c27d0bb540b3c7a09a1671a2ec9880979aa02ce4f2d3e89d84a61299d7e"
+    },
+    {
+      "path": "records/case_key_artifacts/00016_0016_Y_jpg/run_manifest_v13_direct.json",
+      "bytes": 3218,
+      "sha256": "575b24bd6c05118b533911b08c3a522afee49bc27869eba1379ab1dd4647a6b0"
+    },
+    {
+      "path": "records/case_key_artifacts/00016_0016_Y_jpg/student_visual_tc_pl_lite_manifest_v6.json",
+      "bytes": 784,
+      "sha256": "e9ec6a8ea274be30f5c65145592f8ee5e7168a970564ec9e6fc294ffb12b84bc"
+    },
+    {
+      "path": "records/case_key_artifacts/00016_0016_Y_jpg/student_visual_tc_pl_lite_sft_v6.jsonl",
+      "bytes": 3214,
+      "sha256": "b58be3f641f47c94de0cf84a742250d8f2f79bd6574fab996bb9e2c83477e0b6"
+    },
+    {
+      "path": "records/case_key_artifacts/00016_0016_Y_jpg/student_visual_tc_pl_lite_target_v6.json",
+      "bytes": 666,
+      "sha256": "c1c3c98653f674772745037fbf4bc0487b3fcff43edd0804cf2c5bd16ab2713e"
+    },
+    {
+      "path": "records/case_key_artifacts/00016_0016_Y_jpg/v13_evidence_ledger.json",
+      "bytes": 113813,
+      "sha256": "893c59432eb28f6f2dafe808c835124893d0fdbea24a70ddf244949d0dea20ad"
+    },
+    {
+      "path": "records/case_key_artifacts/00016_0016_Y_jpg/v13_reviewed_tc_set.json",
+      "bytes": 18209,
+      "sha256": "5447c7616fc2a268f9f60593a1a04da848c6ca667d69734895c675e8d657f37f"
+    },
+    {
+      "path": "records/case_key_artifacts/00016_0016_Y_jpg/v13_student_tc_priority_rank.json",
+      "bytes": 817,
+      "sha256": "89d97c519d8f19c9acb5d87788112d50424dc2a0c1a24e8122bca438d05a2cb0"
+    },
+    {
+      "path": "records/case_key_artifacts/00016_0016_Y_jpg/v13_tc_pl_links.json",
+      "bytes": 3582,
+      "sha256": "1dd8a094264e960ee9ae0743c3d2fe1bb60b96277e2c4d7d269458ffd601fbe4"
+    },
+    {
+      "path": "records/case_key_artifacts/00016_0016_Y_jpg/v13_w1_tc_eligibility_review.json",
+      "bytes": 7229,
+      "sha256": "3b81469284ba5238282a887358d0bda9e30eb4507fe480dc0b30a80df5c2e60f"
+    },
+    {
+      "path": "records/case_key_artifacts/00016_0016_Y_jpg/v13_w1_visual_evidence.json",
+      "bytes": 5939,
+      "sha256": "6e6c014ebadb1d51c3c70c18f2b87a3b3a615f696d706e43d42c794a189a7ff4"
+    },
+    {
+      "path": "records/case_key_artifacts/00017_0017_N_jpg/audit_export_v13.jsonl",
+      "bytes": 96667,
+      "sha256": "9be184df01a0a3abf523da8c376eaad11d93aa35ec9755278619b2a83392da85"
+    },
+    {
+      "path": "records/case_key_artifacts/00017_0017_N_jpg/run_manifest_v13_direct.json",
+      "bytes": 3238,
+      "sha256": "76f6ef7e05c54f640e9e8a5d5750e07178a66f120532da5f065557b795d74932"
+    },
+    {
+      "path": "records/case_key_artifacts/00017_0017_N_jpg/student_visual_tc_pl_lite_manifest_v6.json",
+      "bytes": 828,
+      "sha256": "a2c9db4d46fc2cb7d01423cdf71cb7aeacb0a0d2138aa20ad4cbc8472827e91b"
+    },
+    {
+      "path": "records/case_key_artifacts/00017_0017_N_jpg/student_visual_tc_pl_lite_sft_v6.jsonl",
+      "bytes": 3334,
+      "sha256": "be955ce23d6439615c38cab8c441917eec44a67b4ecaac842729f74b7abe0b3a"
+    },
+    {
+      "path": "records/case_key_artifacts/00017_0017_N_jpg/student_visual_tc_pl_lite_target_v6.json",
+      "bytes": 834,
+      "sha256": "2f908f5c3713a06e6d1c21b5739963957775c8bc9850377ca805a92070e86c5e"
+    },
+    {
+      "path": "records/case_key_artifacts/00017_0017_N_jpg/v13_evidence_ledger.json",
+      "bytes": 80015,
+      "sha256": "4fc3990a2edf686727e658263d80208fe4fcdaa5ffc4e89c589fcb78a6587155"
+    },
+    {
+      "path": "records/case_key_artifacts/00017_0017_N_jpg/v13_reviewed_tc_set.json",
+      "bytes": 14982,
+      "sha256": "40323d8e7b9c6800b6ad58c22d201672cf1ad439552ec16445155f03ba8d75f6"
+    },
+    {
+      "path": "records/case_key_artifacts/00017_0017_N_jpg/v13_student_tc_priority_rank.json",
+      "bytes": 1054,
+      "sha256": "9f2fb7b4d7e64a68cc55c13d63bb0dfc594ca47a3a4ec2367650cda8f1ac64d6"
+    },
+    {
+      "path": "records/case_key_artifacts/00017_0017_N_jpg/v13_tc_pl_links.json",
+      "bytes": 5492,
+      "sha256": "439e39bf8cf6adf42e532cab83e7d52a0449305335694afedf3d0387ac466b21"
+    },
+    {
+      "path": "records/case_key_artifacts/00017_0017_N_jpg/v13_w1_tc_eligibility_review.json",
+      "bytes": 5410,
+      "sha256": "23eee1480df4520628d2d52e12e11452e5592b51605ad7522e1ab7319362d1f2"
+    },
+    {
+      "path": "records/case_key_artifacts/00017_0017_N_jpg/v13_w1_visual_evidence.json",
+      "bytes": 4322,
+      "sha256": "d9bd21eea52eb074bc034518154530f70f943f7910542e98be52c19fbb10b335"
+    },
+    {
+      "path": "records/case_key_artifacts/00018_0018_N_jpg/audit_export_v13.jsonl",
+      "bytes": 132837,
+      "sha256": "4ee28ff5b83fa61ed2938283584021c4d04b66d264ba18f4b2e378a84290439e"
+    },
+    {
+      "path": "records/case_key_artifacts/00018_0018_N_jpg/run_manifest_v13_direct.json",
+      "bytes": 3218,
+      "sha256": "c61d5b50205986e093b078dcdf295362c6ac7a0de67a5b284d9c0a3bf0f9f1be"
+    },
+    {
+      "path": "records/case_key_artifacts/00018_0018_N_jpg/student_visual_tc_pl_lite_manifest_v6.json",
+      "bytes": 863,
+      "sha256": "a3dfc9723c1c0c55eea52c7814960094ee6cfbb7bc184c68157c8a64c0e27e3c"
+    },
+    {
+      "path": "records/case_key_artifacts/00018_0018_N_jpg/student_visual_tc_pl_lite_sft_v6.jsonl",
+      "bytes": 3718,
+      "sha256": "390a8e1fa0a76a17d02a4a5c5cc113bad6a1c1800ade769b3732c78365515673"
+    },
+    {
+      "path": "records/case_key_artifacts/00018_0018_N_jpg/student_visual_tc_pl_lite_target_v6.json",
+      "bytes": 1366,
+      "sha256": "1f6f884f94550581b4451350f41b131a0a62f8c76e37f2643785518c37256aa5"
+    },
+    {
+      "path": "records/case_key_artifacts/00018_0018_N_jpg/v13_evidence_ledger.json",
+      "bytes": 119261,
+      "sha256": "5ab3c012135cdb9444c6b9e50948a633f29cd913dc9c2cf21e0cda9d68874d98"
+    },
+    {
+      "path": "records/case_key_artifacts/00018_0018_N_jpg/v13_reviewed_tc_set.json",
+      "bytes": 19672,
+      "sha256": "ecdf34982b726c1661786f31fea96914ca6d4367ac7a048a2ea2242882eeed14"
+    },
+    {
+      "path": "records/case_key_artifacts/00018_0018_N_jpg/v13_student_tc_priority_rank.json",
+      "bytes": 1297,
+      "sha256": "9085112ba3298385fec1813b4259a4a98e914e71000fab2746d8382134690d9e"
+    },
+    {
+      "path": "records/case_key_artifacts/00018_0018_N_jpg/v13_tc_pl_links.json",
+      "bytes": 6354,
+      "sha256": "6684ea04a9c6413a951a1db949ea0cbcf46b4eac2e36932e35e290f8b927ad79"
+    },
+    {
+      "path": "records/case_key_artifacts/00018_0018_N_jpg/v13_w1_tc_eligibility_review.json",
+      "bytes": 7167,
+      "sha256": "6f337ced1b421b79cb25a8b1fc4aa80c9b3c59f94db0f53784ee1cbdd243494a"
+    },
+    {
+      "path": "records/case_key_artifacts/00018_0018_N_jpg/v13_w1_visual_evidence.json",
+      "bytes": 5897,
+      "sha256": "7b77c2d8cc09ca178bf50bd0bb3b532dad1a3b7efb4c16cef1b047919850e099"
+    },
+    {
+      "path": "records/case_key_artifacts/00019_0019_N_jpg/audit_export_v13.jsonl",
+      "bytes": 128757,
+      "sha256": "2d31be498eb370800716ce15eb9249678b85f4b4867ecdd187fd6eb292722c87"
+    },
+    {
+      "path": "records/case_key_artifacts/00019_0019_N_jpg/run_manifest_v13_direct.json",
+      "bytes": 3218,
+      "sha256": "ca1050d695c320a12c7f351bfe28b955aebc9f001cd3fb2a8c2323b5a1be2d62"
+    },
+    {
+      "path": "records/case_key_artifacts/00019_0019_N_jpg/student_visual_tc_pl_lite_manifest_v6.json",
+      "bytes": 903,
+      "sha256": "74527ac5157495b26afddc7f4b4f9869eea574a7b94cc7489726593f3b8b3f3e"
+    },
+    {
+      "path": "records/case_key_artifacts/00019_0019_N_jpg/student_visual_tc_pl_lite_sft_v6.jsonl",
+      "bytes": 3831,
+      "sha256": "7a45df54a7cc0c02360ffe261b19c71464838ce34307eda04e7f1314a014318f"
+    },
+    {
+      "path": "records/case_key_artifacts/00019_0019_N_jpg/student_visual_tc_pl_lite_target_v6.json",
+      "bytes": 1519,
+      "sha256": "70a02ce42866906785570fdbfec1da3bd82644771029764a32c114e9b33604d0"
+    },
+    {
+      "path": "records/case_key_artifacts/00019_0019_N_jpg/v13_evidence_ledger.json",
+      "bytes": 133775,
+      "sha256": "d21e2e98aafb8336f0cd75fc2ab3317942b4459e108b08f1bbdc9cf12fe65231"
+    },
+    {
+      "path": "records/case_key_artifacts/00019_0019_N_jpg/v13_reviewed_tc_set.json",
+      "bytes": 14482,
+      "sha256": "85789365fc46f52d7089f38c2ae37eb82be0ba77deb383c4e42937c021b3ed09"
+    },
+    {
+      "path": "records/case_key_artifacts/00019_0019_N_jpg/v13_student_tc_priority_rank.json",
+      "bytes": 1378,
+      "sha256": "8f446dd9cc8ca3a292106957d8103260555d87618030e10a5a0f11d46f299a7a"
+    },
+    {
+      "path": "records/case_key_artifacts/00019_0019_N_jpg/v13_tc_pl_links.json",
+      "bytes": 7882,
+      "sha256": "659941c8a74ec290999feb8ea98d4d43714ce1dc8634ef33030b15a43e3b7f45"
+    },
+    {
+      "path": "records/case_key_artifacts/00019_0019_N_jpg/v13_w1_tc_eligibility_review.json",
+      "bytes": 8417,
+      "sha256": "195be725007f199bece5e3e00b8a37d1ed626c638bc25c1bfb66fb155779686c"
+    },
+    {
+      "path": "records/case_key_artifacts/00019_0019_N_jpg/v13_w1_visual_evidence.json",
+      "bytes": 6458,
+      "sha256": "f1362209dc0f4e2b6582f16a31ca4f33373ddbdefebf40c8e49cd15c05b0cddd"
+    },
+    {
+      "path": "records/case_key_artifacts/00020_0020_N_jpg/audit_export_v13.jsonl",
+      "bytes": 129514,
+      "sha256": "4a91a52a390f24176c7539136422ede83208457579e3d89b1a4557d486898319"
+    },
+    {
+      "path": "records/case_key_artifacts/00020_0020_N_jpg/run_manifest_v13_direct.json",
+      "bytes": 3218,
+      "sha256": "81054d49071aa807af4498e8183fee7a7bcaf1c24a182ada2ba4a578a8b5417a"
+    },
+    {
+      "path": "records/case_key_artifacts/00020_0020_N_jpg/student_visual_tc_pl_lite_manifest_v6.json",
+      "bytes": 819,
+      "sha256": "1b910382d7e23a3bd4212d8cba36252764d286e755fefccb0f536123c03a28d8"
+    },
+    {
+      "path": "records/case_key_artifacts/00020_0020_N_jpg/student_visual_tc_pl_lite_sft_v6.jsonl",
+      "bytes": 3327,
+      "sha256": "383e76415c9dbd1d66ee1d4868e7510c279ff535a9be774ede0112092109a58f"
+    },
+    {
+      "path": "records/case_key_artifacts/00020_0020_N_jpg/student_visual_tc_pl_lite_target_v6.json",
+      "bytes": 827,
+      "sha256": "52ec03eb2eb4d31e285004d8a63226e1923a15c95580e0da263cccdecb7cfd8c"
+    },
+    {
+      "path": "records/case_key_artifacts/00020_0020_N_jpg/v13_evidence_ledger.json",
+      "bytes": 109391,
+      "sha256": "082f4abe9d8638285363c44f91b13422b12bef53ede0e92b125e2bd0e2d319f4"
+    },
+    {
+      "path": "records/case_key_artifacts/00020_0020_N_jpg/v13_reviewed_tc_set.json",
+      "bytes": 20772,
+      "sha256": "9e058506fcb41e70ec3eab2f51597dfd866d5be4582ffa074ed6d5a346397cbf"
+    },
+    {
+      "path": "records/case_key_artifacts/00020_0020_N_jpg/v13_student_tc_priority_rank.json",
+      "bytes": 881,
+      "sha256": "993a8c11d59d83cf8165c48bdc9cbbd212d494e28dd174dae195cb1bce2055be"
+    },
+    {
+      "path": "records/case_key_artifacts/00020_0020_N_jpg/v13_tc_pl_links.json",
+      "bytes": 4654,
+      "sha256": "0082eb940fb826ae1629ec380d0d93b518c4ec87eaeb6b92070f45177d671186"
+    },
+    {
+      "path": "records/case_key_artifacts/00020_0020_N_jpg/v13_w1_tc_eligibility_review.json",
+      "bytes": 6315,
+      "sha256": "f8c0116727f7eb5347808e04aed0af714ba0cf09524c213897d6d79920def6ed"
+    },
+    {
+      "path": "records/case_key_artifacts/00020_0020_N_jpg/v13_w1_visual_evidence.json",
+      "bytes": 6024,
+      "sha256": "433cdaf1f628bcb5e234df7bc1881af949cdb60cb30657a12100ee2b66d6f1e5"
+    },
+    {
+      "path": "records/CASE_RECORD_SUMMARY.md",
+      "bytes": 1003,
+      "sha256": "122c6d2bafe3dcc1f93f24d89083349add22f4826b2ec380b694a639474ddcc4"
+    },
+    {
+      "path": "records/combined_20case_qwen37_rows.json",
+      "bytes": 12657,
+      "sha256": "0bd3e55af5bd3feeaad2614ca2796492878860f867b39699c00d18ecd4fec594"
+    },
+    {
+      "path": "records/combined_20case_qwen37_summary.json",
+      "bytes": 1411,
+      "sha256": "9b1a12e0e3c04a247520a6371992af7599d09f7a82230d9328a0d21786cf6da6"
+    },
+    {
+      "path": "records/combined_20case_qwen37_summary.md",
+      "bytes": 2667,
+      "sha256": "af6668bdb258257a0d5fa7e096ec3505fa84d88f9e19454214c2ae2ca839dbdd"
+    },
+    {
+      "path": "records/MIGRATION_PACKAGE_MANIFEST.json",
+      "bytes": 877,
+      "sha256": "3e4456536c72cd5a12dd223892bb53613f64a2f7a1baf59cb43514919c3be314"
+    },
+    {
+      "path": "rerun/blocked_samples_for_retry.json",
+      "bytes": 497,
+      "sha256": "e016183ee06481a05a54adfa2111985e144e0b6dcad0853f837c3e04e14bc1ed"
+    },
+    {
+      "path": "rerun/COMMAND_TEMPLATES.md",
+      "bytes": 961,
+      "sha256": "5a2d2ea40f503b70c41fc483bc95e3ef0ab5c2b05ed42a93b1c96a86d10c696d"
+    },
+    {
+      "path": "rerun/rerun_manifest_20case.json",
+      "bytes": 7274,
+      "sha256": "d364708854ea63627f48bbc491547b065c368ef8648b954cfad94d2f278a48c5"
+    },
+    {
+      "path": "rerun/RERUN_RUNBOOK.md",
+      "bytes": 3106,
+      "sha256": "87d5acd0c84822ca7a78c969e83e4bebfc5ad8a14d278171952fcbd9738898ee"
+    }
+  ]
+}

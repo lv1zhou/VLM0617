@@ -1,0 +1,208 @@
+{
+  "schema_version": "v13_w1_visual_evidence_v1",
+  "sample_id": "00011_0011_N_jpg",
+  "records": [
+    {
+      "evidence_id": "W1_E001",
+      "region": "front_center",
+      "visible_anchor": "black sedan",
+      "visible_state": "driving away in the center of the lane, rear view visible",
+      "visual_cues": [
+        "black car",
+        "taillights",
+        "rear bumper"
+      ],
+      "object_terms": [
+        "sedan",
+        "vehicle"
+      ],
+      "evidence_phrase": "A black sedan is driving directly ahead in the center lane.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E002",
+      "region": "front_left",
+      "visible_anchor": "scooter rider with blue windbreaker",
+      "visible_state": "riding a scooter with a large blue cover, facing towards the camera",
+      "visual_cues": [
+        "blue cover",
+        "helmet",
+        "scooter"
+      ],
+      "object_terms": [
+        "scooter",
+        "rider",
+        "person"
+      ],
+      "evidence_phrase": "A person riding a scooter with a blue windbreaker is in the left adjacent area.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E003",
+      "region": "front_center",
+      "visible_anchor": "yellow dashed lane marking",
+      "visible_state": "visible on the road surface, partially to the left of the black sedan",
+      "visual_cues": [
+        "yellow line",
+        "dashed line",
+        "road marking"
+      ],
+      "object_terms": [
+        "lane marking",
+        "road surface"
+      ],
+      "evidence_phrase": "A yellow dashed lane marking is visible on the road surface.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E004",
+      "region": "left_roadside",
+      "visible_anchor": "row of parked cars",
+      "visible_state": "parked along the left curb, including white and grey sedans",
+      "visual_cues": [
+        "parked cars",
+        "white car",
+        "grey car"
+      ],
+      "object_terms": [
+        "cars",
+        "vehicles"
+      ],
+      "evidence_phrase": "Several cars are parked along the left roadside.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E005",
+      "region": "left_roadside",
+      "visible_anchor": "shared bicycles",
+      "visible_state": "parked on the sidewalk area, blue and yellow colors",
+      "visual_cues": [
+        "bicycles",
+        "blue bikes",
+        "yellow bikes"
+      ],
+      "object_terms": [
+        "bicycles"
+      ],
+      "evidence_phrase": "Blue and yellow shared bicycles are parked on the left sidewalk.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E006",
+      "region": "right_roadside",
+      "visible_anchor": "red sedan",
+      "visible_state": "parked along the right curb, rear view visible",
+      "visual_cues": [
+        "red car",
+        "parked",
+        "taillights"
+      ],
+      "object_terms": [
+        "sedan",
+        "car"
+      ],
+      "evidence_phrase": "A red sedan is parked along the right roadside.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E007",
+      "region": "right_roadside",
+      "visible_anchor": "blue parking sign",
+      "visible_state": "vertical sign with white 'P' symbol on a blue background",
+      "visual_cues": [
+        "blue sign",
+        "P symbol",
+        "parking sign"
+      ],
+      "object_terms": [
+        "traffic sign",
+        "parking sign"
+      ],
+      "evidence_phrase": "A blue parking sign is visible on the right roadside.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E008",
+      "region": "far_ahead",
+      "visible_anchor": "motorcycle rider",
+      "visible_state": "riding away in the distance, wearing a yellow helmet",
+      "visual_cues": [
+        "motorcycle",
+        "rider",
+        "yellow helmet"
+      ],
+      "object_terms": [
+        "motorcycle",
+        "rider"
+      ],
+      "evidence_phrase": "A motorcycle rider is visible further down the road in the center lane.",
+      "confidence": "medium"
+    },
+    {
+      "evidence_id": "W1_E009",
+      "region": "global_scene",
+      "visible_anchor": "trees lining the street",
+      "visible_state": "trees with autumn foliage (brown/orange/green) lining both sides of the road",
+      "visual_cues": [
+        "trees",
+        "autumn leaves",
+        "street trees"
+      ],
+      "object_terms": [
+        "trees",
+        "vegetation"
+      ],
+      "evidence_phrase": "Trees with autumn foliage line both sides of the street.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E010",
+      "region": "front_center",
+      "visible_anchor": "dark asphalt patch",
+      "visible_state": "large rectangular patch of darker asphalt in the foreground road surface",
+      "visual_cues": [
+        "dark patch",
+        "road repair",
+        "asphalt"
+      ],
+      "object_terms": [
+        "road surface"
+      ],
+      "evidence_phrase": "A large dark patch of asphalt is visible on the road surface in the foreground.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E011",
+      "region": "right_roadside",
+      "visible_anchor": "row of parked cars",
+      "visible_state": "parked along the right curb, including white SUVs and dark vehicles",
+      "visual_cues": [
+        "parked cars",
+        "SUV",
+        "white car"
+      ],
+      "object_terms": [
+        "cars",
+        "vehicles"
+      ],
+      "evidence_phrase": "A row of cars is parked along the right roadside.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E012",
+      "region": "far_ahead",
+      "visible_anchor": "pedestrian",
+      "visible_state": "walking in the distance on the right side of the driving lane",
+      "visual_cues": [
+        "person",
+        "walking"
+      ],
+      "object_terms": [
+        "pedestrian",
+        "person"
+      ],
+      "evidence_phrase": "A pedestrian is walking in the distance on the right side of the lane.",
+      "confidence": "medium"
+    }
+  ]
+}

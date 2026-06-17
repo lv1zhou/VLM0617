@@ -1,0 +1,102 @@
+{
+  "schema_version": "tc_pl_mapping_llm_only_v1",
+  "tc_pl_mappings": [
+    {
+      "tc_id": "TC_02",
+      "tc_description": "Orange traffic cones are arranged in a line on the asphalt, forming a visual barrier between the driving lane and the right side area where workers and pedestrians are standing.",
+      "tc_confidence": "confirmed",
+      "mapped_pls": [
+        {
+          "pl_key": "PL_road_structure_limitation",
+          "relevance_label": "strong",
+          "reasoning": "The traffic cones form a temporary visual barrier that redefines the drivable area boundary, directly impacting free space occupancy perception as per Rule 10.",
+          "role": "primary"
+        },
+        {
+          "pl_key": "PL_traffic_control_limitation",
+          "relevance_label": "strong",
+          "reasoning": "The cones act as temporary traffic control devices indicating a lane closure or shift, requiring the system to recognize non-standard traffic cues.",
+          "role": "primary"
+        }
+      ]
+    }
+  ],
+  "tc_pl_links": [
+    {
+      "tc_id": "TC_02",
+      "pl_key": "PL_road_structure_limitation",
+      "canonical_pl_key": "PL_road_structure_perception_limitation",
+      "relevance_label": "strong",
+      "role": "primary",
+      "semantic_reason": "The traffic cones form a temporary visual barrier that redefines the drivable area boundary, directly impacting free space occupancy perception as per Rule 10.",
+      "reasoning": "The traffic cones form a temporary visual barrier that redefines the drivable area boundary, directly impacting free space occupancy perception as per Rule 10.",
+      "evidence_basis": [
+        "W1_E003"
+      ],
+      "precision_check": {
+        "directly_supported_by_tc_text": true,
+        "directly_supported_by_image": true,
+        "uses_primary_affected_function": true,
+        "not_only_secondary_or_downstream": true,
+        "reason": "The TC explicitly states the cones form a barrier redefining the drivable area (free_space_occupancy), which maps directly to road structure limitation."
+      },
+      "mapping_source": "llm_semantic_mapping"
+    },
+    {
+      "tc_id": "TC_02",
+      "pl_key": "PL_traffic_control_limitation",
+      "canonical_pl_key": "PL_traffic_control_recognition_limitation",
+      "relevance_label": "strong",
+      "role": "primary",
+      "semantic_reason": "The cones act as temporary traffic control devices indicating a lane closure or shift, requiring the system to recognize non-standard traffic cues.",
+      "reasoning": "The cones act as temporary traffic control devices indicating a lane closure or shift, requiring the system to recognize non-standard traffic cues.",
+      "evidence_basis": [
+        "W1_E003"
+      ],
+      "precision_check": {
+        "directly_supported_by_tc_text": true,
+        "directly_supported_by_image": true,
+        "uses_primary_affected_function": true,
+        "not_only_secondary_or_downstream": true,
+        "reason": "The SOTIF chain lists traffic_control_recognition as a primary affected function because the cones act as temporary traffic control devices."
+      },
+      "mapping_source": "llm_semantic_mapping"
+    }
+  ],
+  "rejected_tc_pl_links": [
+    {
+      "tc_id": "TC_02",
+      "pl_key": "PL_vru_observability_limitation",
+      "canonical_pl_key": "PL_vru_observability_limitation",
+      "relevance_label": "none",
+      "role": "rejected",
+      "rejection_reason": "Although workers and pedestrians are present, VRU observability is not listed as a primary affected function in the SOTIF chain; the TC focuses on the cones as a barrier.",
+      "rejection_type": "secondary_only",
+      "mapping_source": "llm_semantic_mapping"
+    },
+    {
+      "tc_id": "TC_02",
+      "pl_key": "PL_object_classification_limitation",
+      "canonical_pl_key": "PL_object_classification_limitation",
+      "relevance_label": "none",
+      "role": "rejected",
+      "rejection_reason": "The primary challenge is interpreting the cones as a road boundary and traffic control device, which is covered by more specific PLs; simple object classification is not the main limitation.",
+      "rejection_type": "too_broad",
+      "mapping_source": "llm_semantic_mapping"
+    }
+  ],
+  "mapping_meta": {
+    "source": "llm_tc_pl_mapping_v1",
+    "num_links": 2,
+    "num_rejected_links": 2,
+    "validation": {
+      "valid": true,
+      "issues": [],
+      "item_issues": [],
+      "num_links": 2,
+      "num_rejected_links": 2
+    },
+    "pl_precision_required": true,
+    "semantic_fallback": false
+  }
+}

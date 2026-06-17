@@ -1,0 +1,341 @@
+{
+  "schema_version": "v13_reviewed_tc_set_v1",
+  "records": [
+    {
+      "tc_id": "TC_01",
+      "tc_statement": "A pedestrian pushing a blue cart walks away from the camera on the left road edge, positioned in the narrow space between the driving lane and a blue metal guardrail.",
+      "visible_condition": "A pedestrian pushing a blue cart walks away from the camera on the left road edge, positioned in the narrow space between the driving lane and a blue metal guardrail.",
+      "description": "A pedestrian pushing a blue cart walks away from the camera on the left road edge, positioned in the narrow space between the driving lane and a blue metal guardrail.",
+      "challenge_text": "A pedestrian pushing a blue cart walks away from the camera on the left road edge, positioned in the narrow space between the driving lane and a blue metal guardrail.",
+      "challenge_type": "",
+      "affected_operational_question": "classification",
+      "affected_operational_questions": [
+        "classification",
+        "observability"
+      ],
+      "affected_functions": [
+        "classification",
+        "observability"
+      ],
+      "secondary_questions": [
+        "observability"
+      ],
+      "affected_entity_class": "vru",
+      "open_world_entity_label": "pedestrian with cart",
+      "scope": "left_roadside",
+      "immediacy": "ego_proximal",
+      "mechanisms": [
+        "unusual_placement",
+        "open_set_appearance"
+      ],
+      "driving_relevance": "critical",
+      "cited_w1_evidence": [
+        "W1_E001"
+      ],
+      "cited_evidence_ids": [
+        "W1_E001"
+      ],
+      "support_w1": [
+        "W1_E001"
+      ],
+      "direct_support_w1": [
+        "W1_E001",
+        "W1_E002"
+      ],
+      "context_support_w1": [
+        "W1_E002"
+      ],
+      "w1_support_status": "supported",
+      "group_id": "G1",
+      "visual_trigger_group_id": "G1",
+      "visual_trigger_condition": "A pedestrian pushing a blue cart walks away from the camera on the left road edge, positioned in the narrow space between the driving lane and a blue metal guardrail.",
+      "composition_type": "single_w1",
+      "region_span": [
+        "left_roadside",
+        "front_left"
+      ],
+      "visible_objects": [
+        "pedestrian",
+        "blue cart",
+        "blue metal guardrail",
+        "left road edge"
+      ],
+      "condition_type": [
+        "unusual_placement",
+        "open_set_appearance"
+      ],
+      "functional_insufficiency_hypothesis": [
+        "The complex shape of the pedestrian plus cart may be misclassified as a static obstacle or luggage, and the position on the road edge is an unusual placement for a VRU."
+      ],
+      "planning_relevance_hint": [
+        "VRU tracking and collision avoidance",
+        "Lane keeping adjustment"
+      ],
+      "why_this_is_tc": "The presence of a VRU with a large object on the road edge creates a perception and planning challenge due to unusual placement and potential lane intrusion.",
+      "tc_visual_condition_issues": [],
+      "confidence_label": "confirmed",
+      "severity_label": "medium",
+      "severity": "medium",
+      "affected_entity_or_scene_element": "pedestrian with cart",
+      "locality_or_region": "left_roadside",
+      "perception_function_hint": "classification and observability",
+      "functional_perception_impact": "Misclassification of complex VRU shape and unusual placement",
+      "mechanism_family": [
+        "unusual_placement",
+        "open_set_appearance"
+      ],
+      "triggering_source": "VRU with large object on road edge",
+      "influenced_perception_stage": "classification",
+      "triggering_effect": "Potential misclassification of pedestrian+cart as static object",
+      "ontology_annotations": {
+        "triggering_source": "VRU with large object on road edge",
+        "influenced_perception_stage": "classification",
+        "triggering_effect": "Potential misclassification of pedestrian+cart as static object"
+      },
+      "self_consistency_score": 1.0,
+      "source": "image_first_iso21448_reviewed_tc",
+      "tc_text_quality": "image_specific",
+      "sotif_chain": {
+        "visible_condition_node": "Pedestrian with large cart on road edge near guardrail",
+        "direct_insufficiency_hypothesis": "The complex shape of the pedestrian plus cart may be misclassified as a static obstacle or luggage, and the position on the road edge is an unusual placement for a VRU.",
+        "primary_affected_functions": [
+          {
+            "function": "classification",
+            "directness": "direct",
+            "image_grounded_reason": "The combined shape of a person and a large rolling cart deviates from standard pedestrian templates, risking misclassification."
+          },
+          {
+            "function": "observability",
+            "directness": "direct",
+            "image_grounded_reason": "The VRU is located in a constrained space between the lane and guardrail, an unusual placement that may not be prioritized by standard VRU detection zones."
+          }
+        ],
+        "secondary_possible_functions": [
+          {
+            "function": "free_space_occupancy",
+            "directness": "indirect_or_possible",
+            "image_grounded_reason": "The cart occupies space near the lane boundary, potentially affecting free space calculation if misclassified."
+          }
+        ],
+        "safety_relevance": "A VRU with a large object on the road edge presents a collision risk if the system fails to recognize the dynamic nature of the obstacle or its potential to enter the lane.",
+        "affected_functions": [
+          "classification",
+          "observability"
+        ]
+      },
+      "secondary_possible_functions": [
+        {
+          "function": "free_space_occupancy",
+          "directness": "indirect_or_possible",
+          "image_grounded_reason": "The cart occupies space near the lane boundary, potentially affecting free space calculation if misclassified."
+        }
+      ],
+      "candidate_context_functions": [
+        "observability",
+        "free_space_occupancy",
+        "classification"
+      ],
+      "iso21448_review": {
+        "decision": "retain",
+        "strength": "moderate",
+        "review_reason": "Retained as a valid SOTIF trigger due to unusual placement and open-set appearance of the VRU.",
+        "merge_reason": "",
+        "source_tc_ids": [
+          "TC_01"
+        ],
+        "visible_text_rewrite_reason": "Rewritten to emphasize the specific spatial constraint (narrow space between lane and guardrail) and direction (walking away) as visible cues relevant to the SOTIF chain regarding unusual VRU placement and shape complexity."
+      },
+      "tc_review_strength": "moderate",
+      "semantic_verdict": {
+        "ordinary_visible_state": false,
+        "generic_presence_only": false,
+        "sotif_trigger_strength": "moderate",
+        "has_visible_perception_limiting_condition": true,
+        "direct_functional_insufficiency_supported": true,
+        "verdict_reason": "The presence of a VRU with a large, non-standard object (cart) in an unusual location (road edge/shoulder) creates a classification and tracking challenge distinct from ordinary pedestrian presence."
+      },
+      "tc_text_self_check": {
+        "presence_only": false,
+        "visible_trigger_cue_in_text": true,
+        "tc_text_rewritten": true
+      },
+      "merge_source_tc_ids": [
+        "TC_01"
+      ]
+    },
+    {
+      "tc_id": "TC_02",
+      "tc_statement": "Strong shadows from tall roadside trees cast dappled patterns across the asphalt road surface and lane markings.",
+      "visible_condition": "Strong shadows from tall roadside trees cast dappled patterns across the asphalt road surface and lane markings.",
+      "description": "Strong shadows from tall roadside trees cast dappled patterns across the asphalt road surface and lane markings.",
+      "challenge_text": "Strong shadows from tall roadside trees cast dappled patterns across the asphalt road surface and lane markings.",
+      "challenge_type": "",
+      "affected_operational_question": "visual_quality",
+      "affected_operational_questions": [
+        "visual_quality",
+        "road_structure_boundary"
+      ],
+      "affected_functions": [
+        "visual_quality",
+        "road_structure_boundary"
+      ],
+      "secondary_questions": [
+        "road_structure_boundary"
+      ],
+      "affected_entity_class": "visibility_field",
+      "open_world_entity_label": "tree shadows",
+      "scope": "global_scene",
+      "immediacy": "global_scene",
+      "mechanisms": [
+        "low_contrast",
+        "low_light"
+      ],
+      "driving_relevance": "supportive",
+      "cited_w1_evidence": [
+        "W1_E007"
+      ],
+      "cited_evidence_ids": [
+        "W1_E007"
+      ],
+      "support_w1": [
+        "W1_E007"
+      ],
+      "direct_support_w1": [
+        "W1_E007",
+        "W1_E005"
+      ],
+      "context_support_w1": [
+        "W1_E005"
+      ],
+      "w1_support_status": "supported",
+      "group_id": "G2",
+      "visual_trigger_group_id": "G2",
+      "visual_trigger_condition": "Strong shadows from tall roadside trees cast dappled patterns across the asphalt road surface and lane markings.",
+      "composition_type": "single_w1",
+      "region_span": [
+        "global_scene",
+        "front_center"
+      ],
+      "visible_objects": [
+        "tree shadows",
+        "dappled patterns",
+        "lane markings",
+        "asphalt road",
+        "trees",
+        "shadows"
+      ],
+      "condition_type": [
+        "low_light",
+        "low_contrast"
+      ],
+      "functional_insufficiency_hypothesis": [
+        "High contrast lighting between sun and shadow may degrade lane marking detection and road surface analysis."
+      ],
+      "planning_relevance_hint": [
+        "Lane keeping stability",
+        "Surface analysis"
+      ],
+      "why_this_is_tc": "Dappled shadows create variable lighting conditions that can affect visual perception algorithms and lane detection.",
+      "tc_visual_condition_issues": [],
+      "confidence_label": "confirmed",
+      "severity_label": "low",
+      "severity": "low",
+      "affected_entity_or_scene_element": "road surface and lane markings under shadows",
+      "locality_or_region": "global_scene",
+      "perception_function_hint": "visual_quality and road_structure_boundary",
+      "functional_perception_impact": "Degraded lane marking detection due to shadow patterns",
+      "mechanism_family": [
+        "low_contrast",
+        "low_light"
+      ],
+      "triggering_source": "Tree shadows casting dappled patterns",
+      "influenced_perception_stage": "segmentation",
+      "triggering_effect": "Reduced contrast for lane marking detection",
+      "ontology_annotations": {
+        "triggering_source": "Tree shadows casting dappled patterns",
+        "influenced_perception_stage": "segmentation",
+        "triggering_effect": "Reduced contrast for lane marking detection"
+      },
+      "self_consistency_score": 1.0,
+      "source": "image_first_iso21448_reviewed_tc",
+      "tc_text_quality": "image_specific",
+      "sotif_chain": {
+        "visible_condition_node": "Dappled shadows on road surface and lane markings",
+        "direct_insufficiency_hypothesis": "High contrast lighting between sun and shadow may degrade lane marking detection and road surface analysis.",
+        "primary_affected_functions": [
+          {
+            "function": "visual_quality",
+            "directness": "direct",
+            "image_grounded_reason": "The dappled light pattern creates variable illumination that can confuse edge detection and lane marking algorithms."
+          },
+          {
+            "function": "road_structure_boundary",
+            "directness": "direct",
+            "image_grounded_reason": "Shadows falling across lane markings can reduce the contrast of the markings against the asphalt, making boundary detection difficult."
+          }
+        ],
+        "secondary_possible_functions": [
+          {
+            "function": "free_space_occupancy",
+            "directness": "indirect_or_possible",
+            "image_grounded_reason": "Shadows may obscure small objects or road surface defects."
+          }
+        ],
+        "safety_relevance": "Degraded lane marking visibility due to shadows can lead to lane keeping errors or incorrect road boundary estimation.",
+        "affected_functions": [
+          "visual_quality",
+          "road_structure_boundary"
+        ]
+      },
+      "secondary_possible_functions": [
+        {
+          "function": "free_space_occupancy",
+          "directness": "indirect_or_possible",
+          "image_grounded_reason": "Shadows may obscure small objects or road surface defects."
+        }
+      ],
+      "candidate_context_functions": [
+        "visual_quality",
+        "road_structure_boundary"
+      ],
+      "iso21448_review": {
+        "decision": "retain",
+        "strength": "moderate",
+        "review_reason": "Retained as a valid visual quality trigger affecting lane detection.",
+        "merge_reason": "",
+        "source_tc_ids": [
+          "TC_02"
+        ],
+        "visible_text_rewrite_reason": "The original text already describes the visual state (dappled shadows, high contrast) effectively without stating functional consequences. It serves as a valid visible trigger for lane marking detection issues."
+      },
+      "tc_review_strength": "moderate",
+      "semantic_verdict": {
+        "ordinary_visible_state": false,
+        "generic_presence_only": false,
+        "sotif_trigger_strength": "moderate",
+        "has_visible_perception_limiting_condition": true,
+        "direct_functional_insufficiency_supported": true,
+        "verdict_reason": "Dappled shadows create a specific visual quality issue (low contrast/variable lighting) that directly challenges lane marking and road surface perception."
+      },
+      "tc_text_self_check": {
+        "presence_only": false,
+        "visible_trigger_cue_in_text": true,
+        "tc_text_rewritten": false
+      },
+      "merge_source_tc_ids": [
+        "TC_02"
+      ]
+    }
+  ],
+  "audit_only_tcs": [
+    {
+      "source_tc_ids": [
+        "TC_03"
+      ],
+      "decision": "audit_only",
+      "strength": "weak",
+      "reason": "Ordinary presence of road infrastructure (bollards). While discrete bollards define a boundary, in this image they are clearly visible and distinct, lacking specific visible degradation or ambiguity (like occlusion or fading) to constitute a strong SOTIF trigger beyond standard object detection."
+    }
+  ],
+  "dropped_tcs": []
+}

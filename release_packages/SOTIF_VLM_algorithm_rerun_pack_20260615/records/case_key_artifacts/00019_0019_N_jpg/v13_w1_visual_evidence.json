@@ -1,0 +1,215 @@
+{
+  "schema_version": "v13_w1_visual_evidence_v1",
+  "sample_id": "00019_0019_N_jpg",
+  "records": [
+    {
+      "evidence_id": "W1_E001",
+      "region": "front_center",
+      "visible_anchor": "solid yellow center line",
+      "visible_state": "curving gently to the right along the road surface",
+      "visual_cues": [
+        "yellow line",
+        "road marking",
+        "curve"
+      ],
+      "object_terms": [
+        "center line",
+        "road marking"
+      ],
+      "evidence_phrase": "A solid yellow center line curves gently to the right along the road surface.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E002",
+      "region": "front_center",
+      "visible_anchor": "circular manhole cover",
+      "visible_state": "visible on the asphalt in the foreground",
+      "visual_cues": [
+        "circle",
+        "metal",
+        "road surface"
+      ],
+      "object_terms": [
+        "manhole cover"
+      ],
+      "evidence_phrase": "A circular manhole cover is visible on the road surface in the foreground.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E003",
+      "region": "global_scene",
+      "visible_anchor": "dappled tree shadows",
+      "visible_state": "covering most of the asphalt road surface",
+      "visual_cues": [
+        "shadows",
+        "dappled light",
+        "dark patches"
+      ],
+      "object_terms": [
+        "shadows",
+        "road surface"
+      ],
+      "evidence_phrase": "Dappled shadows from the overhead trees cover the asphalt road surface.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E004",
+      "region": "left_roadside",
+      "visible_anchor": "large trees",
+      "visible_state": "trunks painted white at the bottom, green canopy above",
+      "visual_cues": [
+        "trees",
+        "white paint",
+        "trunks",
+        "leaves"
+      ],
+      "object_terms": [
+        "trees",
+        "tree trunks"
+      ],
+      "evidence_phrase": "Large trees with white-painted lower trunks line the left side of the road.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E005",
+      "region": "right_roadside",
+      "visible_anchor": "large trees",
+      "visible_state": "thick trunks painted white, dense green canopy",
+      "visual_cues": [
+        "trees",
+        "thick trunks",
+        "white paint",
+        "leaves"
+      ],
+      "object_terms": [
+        "trees",
+        "tree trunks"
+      ],
+      "evidence_phrase": "Large trees with thick, white-painted trunks line the right side of the road.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E006",
+      "region": "left_roadside",
+      "visible_anchor": "white building",
+      "visible_state": "two-story structure with a red signboard above a closed roller shutter",
+      "visual_cues": [
+        "white wall",
+        "red sign",
+        "shutter door",
+        "windows"
+      ],
+      "object_terms": [
+        "building",
+        "signboard",
+        "shutter door"
+      ],
+      "evidence_phrase": "A white building on the left features a red signboard above a closed roller shutter door.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E007",
+      "region": "left_roadside",
+      "visible_anchor": "green trash bin",
+      "visible_state": "wheeled bin standing near a tree trunk on the sidewalk",
+      "visual_cues": [
+        "green bin",
+        "wheels",
+        "sidewalk"
+      ],
+      "object_terms": [
+        "trash bin",
+        "waste container"
+      ],
+      "evidence_phrase": "A green wheeled trash bin stands on the sidewalk near a large tree trunk on the left.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E008",
+      "region": "left_roadside",
+      "visible_anchor": "dark motorcycle",
+      "visible_state": "parked in the shadows near the building entrance",
+      "visual_cues": [
+        "dark vehicle",
+        "handlebars",
+        "shadows"
+      ],
+      "object_terms": [
+        "motorcycle",
+        "scooter"
+      ],
+      "evidence_phrase": "A dark-colored motorcycle is parked in the shadows near the building on the left.",
+      "confidence": "medium"
+    },
+    {
+      "evidence_id": "W1_E009",
+      "region": "front_center",
+      "visible_anchor": "long white wall",
+      "visible_state": "side of a large building with a tiled roof, extending into the distance",
+      "visual_cues": [
+        "white wall",
+        "tiled roof",
+        "building side"
+      ],
+      "object_terms": [
+        "building",
+        "wall"
+      ],
+      "evidence_phrase": "A large building with a white side wall and tiled roof extends along the left side of the road.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E010",
+      "region": "front_center",
+      "visible_anchor": "two pedestrians",
+      "visible_state": "walking away from the camera along the sidewalk next to the white wall",
+      "visual_cues": [
+        "people",
+        "walking",
+        "backs turned"
+      ],
+      "object_terms": [
+        "pedestrians",
+        "people"
+      ],
+      "evidence_phrase": "Two pedestrians are walking away from the camera along the sidewalk next to the white wall.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E011",
+      "region": "right_roadside",
+      "visible_anchor": "white scooter",
+      "visible_state": "parked on the road edge near the curb",
+      "visual_cues": [
+        "white vehicle",
+        "two wheels",
+        "handlebars"
+      ],
+      "object_terms": [
+        "scooter",
+        "motorcycle",
+        "e-bike"
+      ],
+      "evidence_phrase": "A white scooter is parked on the right side of the road near the curb.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E012",
+      "region": "right_roadside",
+      "visible_anchor": "silver van",
+      "visible_state": "parked under the trees, partially obscured by foliage",
+      "visual_cues": [
+        "silver vehicle",
+        "windows",
+        "wheels"
+      ],
+      "object_terms": [
+        "van",
+        "car",
+        "vehicle"
+      ],
+      "evidence_phrase": "A silver van is parked on the right side under the trees.",
+      "confidence": "high"
+    }
+  ]
+}

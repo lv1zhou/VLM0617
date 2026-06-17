@@ -1,4 +1,4 @@
-# V13 SOTIF Evidence Pipeline: Experiment and Methodology Upgrade Guide
+﻿# V13 SOTIF Evidence Pipeline: Experiment and Methodology Upgrade Guide
 
 ## 0. Source of Methodological Guidance
 
@@ -41,8 +41,8 @@ Each system component must support one part of this claim:
 | W1 evidence ledger | Open-world perception audit layer | Visual claims are preserved with region, entity class, mechanism, relevance, confidence, and TC eligibility |
 | TC generator | Evidence-constrained abstraction | TCs are functional perception conditions, not captions, hazards, or control commands |
 | TC verifier and reliability gate | Quality boundary | Weak, context-only, duplicated, or unsupported TCs are rejected or audit-only |
-| PL admissibility gate | Ontology boundary | TCs can only map to fixed candidate PLs justified by question/entity/mechanism |
-| TC-PL mapper | Relevance boundary | Strong/moderate links activate PLs; weak/none/admissibility-failed links are preserved as negatives |
+| PL semantic mapping gate | Ontology boundary | Retained TCs can only activate fixed PLs through LLM-accepted direct semantic links |
+| TC-PL mapper | Relevance boundary | Strong direct links activate PLs; moderate/weak/none links are preserved as audit negatives |
 | Student export | Distillation boundary | Student sees positives, abstentions, audit-only cases, rejected links, and traceability graphs |
 | Human audit | Scientific validation | Human reviewers can validate W1 grounding, TC validity, TC-PL relevance, PL correctness, and abstention correctness |
 
@@ -99,7 +99,7 @@ functional_perception_impact
 driving_relevance
 W1 admissibility
 TC lifecycle stage
-PL admissibility
+PL semantic mapping
 TC-PL relevance
 ```
 
@@ -172,7 +172,7 @@ rerunning the pipeline.
 
 Ontology annotation is a structured explanation of TC abstraction. It may be
 `model_explicit`, `partial_explicit`, `inferred`, or `invalid_or_missing`. It
-must never bypass W1 admissibility, TC lifecycle, PL admissibility, or TC-PL
+must never bypass W1 admissibility, TC lifecycle, LLM TC-PL semantic mapping, or TC-PL
 relevance gates.
 
 ## 3. Required Code Upgrades Before Paper-Scale Experiments
@@ -415,7 +415,7 @@ Organize experiments around RQs, not around implementation modules.
 
 Experiment:
 
-- Compare V11 legacy challenge generation vs V13 evidence-constrained TC generation.
+- Compare V11 challenge generation vs V13 evidence-constrained TC generation.
 
 Metrics:
 

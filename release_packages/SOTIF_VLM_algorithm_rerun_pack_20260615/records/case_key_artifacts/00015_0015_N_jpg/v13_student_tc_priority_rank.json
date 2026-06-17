@@ -1,0 +1,29 @@
+{
+  "schema_version": "student_tc_priority_rank_v13",
+  "ranked_tcs": [
+    {
+      "tc_id": "TC_03",
+      "student_priority_rank": 1,
+      "student_keep": true,
+      "priority_reason": "Strong SOTIF trigger: parked scooters on the right curb create occlusion for pedestrians, directly impacting VRU observability and classification safety functions.",
+      "unique_pl_coverage": [
+        "PL_vru_observability_limitation"
+      ]
+    },
+    {
+      "tc_id": "TC_01",
+      "student_priority_rank": 2,
+      "student_keep": true,
+      "priority_reason": "Moderate SOTIF trigger: three-wheeled cargo vehicle with high stacked boxes presents a non-standard silhouette, challenging classification and identity estimation. Required to cover the remaining active PL.",
+      "unique_pl_coverage": [
+        "PL_object_classification_limitation"
+      ]
+    }
+  ],
+  "ranking_notes": "Selected both active TCs to ensure full coverage of the two active PLs. TC_03 is ranked first due to its 'strong' review strength and 'retain_primary' tier, addressing critical VRU occlusion. TC_01 is ranked second as a 'retain_secondary' case but is necessary to cover the object classification limitation PL.",
+  "ranking_meta": {
+    "source": "llm_student_tc_priority_rank",
+    "num_active_tcs": 2,
+    "num_ranked_tcs": 2
+  }
+}

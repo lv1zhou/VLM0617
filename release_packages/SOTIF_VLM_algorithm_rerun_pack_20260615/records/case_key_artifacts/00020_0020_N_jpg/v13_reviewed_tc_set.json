@@ -1,0 +1,478 @@
+{
+  "schema_version": "v13_reviewed_tc_set_v1",
+  "records": [
+    {
+      "tc_id": "TC_01",
+      "tc_statement": "Strong, dark shadows from the tall trees lining the road are cast across the asphalt surface, creating high-contrast patterns of light and dark on the road.",
+      "visible_condition": "Strong, dark shadows from the tall trees lining the road are cast across the asphalt surface, creating high-contrast patterns.",
+      "description": "Strong, dark shadows from the tall trees lining the road are cast across the asphalt surface, creating high-contrast patterns of light and dark on the road.",
+      "challenge_text": "Strong, dark shadows from the tall trees lining the road are cast across the asphalt surface, creating high-contrast patterns of light and dark on the road.",
+      "challenge_type": "",
+      "affected_operational_question": "visual_quality",
+      "affected_operational_questions": [
+        "visual_quality",
+        "road_structure_boundary"
+      ],
+      "affected_functions": [
+        "visual_quality",
+        "road_structure_boundary"
+      ],
+      "secondary_questions": [
+        "road_structure_boundary"
+      ],
+      "affected_entity_class": "visibility_field",
+      "open_world_entity_label": "road surface shadows",
+      "scope": "global_scene",
+      "immediacy": "global_scene",
+      "mechanisms": [
+        "lane_cue_weakness"
+      ],
+      "driving_relevance": "supportive",
+      "cited_w1_evidence": [
+        "W1_E010"
+      ],
+      "cited_evidence_ids": [
+        "W1_E010"
+      ],
+      "support_w1": [
+        "W1_E010"
+      ],
+      "direct_support_w1": [
+        "W1_E010",
+        "W1_E006"
+      ],
+      "context_support_w1": [
+        "W1_E006"
+      ],
+      "w1_support_status": "supported",
+      "group_id": "G1",
+      "visual_trigger_group_id": "G1",
+      "visual_trigger_condition": "Strong, dark shadows from the tall trees lining the road are cast across the asphalt surface, creating high-contrast patterns.",
+      "composition_type": "single_w1",
+      "region_span": [
+        "global_scene"
+      ],
+      "visible_objects": [
+        "tree shadows on road",
+        "asphalt surface",
+        "tree shadows",
+        "road surface"
+      ],
+      "condition_type": [
+        "visual_interference"
+      ],
+      "functional_insufficiency_hypothesis": [
+        "Shadow patterns may be misclassified as obstacles or obscure lane markings, degrading lane keeping and free space detection."
+      ],
+      "planning_relevance_hint": [
+        "lane keeping stability",
+        "obstacle false positives"
+      ],
+      "why_this_is_tc": "The high-contrast shadow patterns can degrade visual perception of the road surface and lane markings.",
+      "tc_visual_condition_issues": [],
+      "confidence_label": "confirmed",
+      "severity_label": "medium",
+      "severity": "medium",
+      "affected_entity_or_scene_element": "road surface shadows",
+      "locality_or_region": "global_scene",
+      "perception_function_hint": "visual_quality",
+      "functional_perception_impact": "Shadow patterns obscure road features and lane markings.",
+      "mechanism_family": [
+        "lane_cue_weakness"
+      ],
+      "triggering_source": "Environmental lighting (tree shadows)",
+      "influenced_perception_stage": "segmentation",
+      "triggering_effect": "Reduced contrast and visibility of lane cues.",
+      "ontology_annotations": {
+        "triggering_source": "Environmental lighting (tree shadows)",
+        "influenced_perception_stage": "segmentation",
+        "triggering_effect": "Reduced contrast and visibility of lane cues."
+      },
+      "self_consistency_score": 1.0,
+      "source": "image_first_iso21448_reviewed_tc",
+      "tc_text_quality": "image_specific",
+      "sotif_chain": {
+        "visible_condition_node": "High-contrast tree shadows on road surface",
+        "direct_insufficiency_hypothesis": "Shadow patterns may be misclassified as obstacles or obscure lane markings, degrading lane keeping and free space detection.",
+        "primary_affected_functions": [
+          {
+            "function": "visual_quality",
+            "directness": "direct",
+            "image_grounded_reason": "The high contrast between sunlit and shadowed areas reduces the effective dynamic range for detecting road features."
+          },
+          {
+            "function": "road_structure_boundary",
+            "directness": "direct",
+            "image_grounded_reason": "Shadows can obscure lane markings or road edges, making boundary detection difficult."
+          }
+        ],
+        "secondary_possible_functions": [
+          {
+            "function": "free_space_occupancy",
+            "directness": "indirect_or_possible",
+            "image_grounded_reason": "Dark shadows might be falsely detected as obstacles, reducing the perceived free space."
+          }
+        ],
+        "safety_relevance": "Degraded perception of road boundaries and surface features can lead to lane departure or unnecessary braking.",
+        "affected_functions": [
+          "visual_quality",
+          "road_structure_boundary"
+        ]
+      },
+      "secondary_possible_functions": [
+        {
+          "function": "free_space_occupancy",
+          "directness": "indirect_or_possible",
+          "image_grounded_reason": "Dark shadows might be falsely detected as obstacles, reducing the perceived free space."
+        }
+      ],
+      "candidate_context_functions": [
+        "visual_quality",
+        "road_structure_boundary"
+      ],
+      "iso21448_review": {
+        "decision": "retain",
+        "strength": "moderate",
+        "review_reason": "Valid SOTIF trigger related to visual interference affecting road structure perception.",
+        "merge_reason": "",
+        "source_tc_ids": [
+          "TC_01"
+        ],
+        "visible_text_rewrite_reason": "Refined to emphasize the high-contrast visual cue on the road surface."
+      },
+      "tc_review_strength": "moderate",
+      "semantic_verdict": {
+        "ordinary_visible_state": false,
+        "generic_presence_only": false,
+        "sotif_trigger_strength": "moderate",
+        "has_visible_perception_limiting_condition": true,
+        "direct_functional_insufficiency_supported": true,
+        "verdict_reason": "The high-contrast shadows create a visual interference condition that challenges lane marking detection and surface classification."
+      },
+      "tc_text_self_check": {
+        "presence_only": false,
+        "visible_trigger_cue_in_text": true,
+        "tc_text_rewritten": true
+      },
+      "merge_source_tc_ids": [
+        "TC_01"
+      ]
+    },
+    {
+      "tc_id": "TC_02",
+      "tc_statement": "Orange traffic cones are arranged in a line on the asphalt, forming a visual barrier between the driving lane and the right side area where workers and pedestrians are standing.",
+      "visible_condition": "Orange traffic cones are arranged in a line on the asphalt, forming a visual barrier between the driving lane and the right side area.",
+      "description": "Orange traffic cones are arranged in a line on the asphalt, forming a visual barrier between the driving lane and the right side area where workers and pedestrians are standing.",
+      "challenge_text": "Orange traffic cones are arranged in a line on the asphalt, forming a visual barrier between the driving lane and the right side area where workers and pedestrians are standing.",
+      "challenge_type": "",
+      "affected_operational_question": "free_space_occupancy",
+      "affected_operational_questions": [
+        "free_space_occupancy",
+        "traffic_control_recognition"
+      ],
+      "affected_functions": [
+        "free_space_occupancy",
+        "traffic_control_recognition"
+      ],
+      "secondary_questions": [
+        "traffic_control_recognition"
+      ],
+      "affected_entity_class": "traffic_control",
+      "open_world_entity_label": "orange traffic cones",
+      "scope": "right_adjacent_lane",
+      "immediacy": "near_forward",
+      "mechanisms": [
+        "temporary_traffic_control"
+      ],
+      "driving_relevance": "critical",
+      "cited_w1_evidence": [
+        "W1_E003",
+        "W1_E004"
+      ],
+      "cited_evidence_ids": [
+        "W1_E003",
+        "W1_E004"
+      ],
+      "support_w1": [
+        "W1_E003",
+        "W1_E004"
+      ],
+      "direct_support_w1": [
+        "W1_E003",
+        "W1_E004"
+      ],
+      "context_support_w1": [
+        "W1_E004",
+        "W1_E008"
+      ],
+      "w1_support_status": "supported",
+      "group_id": "G2",
+      "visual_trigger_group_id": "G2",
+      "visual_trigger_condition": "Orange traffic cones are arranged in a line on the asphalt, forming a visual barrier between the driving lane and the right side area.",
+      "composition_type": "composite",
+      "region_span": [
+        "right_adjacent_lane",
+        "right_roadside"
+      ],
+      "visible_objects": [
+        "orange traffic cones",
+        "workers in high-vis vests",
+        "pedestrians",
+        "workers"
+      ],
+      "condition_type": [
+        "temporary_traffic_control"
+      ],
+      "functional_insufficiency_hypothesis": [
+        "The system must recognize the temporary boundary defined by cones to correctly identify the narrowed drivable lane and avoid the work zone."
+      ],
+      "planning_relevance_hint": [
+        "lane narrowing",
+        "speed reduction"
+      ],
+      "why_this_is_tc": "The presence of cones and workers creates a non-standard road boundary and potential hazard zone.",
+      "tc_visual_condition_issues": [],
+      "confidence_label": "confirmed",
+      "severity_label": "high",
+      "severity": "high",
+      "affected_entity_or_scene_element": "orange traffic cones",
+      "locality_or_region": "right_adjacent_lane",
+      "perception_function_hint": "traffic_control_recognition",
+      "functional_perception_impact": "Temporary cones redefine the drivable boundary.",
+      "mechanism_family": [
+        "temporary_traffic_control"
+      ],
+      "triggering_source": "Road work zone setup",
+      "influenced_perception_stage": "traffic_control_recognition",
+      "triggering_effect": "Need to detect and interpret temporary lane boundaries.",
+      "ontology_annotations": {
+        "triggering_source": "Road work zone setup",
+        "influenced_perception_stage": "traffic_control_recognition",
+        "triggering_effect": "Need to detect and interpret temporary lane boundaries."
+      },
+      "self_consistency_score": 1.0,
+      "source": "image_first_iso21448_reviewed_tc",
+      "tc_text_quality": "image_specific",
+      "sotif_chain": {
+        "visible_condition_node": "Temporary cone barrier and workers on right",
+        "direct_insufficiency_hypothesis": "The system must recognize the temporary boundary defined by cones to correctly identify the narrowed drivable lane and avoid the work zone.",
+        "primary_affected_functions": [
+          {
+            "function": "free_space_occupancy",
+            "directness": "direct",
+            "image_grounded_reason": "The cones redefine the drivable area, excluding the right side which might otherwise be considered drivable."
+          },
+          {
+            "function": "traffic_control_recognition",
+            "directness": "direct",
+            "image_grounded_reason": "The cones act as temporary traffic control devices indicating a lane closure or shift."
+          }
+        ],
+        "secondary_possible_functions": [
+          {
+            "function": "road_structure_boundary",
+            "directness": "indirect_or_possible",
+            "image_grounded_reason": "The cones create a temporary road edge that overrides permanent markings."
+          }
+        ],
+        "safety_relevance": "Failure to recognize the temporary boundary could lead to driving into the work zone and colliding with workers or cones.",
+        "affected_functions": [
+          "free_space_occupancy",
+          "traffic_control_recognition"
+        ]
+      },
+      "secondary_possible_functions": [
+        {
+          "function": "road_structure_boundary",
+          "directness": "indirect_or_possible",
+          "image_grounded_reason": "The cones create a temporary road edge that overrides permanent markings."
+        }
+      ],
+      "candidate_context_functions": [
+        "free_space_occupancy",
+        "road_structure_boundary",
+        "traffic_control_recognition"
+      ],
+      "iso21448_review": {
+        "decision": "retain",
+        "strength": "strong",
+        "review_reason": "Valid SOTIF trigger involving temporary traffic control and dynamic road boundaries.",
+        "merge_reason": "",
+        "source_tc_ids": [
+          "TC_02"
+        ],
+        "visible_text_rewrite_reason": "Rewritten to describe the visual arrangement as a barrier rather than just existence, grounding the temporary boundary cue."
+      },
+      "tc_review_strength": "strong",
+      "semantic_verdict": {
+        "ordinary_visible_state": false,
+        "generic_presence_only": false,
+        "sotif_trigger_strength": "strong",
+        "has_visible_perception_limiting_condition": true,
+        "direct_functional_insufficiency_supported": true,
+        "verdict_reason": "Temporary traffic control devices change the road topology and drivable space, requiring specific recognition capabilities beyond permanent infrastructure."
+      },
+      "tc_text_self_check": {
+        "presence_only": false,
+        "visible_trigger_cue_in_text": true,
+        "tc_text_rewritten": true
+      },
+      "merge_source_tc_ids": [
+        "TC_02"
+      ]
+    },
+    {
+      "tc_id": "TC_03",
+      "tc_statement": "A silver sedan is directly in front, occupying the lane, with rear brake lights illuminated red, its large rear profile physically obscuring the road surface and distant objects ahead.",
+      "visible_condition": "A silver sedan is directly in front, occupying the lane, rear brake lights are illuminated red, its body blocking the view ahead.",
+      "description": "A silver sedan is directly in front, occupying the lane, with rear brake lights illuminated red, its large rear profile physically obscuring the road surface and distant objects ahead.",
+      "challenge_text": "A silver sedan is directly in front, occupying the lane, with rear brake lights illuminated red, its large rear profile physically obscuring the road surface and distant objects ahead.",
+      "challenge_type": "",
+      "affected_operational_question": "observability",
+      "affected_operational_questions": [
+        "observability"
+      ],
+      "affected_functions": [
+        "observability"
+      ],
+      "secondary_questions": [],
+      "affected_entity_class": "vehicle",
+      "open_world_entity_label": "silver sedan",
+      "scope": "front_center",
+      "immediacy": "ego_proximal",
+      "mechanisms": [
+        "partial_occlusion"
+      ],
+      "driving_relevance": "critical",
+      "cited_w1_evidence": [],
+      "cited_evidence_ids": [],
+      "support_w1": [],
+      "direct_support_w1": [
+        "W1_E002"
+      ],
+      "context_support_w1": [
+        "W1_E002",
+        "W1_E007",
+        "W1_E009"
+      ],
+      "w1_support_status": "supported",
+      "group_id": "G3",
+      "visual_trigger_group_id": "G3",
+      "visual_trigger_condition": "A silver sedan is directly in front, occupying the lane, rear brake lights are illuminated red, its body blocking the view ahead.",
+      "composition_type": "single_w1",
+      "region_span": [
+        "front_center"
+      ],
+      "visible_objects": [
+        "silver sedan",
+        "illuminated brake lights",
+        "brake lights"
+      ],
+      "condition_type": [
+        "partial_occlusion"
+      ],
+      "functional_insufficiency_hypothesis": [
+        "The lead vehicle blocks the line of sight to downstream traffic controls (keep-right sign) and obstacles (bus), limiting long-range observability."
+      ],
+      "planning_relevance_hint": [
+        "car following",
+        "braking reaction"
+      ],
+      "why_this_is_tc": "The lead vehicle occludes the forward view, limiting observability of downstream traffic controls and obstacles.",
+      "tc_visual_condition_issues": [],
+      "confidence_label": "confirmed",
+      "severity_label": "medium",
+      "severity": "medium",
+      "affected_entity_or_scene_element": "silver sedan",
+      "locality_or_region": "front_center",
+      "perception_function_hint": "observability",
+      "functional_perception_impact": "Lead vehicle blocks view of downstream scene elements.",
+      "mechanism_family": [
+        "partial_occlusion"
+      ],
+      "triggering_source": "Lead vehicle",
+      "influenced_perception_stage": "detection",
+      "triggering_effect": "Loss of visibility for objects behind the lead vehicle.",
+      "ontology_annotations": {
+        "triggering_source": "Lead vehicle",
+        "influenced_perception_stage": "detection",
+        "triggering_effect": "Loss of visibility for objects behind the lead vehicle."
+      },
+      "self_consistency_score": 1.0,
+      "source": "image_first_iso21448_reviewed_tc",
+      "tc_text_quality": "image_specific",
+      "sotif_chain": {
+        "visible_condition_node": "Lead vehicle occluding forward view",
+        "direct_insufficiency_hypothesis": "The lead vehicle blocks the line of sight to downstream traffic controls (keep-right sign) and obstacles (bus), limiting long-range observability.",
+        "primary_affected_functions": [
+          {
+            "function": "observability",
+            "directness": "direct",
+            "image_grounded_reason": "The large vehicle physically blocks the camera's view of the road ahead and distant objects."
+          }
+        ],
+        "secondary_possible_functions": [
+          {
+            "function": "traffic_control_recognition",
+            "directness": "indirect_or_possible",
+            "image_grounded_reason": "Distant signs like the keep-right marker are hidden behind the lead vehicle."
+          },
+          {
+            "function": "free_space_occupancy",
+            "directness": "indirect_or_possible",
+            "image_grounded_reason": "The area immediately behind the lead vehicle is unknown."
+          }
+        ],
+        "safety_relevance": "Occlusion of downstream traffic controls or hazards prevents proactive planning and reaction to road rules or obstacles ahead of the lead vehicle.",
+        "affected_functions": [
+          "observability"
+        ]
+      },
+      "secondary_possible_functions": [
+        {
+          "function": "traffic_control_recognition",
+          "directness": "indirect_or_possible",
+          "image_grounded_reason": "Distant signs like the keep-right marker are hidden behind the lead vehicle."
+        },
+        {
+          "function": "free_space_occupancy",
+          "directness": "indirect_or_possible",
+          "image_grounded_reason": "The area immediately behind the lead vehicle is unknown."
+        }
+      ],
+      "candidate_context_functions": [
+        "observability",
+        "free_space_occupancy"
+      ],
+      "iso21448_review": {
+        "decision": "retain",
+        "strength": "strong",
+        "review_reason": "Valid SOTIF trigger involving occlusion of the forward path.",
+        "merge_reason": "",
+        "source_tc_ids": [
+          "TC_03"
+        ],
+        "visible_text_rewrite_reason": "Rewritten to describe the physical occlusion as a visual state (obscuring profile) rather than an effect on the system."
+      },
+      "tc_review_strength": "strong",
+      "semantic_verdict": {
+        "ordinary_visible_state": false,
+        "generic_presence_only": false,
+        "sotif_trigger_strength": "strong",
+        "has_visible_perception_limiting_condition": true,
+        "direct_functional_insufficiency_supported": true,
+        "verdict_reason": "The lead vehicle creates a significant occlusion zone, limiting the perception system's ability to observe the road ahead."
+      },
+      "tc_text_self_check": {
+        "presence_only": false,
+        "visible_trigger_cue_in_text": true,
+        "tc_text_rewritten": true
+      },
+      "merge_source_tc_ids": [
+        "TC_03"
+      ]
+    }
+  ],
+  "audit_only_tcs": [],
+  "dropped_tcs": []
+}

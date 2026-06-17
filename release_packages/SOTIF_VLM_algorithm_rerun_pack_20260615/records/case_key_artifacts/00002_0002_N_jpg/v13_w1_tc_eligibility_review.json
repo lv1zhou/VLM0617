@@ -1,0 +1,172 @@
+{
+  "schema_version": "v13_w1_tc_eligibility_review_v1",
+  "sample_id": "00002_0002_N_jpg",
+  "records": [
+    {
+      "evidence_id": "W1_E001",
+      "tc_eligibility": "audit_only",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "Dark SUV",
+      "visual_state": "clear",
+      "candidate_mechanisms": [],
+      "candidate_functions": [],
+      "driving_relevance": "supportive",
+      "visual_trigger_reason": "Standard vehicle in adjacent lane; no specific perception-limiting condition observed, useful for traffic flow context.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E002",
+      "tc_eligibility": "audit_only",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "White sedan",
+      "visual_state": "clear",
+      "candidate_mechanisms": [],
+      "candidate_functions": [],
+      "driving_relevance": "supportive",
+      "visual_trigger_reason": "Standard vehicle in traffic; no specific perception-limiting condition observed.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E003",
+      "tc_eligibility": "audit_only",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "Blue sedan",
+      "visual_state": "clear",
+      "candidate_mechanisms": [],
+      "candidate_functions": [],
+      "driving_relevance": "critical",
+      "visual_trigger_reason": "Lead vehicle directly ahead; clearly visible with brake lights on, standard driving scenario without specific SOTIF trigger ambiguity.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E004",
+      "tc_eligibility": "audit_only",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "White sedan",
+      "visual_state": "clear",
+      "candidate_mechanisms": [],
+      "candidate_functions": [],
+      "driving_relevance": "supportive",
+      "visual_trigger_reason": "Standard vehicle in right lane; clearly visible.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E005",
+      "tc_eligibility": "eligible",
+      "functional_entity_class": "traffic_control",
+      "open_world_label": "Traffic signal gantry",
+      "visual_state": "clear",
+      "candidate_mechanisms": [
+        "temporary_traffic_control",
+        "rule_semantics_ambiguity"
+      ],
+      "candidate_functions": [
+        "traffic_control_recognition"
+      ],
+      "driving_relevance": "critical",
+      "visual_trigger_reason": "Traffic signals showing simultaneous red and green lights in a construction zone context; requires precise recognition of lane-specific rules which may be ambiguous or temporary.",
+      "review_confidence": "probable"
+    },
+    {
+      "evidence_id": "W1_E006",
+      "tc_eligibility": "eligible",
+      "functional_entity_class": "road_structure",
+      "open_world_label": "Yellow temporary barriers",
+      "visual_state": "clear",
+      "candidate_mechanisms": [
+        "temporary_traffic_control"
+      ],
+      "candidate_functions": [
+        "road_structure_boundary",
+        "free_space_occupancy"
+      ],
+      "driving_relevance": "critical",
+      "visual_trigger_reason": "Temporary barriers defining the left lane boundary in a construction zone; critical for defining the drivable free space and road structure.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E007",
+      "tc_eligibility": "eligible",
+      "functional_entity_class": "road_structure",
+      "open_world_label": "Green construction fencing",
+      "visual_state": "clear",
+      "candidate_mechanisms": [
+        "roadside_screening"
+      ],
+      "candidate_functions": [
+        "road_structure_boundary"
+      ],
+      "driving_relevance": "supportive",
+      "visual_trigger_reason": "Continuous fencing screening the right roadside construction area; defines the road edge and limits visibility of the roadside environment.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E008",
+      "tc_eligibility": "audit_only",
+      "functional_entity_class": "background_artifact",
+      "open_world_label": "Tall construction crane",
+      "visual_state": "clear",
+      "candidate_mechanisms": [],
+      "candidate_functions": [],
+      "driving_relevance": "context_only",
+      "visual_trigger_reason": "Background construction equipment; not directly driving-relevant but provides context for the construction zone.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E009",
+      "tc_eligibility": "audit_only",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "Heavy truck with crane arm",
+      "visual_state": "clear",
+      "candidate_mechanisms": [
+        "far_distance"
+      ],
+      "candidate_functions": [],
+      "driving_relevance": "supportive",
+      "visual_trigger_reason": "Large vehicle further ahead; visible but distant, useful for anticipating traffic flow in construction zone.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E010",
+      "tc_eligibility": "eligible",
+      "functional_entity_class": "road_structure",
+      "open_world_label": "Red and white bollards",
+      "visual_state": "clear",
+      "candidate_mechanisms": [
+        "temporary_traffic_control"
+      ],
+      "candidate_functions": [
+        "road_structure_boundary"
+      ],
+      "driving_relevance": "supportive",
+      "visual_trigger_reason": "Temporary bollards in foreground marking the right edge of the drivable area; critical for defining free space boundary in construction zone.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E011",
+      "tc_eligibility": "audit_only",
+      "functional_entity_class": "road_structure",
+      "open_world_label": "Dashed white lane line",
+      "visual_state": "clear",
+      "candidate_mechanisms": [],
+      "candidate_functions": [],
+      "driving_relevance": "supportive",
+      "visual_trigger_reason": "Standard lane marking; clearly visible and consistent with lane structure, no specific weakness observed.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E012",
+      "tc_eligibility": "audit_only",
+      "functional_entity_class": "visibility_field",
+      "open_world_label": "Overcast sky",
+      "visual_state": "degraded",
+      "candidate_mechanisms": [
+        "low_light"
+      ],
+      "candidate_functions": [],
+      "driving_relevance": "context_only",
+      "visual_trigger_reason": "Overcast conditions providing diffuse lighting; general environmental context, slightly degraded visibility but not a specific trigger.",
+      "review_confidence": "confirmed"
+    }
+  ]
+}

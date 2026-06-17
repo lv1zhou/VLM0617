@@ -1,0 +1,20 @@
+{
+  "schema_version": "student_tc_priority_rank_v13",
+  "ranked_tcs": [
+    {
+      "tc_id": "TC_01",
+      "student_priority_rank": 1,
+      "student_keep": true,
+      "priority_reason": "Strong SOTIF trigger describing a green construction barrier creating a hard occlusion boundary on the left, directly impacting road structure boundary perception and observability.",
+      "unique_pl_coverage": [
+        "PL_road_structure_limitation"
+      ]
+    }
+  ],
+  "ranking_notes": "Only one active TC is provided. It is a strong, primary TC that covers the sole active PL (PL_road_structure_limitation) by describing a visible occlusion condition (green barrier) affecting road structure boundary and observability.",
+  "ranking_meta": {
+    "source": "llm_student_tc_priority_rank",
+    "num_active_tcs": 1,
+    "num_ranked_tcs": 1
+  }
+}

@@ -1,0 +1,488 @@
+{
+  "schema_version": "v13_reviewed_tc_set_v1",
+  "records": [
+    {
+      "tc_id": "TC_01",
+      "tc_statement": "Orange traffic cones and a tall red-and-white striped cone placed along the right edge of the driving lane, creating a discontinuous temporary boundary defined by isolated objects with gaps, distinct from continuous permanent lane markings.",
+      "visible_condition": "Orange traffic cones and a tall red-and-white striped cone placed along the right edge of the driving lane, creating a discontinuous temporary boundary defined by isolated objects with gaps, distinct from continuous permanent lane markings.",
+      "description": "Orange traffic cones and a tall red-and-white striped cone placed along the right edge of the driving lane, creating a discontinuous temporary boundary defined by isolated objects with gaps, distinct from continuous permanent lane markings.",
+      "challenge_text": "Orange traffic cones and a tall red-and-white striped cone placed along the right edge of the driving lane, creating a discontinuous temporary boundary defined by isolated objects with gaps, distinct from continuous permanent lane markings.",
+      "challenge_type": "",
+      "affected_operational_question": "road_structure_boundary",
+      "affected_operational_questions": [
+        "road_structure_boundary",
+        "free_space_occupancy"
+      ],
+      "affected_functions": [
+        "road_structure_boundary",
+        "free_space_occupancy"
+      ],
+      "secondary_questions": [
+        "free_space_occupancy"
+      ],
+      "affected_entity_class": "traffic_control",
+      "open_world_entity_label": "orange traffic cones with white stripes",
+      "scope": "right_roadside",
+      "immediacy": "near_forward",
+      "mechanisms": [
+        "temporary_traffic_control",
+        "unusual_placement"
+      ],
+      "driving_relevance": "critical",
+      "cited_w1_evidence": [
+        "W1_E007"
+      ],
+      "cited_evidence_ids": [
+        "W1_E007"
+      ],
+      "support_w1": [
+        "W1_E007"
+      ],
+      "direct_support_w1": [
+        "W1_E007"
+      ],
+      "context_support_w1": [
+        "W1_E008"
+      ],
+      "w1_support_status": "supported",
+      "group_id": "G1",
+      "visual_trigger_group_id": "G1",
+      "visual_trigger_condition": "Orange traffic cones and a tall red-and-white striped cone placed along the right edge of the driving lane, creating a discontinuous temporary boundary defined by isolated objects with gaps, distinct from continuous permanent lane markings.",
+      "composition_type": "single_w1",
+      "region_span": [
+        "right_roadside",
+        "front_right"
+      ],
+      "visible_objects": [
+        "orange traffic cones",
+        "white stripes",
+        "right lane edge",
+        "driving lane edge"
+      ],
+      "condition_type": [
+        "temporary_traffic_control"
+      ],
+      "functional_insufficiency_hypothesis": [
+        "Perception system may fail to recognize the cones as a valid lane boundary modifier or may confuse them with static obstacles, leading to incorrect free-space estimation."
+      ],
+      "planning_relevance_hint": [
+        "lane narrowing due to temporary cones"
+      ],
+      "why_this_is_tc": "The visible cone placement creates a temporary traffic control condition that can trigger perception insufficiency for lane boundary and free-space estimation.",
+      "tc_visual_condition_issues": [],
+      "confidence_label": "confirmed",
+      "severity_label": "medium",
+      "severity": "medium",
+      "affected_entity_or_scene_element": "temporary traffic cones",
+      "locality_or_region": "right_roadside",
+      "perception_function_hint": "road_structure_boundary",
+      "functional_perception_impact": "Temporary boundary detection ambiguity",
+      "mechanism_family": [
+        "temporary_traffic_control"
+      ],
+      "triggering_source": "temporary traffic control devices",
+      "influenced_perception_stage": "segmentation",
+      "triggering_effect": "confusion between permanent and temporary lane boundaries",
+      "ontology_annotations": {
+        "triggering_source": "temporary traffic control devices",
+        "influenced_perception_stage": "segmentation",
+        "triggering_effect": "confusion between permanent and temporary lane boundaries"
+      },
+      "self_consistency_score": 1.0,
+      "source": "image_first_iso21448_reviewed_tc",
+      "tc_text_quality": "image_specific",
+      "sotif_chain": {
+        "visible_condition_node": "Temporary cone boundary on the right",
+        "direct_insufficiency_hypothesis": "Perception system may fail to recognize the cones as a valid lane boundary modifier or may confuse them with static obstacles, leading to incorrect free-space estimation.",
+        "primary_affected_functions": [
+          {
+            "function": "road_structure_boundary",
+            "directness": "direct",
+            "image_grounded_reason": "The cones create a temporary lane edge that replaces or augments permanent markings, challenging boundary detection."
+          },
+          {
+            "function": "free_space_occupancy",
+            "directness": "direct",
+            "image_grounded_reason": "The cones narrow the drivable area, requiring precise segmentation of the temporary boundary."
+          }
+        ],
+        "secondary_possible_functions": [
+          {
+            "function": "traffic_control_recognition",
+            "directness": "indirect_or_possible",
+            "image_grounded_reason": "Recognizing the cones as a traffic control measure rather than random obstacles."
+          }
+        ],
+        "safety_relevance": "Misinterpreting the temporary boundary could lead to lane departure or collision with the cones/roadside area.",
+        "affected_functions": [
+          "road_structure_boundary",
+          "free_space_occupancy"
+        ]
+      },
+      "secondary_possible_functions": [
+        {
+          "function": "traffic_control_recognition",
+          "directness": "indirect_or_possible",
+          "image_grounded_reason": "Recognizing the cones as a traffic control measure rather than random obstacles."
+        }
+      ],
+      "candidate_context_functions": [
+        "free_space_occupancy",
+        "road_structure_boundary",
+        "traffic_control_recognition"
+      ],
+      "iso21448_review": {
+        "decision": "retain",
+        "strength": "moderate",
+        "review_reason": "Retained as a valid temporary traffic control condition affecting boundary perception.",
+        "merge_reason": "",
+        "source_tc_ids": [
+          "TC_01"
+        ],
+        "visible_text_rewrite_reason": "Corrected the description of the tall cone (red-and-white stripes) and emphasized the discontinuous nature of the boundary (gaps between objects) as the visible trigger cue for SOTIF relevance."
+      },
+      "tc_review_strength": "moderate",
+      "semantic_verdict": {
+        "ordinary_visible_state": false,
+        "generic_presence_only": false,
+        "sotif_trigger_strength": "moderate",
+        "has_visible_perception_limiting_condition": true,
+        "direct_functional_insufficiency_supported": true,
+        "verdict_reason": "The placement of cones creates a non-standard, temporary road structure boundary that challenges standard lane detection assumptions."
+      },
+      "tc_text_self_check": {
+        "presence_only": false,
+        "visible_trigger_cue_in_text": true,
+        "tc_text_rewritten": true
+      },
+      "merge_source_tc_ids": [
+        "TC_01"
+      ]
+    },
+    {
+      "tc_id": "TC_02",
+      "tc_statement": "Blue rectangular overhead traffic sign suspended far ahead with small, low-contrast white text and symbols due to distance and hazy atmospheric conditions.",
+      "visible_condition": "Blue rectangular overhead traffic sign suspended far ahead with small, low-contrast white text and symbols due to distance and hazy atmospheric conditions.",
+      "description": "Blue rectangular overhead traffic sign suspended far ahead with small, low-contrast white text and symbols due to distance and hazy atmospheric conditions.",
+      "challenge_text": "Blue rectangular overhead traffic sign suspended far ahead with small, low-contrast white text and symbols due to distance and hazy atmospheric conditions.",
+      "challenge_type": "",
+      "affected_operational_question": "traffic_control_recognition",
+      "affected_operational_questions": [
+        "traffic_control_recognition"
+      ],
+      "affected_functions": [
+        "traffic_control_recognition"
+      ],
+      "secondary_questions": [],
+      "affected_entity_class": "traffic_control",
+      "open_world_entity_label": "blue rectangular overhead traffic sign",
+      "scope": "far_ahead",
+      "immediacy": "far_ahead",
+      "mechanisms": [
+        "far_distance",
+        "haze_visibility",
+        "low_contrast"
+      ],
+      "driving_relevance": "supportive",
+      "cited_w1_evidence": [
+        "W1_E006"
+      ],
+      "cited_evidence_ids": [
+        "W1_E006"
+      ],
+      "support_w1": [
+        "W1_E006"
+      ],
+      "direct_support_w1": [
+        "W1_E006"
+      ],
+      "context_support_w1": [
+        "W1_E011"
+      ],
+      "w1_support_status": "supported",
+      "group_id": "G3",
+      "visual_trigger_group_id": "G3",
+      "visual_trigger_condition": "Blue rectangular overhead traffic sign suspended far ahead with small, low-contrast white text and symbols due to distance and hazy atmospheric conditions.",
+      "composition_type": "single_w1",
+      "region_span": [
+        "far_ahead",
+        "front_center"
+      ],
+      "visible_objects": [
+        "blue overhead traffic sign",
+        "distant road",
+        "hazy sky",
+        "white text"
+      ],
+      "condition_type": [
+        "distant_traffic_sign"
+      ],
+      "functional_insufficiency_hypothesis": [
+        "Text and symbols on the sign may be unreadable due to low pixel resolution and atmospheric scattering."
+      ],
+      "planning_relevance_hint": [
+        "distant sign information needed for lane selection"
+      ],
+      "why_this_is_tc": "The visible overhead sign at far distance under hazy conditions can trigger traffic control recognition insufficiency.",
+      "tc_visual_condition_issues": [],
+      "confidence_label": "probable",
+      "severity_label": "medium",
+      "severity": "medium",
+      "affected_entity_or_scene_element": "overhead traffic sign",
+      "locality_or_region": "far_ahead",
+      "perception_function_hint": "traffic_control_recognition",
+      "functional_perception_impact": "Sign text illegibility",
+      "mechanism_family": [
+        "haze_visibility",
+        "far_distance"
+      ],
+      "triggering_source": "atmospheric haze and distance",
+      "influenced_perception_stage": "classification",
+      "triggering_effect": "failure to read sign content",
+      "ontology_annotations": {
+        "triggering_source": "atmospheric haze and distance",
+        "influenced_perception_stage": "classification",
+        "triggering_effect": "failure to read sign content"
+      },
+      "self_consistency_score": 1.0,
+      "source": "image_first_iso21448_reviewed_tc",
+      "tc_text_quality": "image_specific",
+      "sotif_chain": {
+        "visible_condition_node": "Distant sign under hazy conditions",
+        "direct_insufficiency_hypothesis": "Text and symbols on the sign may be unreadable due to low pixel resolution and atmospheric scattering.",
+        "primary_affected_functions": [
+          {
+            "function": "traffic_control_recognition",
+            "directness": "direct",
+            "image_grounded_reason": "The sign's content is visually degraded by distance and haze, preventing OCR or symbol recognition."
+          }
+        ],
+        "secondary_possible_functions": [
+          {
+            "function": "visual_quality",
+            "directness": "indirect_or_possible",
+            "image_grounded_reason": "General reduction in image quality affects all distant objects."
+          }
+        ],
+        "safety_relevance": "Failure to read the sign may result in missing lane guidance or regulatory information.",
+        "affected_functions": [
+          "traffic_control_recognition"
+        ]
+      },
+      "secondary_possible_functions": [
+        {
+          "function": "visual_quality",
+          "directness": "indirect_or_possible",
+          "image_grounded_reason": "General reduction in image quality affects all distant objects."
+        }
+      ],
+      "candidate_context_functions": [
+        "traffic_control_recognition",
+        "visual_quality"
+      ],
+      "iso21448_review": {
+        "decision": "retain",
+        "strength": "moderate",
+        "review_reason": "Retained as a valid visibility limitation for traffic control recognition.",
+        "merge_reason": "",
+        "source_tc_ids": [
+          "TC_03"
+        ],
+        "visible_text_rewrite_reason": "Preserved the description of low contrast and distance as the visible trigger, slightly refined to specify white text."
+      },
+      "tc_review_strength": "moderate",
+      "semantic_verdict": {
+        "ordinary_visible_state": false,
+        "generic_presence_only": false,
+        "sotif_trigger_strength": "moderate",
+        "has_visible_perception_limiting_condition": true,
+        "direct_functional_insufficiency_supported": true,
+        "verdict_reason": "The combination of far distance and haze creates a specific low-contrast condition for the sign text."
+      },
+      "tc_text_self_check": {
+        "presence_only": false,
+        "visible_trigger_cue_in_text": true,
+        "tc_text_rewritten": true
+      },
+      "merge_source_tc_ids": [
+        "TC_03"
+      ]
+    },
+    {
+      "tc_id": "TC_03",
+      "tc_statement": "Uniform grey overcast sky and hazy atmosphere creating a flat, low-contrast scene where distant buildings appear faint and road markings lack sharp definition.",
+      "visible_condition": "Uniform grey overcast sky and hazy atmosphere creating a flat, low-contrast scene where distant buildings appear faint and road markings lack sharp definition.",
+      "description": "Uniform grey overcast sky and hazy atmosphere creating a flat, low-contrast scene where distant buildings appear faint and road markings lack sharp definition.",
+      "challenge_text": "Uniform grey overcast sky and hazy atmosphere creating a flat, low-contrast scene where distant buildings appear faint and road markings lack sharp definition.",
+      "challenge_type": "",
+      "affected_operational_question": "visual_quality",
+      "affected_operational_questions": [
+        "visual_quality",
+        "observability"
+      ],
+      "affected_functions": [
+        "visual_quality",
+        "observability"
+      ],
+      "secondary_questions": [
+        "observability"
+      ],
+      "affected_entity_class": "visibility_field",
+      "open_world_entity_label": "hazy overcast atmospheric condition",
+      "scope": "global_scene",
+      "immediacy": "global_scene",
+      "mechanisms": [
+        "haze_visibility",
+        "low_contrast"
+      ],
+      "driving_relevance": "supportive",
+      "cited_w1_evidence": [
+        "W1_E006"
+      ],
+      "cited_evidence_ids": [
+        "W1_E006"
+      ],
+      "support_w1": [
+        "W1_E006"
+      ],
+      "direct_support_w1": [
+        "W1_E006"
+      ],
+      "context_support_w1": [
+        "W1_E011",
+        "W1_E009"
+      ],
+      "w1_support_status": "supported",
+      "group_id": "G5",
+      "visual_trigger_group_id": "G5",
+      "visual_trigger_condition": "Uniform grey overcast sky and hazy atmosphere creating a flat, low-contrast scene where distant buildings appear faint and road markings lack sharp definition.",
+      "composition_type": "single_w1",
+      "region_span": [
+        "global_scene"
+      ],
+      "visible_objects": [
+        "grey sky",
+        "distant buildings",
+        "road surface",
+        "distant vehicles"
+      ],
+      "condition_type": [
+        "hazy_weather"
+      ],
+      "functional_insufficiency_hypothesis": [
+        "Reduced contrast degrades the detection of road markings, curbs, and distant obstacles."
+      ],
+      "planning_relevance_hint": [
+        "reduced visibility affects all perception tasks"
+      ],
+      "why_this_is_tc": "The visible hazy atmospheric condition reduces overall visual quality and can trigger perception insufficiency across multiple functions.",
+      "tc_visual_condition_issues": [],
+      "confidence_label": "confirmed",
+      "severity_label": "low",
+      "severity": "low",
+      "affected_entity_or_scene_element": "atmospheric condition",
+      "locality_or_region": "global_scene",
+      "perception_function_hint": "visual_quality",
+      "functional_perception_impact": "Reduced scene contrast",
+      "mechanism_family": [
+        "haze_visibility"
+      ],
+      "triggering_source": "weather/lighting",
+      "influenced_perception_stage": "detection",
+      "triggering_effect": "lowered detection confidence for low-contrast features",
+      "ontology_annotations": {
+        "triggering_source": "weather/lighting",
+        "influenced_perception_stage": "detection",
+        "triggering_effect": "lowered detection confidence for low-contrast features"
+      },
+      "self_consistency_score": 1.0,
+      "source": "image_first_iso21448_reviewed_tc",
+      "tc_text_quality": "image_specific",
+      "sotif_chain": {
+        "visible_condition_node": "Global haze and low contrast",
+        "direct_insufficiency_hypothesis": "Reduced contrast degrades the detection of road markings, curbs, and distant obstacles.",
+        "primary_affected_functions": [
+          {
+            "function": "visual_quality",
+            "directness": "direct",
+            "image_grounded_reason": "The entire scene suffers from low contrast due to weather."
+          },
+          {
+            "function": "observability",
+            "directness": "direct",
+            "image_grounded_reason": "Distant objects are harder to distinguish from the background."
+          }
+        ],
+        "secondary_possible_functions": [
+          {
+            "function": "road_structure_boundary",
+            "directness": "indirect_or_possible",
+            "image_grounded_reason": "Faded markings may be harder to detect under low contrast."
+          }
+        ],
+        "safety_relevance": "General reduction in visibility increases the risk of missing hazards or road features.",
+        "affected_functions": [
+          "visual_quality",
+          "observability"
+        ]
+      },
+      "secondary_possible_functions": [
+        {
+          "function": "road_structure_boundary",
+          "directness": "indirect_or_possible",
+          "image_grounded_reason": "Faded markings may be harder to detect under low contrast."
+        }
+      ],
+      "candidate_context_functions": [
+        "visual_quality",
+        "observability"
+      ],
+      "iso21448_review": {
+        "decision": "retain",
+        "strength": "moderate",
+        "review_reason": "Retained as a global scene condition affecting visual quality.",
+        "merge_reason": "",
+        "source_tc_ids": [
+          "TC_05"
+        ],
+        "visible_text_rewrite_reason": "Rewrote to describe the visual state (faint distant objects, flat lighting) rather than the functional effect of reduced contrast, adhering to the preference for visual-state sentences."
+      },
+      "tc_review_strength": "moderate",
+      "semantic_verdict": {
+        "ordinary_visible_state": false,
+        "generic_presence_only": false,
+        "sotif_trigger_strength": "moderate",
+        "has_visible_perception_limiting_condition": true,
+        "direct_functional_insufficiency_supported": true,
+        "verdict_reason": "Global weather condition directly impacts visual quality and observability."
+      },
+      "tc_text_self_check": {
+        "presence_only": false,
+        "visible_trigger_cue_in_text": true,
+        "tc_text_rewritten": true
+      },
+      "merge_source_tc_ids": [
+        "TC_05"
+      ]
+    }
+  ],
+  "audit_only_tcs": [
+    {
+      "source_tc_ids": [
+        "TC_02"
+      ],
+      "decision": "audit_only",
+      "strength": "weak",
+      "reason": "Ordinary presence of a VRU (scooter rider) in the lane. The rider is clearly visible with distinct clothing and no significant occlusion or environmental degradation specific to this object in the immediate foreground. 'Small object' is a generic property, not a specific triggering condition in this clear view."
+    },
+    {
+      "source_tc_ids": [
+        "TC_04"
+      ],
+      "decision": "audit_only",
+      "strength": "weak",
+      "reason": "The pedestrian is wearing high-visibility orange clothing and is standing clearly near the parked cars, not significantly screened or occluded in the visible frame. The claim of partial screening is weak relative to the high contrast and visibility of the subject."
+    }
+  ],
+  "dropped_tcs": []
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "student_tc_priority_rank_v13",
+  "ranked_tcs": [
+    {
+      "tc_id": "TC_02",
+      "student_priority_rank": 1,
+      "student_keep": true,
+      "priority_reason": "Strong TC with concrete visual anchor (orange cones) that directly redefines the drivable free space and acts as a temporary traffic control device, covering both active PLs.",
+      "unique_pl_coverage": [
+        "PL_road_structure_limitation",
+        "PL_traffic_control_limitation"
+      ]
+    }
+  ],
+  "ranking_notes": "Only one active TC (TC_02) was provided in the input data. It is a strong, primary-tier TC that effectively covers all active PLs (road structure limitation and traffic control limitation) through the visible cone barrier.",
+  "ranking_meta": {
+    "source": "llm_student_tc_priority_rank",
+    "num_active_tcs": 1,
+    "num_ranked_tcs": 1
+  }
+}

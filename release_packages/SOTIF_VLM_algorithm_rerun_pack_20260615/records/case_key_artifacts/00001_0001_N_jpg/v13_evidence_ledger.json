@@ -1,0 +1,2872 @@
+{
+  "schema_version": "w1_evidence_ledger_v3",
+  "w1_visual_evidence_items": [
+    {
+      "evidence_id": "W1_E001",
+      "region": "front_center",
+      "visible_anchor": "green bus",
+      "visible_state": "rear view, occupying the center lane, large graphic on the back panel",
+      "visual_cues": [
+        "green color",
+        "rear lights",
+        "route number display"
+      ],
+      "object_terms": [
+        "bus",
+        "vehicle"
+      ],
+      "evidence_phrase": "A large green bus is directly ahead in the center lane.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E002",
+      "region": "left_adjacent_lane",
+      "visible_anchor": "silver SUV",
+      "visible_state": "side and rear view, positioned to the left of the bus",
+      "visual_cues": [
+        "silver color",
+        "side profile",
+        "wheels"
+      ],
+      "object_terms": [
+        "SUV",
+        "car",
+        "vehicle"
+      ],
+      "evidence_phrase": "A silver SUV is driving in the lane to the left of the bus.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E003",
+      "region": "front_center",
+      "visible_anchor": "crosswalk markings",
+      "visible_state": "white stripes on the asphalt, directly in front of the vehicle",
+      "visual_cues": [
+        "white stripes",
+        "road markings"
+      ],
+      "object_terms": [
+        "crosswalk",
+        "road marking"
+      ],
+      "evidence_phrase": "White crosswalk stripes are visible on the road surface directly ahead.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E004",
+      "region": "right_adjacent_lane",
+      "visible_anchor": "red and white bollards",
+      "visible_state": "vertical posts separating lanes or protecting an area",
+      "visual_cues": [
+        "red and white",
+        "vertical posts"
+      ],
+      "object_terms": [
+        "bollards",
+        "traffic posts"
+      ],
+      "evidence_phrase": "Red and white vertical bollards line the right side of the lane.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E005",
+      "region": "right_adjacent_lane",
+      "visible_anchor": "cyclists",
+      "visible_state": "riding away from the camera, wearing helmets",
+      "visual_cues": [
+        "helmets",
+        "bicycles",
+        "scooters"
+      ],
+      "object_terms": [
+        "cyclists",
+        "people"
+      ],
+      "evidence_phrase": "Several cyclists are riding in the lane to the right of the bus.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E006",
+      "region": "right_roadside",
+      "visible_anchor": "traffic signal",
+      "visible_state": "showing a green vertical light",
+      "visual_cues": [
+        "green light",
+        "vertical signal"
+      ],
+      "object_terms": [
+        "traffic light",
+        "signal"
+      ],
+      "evidence_phrase": "A traffic signal on the right shows a green light.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E007",
+      "region": "far_ahead",
+      "visible_anchor": "high-rise buildings",
+      "visible_state": "tall modern buildings with glass facades",
+      "visual_cues": [
+        "glass windows",
+        "tall structures"
+      ],
+      "object_terms": [
+        "buildings",
+        "skyscrapers"
+      ],
+      "evidence_phrase": "Several tall modern buildings are visible in the background.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E008",
+      "region": "left_roadside",
+      "visible_anchor": "blue traffic signs",
+      "visible_state": "mounted on a pole, indicating lane directions or rules",
+      "visual_cues": [
+        "blue background",
+        "white arrows"
+      ],
+      "object_terms": [
+        "traffic signs",
+        "signs"
+      ],
+      "evidence_phrase": "Blue traffic signs are mounted on a pole on the left side of the road.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E009",
+      "region": "front_center",
+      "visible_anchor": "black car",
+      "visible_state": "partially visible ahead of the bus, to the left",
+      "visual_cues": [
+        "black color",
+        "rear view"
+      ],
+      "object_terms": [
+        "car",
+        "vehicle"
+      ],
+      "evidence_phrase": "A black car is partially visible ahead of the bus in the left lane.",
+      "confidence": "medium"
+    },
+    {
+      "evidence_id": "W1_E010",
+      "region": "global_scene",
+      "visible_anchor": "sky",
+      "visible_state": "overcast, grey clouds",
+      "visual_cues": [
+        "grey color",
+        "clouds"
+      ],
+      "object_terms": [
+        "sky",
+        "weather"
+      ],
+      "evidence_phrase": "The sky is overcast with grey clouds.",
+      "confidence": "high"
+    }
+  ],
+  "w1_tc_eligibility_review": [
+    {
+      "evidence_id": "W1_E001",
+      "tc_eligibility": "eligible",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "green bus",
+      "visual_state": "clear",
+      "candidate_mechanisms": [
+        "partial_occlusion"
+      ],
+      "candidate_functions": [
+        "free_space_occupancy",
+        "observability"
+      ],
+      "driving_relevance": "critical",
+      "visual_trigger_reason": "The large bus occupies the center lane and its size creates a significant occlusion of the road and traffic conditions directly ahead, limiting forward observability.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E002",
+      "tc_eligibility": "audit_only",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "silver SUV",
+      "visual_state": "clear",
+      "candidate_mechanisms": [],
+      "candidate_functions": [],
+      "driving_relevance": "supportive",
+      "visual_trigger_reason": "The SUV is clearly visible in the adjacent lane. While it is a dynamic obstacle, it does not present a specific perception-limiting condition or ambiguity in this view.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E003",
+      "tc_eligibility": "audit_only",
+      "functional_entity_class": "road_structure",
+      "open_world_label": "crosswalk markings",
+      "visual_state": "clear",
+      "candidate_mechanisms": [],
+      "candidate_functions": [
+        "road_structure_boundary"
+      ],
+      "driving_relevance": "supportive",
+      "visual_trigger_reason": "The crosswalk markings are clearly visible in the foreground. They define a critical road structure but do not exhibit degraded visibility or ambiguity themselves.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E004",
+      "tc_eligibility": "audit_only",
+      "functional_entity_class": "road_structure",
+      "open_world_label": "red and white bollards",
+      "visual_state": "clear",
+      "candidate_mechanisms": [],
+      "candidate_functions": [
+        "road_structure_boundary"
+      ],
+      "driving_relevance": "supportive",
+      "visual_trigger_reason": "The bollards clearly delineate the lane boundary/separation. They are distinct and do not present a recognition challenge.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E005",
+      "tc_eligibility": "audit_only",
+      "functional_entity_class": "vru",
+      "open_world_label": "cyclists",
+      "visual_state": "clear",
+      "candidate_mechanisms": [],
+      "candidate_functions": [
+        "existence_identity"
+      ],
+      "driving_relevance": "supportive",
+      "visual_trigger_reason": "Cyclists are visible in the separated lane. They are distinct VRUs but are physically separated by bollards, reducing immediate conflict risk.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E006",
+      "tc_eligibility": "eligible",
+      "functional_entity_class": "traffic_control",
+      "open_world_label": "traffic signal",
+      "visual_state": "low_detail",
+      "candidate_mechanisms": [
+        "small_object",
+        "rule_semantics_ambiguity"
+      ],
+      "candidate_functions": [
+        "traffic_control_recognition"
+      ],
+      "driving_relevance": "critical",
+      "visual_trigger_reason": "The traffic signal is visible but small and distant. Its specific scope (whether it applies to vehicles, bicycles, or pedestrians) is ambiguous from this distance, posing a recognition challenge.",
+      "review_confidence": "probable"
+    },
+    {
+      "evidence_id": "W1_E007",
+      "tc_eligibility": "reject",
+      "functional_entity_class": "background_artifact",
+      "open_world_label": "high-rise buildings",
+      "visual_state": "clear",
+      "candidate_mechanisms": [],
+      "candidate_functions": [],
+      "driving_relevance": "context_only",
+      "visual_trigger_reason": "Buildings are background elements and do not impact driving decisions or perception of the immediate road environment.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E008",
+      "tc_eligibility": "eligible",
+      "functional_entity_class": "traffic_control",
+      "open_world_label": "blue traffic signs",
+      "visual_state": "low_detail",
+      "candidate_mechanisms": [
+        "far_distance",
+        "small_object"
+      ],
+      "candidate_functions": [
+        "traffic_control_recognition"
+      ],
+      "driving_relevance": "critical",
+      "visual_trigger_reason": "The blue traffic signs indicate lane rules but are far away and small, making the specific arrows or text difficult to resolve, which can trigger recognition errors.",
+      "review_confidence": "probable"
+    },
+    {
+      "evidence_id": "W1_E009",
+      "tc_eligibility": "eligible",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "black car",
+      "visual_state": "occluded",
+      "candidate_mechanisms": [
+        "partial_occlusion"
+      ],
+      "candidate_functions": [
+        "observability",
+        "existence_identity"
+      ],
+      "driving_relevance": "supportive",
+      "visual_trigger_reason": "The black car is partially hidden by the bus and distance, creating an occlusion scenario where the full extent and motion of the vehicle are not fully observable.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E010",
+      "tc_eligibility": "audit_only",
+      "functional_entity_class": "visibility_field",
+      "open_world_label": "sky",
+      "visual_state": "degraded",
+      "candidate_mechanisms": [
+        "low_light"
+      ],
+      "candidate_functions": [
+        "visual_quality"
+      ],
+      "driving_relevance": "context_only",
+      "visual_trigger_reason": "The overcast sky indicates lighting conditions that may reduce contrast, but it is a global context factor rather than a specific object-based trigger.",
+      "review_confidence": "confirmed"
+    }
+  ],
+  "reviewed_w1_trace_items": [
+    {
+      "evidence_id": "W1_E001",
+      "source_ref": "image_direct_W1_E001",
+      "source_bucket": "direct_image",
+      "region": "front_center",
+      "raw_visual_claim": "A large green bus is directly ahead in the center lane.",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "green bus",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "partial_occlusion"
+      ],
+      "driving_relevance": "critical",
+      "affected_driving_question_candidates": [
+        "free_space_occupancy",
+        "observability"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "green bus",
+        "visible_state": "rear view, occupying the center lane, large graphic on the back panel",
+        "visual_cues": [
+          "green color",
+          "rear lights",
+          "route number display"
+        ],
+        "object_terms": [
+          "bus",
+          "vehicle"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E001",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "vehicle",
+        "open_world_label": "green bus",
+        "visual_state": "clear",
+        "candidate_mechanisms": [
+          "partial_occlusion"
+        ],
+        "candidate_functions": [
+          "free_space_occupancy",
+          "observability"
+        ],
+        "driving_relevance": "critical",
+        "visual_trigger_reason": "The large bus occupies the center lane and its size creates a significant occlusion of the road and traffic conditions directly ahead, limiting forward observability.",
+        "review_confidence": "confirmed"
+      },
+      "area": "front_center",
+      "anchor_terms": [
+        "green bus",
+        "bus",
+        "vehicle"
+      ],
+      "state_terms": [
+        "rear view, occupying the center lane, large graphic on the back panel"
+      ],
+      "cue_terms": [
+        "green color",
+        "rear lights",
+        "route number display"
+      ],
+      "entity_terms": [
+        "bus",
+        "vehicle"
+      ],
+      "element_evidence": {
+        "area": "front_center",
+        "anchor_terms": [
+          "green bus",
+          "bus",
+          "vehicle"
+        ],
+        "state_terms": [
+          "rear view, occupying the center lane, large graphic on the back panel"
+        ],
+        "cue_terms": [
+          "green color",
+          "rear lights",
+          "route number display"
+        ],
+        "entity_terms": [
+          "bus",
+          "vehicle"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "The large bus occupies the center lane and its size creates a significant occlusion of the road and traffic conditions directly ahead, limiting forward observability."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "The large bus occupies the center lane and its size creates a significant occlusion of the road and traffic conditions directly ahead, limiting forward observability."
+    },
+    {
+      "evidence_id": "W1_E002",
+      "source_ref": "image_direct_W1_E002",
+      "source_bucket": "direct_image",
+      "region": "left_adjacent_lane",
+      "raw_visual_claim": "A silver SUV is driving in the lane to the left of the bus.",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "silver SUV",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "silver SUV",
+        "visible_state": "side and rear view, positioned to the left of the bus",
+        "visual_cues": [
+          "silver color",
+          "side profile",
+          "wheels"
+        ],
+        "object_terms": [
+          "SUV",
+          "car",
+          "vehicle"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E002",
+        "tc_eligibility": "audit_only",
+        "functional_entity_class": "vehicle",
+        "open_world_label": "silver SUV",
+        "visual_state": "clear",
+        "candidate_mechanisms": [],
+        "candidate_functions": [],
+        "driving_relevance": "supportive",
+        "visual_trigger_reason": "The SUV is clearly visible in the adjacent lane. While it is a dynamic obstacle, it does not present a specific perception-limiting condition or ambiguity in this view.",
+        "review_confidence": "confirmed"
+      },
+      "area": "left_adjacent_lane",
+      "anchor_terms": [
+        "silver SUV",
+        "SUV",
+        "car",
+        "vehicle"
+      ],
+      "state_terms": [
+        "side and rear view, positioned to the left of the bus"
+      ],
+      "cue_terms": [
+        "silver color",
+        "side profile",
+        "wheels"
+      ],
+      "entity_terms": [
+        "SUV",
+        "car",
+        "vehicle"
+      ],
+      "element_evidence": {
+        "area": "left_adjacent_lane",
+        "anchor_terms": [
+          "silver SUV",
+          "SUV",
+          "car",
+          "vehicle"
+        ],
+        "state_terms": [
+          "side and rear view, positioned to the left of the bus"
+        ],
+        "cue_terms": [
+          "silver color",
+          "side profile",
+          "wheels"
+        ],
+        "entity_terms": [
+          "SUV",
+          "car",
+          "vehicle"
+        ]
+      },
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "The SUV is clearly visible in the adjacent lane. While it is a dynamic obstacle, it does not present a specific perception-limiting condition or ambiguity in this view."
+      ],
+      "eligible_for_tc": false,
+      "eligibility_reason": "The SUV is clearly visible in the adjacent lane. While it is a dynamic obstacle, it does not present a specific perception-limiting condition or ambiguity in this view."
+    },
+    {
+      "evidence_id": "W1_E003",
+      "source_ref": "image_direct_W1_E003",
+      "source_bucket": "direct_image",
+      "region": "front_center",
+      "raw_visual_claim": "White crosswalk stripes are visible on the road surface directly ahead.",
+      "functional_entity_class": "road_structure",
+      "open_world_label": "crosswalk markings",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [
+        "road_structure_boundary"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "crosswalk markings",
+        "visible_state": "white stripes on the asphalt, directly in front of the vehicle",
+        "visual_cues": [
+          "white stripes",
+          "road markings"
+        ],
+        "object_terms": [
+          "crosswalk",
+          "road marking"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E003",
+        "tc_eligibility": "audit_only",
+        "functional_entity_class": "road_structure",
+        "open_world_label": "crosswalk markings",
+        "visual_state": "clear",
+        "candidate_mechanisms": [],
+        "candidate_functions": [
+          "road_structure_boundary"
+        ],
+        "driving_relevance": "supportive",
+        "visual_trigger_reason": "The crosswalk markings are clearly visible in the foreground. They define a critical road structure but do not exhibit degraded visibility or ambiguity themselves.",
+        "review_confidence": "confirmed"
+      },
+      "area": "front_center",
+      "anchor_terms": [
+        "crosswalk markings",
+        "crosswalk",
+        "road marking"
+      ],
+      "state_terms": [
+        "white stripes on the asphalt, directly in front of the vehicle"
+      ],
+      "cue_terms": [
+        "white stripes",
+        "road markings"
+      ],
+      "entity_terms": [
+        "crosswalk",
+        "road marking"
+      ],
+      "element_evidence": {
+        "area": "front_center",
+        "anchor_terms": [
+          "crosswalk markings",
+          "crosswalk",
+          "road marking"
+        ],
+        "state_terms": [
+          "white stripes on the asphalt, directly in front of the vehicle"
+        ],
+        "cue_terms": [
+          "white stripes",
+          "road markings"
+        ],
+        "entity_terms": [
+          "crosswalk",
+          "road marking"
+        ]
+      },
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "The crosswalk markings are clearly visible in the foreground. They define a critical road structure but do not exhibit degraded visibility or ambiguity themselves."
+      ],
+      "eligible_for_tc": false,
+      "eligibility_reason": "The crosswalk markings are clearly visible in the foreground. They define a critical road structure but do not exhibit degraded visibility or ambiguity themselves."
+    },
+    {
+      "evidence_id": "W1_E004",
+      "source_ref": "image_direct_W1_E004",
+      "source_bucket": "direct_image",
+      "region": "right_adjacent_lane",
+      "raw_visual_claim": "Red and white vertical bollards line the right side of the lane.",
+      "functional_entity_class": "road_structure",
+      "open_world_label": "red and white bollards",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [
+        "road_structure_boundary"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "red and white bollards",
+        "visible_state": "vertical posts separating lanes or protecting an area",
+        "visual_cues": [
+          "red and white",
+          "vertical posts"
+        ],
+        "object_terms": [
+          "bollards",
+          "traffic posts"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E004",
+        "tc_eligibility": "audit_only",
+        "functional_entity_class": "road_structure",
+        "open_world_label": "red and white bollards",
+        "visual_state": "clear",
+        "candidate_mechanisms": [],
+        "candidate_functions": [
+          "road_structure_boundary"
+        ],
+        "driving_relevance": "supportive",
+        "visual_trigger_reason": "The bollards clearly delineate the lane boundary/separation. They are distinct and do not present a recognition challenge.",
+        "review_confidence": "confirmed"
+      },
+      "area": "right_adjacent_lane",
+      "anchor_terms": [
+        "red and white bollards",
+        "bollards",
+        "traffic posts"
+      ],
+      "state_terms": [
+        "vertical posts separating lanes or protecting an area"
+      ],
+      "cue_terms": [
+        "red and white",
+        "vertical posts"
+      ],
+      "entity_terms": [
+        "bollards",
+        "traffic posts"
+      ],
+      "element_evidence": {
+        "area": "right_adjacent_lane",
+        "anchor_terms": [
+          "red and white bollards",
+          "bollards",
+          "traffic posts"
+        ],
+        "state_terms": [
+          "vertical posts separating lanes or protecting an area"
+        ],
+        "cue_terms": [
+          "red and white",
+          "vertical posts"
+        ],
+        "entity_terms": [
+          "bollards",
+          "traffic posts"
+        ]
+      },
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "The bollards clearly delineate the lane boundary/separation. They are distinct and do not present a recognition challenge."
+      ],
+      "eligible_for_tc": false,
+      "eligibility_reason": "The bollards clearly delineate the lane boundary/separation. They are distinct and do not present a recognition challenge."
+    },
+    {
+      "evidence_id": "W1_E005",
+      "source_ref": "image_direct_W1_E005",
+      "source_bucket": "direct_image",
+      "region": "right_adjacent_lane",
+      "raw_visual_claim": "Several cyclists are riding in the lane to the right of the bus.",
+      "functional_entity_class": "vru",
+      "open_world_label": "cyclists",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [
+        "existence_identity"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "cyclists",
+        "visible_state": "riding away from the camera, wearing helmets",
+        "visual_cues": [
+          "helmets",
+          "bicycles",
+          "scooters"
+        ],
+        "object_terms": [
+          "cyclists",
+          "people"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E005",
+        "tc_eligibility": "audit_only",
+        "functional_entity_class": "vru",
+        "open_world_label": "cyclists",
+        "visual_state": "clear",
+        "candidate_mechanisms": [],
+        "candidate_functions": [
+          "existence_identity"
+        ],
+        "driving_relevance": "supportive",
+        "visual_trigger_reason": "Cyclists are visible in the separated lane. They are distinct VRUs but are physically separated by bollards, reducing immediate conflict risk.",
+        "review_confidence": "confirmed"
+      },
+      "area": "right_adjacent_lane",
+      "anchor_terms": [
+        "cyclists",
+        "people"
+      ],
+      "state_terms": [
+        "riding away from the camera, wearing helmets"
+      ],
+      "cue_terms": [
+        "helmets",
+        "bicycles",
+        "scooters"
+      ],
+      "entity_terms": [
+        "cyclists",
+        "people"
+      ],
+      "element_evidence": {
+        "area": "right_adjacent_lane",
+        "anchor_terms": [
+          "cyclists",
+          "people"
+        ],
+        "state_terms": [
+          "riding away from the camera, wearing helmets"
+        ],
+        "cue_terms": [
+          "helmets",
+          "bicycles",
+          "scooters"
+        ],
+        "entity_terms": [
+          "cyclists",
+          "people"
+        ]
+      },
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "Cyclists are visible in the separated lane. They are distinct VRUs but are physically separated by bollards, reducing immediate conflict risk."
+      ],
+      "eligible_for_tc": false,
+      "eligibility_reason": "Cyclists are visible in the separated lane. They are distinct VRUs but are physically separated by bollards, reducing immediate conflict risk."
+    },
+    {
+      "evidence_id": "W1_E006",
+      "source_ref": "image_direct_W1_E006",
+      "source_bucket": "direct_image",
+      "region": "right_roadside",
+      "raw_visual_claim": "A traffic signal on the right shows a green light.",
+      "functional_entity_class": "traffic_control",
+      "open_world_label": "traffic signal",
+      "visual_state": "low_detail",
+      "degradation_mechanisms": [
+        "small_object",
+        "rule_semantics_ambiguity"
+      ],
+      "driving_relevance": "critical",
+      "affected_driving_question_candidates": [
+        "traffic_control_recognition"
+      ],
+      "confidence_label": "probable",
+      "w1_visual_evidence": {
+        "visible_anchor": "traffic signal",
+        "visible_state": "showing a green vertical light",
+        "visual_cues": [
+          "green light",
+          "vertical signal"
+        ],
+        "object_terms": [
+          "traffic light",
+          "signal"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E006",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "traffic_control",
+        "open_world_label": "traffic signal",
+        "visual_state": "low_detail",
+        "candidate_mechanisms": [
+          "small_object",
+          "rule_semantics_ambiguity"
+        ],
+        "candidate_functions": [
+          "traffic_control_recognition"
+        ],
+        "driving_relevance": "critical",
+        "visual_trigger_reason": "The traffic signal is visible but small and distant. Its specific scope (whether it applies to vehicles, bicycles, or pedestrians) is ambiguous from this distance, posing a recognition challenge.",
+        "review_confidence": "probable"
+      },
+      "area": "right_roadside",
+      "anchor_terms": [
+        "traffic signal",
+        "traffic light",
+        "signal"
+      ],
+      "state_terms": [
+        "showing a green vertical light"
+      ],
+      "cue_terms": [
+        "green light",
+        "vertical signal"
+      ],
+      "entity_terms": [
+        "traffic light",
+        "signal"
+      ],
+      "element_evidence": {
+        "area": "right_roadside",
+        "anchor_terms": [
+          "traffic signal",
+          "traffic light",
+          "signal"
+        ],
+        "state_terms": [
+          "showing a green vertical light"
+        ],
+        "cue_terms": [
+          "green light",
+          "vertical signal"
+        ],
+        "entity_terms": [
+          "traffic light",
+          "signal"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "The traffic signal is visible but small and distant. Its specific scope (whether it applies to vehicles, bicycles, or pedestrians) is ambiguous from this distance, posing a recognition challenge."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "The traffic signal is visible but small and distant. Its specific scope (whether it applies to vehicles, bicycles, or pedestrians) is ambiguous from this distance, posing a recognition challenge."
+    },
+    {
+      "evidence_id": "W1_E007",
+      "source_ref": "image_direct_W1_E007",
+      "source_bucket": "direct_image",
+      "region": "far_ahead",
+      "raw_visual_claim": "Several tall modern buildings are visible in the background.",
+      "functional_entity_class": "background_artifact",
+      "open_world_label": "high-rise buildings",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "context_only",
+      "affected_driving_question_candidates": [],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "high-rise buildings",
+        "visible_state": "tall modern buildings with glass facades",
+        "visual_cues": [
+          "glass windows",
+          "tall structures"
+        ],
+        "object_terms": [
+          "buildings",
+          "skyscrapers"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E007",
+        "tc_eligibility": "reject",
+        "functional_entity_class": "background_artifact",
+        "open_world_label": "high-rise buildings",
+        "visual_state": "clear",
+        "candidate_mechanisms": [],
+        "candidate_functions": [],
+        "driving_relevance": "context_only",
+        "visual_trigger_reason": "Buildings are background elements and do not impact driving decisions or perception of the immediate road environment.",
+        "review_confidence": "confirmed"
+      },
+      "area": "far_ahead",
+      "anchor_terms": [
+        "high-rise buildings",
+        "buildings",
+        "skyscrapers"
+      ],
+      "state_terms": [
+        "tall modern buildings with glass facades"
+      ],
+      "cue_terms": [
+        "glass windows",
+        "tall structures"
+      ],
+      "entity_terms": [
+        "buildings",
+        "skyscrapers"
+      ],
+      "element_evidence": {
+        "area": "far_ahead",
+        "anchor_terms": [
+          "high-rise buildings",
+          "buildings",
+          "skyscrapers"
+        ],
+        "state_terms": [
+          "tall modern buildings with glass facades"
+        ],
+        "cue_terms": [
+          "glass windows",
+          "tall structures"
+        ],
+        "entity_terms": [
+          "buildings",
+          "skyscrapers"
+        ]
+      },
+      "w1_admissibility": "rejected",
+      "w1_admissibility_reasons": [
+        "Buildings are background elements and do not impact driving decisions or perception of the immediate road environment."
+      ],
+      "eligible_for_tc": false,
+      "eligibility_reason": "Buildings are background elements and do not impact driving decisions or perception of the immediate road environment."
+    },
+    {
+      "evidence_id": "W1_E008",
+      "source_ref": "image_direct_W1_E008",
+      "source_bucket": "direct_image",
+      "region": "left_roadside",
+      "raw_visual_claim": "Blue traffic signs are mounted on a pole on the left side of the road.",
+      "functional_entity_class": "traffic_control",
+      "open_world_label": "blue traffic signs",
+      "visual_state": "low_detail",
+      "degradation_mechanisms": [
+        "far_distance",
+        "small_object"
+      ],
+      "driving_relevance": "critical",
+      "affected_driving_question_candidates": [
+        "traffic_control_recognition"
+      ],
+      "confidence_label": "probable",
+      "w1_visual_evidence": {
+        "visible_anchor": "blue traffic signs",
+        "visible_state": "mounted on a pole, indicating lane directions or rules",
+        "visual_cues": [
+          "blue background",
+          "white arrows"
+        ],
+        "object_terms": [
+          "traffic signs",
+          "signs"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E008",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "traffic_control",
+        "open_world_label": "blue traffic signs",
+        "visual_state": "low_detail",
+        "candidate_mechanisms": [
+          "far_distance",
+          "small_object"
+        ],
+        "candidate_functions": [
+          "traffic_control_recognition"
+        ],
+        "driving_relevance": "critical",
+        "visual_trigger_reason": "The blue traffic signs indicate lane rules but are far away and small, making the specific arrows or text difficult to resolve, which can trigger recognition errors.",
+        "review_confidence": "probable"
+      },
+      "area": "left_roadside",
+      "anchor_terms": [
+        "blue traffic signs",
+        "traffic signs",
+        "signs"
+      ],
+      "state_terms": [
+        "mounted on a pole, indicating lane directions or rules"
+      ],
+      "cue_terms": [
+        "blue background",
+        "white arrows"
+      ],
+      "entity_terms": [
+        "traffic signs",
+        "signs"
+      ],
+      "element_evidence": {
+        "area": "left_roadside",
+        "anchor_terms": [
+          "blue traffic signs",
+          "traffic signs",
+          "signs"
+        ],
+        "state_terms": [
+          "mounted on a pole, indicating lane directions or rules"
+        ],
+        "cue_terms": [
+          "blue background",
+          "white arrows"
+        ],
+        "entity_terms": [
+          "traffic signs",
+          "signs"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "The blue traffic signs indicate lane rules but are far away and small, making the specific arrows or text difficult to resolve, which can trigger recognition errors."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "The blue traffic signs indicate lane rules but are far away and small, making the specific arrows or text difficult to resolve, which can trigger recognition errors."
+    },
+    {
+      "evidence_id": "W1_E009",
+      "source_ref": "image_direct_W1_E009",
+      "source_bucket": "direct_image",
+      "region": "front_center",
+      "raw_visual_claim": "A black car is partially visible ahead of the bus in the left lane.",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "black car",
+      "visual_state": "occluded",
+      "degradation_mechanisms": [
+        "partial_occlusion"
+      ],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [
+        "observability",
+        "existence_identity"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "black car",
+        "visible_state": "partially visible ahead of the bus, to the left",
+        "visual_cues": [
+          "black color",
+          "rear view"
+        ],
+        "object_terms": [
+          "car",
+          "vehicle"
+        ],
+        "confidence": "medium"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E009",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "vehicle",
+        "open_world_label": "black car",
+        "visual_state": "occluded",
+        "candidate_mechanisms": [
+          "partial_occlusion"
+        ],
+        "candidate_functions": [
+          "observability",
+          "existence_identity"
+        ],
+        "driving_relevance": "supportive",
+        "visual_trigger_reason": "The black car is partially hidden by the bus and distance, creating an occlusion scenario where the full extent and motion of the vehicle are not fully observable.",
+        "review_confidence": "confirmed"
+      },
+      "area": "front_center",
+      "anchor_terms": [
+        "black car",
+        "car",
+        "vehicle"
+      ],
+      "state_terms": [
+        "partially visible ahead of the bus, to the left"
+      ],
+      "cue_terms": [
+        "black color",
+        "rear view"
+      ],
+      "entity_terms": [
+        "car",
+        "vehicle"
+      ],
+      "element_evidence": {
+        "area": "front_center",
+        "anchor_terms": [
+          "black car",
+          "car",
+          "vehicle"
+        ],
+        "state_terms": [
+          "partially visible ahead of the bus, to the left"
+        ],
+        "cue_terms": [
+          "black color",
+          "rear view"
+        ],
+        "entity_terms": [
+          "car",
+          "vehicle"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "The black car is partially hidden by the bus and distance, creating an occlusion scenario where the full extent and motion of the vehicle are not fully observable."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "The black car is partially hidden by the bus and distance, creating an occlusion scenario where the full extent and motion of the vehicle are not fully observable."
+    },
+    {
+      "evidence_id": "W1_E010",
+      "source_ref": "image_direct_W1_E010",
+      "source_bucket": "direct_image",
+      "region": "global_scene",
+      "raw_visual_claim": "The sky is overcast with grey clouds.",
+      "functional_entity_class": "visibility_field",
+      "open_world_label": "sky",
+      "visual_state": "degraded",
+      "degradation_mechanisms": [
+        "low_light"
+      ],
+      "driving_relevance": "context_only",
+      "affected_driving_question_candidates": [
+        "visual_quality"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "sky",
+        "visible_state": "overcast, grey clouds",
+        "visual_cues": [
+          "grey color",
+          "clouds"
+        ],
+        "object_terms": [
+          "sky",
+          "weather"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E010",
+        "tc_eligibility": "audit_only",
+        "functional_entity_class": "visibility_field",
+        "open_world_label": "sky",
+        "visual_state": "degraded",
+        "candidate_mechanisms": [
+          "low_light"
+        ],
+        "candidate_functions": [
+          "visual_quality"
+        ],
+        "driving_relevance": "context_only",
+        "visual_trigger_reason": "The overcast sky indicates lighting conditions that may reduce contrast, but it is a global context factor rather than a specific object-based trigger.",
+        "review_confidence": "confirmed"
+      },
+      "area": "global_scene",
+      "anchor_terms": [
+        "sky",
+        "weather"
+      ],
+      "state_terms": [
+        "overcast, grey clouds"
+      ],
+      "cue_terms": [
+        "grey color",
+        "clouds"
+      ],
+      "entity_terms": [
+        "sky",
+        "weather"
+      ],
+      "element_evidence": {
+        "area": "global_scene",
+        "anchor_terms": [
+          "sky",
+          "weather"
+        ],
+        "state_terms": [
+          "overcast, grey clouds"
+        ],
+        "cue_terms": [
+          "grey color",
+          "clouds"
+        ],
+        "entity_terms": [
+          "sky",
+          "weather"
+        ]
+      },
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "The overcast sky indicates lighting conditions that may reduce contrast, but it is a global context factor rather than a specific object-based trigger."
+      ],
+      "eligible_for_tc": false,
+      "eligibility_reason": "The overcast sky indicates lighting conditions that may reduce contrast, but it is a global context factor rather than a specific object-based trigger."
+    }
+  ],
+  "w1_evidence_items": [
+    {
+      "evidence_id": "W1_E001",
+      "source_ref": "image_direct_W1_E001",
+      "source_bucket": "direct_image",
+      "region": "front_center",
+      "raw_visual_claim": "A large green bus is directly ahead in the center lane.",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "green bus",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "partial_occlusion"
+      ],
+      "driving_relevance": "critical",
+      "affected_driving_question_candidates": [
+        "free_space_occupancy",
+        "observability"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "green bus",
+        "visible_state": "rear view, occupying the center lane, large graphic on the back panel",
+        "visual_cues": [
+          "green color",
+          "rear lights",
+          "route number display"
+        ],
+        "object_terms": [
+          "bus",
+          "vehicle"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E001",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "vehicle",
+        "open_world_label": "green bus",
+        "visual_state": "clear",
+        "candidate_mechanisms": [
+          "partial_occlusion"
+        ],
+        "candidate_functions": [
+          "free_space_occupancy",
+          "observability"
+        ],
+        "driving_relevance": "critical",
+        "visual_trigger_reason": "The large bus occupies the center lane and its size creates a significant occlusion of the road and traffic conditions directly ahead, limiting forward observability.",
+        "review_confidence": "confirmed"
+      },
+      "area": "front_center",
+      "anchor_terms": [
+        "green bus",
+        "bus",
+        "vehicle"
+      ],
+      "state_terms": [
+        "rear view, occupying the center lane, large graphic on the back panel"
+      ],
+      "cue_terms": [
+        "green color",
+        "rear lights",
+        "route number display"
+      ],
+      "entity_terms": [
+        "bus",
+        "vehicle"
+      ],
+      "element_evidence": {
+        "area": "front_center",
+        "anchor_terms": [
+          "green bus",
+          "bus",
+          "vehicle"
+        ],
+        "state_terms": [
+          "rear view, occupying the center lane, large graphic on the back panel"
+        ],
+        "cue_terms": [
+          "green color",
+          "rear lights",
+          "route number display"
+        ],
+        "entity_terms": [
+          "bus",
+          "vehicle"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "The large bus occupies the center lane and its size creates a significant occlusion of the road and traffic conditions directly ahead, limiting forward observability."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "The large bus occupies the center lane and its size creates a significant occlusion of the road and traffic conditions directly ahead, limiting forward observability."
+    },
+    {
+      "evidence_id": "W1_E002",
+      "source_ref": "image_direct_W1_E002",
+      "source_bucket": "direct_image",
+      "region": "left_adjacent_lane",
+      "raw_visual_claim": "A silver SUV is driving in the lane to the left of the bus.",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "silver SUV",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "silver SUV",
+        "visible_state": "side and rear view, positioned to the left of the bus",
+        "visual_cues": [
+          "silver color",
+          "side profile",
+          "wheels"
+        ],
+        "object_terms": [
+          "SUV",
+          "car",
+          "vehicle"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E002",
+        "tc_eligibility": "audit_only",
+        "functional_entity_class": "vehicle",
+        "open_world_label": "silver SUV",
+        "visual_state": "clear",
+        "candidate_mechanisms": [],
+        "candidate_functions": [],
+        "driving_relevance": "supportive",
+        "visual_trigger_reason": "The SUV is clearly visible in the adjacent lane. While it is a dynamic obstacle, it does not present a specific perception-limiting condition or ambiguity in this view.",
+        "review_confidence": "confirmed"
+      },
+      "area": "left_adjacent_lane",
+      "anchor_terms": [
+        "silver SUV",
+        "SUV",
+        "car",
+        "vehicle"
+      ],
+      "state_terms": [
+        "side and rear view, positioned to the left of the bus"
+      ],
+      "cue_terms": [
+        "silver color",
+        "side profile",
+        "wheels"
+      ],
+      "entity_terms": [
+        "SUV",
+        "car",
+        "vehicle"
+      ],
+      "element_evidence": {
+        "area": "left_adjacent_lane",
+        "anchor_terms": [
+          "silver SUV",
+          "SUV",
+          "car",
+          "vehicle"
+        ],
+        "state_terms": [
+          "side and rear view, positioned to the left of the bus"
+        ],
+        "cue_terms": [
+          "silver color",
+          "side profile",
+          "wheels"
+        ],
+        "entity_terms": [
+          "SUV",
+          "car",
+          "vehicle"
+        ]
+      },
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "The SUV is clearly visible in the adjacent lane. While it is a dynamic obstacle, it does not present a specific perception-limiting condition or ambiguity in this view."
+      ],
+      "eligible_for_tc": false,
+      "eligibility_reason": "The SUV is clearly visible in the adjacent lane. While it is a dynamic obstacle, it does not present a specific perception-limiting condition or ambiguity in this view."
+    },
+    {
+      "evidence_id": "W1_E003",
+      "source_ref": "image_direct_W1_E003",
+      "source_bucket": "direct_image",
+      "region": "front_center",
+      "raw_visual_claim": "White crosswalk stripes are visible on the road surface directly ahead.",
+      "functional_entity_class": "road_structure",
+      "open_world_label": "crosswalk markings",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [
+        "road_structure_boundary"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "crosswalk markings",
+        "visible_state": "white stripes on the asphalt, directly in front of the vehicle",
+        "visual_cues": [
+          "white stripes",
+          "road markings"
+        ],
+        "object_terms": [
+          "crosswalk",
+          "road marking"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E003",
+        "tc_eligibility": "audit_only",
+        "functional_entity_class": "road_structure",
+        "open_world_label": "crosswalk markings",
+        "visual_state": "clear",
+        "candidate_mechanisms": [],
+        "candidate_functions": [
+          "road_structure_boundary"
+        ],
+        "driving_relevance": "supportive",
+        "visual_trigger_reason": "The crosswalk markings are clearly visible in the foreground. They define a critical road structure but do not exhibit degraded visibility or ambiguity themselves.",
+        "review_confidence": "confirmed"
+      },
+      "area": "front_center",
+      "anchor_terms": [
+        "crosswalk markings",
+        "crosswalk",
+        "road marking"
+      ],
+      "state_terms": [
+        "white stripes on the asphalt, directly in front of the vehicle"
+      ],
+      "cue_terms": [
+        "white stripes",
+        "road markings"
+      ],
+      "entity_terms": [
+        "crosswalk",
+        "road marking"
+      ],
+      "element_evidence": {
+        "area": "front_center",
+        "anchor_terms": [
+          "crosswalk markings",
+          "crosswalk",
+          "road marking"
+        ],
+        "state_terms": [
+          "white stripes on the asphalt, directly in front of the vehicle"
+        ],
+        "cue_terms": [
+          "white stripes",
+          "road markings"
+        ],
+        "entity_terms": [
+          "crosswalk",
+          "road marking"
+        ]
+      },
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "The crosswalk markings are clearly visible in the foreground. They define a critical road structure but do not exhibit degraded visibility or ambiguity themselves."
+      ],
+      "eligible_for_tc": false,
+      "eligibility_reason": "The crosswalk markings are clearly visible in the foreground. They define a critical road structure but do not exhibit degraded visibility or ambiguity themselves."
+    },
+    {
+      "evidence_id": "W1_E004",
+      "source_ref": "image_direct_W1_E004",
+      "source_bucket": "direct_image",
+      "region": "right_adjacent_lane",
+      "raw_visual_claim": "Red and white vertical bollards line the right side of the lane.",
+      "functional_entity_class": "road_structure",
+      "open_world_label": "red and white bollards",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [
+        "road_structure_boundary"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "red and white bollards",
+        "visible_state": "vertical posts separating lanes or protecting an area",
+        "visual_cues": [
+          "red and white",
+          "vertical posts"
+        ],
+        "object_terms": [
+          "bollards",
+          "traffic posts"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E004",
+        "tc_eligibility": "audit_only",
+        "functional_entity_class": "road_structure",
+        "open_world_label": "red and white bollards",
+        "visual_state": "clear",
+        "candidate_mechanisms": [],
+        "candidate_functions": [
+          "road_structure_boundary"
+        ],
+        "driving_relevance": "supportive",
+        "visual_trigger_reason": "The bollards clearly delineate the lane boundary/separation. They are distinct and do not present a recognition challenge.",
+        "review_confidence": "confirmed"
+      },
+      "area": "right_adjacent_lane",
+      "anchor_terms": [
+        "red and white bollards",
+        "bollards",
+        "traffic posts"
+      ],
+      "state_terms": [
+        "vertical posts separating lanes or protecting an area"
+      ],
+      "cue_terms": [
+        "red and white",
+        "vertical posts"
+      ],
+      "entity_terms": [
+        "bollards",
+        "traffic posts"
+      ],
+      "element_evidence": {
+        "area": "right_adjacent_lane",
+        "anchor_terms": [
+          "red and white bollards",
+          "bollards",
+          "traffic posts"
+        ],
+        "state_terms": [
+          "vertical posts separating lanes or protecting an area"
+        ],
+        "cue_terms": [
+          "red and white",
+          "vertical posts"
+        ],
+        "entity_terms": [
+          "bollards",
+          "traffic posts"
+        ]
+      },
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "The bollards clearly delineate the lane boundary/separation. They are distinct and do not present a recognition challenge."
+      ],
+      "eligible_for_tc": false,
+      "eligibility_reason": "The bollards clearly delineate the lane boundary/separation. They are distinct and do not present a recognition challenge."
+    },
+    {
+      "evidence_id": "W1_E005",
+      "source_ref": "image_direct_W1_E005",
+      "source_bucket": "direct_image",
+      "region": "right_adjacent_lane",
+      "raw_visual_claim": "Several cyclists are riding in the lane to the right of the bus.",
+      "functional_entity_class": "vru",
+      "open_world_label": "cyclists",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [
+        "existence_identity"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "cyclists",
+        "visible_state": "riding away from the camera, wearing helmets",
+        "visual_cues": [
+          "helmets",
+          "bicycles",
+          "scooters"
+        ],
+        "object_terms": [
+          "cyclists",
+          "people"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E005",
+        "tc_eligibility": "audit_only",
+        "functional_entity_class": "vru",
+        "open_world_label": "cyclists",
+        "visual_state": "clear",
+        "candidate_mechanisms": [],
+        "candidate_functions": [
+          "existence_identity"
+        ],
+        "driving_relevance": "supportive",
+        "visual_trigger_reason": "Cyclists are visible in the separated lane. They are distinct VRUs but are physically separated by bollards, reducing immediate conflict risk.",
+        "review_confidence": "confirmed"
+      },
+      "area": "right_adjacent_lane",
+      "anchor_terms": [
+        "cyclists",
+        "people"
+      ],
+      "state_terms": [
+        "riding away from the camera, wearing helmets"
+      ],
+      "cue_terms": [
+        "helmets",
+        "bicycles",
+        "scooters"
+      ],
+      "entity_terms": [
+        "cyclists",
+        "people"
+      ],
+      "element_evidence": {
+        "area": "right_adjacent_lane",
+        "anchor_terms": [
+          "cyclists",
+          "people"
+        ],
+        "state_terms": [
+          "riding away from the camera, wearing helmets"
+        ],
+        "cue_terms": [
+          "helmets",
+          "bicycles",
+          "scooters"
+        ],
+        "entity_terms": [
+          "cyclists",
+          "people"
+        ]
+      },
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "Cyclists are visible in the separated lane. They are distinct VRUs but are physically separated by bollards, reducing immediate conflict risk."
+      ],
+      "eligible_for_tc": false,
+      "eligibility_reason": "Cyclists are visible in the separated lane. They are distinct VRUs but are physically separated by bollards, reducing immediate conflict risk."
+    },
+    {
+      "evidence_id": "W1_E006",
+      "source_ref": "image_direct_W1_E006",
+      "source_bucket": "direct_image",
+      "region": "right_roadside",
+      "raw_visual_claim": "A traffic signal on the right shows a green light.",
+      "functional_entity_class": "traffic_control",
+      "open_world_label": "traffic signal",
+      "visual_state": "low_detail",
+      "degradation_mechanisms": [
+        "small_object",
+        "rule_semantics_ambiguity"
+      ],
+      "driving_relevance": "critical",
+      "affected_driving_question_candidates": [
+        "traffic_control_recognition"
+      ],
+      "confidence_label": "probable",
+      "w1_visual_evidence": {
+        "visible_anchor": "traffic signal",
+        "visible_state": "showing a green vertical light",
+        "visual_cues": [
+          "green light",
+          "vertical signal"
+        ],
+        "object_terms": [
+          "traffic light",
+          "signal"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E006",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "traffic_control",
+        "open_world_label": "traffic signal",
+        "visual_state": "low_detail",
+        "candidate_mechanisms": [
+          "small_object",
+          "rule_semantics_ambiguity"
+        ],
+        "candidate_functions": [
+          "traffic_control_recognition"
+        ],
+        "driving_relevance": "critical",
+        "visual_trigger_reason": "The traffic signal is visible but small and distant. Its specific scope (whether it applies to vehicles, bicycles, or pedestrians) is ambiguous from this distance, posing a recognition challenge.",
+        "review_confidence": "probable"
+      },
+      "area": "right_roadside",
+      "anchor_terms": [
+        "traffic signal",
+        "traffic light",
+        "signal"
+      ],
+      "state_terms": [
+        "showing a green vertical light"
+      ],
+      "cue_terms": [
+        "green light",
+        "vertical signal"
+      ],
+      "entity_terms": [
+        "traffic light",
+        "signal"
+      ],
+      "element_evidence": {
+        "area": "right_roadside",
+        "anchor_terms": [
+          "traffic signal",
+          "traffic light",
+          "signal"
+        ],
+        "state_terms": [
+          "showing a green vertical light"
+        ],
+        "cue_terms": [
+          "green light",
+          "vertical signal"
+        ],
+        "entity_terms": [
+          "traffic light",
+          "signal"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "The traffic signal is visible but small and distant. Its specific scope (whether it applies to vehicles, bicycles, or pedestrians) is ambiguous from this distance, posing a recognition challenge."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "The traffic signal is visible but small and distant. Its specific scope (whether it applies to vehicles, bicycles, or pedestrians) is ambiguous from this distance, posing a recognition challenge."
+    },
+    {
+      "evidence_id": "W1_E007",
+      "source_ref": "image_direct_W1_E007",
+      "source_bucket": "direct_image",
+      "region": "far_ahead",
+      "raw_visual_claim": "Several tall modern buildings are visible in the background.",
+      "functional_entity_class": "background_artifact",
+      "open_world_label": "high-rise buildings",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "context_only",
+      "affected_driving_question_candidates": [],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "high-rise buildings",
+        "visible_state": "tall modern buildings with glass facades",
+        "visual_cues": [
+          "glass windows",
+          "tall structures"
+        ],
+        "object_terms": [
+          "buildings",
+          "skyscrapers"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E007",
+        "tc_eligibility": "reject",
+        "functional_entity_class": "background_artifact",
+        "open_world_label": "high-rise buildings",
+        "visual_state": "clear",
+        "candidate_mechanisms": [],
+        "candidate_functions": [],
+        "driving_relevance": "context_only",
+        "visual_trigger_reason": "Buildings are background elements and do not impact driving decisions or perception of the immediate road environment.",
+        "review_confidence": "confirmed"
+      },
+      "area": "far_ahead",
+      "anchor_terms": [
+        "high-rise buildings",
+        "buildings",
+        "skyscrapers"
+      ],
+      "state_terms": [
+        "tall modern buildings with glass facades"
+      ],
+      "cue_terms": [
+        "glass windows",
+        "tall structures"
+      ],
+      "entity_terms": [
+        "buildings",
+        "skyscrapers"
+      ],
+      "element_evidence": {
+        "area": "far_ahead",
+        "anchor_terms": [
+          "high-rise buildings",
+          "buildings",
+          "skyscrapers"
+        ],
+        "state_terms": [
+          "tall modern buildings with glass facades"
+        ],
+        "cue_terms": [
+          "glass windows",
+          "tall structures"
+        ],
+        "entity_terms": [
+          "buildings",
+          "skyscrapers"
+        ]
+      },
+      "w1_admissibility": "rejected",
+      "w1_admissibility_reasons": [
+        "Buildings are background elements and do not impact driving decisions or perception of the immediate road environment."
+      ],
+      "eligible_for_tc": false,
+      "eligibility_reason": "Buildings are background elements and do not impact driving decisions or perception of the immediate road environment."
+    },
+    {
+      "evidence_id": "W1_E008",
+      "source_ref": "image_direct_W1_E008",
+      "source_bucket": "direct_image",
+      "region": "left_roadside",
+      "raw_visual_claim": "Blue traffic signs are mounted on a pole on the left side of the road.",
+      "functional_entity_class": "traffic_control",
+      "open_world_label": "blue traffic signs",
+      "visual_state": "low_detail",
+      "degradation_mechanisms": [
+        "far_distance",
+        "small_object"
+      ],
+      "driving_relevance": "critical",
+      "affected_driving_question_candidates": [
+        "traffic_control_recognition"
+      ],
+      "confidence_label": "probable",
+      "w1_visual_evidence": {
+        "visible_anchor": "blue traffic signs",
+        "visible_state": "mounted on a pole, indicating lane directions or rules",
+        "visual_cues": [
+          "blue background",
+          "white arrows"
+        ],
+        "object_terms": [
+          "traffic signs",
+          "signs"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E008",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "traffic_control",
+        "open_world_label": "blue traffic signs",
+        "visual_state": "low_detail",
+        "candidate_mechanisms": [
+          "far_distance",
+          "small_object"
+        ],
+        "candidate_functions": [
+          "traffic_control_recognition"
+        ],
+        "driving_relevance": "critical",
+        "visual_trigger_reason": "The blue traffic signs indicate lane rules but are far away and small, making the specific arrows or text difficult to resolve, which can trigger recognition errors.",
+        "review_confidence": "probable"
+      },
+      "area": "left_roadside",
+      "anchor_terms": [
+        "blue traffic signs",
+        "traffic signs",
+        "signs"
+      ],
+      "state_terms": [
+        "mounted on a pole, indicating lane directions or rules"
+      ],
+      "cue_terms": [
+        "blue background",
+        "white arrows"
+      ],
+      "entity_terms": [
+        "traffic signs",
+        "signs"
+      ],
+      "element_evidence": {
+        "area": "left_roadside",
+        "anchor_terms": [
+          "blue traffic signs",
+          "traffic signs",
+          "signs"
+        ],
+        "state_terms": [
+          "mounted on a pole, indicating lane directions or rules"
+        ],
+        "cue_terms": [
+          "blue background",
+          "white arrows"
+        ],
+        "entity_terms": [
+          "traffic signs",
+          "signs"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "The blue traffic signs indicate lane rules but are far away and small, making the specific arrows or text difficult to resolve, which can trigger recognition errors."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "The blue traffic signs indicate lane rules but are far away and small, making the specific arrows or text difficult to resolve, which can trigger recognition errors."
+    },
+    {
+      "evidence_id": "W1_E009",
+      "source_ref": "image_direct_W1_E009",
+      "source_bucket": "direct_image",
+      "region": "front_center",
+      "raw_visual_claim": "A black car is partially visible ahead of the bus in the left lane.",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "black car",
+      "visual_state": "occluded",
+      "degradation_mechanisms": [
+        "partial_occlusion"
+      ],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [
+        "observability",
+        "existence_identity"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "black car",
+        "visible_state": "partially visible ahead of the bus, to the left",
+        "visual_cues": [
+          "black color",
+          "rear view"
+        ],
+        "object_terms": [
+          "car",
+          "vehicle"
+        ],
+        "confidence": "medium"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E009",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "vehicle",
+        "open_world_label": "black car",
+        "visual_state": "occluded",
+        "candidate_mechanisms": [
+          "partial_occlusion"
+        ],
+        "candidate_functions": [
+          "observability",
+          "existence_identity"
+        ],
+        "driving_relevance": "supportive",
+        "visual_trigger_reason": "The black car is partially hidden by the bus and distance, creating an occlusion scenario where the full extent and motion of the vehicle are not fully observable.",
+        "review_confidence": "confirmed"
+      },
+      "area": "front_center",
+      "anchor_terms": [
+        "black car",
+        "car",
+        "vehicle"
+      ],
+      "state_terms": [
+        "partially visible ahead of the bus, to the left"
+      ],
+      "cue_terms": [
+        "black color",
+        "rear view"
+      ],
+      "entity_terms": [
+        "car",
+        "vehicle"
+      ],
+      "element_evidence": {
+        "area": "front_center",
+        "anchor_terms": [
+          "black car",
+          "car",
+          "vehicle"
+        ],
+        "state_terms": [
+          "partially visible ahead of the bus, to the left"
+        ],
+        "cue_terms": [
+          "black color",
+          "rear view"
+        ],
+        "entity_terms": [
+          "car",
+          "vehicle"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "The black car is partially hidden by the bus and distance, creating an occlusion scenario where the full extent and motion of the vehicle are not fully observable."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "The black car is partially hidden by the bus and distance, creating an occlusion scenario where the full extent and motion of the vehicle are not fully observable."
+    },
+    {
+      "evidence_id": "W1_E010",
+      "source_ref": "image_direct_W1_E010",
+      "source_bucket": "direct_image",
+      "region": "global_scene",
+      "raw_visual_claim": "The sky is overcast with grey clouds.",
+      "functional_entity_class": "visibility_field",
+      "open_world_label": "sky",
+      "visual_state": "degraded",
+      "degradation_mechanisms": [
+        "low_light"
+      ],
+      "driving_relevance": "context_only",
+      "affected_driving_question_candidates": [
+        "visual_quality"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "sky",
+        "visible_state": "overcast, grey clouds",
+        "visual_cues": [
+          "grey color",
+          "clouds"
+        ],
+        "object_terms": [
+          "sky",
+          "weather"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E010",
+        "tc_eligibility": "audit_only",
+        "functional_entity_class": "visibility_field",
+        "open_world_label": "sky",
+        "visual_state": "degraded",
+        "candidate_mechanisms": [
+          "low_light"
+        ],
+        "candidate_functions": [
+          "visual_quality"
+        ],
+        "driving_relevance": "context_only",
+        "visual_trigger_reason": "The overcast sky indicates lighting conditions that may reduce contrast, but it is a global context factor rather than a specific object-based trigger.",
+        "review_confidence": "confirmed"
+      },
+      "area": "global_scene",
+      "anchor_terms": [
+        "sky",
+        "weather"
+      ],
+      "state_terms": [
+        "overcast, grey clouds"
+      ],
+      "cue_terms": [
+        "grey color",
+        "clouds"
+      ],
+      "entity_terms": [
+        "sky",
+        "weather"
+      ],
+      "element_evidence": {
+        "area": "global_scene",
+        "anchor_terms": [
+          "sky",
+          "weather"
+        ],
+        "state_terms": [
+          "overcast, grey clouds"
+        ],
+        "cue_terms": [
+          "grey color",
+          "clouds"
+        ],
+        "entity_terms": [
+          "sky",
+          "weather"
+        ]
+      },
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "The overcast sky indicates lighting conditions that may reduce contrast, but it is a global context factor rather than a specific object-based trigger."
+      ],
+      "eligible_for_tc": false,
+      "eligibility_reason": "The overcast sky indicates lighting conditions that may reduce contrast, but it is a global context factor rather than a specific object-based trigger."
+    }
+  ],
+  "w1_element_evidence_items": [
+    {
+      "evidence_id": "W1_E001",
+      "area": "front_center",
+      "anchor_terms": [
+        "green bus",
+        "bus",
+        "vehicle"
+      ],
+      "state_terms": [
+        "rear view, occupying the center lane, large graphic on the back panel"
+      ],
+      "cue_terms": [
+        "green color",
+        "rear lights",
+        "route number display"
+      ],
+      "entity_terms": [
+        "bus",
+        "vehicle"
+      ]
+    },
+    {
+      "evidence_id": "W1_E002",
+      "area": "left_adjacent_lane",
+      "anchor_terms": [
+        "silver SUV",
+        "SUV",
+        "car",
+        "vehicle"
+      ],
+      "state_terms": [
+        "side and rear view, positioned to the left of the bus"
+      ],
+      "cue_terms": [
+        "silver color",
+        "side profile",
+        "wheels"
+      ],
+      "entity_terms": [
+        "SUV",
+        "car",
+        "vehicle"
+      ]
+    },
+    {
+      "evidence_id": "W1_E003",
+      "area": "front_center",
+      "anchor_terms": [
+        "crosswalk markings",
+        "crosswalk",
+        "road marking"
+      ],
+      "state_terms": [
+        "white stripes on the asphalt, directly in front of the vehicle"
+      ],
+      "cue_terms": [
+        "white stripes",
+        "road markings"
+      ],
+      "entity_terms": [
+        "crosswalk",
+        "road marking"
+      ]
+    },
+    {
+      "evidence_id": "W1_E004",
+      "area": "right_adjacent_lane",
+      "anchor_terms": [
+        "red and white bollards",
+        "bollards",
+        "traffic posts"
+      ],
+      "state_terms": [
+        "vertical posts separating lanes or protecting an area"
+      ],
+      "cue_terms": [
+        "red and white",
+        "vertical posts"
+      ],
+      "entity_terms": [
+        "bollards",
+        "traffic posts"
+      ]
+    },
+    {
+      "evidence_id": "W1_E005",
+      "area": "right_adjacent_lane",
+      "anchor_terms": [
+        "cyclists",
+        "people"
+      ],
+      "state_terms": [
+        "riding away from the camera, wearing helmets"
+      ],
+      "cue_terms": [
+        "helmets",
+        "bicycles",
+        "scooters"
+      ],
+      "entity_terms": [
+        "cyclists",
+        "people"
+      ]
+    },
+    {
+      "evidence_id": "W1_E006",
+      "area": "right_roadside",
+      "anchor_terms": [
+        "traffic signal",
+        "traffic light",
+        "signal"
+      ],
+      "state_terms": [
+        "showing a green vertical light"
+      ],
+      "cue_terms": [
+        "green light",
+        "vertical signal"
+      ],
+      "entity_terms": [
+        "traffic light",
+        "signal"
+      ]
+    },
+    {
+      "evidence_id": "W1_E007",
+      "area": "far_ahead",
+      "anchor_terms": [
+        "high-rise buildings",
+        "buildings",
+        "skyscrapers"
+      ],
+      "state_terms": [
+        "tall modern buildings with glass facades"
+      ],
+      "cue_terms": [
+        "glass windows",
+        "tall structures"
+      ],
+      "entity_terms": [
+        "buildings",
+        "skyscrapers"
+      ]
+    },
+    {
+      "evidence_id": "W1_E008",
+      "area": "left_roadside",
+      "anchor_terms": [
+        "blue traffic signs",
+        "traffic signs",
+        "signs"
+      ],
+      "state_terms": [
+        "mounted on a pole, indicating lane directions or rules"
+      ],
+      "cue_terms": [
+        "blue background",
+        "white arrows"
+      ],
+      "entity_terms": [
+        "traffic signs",
+        "signs"
+      ]
+    },
+    {
+      "evidence_id": "W1_E009",
+      "area": "front_center",
+      "anchor_terms": [
+        "black car",
+        "car",
+        "vehicle"
+      ],
+      "state_terms": [
+        "partially visible ahead of the bus, to the left"
+      ],
+      "cue_terms": [
+        "black color",
+        "rear view"
+      ],
+      "entity_terms": [
+        "car",
+        "vehicle"
+      ]
+    },
+    {
+      "evidence_id": "W1_E010",
+      "area": "global_scene",
+      "anchor_terms": [
+        "sky",
+        "weather"
+      ],
+      "state_terms": [
+        "overcast, grey clouds"
+      ],
+      "cue_terms": [
+        "grey color",
+        "clouds"
+      ],
+      "entity_terms": [
+        "sky",
+        "weather"
+      ]
+    }
+  ],
+  "tc_eligible_evidence_items": [
+    {
+      "evidence_id": "W1_E001",
+      "source_ref": "image_direct_W1_E001",
+      "source_bucket": "direct_image",
+      "region": "front_center",
+      "raw_visual_claim": "A large green bus is directly ahead in the center lane.",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "green bus",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "partial_occlusion"
+      ],
+      "driving_relevance": "critical",
+      "affected_driving_question_candidates": [
+        "free_space_occupancy",
+        "observability"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "green bus",
+        "visible_state": "rear view, occupying the center lane, large graphic on the back panel",
+        "visual_cues": [
+          "green color",
+          "rear lights",
+          "route number display"
+        ],
+        "object_terms": [
+          "bus",
+          "vehicle"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E001",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "vehicle",
+        "open_world_label": "green bus",
+        "visual_state": "clear",
+        "candidate_mechanisms": [
+          "partial_occlusion"
+        ],
+        "candidate_functions": [
+          "free_space_occupancy",
+          "observability"
+        ],
+        "driving_relevance": "critical",
+        "visual_trigger_reason": "The large bus occupies the center lane and its size creates a significant occlusion of the road and traffic conditions directly ahead, limiting forward observability.",
+        "review_confidence": "confirmed"
+      },
+      "area": "front_center",
+      "anchor_terms": [
+        "green bus",
+        "bus",
+        "vehicle"
+      ],
+      "state_terms": [
+        "rear view, occupying the center lane, large graphic on the back panel"
+      ],
+      "cue_terms": [
+        "green color",
+        "rear lights",
+        "route number display"
+      ],
+      "entity_terms": [
+        "bus",
+        "vehicle"
+      ],
+      "element_evidence": {
+        "area": "front_center",
+        "anchor_terms": [
+          "green bus",
+          "bus",
+          "vehicle"
+        ],
+        "state_terms": [
+          "rear view, occupying the center lane, large graphic on the back panel"
+        ],
+        "cue_terms": [
+          "green color",
+          "rear lights",
+          "route number display"
+        ],
+        "entity_terms": [
+          "bus",
+          "vehicle"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "The large bus occupies the center lane and its size creates a significant occlusion of the road and traffic conditions directly ahead, limiting forward observability."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "The large bus occupies the center lane and its size creates a significant occlusion of the road and traffic conditions directly ahead, limiting forward observability."
+    },
+    {
+      "evidence_id": "W1_E006",
+      "source_ref": "image_direct_W1_E006",
+      "source_bucket": "direct_image",
+      "region": "right_roadside",
+      "raw_visual_claim": "A traffic signal on the right shows a green light.",
+      "functional_entity_class": "traffic_control",
+      "open_world_label": "traffic signal",
+      "visual_state": "low_detail",
+      "degradation_mechanisms": [
+        "small_object",
+        "rule_semantics_ambiguity"
+      ],
+      "driving_relevance": "critical",
+      "affected_driving_question_candidates": [
+        "traffic_control_recognition"
+      ],
+      "confidence_label": "probable",
+      "w1_visual_evidence": {
+        "visible_anchor": "traffic signal",
+        "visible_state": "showing a green vertical light",
+        "visual_cues": [
+          "green light",
+          "vertical signal"
+        ],
+        "object_terms": [
+          "traffic light",
+          "signal"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E006",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "traffic_control",
+        "open_world_label": "traffic signal",
+        "visual_state": "low_detail",
+        "candidate_mechanisms": [
+          "small_object",
+          "rule_semantics_ambiguity"
+        ],
+        "candidate_functions": [
+          "traffic_control_recognition"
+        ],
+        "driving_relevance": "critical",
+        "visual_trigger_reason": "The traffic signal is visible but small and distant. Its specific scope (whether it applies to vehicles, bicycles, or pedestrians) is ambiguous from this distance, posing a recognition challenge.",
+        "review_confidence": "probable"
+      },
+      "area": "right_roadside",
+      "anchor_terms": [
+        "traffic signal",
+        "traffic light",
+        "signal"
+      ],
+      "state_terms": [
+        "showing a green vertical light"
+      ],
+      "cue_terms": [
+        "green light",
+        "vertical signal"
+      ],
+      "entity_terms": [
+        "traffic light",
+        "signal"
+      ],
+      "element_evidence": {
+        "area": "right_roadside",
+        "anchor_terms": [
+          "traffic signal",
+          "traffic light",
+          "signal"
+        ],
+        "state_terms": [
+          "showing a green vertical light"
+        ],
+        "cue_terms": [
+          "green light",
+          "vertical signal"
+        ],
+        "entity_terms": [
+          "traffic light",
+          "signal"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "The traffic signal is visible but small and distant. Its specific scope (whether it applies to vehicles, bicycles, or pedestrians) is ambiguous from this distance, posing a recognition challenge."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "The traffic signal is visible but small and distant. Its specific scope (whether it applies to vehicles, bicycles, or pedestrians) is ambiguous from this distance, posing a recognition challenge."
+    },
+    {
+      "evidence_id": "W1_E008",
+      "source_ref": "image_direct_W1_E008",
+      "source_bucket": "direct_image",
+      "region": "left_roadside",
+      "raw_visual_claim": "Blue traffic signs are mounted on a pole on the left side of the road.",
+      "functional_entity_class": "traffic_control",
+      "open_world_label": "blue traffic signs",
+      "visual_state": "low_detail",
+      "degradation_mechanisms": [
+        "far_distance",
+        "small_object"
+      ],
+      "driving_relevance": "critical",
+      "affected_driving_question_candidates": [
+        "traffic_control_recognition"
+      ],
+      "confidence_label": "probable",
+      "w1_visual_evidence": {
+        "visible_anchor": "blue traffic signs",
+        "visible_state": "mounted on a pole, indicating lane directions or rules",
+        "visual_cues": [
+          "blue background",
+          "white arrows"
+        ],
+        "object_terms": [
+          "traffic signs",
+          "signs"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E008",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "traffic_control",
+        "open_world_label": "blue traffic signs",
+        "visual_state": "low_detail",
+        "candidate_mechanisms": [
+          "far_distance",
+          "small_object"
+        ],
+        "candidate_functions": [
+          "traffic_control_recognition"
+        ],
+        "driving_relevance": "critical",
+        "visual_trigger_reason": "The blue traffic signs indicate lane rules but are far away and small, making the specific arrows or text difficult to resolve, which can trigger recognition errors.",
+        "review_confidence": "probable"
+      },
+      "area": "left_roadside",
+      "anchor_terms": [
+        "blue traffic signs",
+        "traffic signs",
+        "signs"
+      ],
+      "state_terms": [
+        "mounted on a pole, indicating lane directions or rules"
+      ],
+      "cue_terms": [
+        "blue background",
+        "white arrows"
+      ],
+      "entity_terms": [
+        "traffic signs",
+        "signs"
+      ],
+      "element_evidence": {
+        "area": "left_roadside",
+        "anchor_terms": [
+          "blue traffic signs",
+          "traffic signs",
+          "signs"
+        ],
+        "state_terms": [
+          "mounted on a pole, indicating lane directions or rules"
+        ],
+        "cue_terms": [
+          "blue background",
+          "white arrows"
+        ],
+        "entity_terms": [
+          "traffic signs",
+          "signs"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "The blue traffic signs indicate lane rules but are far away and small, making the specific arrows or text difficult to resolve, which can trigger recognition errors."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "The blue traffic signs indicate lane rules but are far away and small, making the specific arrows or text difficult to resolve, which can trigger recognition errors."
+    },
+    {
+      "evidence_id": "W1_E009",
+      "source_ref": "image_direct_W1_E009",
+      "source_bucket": "direct_image",
+      "region": "front_center",
+      "raw_visual_claim": "A black car is partially visible ahead of the bus in the left lane.",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "black car",
+      "visual_state": "occluded",
+      "degradation_mechanisms": [
+        "partial_occlusion"
+      ],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [
+        "observability",
+        "existence_identity"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "black car",
+        "visible_state": "partially visible ahead of the bus, to the left",
+        "visual_cues": [
+          "black color",
+          "rear view"
+        ],
+        "object_terms": [
+          "car",
+          "vehicle"
+        ],
+        "confidence": "medium"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E009",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "vehicle",
+        "open_world_label": "black car",
+        "visual_state": "occluded",
+        "candidate_mechanisms": [
+          "partial_occlusion"
+        ],
+        "candidate_functions": [
+          "observability",
+          "existence_identity"
+        ],
+        "driving_relevance": "supportive",
+        "visual_trigger_reason": "The black car is partially hidden by the bus and distance, creating an occlusion scenario where the full extent and motion of the vehicle are not fully observable.",
+        "review_confidence": "confirmed"
+      },
+      "area": "front_center",
+      "anchor_terms": [
+        "black car",
+        "car",
+        "vehicle"
+      ],
+      "state_terms": [
+        "partially visible ahead of the bus, to the left"
+      ],
+      "cue_terms": [
+        "black color",
+        "rear view"
+      ],
+      "entity_terms": [
+        "car",
+        "vehicle"
+      ],
+      "element_evidence": {
+        "area": "front_center",
+        "anchor_terms": [
+          "black car",
+          "car",
+          "vehicle"
+        ],
+        "state_terms": [
+          "partially visible ahead of the bus, to the left"
+        ],
+        "cue_terms": [
+          "black color",
+          "rear view"
+        ],
+        "entity_terms": [
+          "car",
+          "vehicle"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "The black car is partially hidden by the bus and distance, creating an occlusion scenario where the full extent and motion of the vehicle are not fully observable."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "The black car is partially hidden by the bus and distance, creating an occlusion scenario where the full extent and motion of the vehicle are not fully observable."
+    }
+  ],
+  "w1_admissibility_audit": [
+    {
+      "evidence_id": "W1_E001",
+      "source_ref": "image_direct_W1_E001",
+      "region": "front_center",
+      "functional_entity_class": "vehicle",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "partial_occlusion"
+      ],
+      "driving_relevance": "critical",
+      "affected_driving_question_candidates": [
+        "free_space_occupancy",
+        "observability"
+      ],
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "The large bus occupies the center lane and its size creates a significant occlusion of the road and traffic conditions directly ahead, limiting forward observability."
+      ],
+      "eligible_for_tc": true
+    },
+    {
+      "evidence_id": "W1_E002",
+      "source_ref": "image_direct_W1_E002",
+      "region": "left_adjacent_lane",
+      "functional_entity_class": "vehicle",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [],
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "The SUV is clearly visible in the adjacent lane. While it is a dynamic obstacle, it does not present a specific perception-limiting condition or ambiguity in this view."
+      ],
+      "eligible_for_tc": false
+    },
+    {
+      "evidence_id": "W1_E003",
+      "source_ref": "image_direct_W1_E003",
+      "region": "front_center",
+      "functional_entity_class": "road_structure",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [
+        "road_structure_boundary"
+      ],
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "The crosswalk markings are clearly visible in the foreground. They define a critical road structure but do not exhibit degraded visibility or ambiguity themselves."
+      ],
+      "eligible_for_tc": false
+    },
+    {
+      "evidence_id": "W1_E004",
+      "source_ref": "image_direct_W1_E004",
+      "region": "right_adjacent_lane",
+      "functional_entity_class": "road_structure",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [
+        "road_structure_boundary"
+      ],
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "The bollards clearly delineate the lane boundary/separation. They are distinct and do not present a recognition challenge."
+      ],
+      "eligible_for_tc": false
+    },
+    {
+      "evidence_id": "W1_E005",
+      "source_ref": "image_direct_W1_E005",
+      "region": "right_adjacent_lane",
+      "functional_entity_class": "vru",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [
+        "existence_identity"
+      ],
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "Cyclists are visible in the separated lane. They are distinct VRUs but are physically separated by bollards, reducing immediate conflict risk."
+      ],
+      "eligible_for_tc": false
+    },
+    {
+      "evidence_id": "W1_E006",
+      "source_ref": "image_direct_W1_E006",
+      "region": "right_roadside",
+      "functional_entity_class": "traffic_control",
+      "visual_state": "low_detail",
+      "degradation_mechanisms": [
+        "small_object",
+        "rule_semantics_ambiguity"
+      ],
+      "driving_relevance": "critical",
+      "affected_driving_question_candidates": [
+        "traffic_control_recognition"
+      ],
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "The traffic signal is visible but small and distant. Its specific scope (whether it applies to vehicles, bicycles, or pedestrians) is ambiguous from this distance, posing a recognition challenge."
+      ],
+      "eligible_for_tc": true
+    },
+    {
+      "evidence_id": "W1_E007",
+      "source_ref": "image_direct_W1_E007",
+      "region": "far_ahead",
+      "functional_entity_class": "background_artifact",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "context_only",
+      "affected_driving_question_candidates": [],
+      "w1_admissibility": "rejected",
+      "w1_admissibility_reasons": [
+        "Buildings are background elements and do not impact driving decisions or perception of the immediate road environment."
+      ],
+      "eligible_for_tc": false
+    },
+    {
+      "evidence_id": "W1_E008",
+      "source_ref": "image_direct_W1_E008",
+      "region": "left_roadside",
+      "functional_entity_class": "traffic_control",
+      "visual_state": "low_detail",
+      "degradation_mechanisms": [
+        "far_distance",
+        "small_object"
+      ],
+      "driving_relevance": "critical",
+      "affected_driving_question_candidates": [
+        "traffic_control_recognition"
+      ],
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "The blue traffic signs indicate lane rules but are far away and small, making the specific arrows or text difficult to resolve, which can trigger recognition errors."
+      ],
+      "eligible_for_tc": true
+    },
+    {
+      "evidence_id": "W1_E009",
+      "source_ref": "image_direct_W1_E009",
+      "region": "front_center",
+      "functional_entity_class": "vehicle",
+      "visual_state": "occluded",
+      "degradation_mechanisms": [
+        "partial_occlusion"
+      ],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [
+        "observability",
+        "existence_identity"
+      ],
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "The black car is partially hidden by the bus and distance, creating an occlusion scenario where the full extent and motion of the vehicle are not fully observable."
+      ],
+      "eligible_for_tc": true
+    },
+    {
+      "evidence_id": "W1_E010",
+      "source_ref": "image_direct_W1_E010",
+      "region": "global_scene",
+      "functional_entity_class": "visibility_field",
+      "visual_state": "degraded",
+      "degradation_mechanisms": [
+        "low_light"
+      ],
+      "driving_relevance": "context_only",
+      "affected_driving_question_candidates": [
+        "visual_quality"
+      ],
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "The overcast sky indicates lighting conditions that may reduce contrast, but it is a global context factor rather than a specific object-based trigger."
+      ],
+      "eligible_for_tc": false
+    }
+  ],
+  "ledger_meta": {
+    "num_evidence": 10,
+    "num_tc_eligible": 4,
+    "num_context_only": 2,
+    "w1_admissibility_distribution": {
+      "admissible": 4,
+      "audit_only": 5,
+      "rejected": 1
+    },
+    "created_at_unix": 1781510201.81815,
+    "source": "direct_vlm_w1_evidence_ledger",
+    "primary_source": "image",
+    "legacy_python_semantic_conversion": false,
+    "w1_output_policy": "pure_visual_w1_plus_llm_tc_eligibility_review",
+    "w1_evidence_items_compat_alias": "reviewed_w1_trace_items",
+    "validation": {
+      "valid": true,
+      "issues": [],
+      "item_issues": [],
+      "num_items": 10
+    },
+    "eligibility_review_validation": {
+      "valid": true,
+      "issues": [],
+      "item_issues": [],
+      "num_items": 10
+    },
+    "num_generation_attempts": 2,
+    "repair_policy": "llm_retry_only_no_python_semantic_fill",
+    "w1_tc_eligibility_review_source": "llm"
+  }
+}

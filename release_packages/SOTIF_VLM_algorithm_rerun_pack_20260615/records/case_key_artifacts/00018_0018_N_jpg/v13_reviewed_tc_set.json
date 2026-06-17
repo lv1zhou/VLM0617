@@ -1,0 +1,475 @@
+{
+  "schema_version": "v13_reviewed_tc_set_v1",
+  "records": [
+    {
+      "tc_id": "TC_01",
+      "tc_statement": "Dappled shadows from overhanging trees create high-contrast patterns across the road surface and intersect the yellow dashed lane marking.",
+      "visible_condition": "Dappled shadows from overhanging trees create high-contrast patterns across the road surface and intersect the yellow dashed lane marking.",
+      "description": "Dappled shadows from overhanging trees create high-contrast patterns across the road surface and intersect the yellow dashed lane marking.",
+      "challenge_text": "Dappled shadows from overhanging trees create high-contrast patterns across the road surface and intersect the yellow dashed lane marking.",
+      "challenge_type": "",
+      "affected_operational_question": "road_structure_boundary",
+      "affected_operational_questions": [
+        "road_structure_boundary",
+        "visual_quality"
+      ],
+      "affected_functions": [
+        "road_structure_boundary",
+        "visual_quality"
+      ],
+      "secondary_questions": [
+        "visual_quality"
+      ],
+      "affected_entity_class": "road_structure",
+      "open_world_entity_label": "shadows on road surface and lane marking",
+      "scope": "global_scene",
+      "immediacy": "ego_proximal",
+      "mechanisms": [
+        "low_contrast",
+        "lane_cue_weakness"
+      ],
+      "driving_relevance": "supportive",
+      "cited_w1_evidence": [
+        "W1_E006",
+        "W1_E002"
+      ],
+      "cited_evidence_ids": [
+        "W1_E006",
+        "W1_E002"
+      ],
+      "support_w1": [
+        "W1_E006",
+        "W1_E002"
+      ],
+      "direct_support_w1": [
+        "W1_E006",
+        "W1_E002"
+      ],
+      "context_support_w1": [
+        "W1_E002"
+      ],
+      "w1_support_status": "supported",
+      "group_id": "G1",
+      "visual_trigger_group_id": "G1",
+      "visual_trigger_condition": "Dappled shadows from overhanging trees create high-contrast patterns across the road surface and intersect the yellow dashed lane marking.",
+      "composition_type": "composite",
+      "region_span": [
+        "global_scene",
+        "front_center"
+      ],
+      "visible_objects": [
+        "tree canopy shadows",
+        "yellow dashed lane marking",
+        "road surface",
+        "tree canopy",
+        "shadows"
+      ],
+      "condition_type": [
+        "visual_interference"
+      ],
+      "functional_insufficiency_hypothesis": [
+        "Lane marking detection may fail or produce false positives due to shadow-induced contrast variations."
+      ],
+      "planning_relevance_hint": [
+        "lane keeping ambiguity"
+      ],
+      "why_this_is_tc": "The visible shadow patterns reduce the contrast of lane markings and create visual noise.",
+      "tc_visual_condition_issues": [],
+      "confidence_label": "confirmed",
+      "severity_label": "medium",
+      "severity": "medium",
+      "affected_entity_or_scene_element": "lane marking and road surface",
+      "locality_or_region": "global_scene",
+      "perception_function_hint": "road_structure_boundary",
+      "functional_perception_impact": "Lane marking detection degraded by shadow contrast",
+      "mechanism_family": [
+        "low_contrast",
+        "lane_cue_weakness"
+      ],
+      "triggering_source": "overhanging tree canopy casting shadows",
+      "influenced_perception_stage": "detection",
+      "triggering_effect": "reduced detectability of lane markings",
+      "ontology_annotations": {
+        "triggering_source": "overhanging tree canopy casting shadows",
+        "influenced_perception_stage": "detection",
+        "triggering_effect": "reduced detectability of lane markings"
+      },
+      "self_consistency_score": 1.0,
+      "source": "image_first_iso21448_reviewed_tc",
+      "tc_text_quality": "image_specific",
+      "sotif_chain": {
+        "visible_condition_node": "Dappled shadows intersecting lane markings",
+        "direct_insufficiency_hypothesis": "Lane marking detection may fail or produce false positives due to shadow-induced contrast variations.",
+        "primary_affected_functions": [
+          {
+            "function": "road_structure_boundary",
+            "directness": "direct",
+            "image_grounded_reason": "Shadows obscure the yellow dashed line, reducing its contrast against the asphalt."
+          },
+          {
+            "function": "visual_quality",
+            "directness": "direct",
+            "image_grounded_reason": "High-contrast dappled lighting creates visual noise on the road surface."
+          }
+        ],
+        "secondary_possible_functions": [
+          {
+            "function": "free_space_occupancy",
+            "directness": "indirect_or_possible",
+            "image_grounded_reason": "Misinterpretation of road boundaries could affect drivable area estimation."
+          }
+        ],
+        "safety_relevance": "Incorrect lane boundary perception can lead to lane departure or improper path planning.",
+        "affected_functions": [
+          "road_structure_boundary",
+          "visual_quality"
+        ]
+      },
+      "secondary_possible_functions": [
+        {
+          "function": "free_space_occupancy",
+          "directness": "indirect_or_possible",
+          "image_grounded_reason": "Misinterpretation of road boundaries could affect drivable area estimation."
+        }
+      ],
+      "candidate_context_functions": [
+        "visual_quality",
+        "road_structure_boundary"
+      ],
+      "iso21448_review": {
+        "decision": "retain",
+        "strength": "strong",
+        "review_reason": "Valid SOTIF trigger describing visual interference with road structure.",
+        "merge_reason": "",
+        "source_tc_ids": [
+          "TC_01"
+        ],
+        "visible_text_rewrite_reason": "The text accurately describes the visible high-contrast shadow patterns intersecting the lane marking without inferring functional failure."
+      },
+      "tc_review_strength": "strong",
+      "semantic_verdict": {
+        "ordinary_visible_state": false,
+        "generic_presence_only": false,
+        "sotif_trigger_strength": "strong",
+        "has_visible_perception_limiting_condition": true,
+        "direct_functional_insufficiency_supported": true,
+        "verdict_reason": "Shadows create a specific visual interference (low contrast/lane cue weakness) that challenges lane marking detection."
+      },
+      "tc_text_self_check": {
+        "presence_only": false,
+        "visible_trigger_cue_in_text": true,
+        "tc_text_rewritten": false
+      },
+      "merge_source_tc_ids": [
+        "TC_01"
+      ]
+    },
+    {
+      "tc_id": "TC_02",
+      "tc_statement": "An overhead black rectangular sign structure is suspended over the road, appearing as a dark silhouette with no visible content.",
+      "visible_condition": "An overhead black rectangular sign structure is suspended over the road, appearing as a dark silhouette with no visible content.",
+      "description": "An overhead black rectangular sign structure is suspended over the road, appearing as a dark silhouette with no visible content.",
+      "challenge_text": "An overhead black rectangular sign structure is suspended over the road, appearing as a dark silhouette with no visible content.",
+      "challenge_type": "",
+      "affected_operational_question": "traffic_control_recognition",
+      "affected_operational_questions": [
+        "traffic_control_recognition"
+      ],
+      "affected_functions": [
+        "traffic_control_recognition"
+      ],
+      "secondary_questions": [],
+      "affected_entity_class": "traffic_control",
+      "open_world_entity_label": "overhead sign structure",
+      "scope": "front_center",
+      "immediacy": "mid_range",
+      "mechanisms": [
+        "low_contrast"
+      ],
+      "driving_relevance": "supportive",
+      "cited_w1_evidence": [
+        "W1_E010"
+      ],
+      "cited_evidence_ids": [
+        "W1_E010"
+      ],
+      "support_w1": [
+        "W1_E010"
+      ],
+      "direct_support_w1": [
+        "W1_E010"
+      ],
+      "context_support_w1": [],
+      "w1_support_status": "supported",
+      "group_id": "G2",
+      "visual_trigger_group_id": "G2",
+      "visual_trigger_condition": "An overhead black rectangular sign structure is suspended over the road, appearing as a dark silhouette with no visible content.",
+      "composition_type": "single_w1",
+      "region_span": [
+        "front_center"
+      ],
+      "visible_objects": [
+        "overhead black sign structure",
+        "overhead sign structure"
+      ],
+      "condition_type": [
+        "low_visibility"
+      ],
+      "functional_insufficiency_hypothesis": [
+        "Traffic rules or lane guidance from the overhead sign cannot be read."
+      ],
+      "planning_relevance_hint": [
+        "missing traffic rule information"
+      ],
+      "why_this_is_tc": "The sign is visible but its content is not, creating a gap in traffic control recognition.",
+      "tc_visual_condition_issues": [],
+      "confidence_label": "confirmed",
+      "severity_label": "medium",
+      "severity": "medium",
+      "affected_entity_or_scene_element": "overhead sign structure",
+      "locality_or_region": "front_center",
+      "perception_function_hint": "traffic_control_recognition",
+      "functional_perception_impact": "Sign content unreadable due to low contrast/lighting",
+      "mechanism_family": [
+        "low_contrast"
+      ],
+      "triggering_source": "overhead sign structure appearance",
+      "influenced_perception_stage": "classification",
+      "triggering_effect": "failure to read sign content",
+      "ontology_annotations": {
+        "triggering_source": "overhead sign structure appearance",
+        "influenced_perception_stage": "classification",
+        "triggering_effect": "failure to read sign content"
+      },
+      "self_consistency_score": 1.0,
+      "source": "image_first_iso21448_reviewed_tc",
+      "tc_text_quality": "image_specific",
+      "sotif_chain": {
+        "visible_condition_node": "Dark and illegible overhead sign",
+        "direct_insufficiency_hypothesis": "Traffic rules or lane guidance from the overhead sign cannot be read.",
+        "primary_affected_functions": [
+          {
+            "function": "traffic_control_recognition",
+            "directness": "direct",
+            "image_grounded_reason": "The sign content is not visible due to darkness/low contrast."
+          }
+        ],
+        "secondary_possible_functions": [
+          {
+            "function": "scene_understanding",
+            "directness": "indirect_or_possible",
+            "image_grounded_reason": "Missing traffic control info affects overall scene context."
+          }
+        ],
+        "safety_relevance": "Failure to recognize traffic control devices can lead to rule violations or unsafe maneuvers.",
+        "affected_functions": [
+          "traffic_control_recognition"
+        ]
+      },
+      "secondary_possible_functions": [
+        {
+          "function": "scene_understanding",
+          "directness": "indirect_or_possible",
+          "image_grounded_reason": "Missing traffic control info affects overall scene context."
+        }
+      ],
+      "candidate_context_functions": [
+        "traffic_control_recognition"
+      ],
+      "iso21448_review": {
+        "decision": "retain",
+        "strength": "moderate",
+        "review_reason": "Valid SOTIF trigger describing illegible traffic control device.",
+        "merge_reason": "",
+        "source_tc_ids": [
+          "TC_02"
+        ],
+        "visible_text_rewrite_reason": "Rewritten to describe the visual state (dark silhouette, no content) rather than the perceptual outcome (illegible)."
+      },
+      "tc_review_strength": "moderate",
+      "semantic_verdict": {
+        "ordinary_visible_state": false,
+        "generic_presence_only": false,
+        "sotif_trigger_strength": "moderate",
+        "has_visible_perception_limiting_condition": true,
+        "direct_functional_insufficiency_supported": true,
+        "verdict_reason": "The sign is present but its content is illegible, creating a specific recognition gap."
+      },
+      "tc_text_self_check": {
+        "presence_only": false,
+        "visible_trigger_cue_in_text": true,
+        "tc_text_rewritten": true
+      },
+      "merge_source_tc_ids": [
+        "TC_02"
+      ]
+    },
+    {
+      "tc_id": "TC_03",
+      "tc_statement": "Parked scooters on the left and right sidewalks are covered by large purple and green tarps, obscuring the underlying vehicle shape and details.",
+      "visible_condition": "Parked scooters on the left and right sidewalks are covered by large purple and green tarps, obscuring the underlying vehicle shape and details.",
+      "description": "Parked scooters on the left and right sidewalks are covered by large purple and green tarps, obscuring the underlying vehicle shape and details.",
+      "challenge_text": "Parked scooters on the left and right sidewalks are covered by large purple and green tarps, obscuring the underlying vehicle shape and details.",
+      "challenge_type": "",
+      "affected_operational_question": "classification",
+      "affected_operational_questions": [
+        "classification",
+        "existence_identity"
+      ],
+      "affected_functions": [
+        "classification",
+        "existence_identity"
+      ],
+      "secondary_questions": [
+        "existence_identity"
+      ],
+      "affected_entity_class": "vehicle",
+      "open_world_entity_label": "covered parked scooter",
+      "scope": "global_scene",
+      "immediacy": "roadside_near",
+      "mechanisms": [
+        "open_set_appearance"
+      ],
+      "driving_relevance": "supportive",
+      "cited_w1_evidence": [
+        "W1_E003",
+        "W1_E005"
+      ],
+      "cited_evidence_ids": [
+        "W1_E003",
+        "W1_E005"
+      ],
+      "support_w1": [
+        "W1_E003",
+        "W1_E005"
+      ],
+      "direct_support_w1": [
+        "W1_E003",
+        "W1_E005"
+      ],
+      "context_support_w1": [],
+      "w1_support_status": "supported",
+      "group_id": "G3",
+      "visual_trigger_group_id": "G3",
+      "visual_trigger_condition": "Parked scooters on the left and right sidewalks are covered by large purple and green tarps, obscuring the underlying vehicle shape and details.",
+      "composition_type": "composite",
+      "region_span": [
+        "left_roadside",
+        "right_roadside"
+      ],
+      "visible_objects": [
+        "parked scooter with purple cover",
+        "parked scooter with green cover"
+      ],
+      "condition_type": [
+        "open_set_appearance"
+      ],
+      "functional_insufficiency_hypothesis": [
+        "Covered scooters may be misclassified or their size/extent misjudged."
+      ],
+      "planning_relevance_hint": [
+        "obstacle avoidance sizing"
+      ],
+      "why_this_is_tc": "The covers change the visual signature of the scooters, potentially confusing classification models.",
+      "tc_visual_condition_issues": [],
+      "confidence_label": "confirmed",
+      "severity_label": "low",
+      "severity": "low",
+      "affected_entity_or_scene_element": "parked scooters",
+      "locality_or_region": "global_scene",
+      "perception_function_hint": "classification",
+      "functional_perception_impact": "Object appearance deviates from training distribution due to covers",
+      "mechanism_family": [
+        "open_set_appearance"
+      ],
+      "triggering_source": "tarps covering scooters",
+      "influenced_perception_stage": "classification",
+      "triggering_effect": "potential misclassification or size misjudgment",
+      "ontology_annotations": {
+        "triggering_source": "tarps covering scooters",
+        "influenced_perception_stage": "classification",
+        "triggering_effect": "potential misclassification or size misjudgment"
+      },
+      "self_consistency_score": 1.0,
+      "source": "image_first_iso21448_reviewed_tc",
+      "tc_text_quality": "image_specific",
+      "sotif_chain": {
+        "visible_condition_node": "Scooters covered with tarps",
+        "direct_insufficiency_hypothesis": "Covered scooters may be misclassified or their size/extent misjudged.",
+        "primary_affected_functions": [
+          {
+            "function": "classification",
+            "directness": "direct",
+            "image_grounded_reason": "The tarps change the visual signature, deviating from standard scooter appearance."
+          },
+          {
+            "function": "existence_identity",
+            "directness": "direct",
+            "image_grounded_reason": "The object might be identified as a generic obstacle rather than a specific vehicle type."
+          }
+        ],
+        "secondary_possible_functions": [
+          {
+            "function": "free_space_occupancy",
+            "directness": "indirect_or_possible",
+            "image_grounded_reason": "Misjudging the size of the covered object could affect path planning near the curb."
+          }
+        ],
+        "safety_relevance": "Misclassification of roadside objects can lead to inappropriate interaction or path planning.",
+        "affected_functions": [
+          "classification",
+          "existence_identity"
+        ]
+      },
+      "secondary_possible_functions": [
+        {
+          "function": "free_space_occupancy",
+          "directness": "indirect_or_possible",
+          "image_grounded_reason": "Misjudging the size of the covered object could affect path planning near the curb."
+        }
+      ],
+      "candidate_context_functions": [
+        "classification",
+        "existence_identity"
+      ],
+      "iso21448_review": {
+        "decision": "retain",
+        "strength": "moderate",
+        "review_reason": "Valid SOTIF trigger describing open-set appearance due to covers.",
+        "merge_reason": "",
+        "source_tc_ids": [
+          "TC_03"
+        ],
+        "visible_text_rewrite_reason": "Rewritten to focus on the concrete visual occlusion by covers rather than the abstract concept of an altered profile."
+      },
+      "tc_review_strength": "moderate",
+      "semantic_verdict": {
+        "ordinary_visible_state": false,
+        "generic_presence_only": false,
+        "sotif_trigger_strength": "moderate",
+        "has_visible_perception_limiting_condition": true,
+        "direct_functional_insufficiency_supported": true,
+        "verdict_reason": "The covers create an open-set appearance issue, challenging standard classification models."
+      },
+      "tc_text_self_check": {
+        "presence_only": false,
+        "visible_trigger_cue_in_text": true,
+        "tc_text_rewritten": true
+      },
+      "merge_source_tc_ids": [
+        "TC_03"
+      ]
+    }
+  ],
+  "audit_only_tcs": [
+    {
+      "source_tc_ids": [
+        "TC_04"
+      ],
+      "decision": "audit_only",
+      "strength": "weak",
+      "reason": "Ordinary presence of a VRU (child). While safety-relevant, the condition describes standard object presence without a specific environmental limiting cue like occlusion, extreme distance, or blur that would trigger a SOTIF insufficiency beyond standard detection requirements."
+    }
+  ],
+  "dropped_tcs": []
+}

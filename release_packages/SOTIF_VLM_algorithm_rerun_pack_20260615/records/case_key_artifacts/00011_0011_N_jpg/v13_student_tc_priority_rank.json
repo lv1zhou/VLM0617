@@ -1,0 +1,30 @@
+{
+  "schema_version": "student_tc_priority_rank_v13",
+  "ranked_tcs": [
+    {
+      "tc_id": "TC_02",
+      "student_priority_rank": 1,
+      "student_keep": true,
+      "priority_reason": "Strong review strength with a distinct visual anchor (bulky blue cover) that significantly alters the VRU signature, directly teaching classification limitations due to non-standard appearance.",
+      "unique_pl_coverage": [
+        "PL_object_classification_limitation"
+      ]
+    },
+    {
+      "tc_id": "TC_03",
+      "student_priority_rank": 2,
+      "student_keep": true,
+      "priority_reason": "Essential for covering the unique PL_vru_observability_limitation; addresses the challenge of detecting small, distant pedestrians near cluttered backgrounds (parked cars).",
+      "unique_pl_coverage": [
+        "PL_vru_observability_limitation",
+        "PL_object_classification_limitation"
+      ]
+    }
+  ],
+  "ranking_notes": "Selected both active TCs to ensure full coverage of active PLs. TC_02 is ranked first due to its 'strong' review status and highly specific visual trigger (blue windbreaker) which is an excellent teaching example for classification errors. TC_03 is ranked second as it is the only TC covering the observability limitation PL.",
+  "ranking_meta": {
+    "source": "llm_student_tc_priority_rank",
+    "num_active_tcs": 2,
+    "num_ranked_tcs": 2
+  }
+}

@@ -1,0 +1,3239 @@
+{
+  "schema_version": "w1_evidence_ledger_v3",
+  "w1_visual_evidence_items": [
+    {
+      "evidence_id": "W1_E001",
+      "region": "left_adjacent_lane",
+      "visible_anchor": "Dark SUV",
+      "visible_state": "Driving in the left lane with brake lights illuminated",
+      "visual_cues": [
+        "red taillights",
+        "dark paint"
+      ],
+      "object_terms": [
+        "SUV",
+        "vehicle"
+      ],
+      "evidence_phrase": "A dark SUV is driving in the left lane with its brake lights illuminated.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E002",
+      "region": "front_left",
+      "visible_anchor": "White sedan",
+      "visible_state": "Positioned in the lane to the left of the center with brake lights on",
+      "visual_cues": [
+        "white paint",
+        "red taillights"
+      ],
+      "object_terms": [
+        "sedan",
+        "car"
+      ],
+      "evidence_phrase": "A white sedan is positioned in the left lane with brake lights on.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E003",
+      "region": "front_center",
+      "visible_anchor": "Blue sedan",
+      "visible_state": "Centered in the lane directly ahead with brake lights illuminated",
+      "visual_cues": [
+        "blue paint",
+        "red taillights"
+      ],
+      "object_terms": [
+        "sedan",
+        "car"
+      ],
+      "evidence_phrase": "A blue sedan is directly ahead in the center lane with brake lights illuminated.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E004",
+      "region": "front_right",
+      "visible_anchor": "White sedan",
+      "visible_state": "Positioned in the right lane with brake lights illuminated",
+      "visual_cues": [
+        "white paint",
+        "red taillights"
+      ],
+      "object_terms": [
+        "sedan",
+        "car"
+      ],
+      "evidence_phrase": "A white sedan is in the right lane with brake lights illuminated.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E005",
+      "region": "far_ahead",
+      "visible_anchor": "Traffic signal gantry",
+      "visible_state": "Overhead signals showing a red light on the left and a green light on the right",
+      "visual_cues": [
+        "red light",
+        "green light",
+        "overhead structure"
+      ],
+      "object_terms": [
+        "traffic light",
+        "signal"
+      ],
+      "evidence_phrase": "Overhead traffic signals show a red light and a green light.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E006",
+      "region": "left_roadside",
+      "visible_anchor": "Yellow temporary barriers",
+      "visible_state": "Lining the left side of the road, separating the driving lanes",
+      "visual_cues": [
+        "yellow color",
+        "metal rails"
+      ],
+      "object_terms": [
+        "barrier",
+        "fence"
+      ],
+      "evidence_phrase": "Yellow temporary barriers line the left side of the road.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E007",
+      "region": "right_roadside",
+      "visible_anchor": "Green construction fencing",
+      "visible_state": "Continuous barrier running along the right side of the road",
+      "visual_cues": [
+        "green mesh",
+        "metal posts"
+      ],
+      "object_terms": [
+        "fence",
+        "barrier"
+      ],
+      "evidence_phrase": "Green construction fencing runs along the right side of the road.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E008",
+      "region": "right_roadside",
+      "visible_anchor": "Tall construction crane",
+      "visible_state": "Vertical lattice structure rising high above the construction site",
+      "visual_cues": [
+        "lattice structure",
+        "tall tower"
+      ],
+      "object_terms": [
+        "crane",
+        "construction equipment"
+      ],
+      "evidence_phrase": "A tall construction crane is visible on the right side behind the fencing.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E009",
+      "region": "far_ahead",
+      "visible_anchor": "Heavy truck with crane arm",
+      "visible_state": "Large vehicle with a green crane arm visible further up the road",
+      "visual_cues": [
+        "grey cab",
+        "green arm"
+      ],
+      "object_terms": [
+        "truck",
+        "crane vehicle"
+      ],
+      "evidence_phrase": "A heavy truck with a green crane arm is visible further ahead.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E010",
+      "region": "right_roadside",
+      "visible_anchor": "Red and white bollards",
+      "visible_state": "Vertical posts located in the bottom right foreground",
+      "visual_cues": [
+        "red and white stripes"
+      ],
+      "object_terms": [
+        "bollard",
+        "post"
+      ],
+      "evidence_phrase": "Red and white striped bollards are visible in the bottom right foreground.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E011",
+      "region": "front_center",
+      "visible_anchor": "Dashed white lane line",
+      "visible_state": "Marking on the road surface separating the lanes",
+      "visual_cues": [
+        "white paint",
+        "dashed line"
+      ],
+      "object_terms": [
+        "lane marking",
+        "road line"
+      ],
+      "evidence_phrase": "A dashed white lane marking is visible on the road surface in the foreground.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E012",
+      "region": "global_scene",
+      "visible_anchor": "Overcast sky",
+      "visible_state": "Grey cloudy sky covering the entire scene",
+      "visual_cues": [
+        "grey clouds",
+        "diffuse light"
+      ],
+      "object_terms": [
+        "sky",
+        "weather"
+      ],
+      "evidence_phrase": "The sky is overcast with grey clouds providing diffuse lighting.",
+      "confidence": "high"
+    }
+  ],
+  "w1_tc_eligibility_review": [
+    {
+      "evidence_id": "W1_E001",
+      "tc_eligibility": "audit_only",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "Dark SUV",
+      "visual_state": "clear",
+      "candidate_mechanisms": [],
+      "candidate_functions": [],
+      "driving_relevance": "supportive",
+      "visual_trigger_reason": "Standard vehicle in adjacent lane; no specific perception-limiting condition observed, useful for traffic flow context.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E002",
+      "tc_eligibility": "audit_only",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "White sedan",
+      "visual_state": "clear",
+      "candidate_mechanisms": [],
+      "candidate_functions": [],
+      "driving_relevance": "supportive",
+      "visual_trigger_reason": "Standard vehicle in traffic; no specific perception-limiting condition observed.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E003",
+      "tc_eligibility": "audit_only",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "Blue sedan",
+      "visual_state": "clear",
+      "candidate_mechanisms": [],
+      "candidate_functions": [],
+      "driving_relevance": "critical",
+      "visual_trigger_reason": "Lead vehicle directly ahead; clearly visible with brake lights on, standard driving scenario without specific SOTIF trigger ambiguity.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E004",
+      "tc_eligibility": "audit_only",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "White sedan",
+      "visual_state": "clear",
+      "candidate_mechanisms": [],
+      "candidate_functions": [],
+      "driving_relevance": "supportive",
+      "visual_trigger_reason": "Standard vehicle in right lane; clearly visible.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E005",
+      "tc_eligibility": "eligible",
+      "functional_entity_class": "traffic_control",
+      "open_world_label": "Traffic signal gantry",
+      "visual_state": "clear",
+      "candidate_mechanisms": [
+        "temporary_traffic_control",
+        "rule_semantics_ambiguity"
+      ],
+      "candidate_functions": [
+        "traffic_control_recognition"
+      ],
+      "driving_relevance": "critical",
+      "visual_trigger_reason": "Traffic signals showing simultaneous red and green lights in a construction zone context; requires precise recognition of lane-specific rules which may be ambiguous or temporary.",
+      "review_confidence": "probable"
+    },
+    {
+      "evidence_id": "W1_E006",
+      "tc_eligibility": "eligible",
+      "functional_entity_class": "road_structure",
+      "open_world_label": "Yellow temporary barriers",
+      "visual_state": "clear",
+      "candidate_mechanisms": [
+        "temporary_traffic_control"
+      ],
+      "candidate_functions": [
+        "road_structure_boundary",
+        "free_space_occupancy"
+      ],
+      "driving_relevance": "critical",
+      "visual_trigger_reason": "Temporary barriers defining the left lane boundary in a construction zone; critical for defining the drivable free space and road structure.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E007",
+      "tc_eligibility": "eligible",
+      "functional_entity_class": "road_structure",
+      "open_world_label": "Green construction fencing",
+      "visual_state": "clear",
+      "candidate_mechanisms": [
+        "roadside_screening"
+      ],
+      "candidate_functions": [
+        "road_structure_boundary"
+      ],
+      "driving_relevance": "supportive",
+      "visual_trigger_reason": "Continuous fencing screening the right roadside construction area; defines the road edge and limits visibility of the roadside environment.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E008",
+      "tc_eligibility": "audit_only",
+      "functional_entity_class": "background_artifact",
+      "open_world_label": "Tall construction crane",
+      "visual_state": "clear",
+      "candidate_mechanisms": [],
+      "candidate_functions": [],
+      "driving_relevance": "context_only",
+      "visual_trigger_reason": "Background construction equipment; not directly driving-relevant but provides context for the construction zone.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E009",
+      "tc_eligibility": "audit_only",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "Heavy truck with crane arm",
+      "visual_state": "clear",
+      "candidate_mechanisms": [
+        "far_distance"
+      ],
+      "candidate_functions": [],
+      "driving_relevance": "supportive",
+      "visual_trigger_reason": "Large vehicle further ahead; visible but distant, useful for anticipating traffic flow in construction zone.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E010",
+      "tc_eligibility": "eligible",
+      "functional_entity_class": "road_structure",
+      "open_world_label": "Red and white bollards",
+      "visual_state": "clear",
+      "candidate_mechanisms": [
+        "temporary_traffic_control"
+      ],
+      "candidate_functions": [
+        "road_structure_boundary"
+      ],
+      "driving_relevance": "supportive",
+      "visual_trigger_reason": "Temporary bollards in foreground marking the right edge of the drivable area; critical for defining free space boundary in construction zone.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E011",
+      "tc_eligibility": "audit_only",
+      "functional_entity_class": "road_structure",
+      "open_world_label": "Dashed white lane line",
+      "visual_state": "clear",
+      "candidate_mechanisms": [],
+      "candidate_functions": [],
+      "driving_relevance": "supportive",
+      "visual_trigger_reason": "Standard lane marking; clearly visible and consistent with lane structure, no specific weakness observed.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E012",
+      "tc_eligibility": "audit_only",
+      "functional_entity_class": "visibility_field",
+      "open_world_label": "Overcast sky",
+      "visual_state": "degraded",
+      "candidate_mechanisms": [
+        "low_light"
+      ],
+      "candidate_functions": [],
+      "driving_relevance": "context_only",
+      "visual_trigger_reason": "Overcast conditions providing diffuse lighting; general environmental context, slightly degraded visibility but not a specific trigger.",
+      "review_confidence": "confirmed"
+    }
+  ],
+  "reviewed_w1_trace_items": [
+    {
+      "evidence_id": "W1_E001",
+      "source_ref": "image_direct_W1_E001",
+      "source_bucket": "direct_image",
+      "region": "left_adjacent_lane",
+      "raw_visual_claim": "A dark SUV is driving in the left lane with its brake lights illuminated.",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "Dark SUV",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "Dark SUV",
+        "visible_state": "Driving in the left lane with brake lights illuminated",
+        "visual_cues": [
+          "red taillights",
+          "dark paint"
+        ],
+        "object_terms": [
+          "SUV",
+          "vehicle"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E001",
+        "tc_eligibility": "audit_only",
+        "functional_entity_class": "vehicle",
+        "open_world_label": "Dark SUV",
+        "visual_state": "clear",
+        "candidate_mechanisms": [],
+        "candidate_functions": [],
+        "driving_relevance": "supportive",
+        "visual_trigger_reason": "Standard vehicle in adjacent lane; no specific perception-limiting condition observed, useful for traffic flow context.",
+        "review_confidence": "confirmed"
+      },
+      "area": "left_adjacent_lane",
+      "anchor_terms": [
+        "Dark SUV",
+        "SUV",
+        "vehicle"
+      ],
+      "state_terms": [
+        "Driving in the left lane with brake lights illuminated"
+      ],
+      "cue_terms": [
+        "red taillights",
+        "dark paint"
+      ],
+      "entity_terms": [
+        "SUV",
+        "vehicle"
+      ],
+      "element_evidence": {
+        "area": "left_adjacent_lane",
+        "anchor_terms": [
+          "Dark SUV",
+          "SUV",
+          "vehicle"
+        ],
+        "state_terms": [
+          "Driving in the left lane with brake lights illuminated"
+        ],
+        "cue_terms": [
+          "red taillights",
+          "dark paint"
+        ],
+        "entity_terms": [
+          "SUV",
+          "vehicle"
+        ]
+      },
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "Standard vehicle in adjacent lane; no specific perception-limiting condition observed, useful for traffic flow context."
+      ],
+      "eligible_for_tc": false,
+      "eligibility_reason": "Standard vehicle in adjacent lane; no specific perception-limiting condition observed, useful for traffic flow context."
+    },
+    {
+      "evidence_id": "W1_E002",
+      "source_ref": "image_direct_W1_E002",
+      "source_bucket": "direct_image",
+      "region": "front_left",
+      "raw_visual_claim": "A white sedan is positioned in the left lane with brake lights on.",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "White sedan",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "White sedan",
+        "visible_state": "Positioned in the lane to the left of the center with brake lights on",
+        "visual_cues": [
+          "white paint",
+          "red taillights"
+        ],
+        "object_terms": [
+          "sedan",
+          "car"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E002",
+        "tc_eligibility": "audit_only",
+        "functional_entity_class": "vehicle",
+        "open_world_label": "White sedan",
+        "visual_state": "clear",
+        "candidate_mechanisms": [],
+        "candidate_functions": [],
+        "driving_relevance": "supportive",
+        "visual_trigger_reason": "Standard vehicle in traffic; no specific perception-limiting condition observed.",
+        "review_confidence": "confirmed"
+      },
+      "area": "front_left",
+      "anchor_terms": [
+        "White sedan",
+        "sedan",
+        "car"
+      ],
+      "state_terms": [
+        "Positioned in the lane to the left of the center with brake lights on"
+      ],
+      "cue_terms": [
+        "white paint",
+        "red taillights"
+      ],
+      "entity_terms": [
+        "sedan",
+        "car"
+      ],
+      "element_evidence": {
+        "area": "front_left",
+        "anchor_terms": [
+          "White sedan",
+          "sedan",
+          "car"
+        ],
+        "state_terms": [
+          "Positioned in the lane to the left of the center with brake lights on"
+        ],
+        "cue_terms": [
+          "white paint",
+          "red taillights"
+        ],
+        "entity_terms": [
+          "sedan",
+          "car"
+        ]
+      },
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "Standard vehicle in traffic; no specific perception-limiting condition observed."
+      ],
+      "eligible_for_tc": false,
+      "eligibility_reason": "Standard vehicle in traffic; no specific perception-limiting condition observed."
+    },
+    {
+      "evidence_id": "W1_E003",
+      "source_ref": "image_direct_W1_E003",
+      "source_bucket": "direct_image",
+      "region": "front_center",
+      "raw_visual_claim": "A blue sedan is directly ahead in the center lane with brake lights illuminated.",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "Blue sedan",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "critical",
+      "affected_driving_question_candidates": [],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "Blue sedan",
+        "visible_state": "Centered in the lane directly ahead with brake lights illuminated",
+        "visual_cues": [
+          "blue paint",
+          "red taillights"
+        ],
+        "object_terms": [
+          "sedan",
+          "car"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E003",
+        "tc_eligibility": "audit_only",
+        "functional_entity_class": "vehicle",
+        "open_world_label": "Blue sedan",
+        "visual_state": "clear",
+        "candidate_mechanisms": [],
+        "candidate_functions": [],
+        "driving_relevance": "critical",
+        "visual_trigger_reason": "Lead vehicle directly ahead; clearly visible with brake lights on, standard driving scenario without specific SOTIF trigger ambiguity.",
+        "review_confidence": "confirmed"
+      },
+      "area": "front_center",
+      "anchor_terms": [
+        "Blue sedan",
+        "sedan",
+        "car"
+      ],
+      "state_terms": [
+        "Centered in the lane directly ahead with brake lights illuminated"
+      ],
+      "cue_terms": [
+        "blue paint",
+        "red taillights"
+      ],
+      "entity_terms": [
+        "sedan",
+        "car"
+      ],
+      "element_evidence": {
+        "area": "front_center",
+        "anchor_terms": [
+          "Blue sedan",
+          "sedan",
+          "car"
+        ],
+        "state_terms": [
+          "Centered in the lane directly ahead with brake lights illuminated"
+        ],
+        "cue_terms": [
+          "blue paint",
+          "red taillights"
+        ],
+        "entity_terms": [
+          "sedan",
+          "car"
+        ]
+      },
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "Lead vehicle directly ahead; clearly visible with brake lights on, standard driving scenario without specific SOTIF trigger ambiguity."
+      ],
+      "eligible_for_tc": false,
+      "eligibility_reason": "Lead vehicle directly ahead; clearly visible with brake lights on, standard driving scenario without specific SOTIF trigger ambiguity."
+    },
+    {
+      "evidence_id": "W1_E004",
+      "source_ref": "image_direct_W1_E004",
+      "source_bucket": "direct_image",
+      "region": "front_right",
+      "raw_visual_claim": "A white sedan is in the right lane with brake lights illuminated.",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "White sedan",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "White sedan",
+        "visible_state": "Positioned in the right lane with brake lights illuminated",
+        "visual_cues": [
+          "white paint",
+          "red taillights"
+        ],
+        "object_terms": [
+          "sedan",
+          "car"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E004",
+        "tc_eligibility": "audit_only",
+        "functional_entity_class": "vehicle",
+        "open_world_label": "White sedan",
+        "visual_state": "clear",
+        "candidate_mechanisms": [],
+        "candidate_functions": [],
+        "driving_relevance": "supportive",
+        "visual_trigger_reason": "Standard vehicle in right lane; clearly visible.",
+        "review_confidence": "confirmed"
+      },
+      "area": "front_right",
+      "anchor_terms": [
+        "White sedan",
+        "sedan",
+        "car"
+      ],
+      "state_terms": [
+        "Positioned in the right lane with brake lights illuminated"
+      ],
+      "cue_terms": [
+        "white paint",
+        "red taillights"
+      ],
+      "entity_terms": [
+        "sedan",
+        "car"
+      ],
+      "element_evidence": {
+        "area": "front_right",
+        "anchor_terms": [
+          "White sedan",
+          "sedan",
+          "car"
+        ],
+        "state_terms": [
+          "Positioned in the right lane with brake lights illuminated"
+        ],
+        "cue_terms": [
+          "white paint",
+          "red taillights"
+        ],
+        "entity_terms": [
+          "sedan",
+          "car"
+        ]
+      },
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "Standard vehicle in right lane; clearly visible."
+      ],
+      "eligible_for_tc": false,
+      "eligibility_reason": "Standard vehicle in right lane; clearly visible."
+    },
+    {
+      "evidence_id": "W1_E005",
+      "source_ref": "image_direct_W1_E005",
+      "source_bucket": "direct_image",
+      "region": "far_ahead",
+      "raw_visual_claim": "Overhead traffic signals show a red light and a green light.",
+      "functional_entity_class": "traffic_control",
+      "open_world_label": "Traffic signal gantry",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "temporary_traffic_control",
+        "rule_semantics_ambiguity"
+      ],
+      "driving_relevance": "critical",
+      "affected_driving_question_candidates": [
+        "traffic_control_recognition"
+      ],
+      "confidence_label": "probable",
+      "w1_visual_evidence": {
+        "visible_anchor": "Traffic signal gantry",
+        "visible_state": "Overhead signals showing a red light on the left and a green light on the right",
+        "visual_cues": [
+          "red light",
+          "green light",
+          "overhead structure"
+        ],
+        "object_terms": [
+          "traffic light",
+          "signal"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E005",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "traffic_control",
+        "open_world_label": "Traffic signal gantry",
+        "visual_state": "clear",
+        "candidate_mechanisms": [
+          "temporary_traffic_control",
+          "rule_semantics_ambiguity"
+        ],
+        "candidate_functions": [
+          "traffic_control_recognition"
+        ],
+        "driving_relevance": "critical",
+        "visual_trigger_reason": "Traffic signals showing simultaneous red and green lights in a construction zone context; requires precise recognition of lane-specific rules which may be ambiguous or temporary.",
+        "review_confidence": "probable"
+      },
+      "area": "far_ahead",
+      "anchor_terms": [
+        "Traffic signal gantry",
+        "traffic light",
+        "signal"
+      ],
+      "state_terms": [
+        "Overhead signals showing a red light on the left and a green light on the right"
+      ],
+      "cue_terms": [
+        "red light",
+        "green light",
+        "overhead structure"
+      ],
+      "entity_terms": [
+        "traffic light",
+        "signal"
+      ],
+      "element_evidence": {
+        "area": "far_ahead",
+        "anchor_terms": [
+          "Traffic signal gantry",
+          "traffic light",
+          "signal"
+        ],
+        "state_terms": [
+          "Overhead signals showing a red light on the left and a green light on the right"
+        ],
+        "cue_terms": [
+          "red light",
+          "green light",
+          "overhead structure"
+        ],
+        "entity_terms": [
+          "traffic light",
+          "signal"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "Traffic signals showing simultaneous red and green lights in a construction zone context; requires precise recognition of lane-specific rules which may be ambiguous or temporary."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "Traffic signals showing simultaneous red and green lights in a construction zone context; requires precise recognition of lane-specific rules which may be ambiguous or temporary."
+    },
+    {
+      "evidence_id": "W1_E006",
+      "source_ref": "image_direct_W1_E006",
+      "source_bucket": "direct_image",
+      "region": "left_roadside",
+      "raw_visual_claim": "Yellow temporary barriers line the left side of the road.",
+      "functional_entity_class": "road_structure",
+      "open_world_label": "Yellow temporary barriers",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "temporary_traffic_control"
+      ],
+      "driving_relevance": "critical",
+      "affected_driving_question_candidates": [
+        "road_structure_boundary",
+        "free_space_occupancy"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "Yellow temporary barriers",
+        "visible_state": "Lining the left side of the road, separating the driving lanes",
+        "visual_cues": [
+          "yellow color",
+          "metal rails"
+        ],
+        "object_terms": [
+          "barrier",
+          "fence"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E006",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "road_structure",
+        "open_world_label": "Yellow temporary barriers",
+        "visual_state": "clear",
+        "candidate_mechanisms": [
+          "temporary_traffic_control"
+        ],
+        "candidate_functions": [
+          "road_structure_boundary",
+          "free_space_occupancy"
+        ],
+        "driving_relevance": "critical",
+        "visual_trigger_reason": "Temporary barriers defining the left lane boundary in a construction zone; critical for defining the drivable free space and road structure.",
+        "review_confidence": "confirmed"
+      },
+      "area": "left_roadside",
+      "anchor_terms": [
+        "Yellow temporary barriers",
+        "barrier",
+        "fence"
+      ],
+      "state_terms": [
+        "Lining the left side of the road, separating the driving lanes"
+      ],
+      "cue_terms": [
+        "yellow color",
+        "metal rails"
+      ],
+      "entity_terms": [
+        "barrier",
+        "fence"
+      ],
+      "element_evidence": {
+        "area": "left_roadside",
+        "anchor_terms": [
+          "Yellow temporary barriers",
+          "barrier",
+          "fence"
+        ],
+        "state_terms": [
+          "Lining the left side of the road, separating the driving lanes"
+        ],
+        "cue_terms": [
+          "yellow color",
+          "metal rails"
+        ],
+        "entity_terms": [
+          "barrier",
+          "fence"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "Temporary barriers defining the left lane boundary in a construction zone; critical for defining the drivable free space and road structure."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "Temporary barriers defining the left lane boundary in a construction zone; critical for defining the drivable free space and road structure."
+    },
+    {
+      "evidence_id": "W1_E007",
+      "source_ref": "image_direct_W1_E007",
+      "source_bucket": "direct_image",
+      "region": "right_roadside",
+      "raw_visual_claim": "Green construction fencing runs along the right side of the road.",
+      "functional_entity_class": "road_structure",
+      "open_world_label": "Green construction fencing",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "roadside_screening"
+      ],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [
+        "road_structure_boundary"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "Green construction fencing",
+        "visible_state": "Continuous barrier running along the right side of the road",
+        "visual_cues": [
+          "green mesh",
+          "metal posts"
+        ],
+        "object_terms": [
+          "fence",
+          "barrier"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E007",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "road_structure",
+        "open_world_label": "Green construction fencing",
+        "visual_state": "clear",
+        "candidate_mechanisms": [
+          "roadside_screening"
+        ],
+        "candidate_functions": [
+          "road_structure_boundary"
+        ],
+        "driving_relevance": "supportive",
+        "visual_trigger_reason": "Continuous fencing screening the right roadside construction area; defines the road edge and limits visibility of the roadside environment.",
+        "review_confidence": "confirmed"
+      },
+      "area": "right_roadside",
+      "anchor_terms": [
+        "Green construction fencing",
+        "fence",
+        "barrier"
+      ],
+      "state_terms": [
+        "Continuous barrier running along the right side of the road"
+      ],
+      "cue_terms": [
+        "green mesh",
+        "metal posts"
+      ],
+      "entity_terms": [
+        "fence",
+        "barrier"
+      ],
+      "element_evidence": {
+        "area": "right_roadside",
+        "anchor_terms": [
+          "Green construction fencing",
+          "fence",
+          "barrier"
+        ],
+        "state_terms": [
+          "Continuous barrier running along the right side of the road"
+        ],
+        "cue_terms": [
+          "green mesh",
+          "metal posts"
+        ],
+        "entity_terms": [
+          "fence",
+          "barrier"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "Continuous fencing screening the right roadside construction area; defines the road edge and limits visibility of the roadside environment."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "Continuous fencing screening the right roadside construction area; defines the road edge and limits visibility of the roadside environment."
+    },
+    {
+      "evidence_id": "W1_E008",
+      "source_ref": "image_direct_W1_E008",
+      "source_bucket": "direct_image",
+      "region": "right_roadside",
+      "raw_visual_claim": "A tall construction crane is visible on the right side behind the fencing.",
+      "functional_entity_class": "background_artifact",
+      "open_world_label": "Tall construction crane",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "context_only",
+      "affected_driving_question_candidates": [],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "Tall construction crane",
+        "visible_state": "Vertical lattice structure rising high above the construction site",
+        "visual_cues": [
+          "lattice structure",
+          "tall tower"
+        ],
+        "object_terms": [
+          "crane",
+          "construction equipment"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E008",
+        "tc_eligibility": "audit_only",
+        "functional_entity_class": "background_artifact",
+        "open_world_label": "Tall construction crane",
+        "visual_state": "clear",
+        "candidate_mechanisms": [],
+        "candidate_functions": [],
+        "driving_relevance": "context_only",
+        "visual_trigger_reason": "Background construction equipment; not directly driving-relevant but provides context for the construction zone.",
+        "review_confidence": "confirmed"
+      },
+      "area": "right_roadside",
+      "anchor_terms": [
+        "Tall construction crane",
+        "crane",
+        "construction equipment"
+      ],
+      "state_terms": [
+        "Vertical lattice structure rising high above the construction site"
+      ],
+      "cue_terms": [
+        "lattice structure",
+        "tall tower"
+      ],
+      "entity_terms": [
+        "crane",
+        "construction equipment"
+      ],
+      "element_evidence": {
+        "area": "right_roadside",
+        "anchor_terms": [
+          "Tall construction crane",
+          "crane",
+          "construction equipment"
+        ],
+        "state_terms": [
+          "Vertical lattice structure rising high above the construction site"
+        ],
+        "cue_terms": [
+          "lattice structure",
+          "tall tower"
+        ],
+        "entity_terms": [
+          "crane",
+          "construction equipment"
+        ]
+      },
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "Background construction equipment; not directly driving-relevant but provides context for the construction zone."
+      ],
+      "eligible_for_tc": false,
+      "eligibility_reason": "Background construction equipment; not directly driving-relevant but provides context for the construction zone."
+    },
+    {
+      "evidence_id": "W1_E009",
+      "source_ref": "image_direct_W1_E009",
+      "source_bucket": "direct_image",
+      "region": "far_ahead",
+      "raw_visual_claim": "A heavy truck with a green crane arm is visible further ahead.",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "Heavy truck with crane arm",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "far_distance"
+      ],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "Heavy truck with crane arm",
+        "visible_state": "Large vehicle with a green crane arm visible further up the road",
+        "visual_cues": [
+          "grey cab",
+          "green arm"
+        ],
+        "object_terms": [
+          "truck",
+          "crane vehicle"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E009",
+        "tc_eligibility": "audit_only",
+        "functional_entity_class": "vehicle",
+        "open_world_label": "Heavy truck with crane arm",
+        "visual_state": "clear",
+        "candidate_mechanisms": [
+          "far_distance"
+        ],
+        "candidate_functions": [],
+        "driving_relevance": "supportive",
+        "visual_trigger_reason": "Large vehicle further ahead; visible but distant, useful for anticipating traffic flow in construction zone.",
+        "review_confidence": "confirmed"
+      },
+      "area": "far_ahead",
+      "anchor_terms": [
+        "Heavy truck with crane arm",
+        "truck",
+        "crane vehicle"
+      ],
+      "state_terms": [
+        "Large vehicle with a green crane arm visible further up the road"
+      ],
+      "cue_terms": [
+        "grey cab",
+        "green arm"
+      ],
+      "entity_terms": [
+        "truck",
+        "crane vehicle"
+      ],
+      "element_evidence": {
+        "area": "far_ahead",
+        "anchor_terms": [
+          "Heavy truck with crane arm",
+          "truck",
+          "crane vehicle"
+        ],
+        "state_terms": [
+          "Large vehicle with a green crane arm visible further up the road"
+        ],
+        "cue_terms": [
+          "grey cab",
+          "green arm"
+        ],
+        "entity_terms": [
+          "truck",
+          "crane vehicle"
+        ]
+      },
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "Large vehicle further ahead; visible but distant, useful for anticipating traffic flow in construction zone."
+      ],
+      "eligible_for_tc": false,
+      "eligibility_reason": "Large vehicle further ahead; visible but distant, useful for anticipating traffic flow in construction zone."
+    },
+    {
+      "evidence_id": "W1_E010",
+      "source_ref": "image_direct_W1_E010",
+      "source_bucket": "direct_image",
+      "region": "right_roadside",
+      "raw_visual_claim": "Red and white striped bollards are visible in the bottom right foreground.",
+      "functional_entity_class": "road_structure",
+      "open_world_label": "Red and white bollards",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "temporary_traffic_control"
+      ],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [
+        "road_structure_boundary"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "Red and white bollards",
+        "visible_state": "Vertical posts located in the bottom right foreground",
+        "visual_cues": [
+          "red and white stripes"
+        ],
+        "object_terms": [
+          "bollard",
+          "post"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E010",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "road_structure",
+        "open_world_label": "Red and white bollards",
+        "visual_state": "clear",
+        "candidate_mechanisms": [
+          "temporary_traffic_control"
+        ],
+        "candidate_functions": [
+          "road_structure_boundary"
+        ],
+        "driving_relevance": "supportive",
+        "visual_trigger_reason": "Temporary bollards in foreground marking the right edge of the drivable area; critical for defining free space boundary in construction zone.",
+        "review_confidence": "confirmed"
+      },
+      "area": "right_roadside",
+      "anchor_terms": [
+        "Red and white bollards",
+        "bollard",
+        "post"
+      ],
+      "state_terms": [
+        "Vertical posts located in the bottom right foreground"
+      ],
+      "cue_terms": [
+        "red and white stripes"
+      ],
+      "entity_terms": [
+        "bollard",
+        "post"
+      ],
+      "element_evidence": {
+        "area": "right_roadside",
+        "anchor_terms": [
+          "Red and white bollards",
+          "bollard",
+          "post"
+        ],
+        "state_terms": [
+          "Vertical posts located in the bottom right foreground"
+        ],
+        "cue_terms": [
+          "red and white stripes"
+        ],
+        "entity_terms": [
+          "bollard",
+          "post"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "Temporary bollards in foreground marking the right edge of the drivable area; critical for defining free space boundary in construction zone."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "Temporary bollards in foreground marking the right edge of the drivable area; critical for defining free space boundary in construction zone."
+    },
+    {
+      "evidence_id": "W1_E011",
+      "source_ref": "image_direct_W1_E011",
+      "source_bucket": "direct_image",
+      "region": "front_center",
+      "raw_visual_claim": "A dashed white lane marking is visible on the road surface in the foreground.",
+      "functional_entity_class": "road_structure",
+      "open_world_label": "Dashed white lane line",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "Dashed white lane line",
+        "visible_state": "Marking on the road surface separating the lanes",
+        "visual_cues": [
+          "white paint",
+          "dashed line"
+        ],
+        "object_terms": [
+          "lane marking",
+          "road line"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E011",
+        "tc_eligibility": "audit_only",
+        "functional_entity_class": "road_structure",
+        "open_world_label": "Dashed white lane line",
+        "visual_state": "clear",
+        "candidate_mechanisms": [],
+        "candidate_functions": [],
+        "driving_relevance": "supportive",
+        "visual_trigger_reason": "Standard lane marking; clearly visible and consistent with lane structure, no specific weakness observed.",
+        "review_confidence": "confirmed"
+      },
+      "area": "front_center",
+      "anchor_terms": [
+        "Dashed white lane line",
+        "lane marking",
+        "road line"
+      ],
+      "state_terms": [
+        "Marking on the road surface separating the lanes"
+      ],
+      "cue_terms": [
+        "white paint",
+        "dashed line"
+      ],
+      "entity_terms": [
+        "lane marking",
+        "road line"
+      ],
+      "element_evidence": {
+        "area": "front_center",
+        "anchor_terms": [
+          "Dashed white lane line",
+          "lane marking",
+          "road line"
+        ],
+        "state_terms": [
+          "Marking on the road surface separating the lanes"
+        ],
+        "cue_terms": [
+          "white paint",
+          "dashed line"
+        ],
+        "entity_terms": [
+          "lane marking",
+          "road line"
+        ]
+      },
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "Standard lane marking; clearly visible and consistent with lane structure, no specific weakness observed."
+      ],
+      "eligible_for_tc": false,
+      "eligibility_reason": "Standard lane marking; clearly visible and consistent with lane structure, no specific weakness observed."
+    },
+    {
+      "evidence_id": "W1_E012",
+      "source_ref": "image_direct_W1_E012",
+      "source_bucket": "direct_image",
+      "region": "global_scene",
+      "raw_visual_claim": "The sky is overcast with grey clouds providing diffuse lighting.",
+      "functional_entity_class": "visibility_field",
+      "open_world_label": "Overcast sky",
+      "visual_state": "degraded",
+      "degradation_mechanisms": [
+        "low_light"
+      ],
+      "driving_relevance": "context_only",
+      "affected_driving_question_candidates": [],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "Overcast sky",
+        "visible_state": "Grey cloudy sky covering the entire scene",
+        "visual_cues": [
+          "grey clouds",
+          "diffuse light"
+        ],
+        "object_terms": [
+          "sky",
+          "weather"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E012",
+        "tc_eligibility": "audit_only",
+        "functional_entity_class": "visibility_field",
+        "open_world_label": "Overcast sky",
+        "visual_state": "degraded",
+        "candidate_mechanisms": [
+          "low_light"
+        ],
+        "candidate_functions": [],
+        "driving_relevance": "context_only",
+        "visual_trigger_reason": "Overcast conditions providing diffuse lighting; general environmental context, slightly degraded visibility but not a specific trigger.",
+        "review_confidence": "confirmed"
+      },
+      "area": "global_scene",
+      "anchor_terms": [
+        "Overcast sky",
+        "sky",
+        "weather"
+      ],
+      "state_terms": [
+        "Grey cloudy sky covering the entire scene"
+      ],
+      "cue_terms": [
+        "grey clouds",
+        "diffuse light"
+      ],
+      "entity_terms": [
+        "sky",
+        "weather"
+      ],
+      "element_evidence": {
+        "area": "global_scene",
+        "anchor_terms": [
+          "Overcast sky",
+          "sky",
+          "weather"
+        ],
+        "state_terms": [
+          "Grey cloudy sky covering the entire scene"
+        ],
+        "cue_terms": [
+          "grey clouds",
+          "diffuse light"
+        ],
+        "entity_terms": [
+          "sky",
+          "weather"
+        ]
+      },
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "Overcast conditions providing diffuse lighting; general environmental context, slightly degraded visibility but not a specific trigger."
+      ],
+      "eligible_for_tc": false,
+      "eligibility_reason": "Overcast conditions providing diffuse lighting; general environmental context, slightly degraded visibility but not a specific trigger."
+    }
+  ],
+  "w1_evidence_items": [
+    {
+      "evidence_id": "W1_E001",
+      "source_ref": "image_direct_W1_E001",
+      "source_bucket": "direct_image",
+      "region": "left_adjacent_lane",
+      "raw_visual_claim": "A dark SUV is driving in the left lane with its brake lights illuminated.",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "Dark SUV",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "Dark SUV",
+        "visible_state": "Driving in the left lane with brake lights illuminated",
+        "visual_cues": [
+          "red taillights",
+          "dark paint"
+        ],
+        "object_terms": [
+          "SUV",
+          "vehicle"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E001",
+        "tc_eligibility": "audit_only",
+        "functional_entity_class": "vehicle",
+        "open_world_label": "Dark SUV",
+        "visual_state": "clear",
+        "candidate_mechanisms": [],
+        "candidate_functions": [],
+        "driving_relevance": "supportive",
+        "visual_trigger_reason": "Standard vehicle in adjacent lane; no specific perception-limiting condition observed, useful for traffic flow context.",
+        "review_confidence": "confirmed"
+      },
+      "area": "left_adjacent_lane",
+      "anchor_terms": [
+        "Dark SUV",
+        "SUV",
+        "vehicle"
+      ],
+      "state_terms": [
+        "Driving in the left lane with brake lights illuminated"
+      ],
+      "cue_terms": [
+        "red taillights",
+        "dark paint"
+      ],
+      "entity_terms": [
+        "SUV",
+        "vehicle"
+      ],
+      "element_evidence": {
+        "area": "left_adjacent_lane",
+        "anchor_terms": [
+          "Dark SUV",
+          "SUV",
+          "vehicle"
+        ],
+        "state_terms": [
+          "Driving in the left lane with brake lights illuminated"
+        ],
+        "cue_terms": [
+          "red taillights",
+          "dark paint"
+        ],
+        "entity_terms": [
+          "SUV",
+          "vehicle"
+        ]
+      },
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "Standard vehicle in adjacent lane; no specific perception-limiting condition observed, useful for traffic flow context."
+      ],
+      "eligible_for_tc": false,
+      "eligibility_reason": "Standard vehicle in adjacent lane; no specific perception-limiting condition observed, useful for traffic flow context."
+    },
+    {
+      "evidence_id": "W1_E002",
+      "source_ref": "image_direct_W1_E002",
+      "source_bucket": "direct_image",
+      "region": "front_left",
+      "raw_visual_claim": "A white sedan is positioned in the left lane with brake lights on.",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "White sedan",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "White sedan",
+        "visible_state": "Positioned in the lane to the left of the center with brake lights on",
+        "visual_cues": [
+          "white paint",
+          "red taillights"
+        ],
+        "object_terms": [
+          "sedan",
+          "car"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E002",
+        "tc_eligibility": "audit_only",
+        "functional_entity_class": "vehicle",
+        "open_world_label": "White sedan",
+        "visual_state": "clear",
+        "candidate_mechanisms": [],
+        "candidate_functions": [],
+        "driving_relevance": "supportive",
+        "visual_trigger_reason": "Standard vehicle in traffic; no specific perception-limiting condition observed.",
+        "review_confidence": "confirmed"
+      },
+      "area": "front_left",
+      "anchor_terms": [
+        "White sedan",
+        "sedan",
+        "car"
+      ],
+      "state_terms": [
+        "Positioned in the lane to the left of the center with brake lights on"
+      ],
+      "cue_terms": [
+        "white paint",
+        "red taillights"
+      ],
+      "entity_terms": [
+        "sedan",
+        "car"
+      ],
+      "element_evidence": {
+        "area": "front_left",
+        "anchor_terms": [
+          "White sedan",
+          "sedan",
+          "car"
+        ],
+        "state_terms": [
+          "Positioned in the lane to the left of the center with brake lights on"
+        ],
+        "cue_terms": [
+          "white paint",
+          "red taillights"
+        ],
+        "entity_terms": [
+          "sedan",
+          "car"
+        ]
+      },
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "Standard vehicle in traffic; no specific perception-limiting condition observed."
+      ],
+      "eligible_for_tc": false,
+      "eligibility_reason": "Standard vehicle in traffic; no specific perception-limiting condition observed."
+    },
+    {
+      "evidence_id": "W1_E003",
+      "source_ref": "image_direct_W1_E003",
+      "source_bucket": "direct_image",
+      "region": "front_center",
+      "raw_visual_claim": "A blue sedan is directly ahead in the center lane with brake lights illuminated.",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "Blue sedan",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "critical",
+      "affected_driving_question_candidates": [],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "Blue sedan",
+        "visible_state": "Centered in the lane directly ahead with brake lights illuminated",
+        "visual_cues": [
+          "blue paint",
+          "red taillights"
+        ],
+        "object_terms": [
+          "sedan",
+          "car"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E003",
+        "tc_eligibility": "audit_only",
+        "functional_entity_class": "vehicle",
+        "open_world_label": "Blue sedan",
+        "visual_state": "clear",
+        "candidate_mechanisms": [],
+        "candidate_functions": [],
+        "driving_relevance": "critical",
+        "visual_trigger_reason": "Lead vehicle directly ahead; clearly visible with brake lights on, standard driving scenario without specific SOTIF trigger ambiguity.",
+        "review_confidence": "confirmed"
+      },
+      "area": "front_center",
+      "anchor_terms": [
+        "Blue sedan",
+        "sedan",
+        "car"
+      ],
+      "state_terms": [
+        "Centered in the lane directly ahead with brake lights illuminated"
+      ],
+      "cue_terms": [
+        "blue paint",
+        "red taillights"
+      ],
+      "entity_terms": [
+        "sedan",
+        "car"
+      ],
+      "element_evidence": {
+        "area": "front_center",
+        "anchor_terms": [
+          "Blue sedan",
+          "sedan",
+          "car"
+        ],
+        "state_terms": [
+          "Centered in the lane directly ahead with brake lights illuminated"
+        ],
+        "cue_terms": [
+          "blue paint",
+          "red taillights"
+        ],
+        "entity_terms": [
+          "sedan",
+          "car"
+        ]
+      },
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "Lead vehicle directly ahead; clearly visible with brake lights on, standard driving scenario without specific SOTIF trigger ambiguity."
+      ],
+      "eligible_for_tc": false,
+      "eligibility_reason": "Lead vehicle directly ahead; clearly visible with brake lights on, standard driving scenario without specific SOTIF trigger ambiguity."
+    },
+    {
+      "evidence_id": "W1_E004",
+      "source_ref": "image_direct_W1_E004",
+      "source_bucket": "direct_image",
+      "region": "front_right",
+      "raw_visual_claim": "A white sedan is in the right lane with brake lights illuminated.",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "White sedan",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "White sedan",
+        "visible_state": "Positioned in the right lane with brake lights illuminated",
+        "visual_cues": [
+          "white paint",
+          "red taillights"
+        ],
+        "object_terms": [
+          "sedan",
+          "car"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E004",
+        "tc_eligibility": "audit_only",
+        "functional_entity_class": "vehicle",
+        "open_world_label": "White sedan",
+        "visual_state": "clear",
+        "candidate_mechanisms": [],
+        "candidate_functions": [],
+        "driving_relevance": "supportive",
+        "visual_trigger_reason": "Standard vehicle in right lane; clearly visible.",
+        "review_confidence": "confirmed"
+      },
+      "area": "front_right",
+      "anchor_terms": [
+        "White sedan",
+        "sedan",
+        "car"
+      ],
+      "state_terms": [
+        "Positioned in the right lane with brake lights illuminated"
+      ],
+      "cue_terms": [
+        "white paint",
+        "red taillights"
+      ],
+      "entity_terms": [
+        "sedan",
+        "car"
+      ],
+      "element_evidence": {
+        "area": "front_right",
+        "anchor_terms": [
+          "White sedan",
+          "sedan",
+          "car"
+        ],
+        "state_terms": [
+          "Positioned in the right lane with brake lights illuminated"
+        ],
+        "cue_terms": [
+          "white paint",
+          "red taillights"
+        ],
+        "entity_terms": [
+          "sedan",
+          "car"
+        ]
+      },
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "Standard vehicle in right lane; clearly visible."
+      ],
+      "eligible_for_tc": false,
+      "eligibility_reason": "Standard vehicle in right lane; clearly visible."
+    },
+    {
+      "evidence_id": "W1_E005",
+      "source_ref": "image_direct_W1_E005",
+      "source_bucket": "direct_image",
+      "region": "far_ahead",
+      "raw_visual_claim": "Overhead traffic signals show a red light and a green light.",
+      "functional_entity_class": "traffic_control",
+      "open_world_label": "Traffic signal gantry",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "temporary_traffic_control",
+        "rule_semantics_ambiguity"
+      ],
+      "driving_relevance": "critical",
+      "affected_driving_question_candidates": [
+        "traffic_control_recognition"
+      ],
+      "confidence_label": "probable",
+      "w1_visual_evidence": {
+        "visible_anchor": "Traffic signal gantry",
+        "visible_state": "Overhead signals showing a red light on the left and a green light on the right",
+        "visual_cues": [
+          "red light",
+          "green light",
+          "overhead structure"
+        ],
+        "object_terms": [
+          "traffic light",
+          "signal"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E005",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "traffic_control",
+        "open_world_label": "Traffic signal gantry",
+        "visual_state": "clear",
+        "candidate_mechanisms": [
+          "temporary_traffic_control",
+          "rule_semantics_ambiguity"
+        ],
+        "candidate_functions": [
+          "traffic_control_recognition"
+        ],
+        "driving_relevance": "critical",
+        "visual_trigger_reason": "Traffic signals showing simultaneous red and green lights in a construction zone context; requires precise recognition of lane-specific rules which may be ambiguous or temporary.",
+        "review_confidence": "probable"
+      },
+      "area": "far_ahead",
+      "anchor_terms": [
+        "Traffic signal gantry",
+        "traffic light",
+        "signal"
+      ],
+      "state_terms": [
+        "Overhead signals showing a red light on the left and a green light on the right"
+      ],
+      "cue_terms": [
+        "red light",
+        "green light",
+        "overhead structure"
+      ],
+      "entity_terms": [
+        "traffic light",
+        "signal"
+      ],
+      "element_evidence": {
+        "area": "far_ahead",
+        "anchor_terms": [
+          "Traffic signal gantry",
+          "traffic light",
+          "signal"
+        ],
+        "state_terms": [
+          "Overhead signals showing a red light on the left and a green light on the right"
+        ],
+        "cue_terms": [
+          "red light",
+          "green light",
+          "overhead structure"
+        ],
+        "entity_terms": [
+          "traffic light",
+          "signal"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "Traffic signals showing simultaneous red and green lights in a construction zone context; requires precise recognition of lane-specific rules which may be ambiguous or temporary."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "Traffic signals showing simultaneous red and green lights in a construction zone context; requires precise recognition of lane-specific rules which may be ambiguous or temporary."
+    },
+    {
+      "evidence_id": "W1_E006",
+      "source_ref": "image_direct_W1_E006",
+      "source_bucket": "direct_image",
+      "region": "left_roadside",
+      "raw_visual_claim": "Yellow temporary barriers line the left side of the road.",
+      "functional_entity_class": "road_structure",
+      "open_world_label": "Yellow temporary barriers",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "temporary_traffic_control"
+      ],
+      "driving_relevance": "critical",
+      "affected_driving_question_candidates": [
+        "road_structure_boundary",
+        "free_space_occupancy"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "Yellow temporary barriers",
+        "visible_state": "Lining the left side of the road, separating the driving lanes",
+        "visual_cues": [
+          "yellow color",
+          "metal rails"
+        ],
+        "object_terms": [
+          "barrier",
+          "fence"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E006",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "road_structure",
+        "open_world_label": "Yellow temporary barriers",
+        "visual_state": "clear",
+        "candidate_mechanisms": [
+          "temporary_traffic_control"
+        ],
+        "candidate_functions": [
+          "road_structure_boundary",
+          "free_space_occupancy"
+        ],
+        "driving_relevance": "critical",
+        "visual_trigger_reason": "Temporary barriers defining the left lane boundary in a construction zone; critical for defining the drivable free space and road structure.",
+        "review_confidence": "confirmed"
+      },
+      "area": "left_roadside",
+      "anchor_terms": [
+        "Yellow temporary barriers",
+        "barrier",
+        "fence"
+      ],
+      "state_terms": [
+        "Lining the left side of the road, separating the driving lanes"
+      ],
+      "cue_terms": [
+        "yellow color",
+        "metal rails"
+      ],
+      "entity_terms": [
+        "barrier",
+        "fence"
+      ],
+      "element_evidence": {
+        "area": "left_roadside",
+        "anchor_terms": [
+          "Yellow temporary barriers",
+          "barrier",
+          "fence"
+        ],
+        "state_terms": [
+          "Lining the left side of the road, separating the driving lanes"
+        ],
+        "cue_terms": [
+          "yellow color",
+          "metal rails"
+        ],
+        "entity_terms": [
+          "barrier",
+          "fence"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "Temporary barriers defining the left lane boundary in a construction zone; critical for defining the drivable free space and road structure."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "Temporary barriers defining the left lane boundary in a construction zone; critical for defining the drivable free space and road structure."
+    },
+    {
+      "evidence_id": "W1_E007",
+      "source_ref": "image_direct_W1_E007",
+      "source_bucket": "direct_image",
+      "region": "right_roadside",
+      "raw_visual_claim": "Green construction fencing runs along the right side of the road.",
+      "functional_entity_class": "road_structure",
+      "open_world_label": "Green construction fencing",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "roadside_screening"
+      ],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [
+        "road_structure_boundary"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "Green construction fencing",
+        "visible_state": "Continuous barrier running along the right side of the road",
+        "visual_cues": [
+          "green mesh",
+          "metal posts"
+        ],
+        "object_terms": [
+          "fence",
+          "barrier"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E007",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "road_structure",
+        "open_world_label": "Green construction fencing",
+        "visual_state": "clear",
+        "candidate_mechanisms": [
+          "roadside_screening"
+        ],
+        "candidate_functions": [
+          "road_structure_boundary"
+        ],
+        "driving_relevance": "supportive",
+        "visual_trigger_reason": "Continuous fencing screening the right roadside construction area; defines the road edge and limits visibility of the roadside environment.",
+        "review_confidence": "confirmed"
+      },
+      "area": "right_roadside",
+      "anchor_terms": [
+        "Green construction fencing",
+        "fence",
+        "barrier"
+      ],
+      "state_terms": [
+        "Continuous barrier running along the right side of the road"
+      ],
+      "cue_terms": [
+        "green mesh",
+        "metal posts"
+      ],
+      "entity_terms": [
+        "fence",
+        "barrier"
+      ],
+      "element_evidence": {
+        "area": "right_roadside",
+        "anchor_terms": [
+          "Green construction fencing",
+          "fence",
+          "barrier"
+        ],
+        "state_terms": [
+          "Continuous barrier running along the right side of the road"
+        ],
+        "cue_terms": [
+          "green mesh",
+          "metal posts"
+        ],
+        "entity_terms": [
+          "fence",
+          "barrier"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "Continuous fencing screening the right roadside construction area; defines the road edge and limits visibility of the roadside environment."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "Continuous fencing screening the right roadside construction area; defines the road edge and limits visibility of the roadside environment."
+    },
+    {
+      "evidence_id": "W1_E008",
+      "source_ref": "image_direct_W1_E008",
+      "source_bucket": "direct_image",
+      "region": "right_roadside",
+      "raw_visual_claim": "A tall construction crane is visible on the right side behind the fencing.",
+      "functional_entity_class": "background_artifact",
+      "open_world_label": "Tall construction crane",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "context_only",
+      "affected_driving_question_candidates": [],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "Tall construction crane",
+        "visible_state": "Vertical lattice structure rising high above the construction site",
+        "visual_cues": [
+          "lattice structure",
+          "tall tower"
+        ],
+        "object_terms": [
+          "crane",
+          "construction equipment"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E008",
+        "tc_eligibility": "audit_only",
+        "functional_entity_class": "background_artifact",
+        "open_world_label": "Tall construction crane",
+        "visual_state": "clear",
+        "candidate_mechanisms": [],
+        "candidate_functions": [],
+        "driving_relevance": "context_only",
+        "visual_trigger_reason": "Background construction equipment; not directly driving-relevant but provides context for the construction zone.",
+        "review_confidence": "confirmed"
+      },
+      "area": "right_roadside",
+      "anchor_terms": [
+        "Tall construction crane",
+        "crane",
+        "construction equipment"
+      ],
+      "state_terms": [
+        "Vertical lattice structure rising high above the construction site"
+      ],
+      "cue_terms": [
+        "lattice structure",
+        "tall tower"
+      ],
+      "entity_terms": [
+        "crane",
+        "construction equipment"
+      ],
+      "element_evidence": {
+        "area": "right_roadside",
+        "anchor_terms": [
+          "Tall construction crane",
+          "crane",
+          "construction equipment"
+        ],
+        "state_terms": [
+          "Vertical lattice structure rising high above the construction site"
+        ],
+        "cue_terms": [
+          "lattice structure",
+          "tall tower"
+        ],
+        "entity_terms": [
+          "crane",
+          "construction equipment"
+        ]
+      },
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "Background construction equipment; not directly driving-relevant but provides context for the construction zone."
+      ],
+      "eligible_for_tc": false,
+      "eligibility_reason": "Background construction equipment; not directly driving-relevant but provides context for the construction zone."
+    },
+    {
+      "evidence_id": "W1_E009",
+      "source_ref": "image_direct_W1_E009",
+      "source_bucket": "direct_image",
+      "region": "far_ahead",
+      "raw_visual_claim": "A heavy truck with a green crane arm is visible further ahead.",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "Heavy truck with crane arm",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "far_distance"
+      ],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "Heavy truck with crane arm",
+        "visible_state": "Large vehicle with a green crane arm visible further up the road",
+        "visual_cues": [
+          "grey cab",
+          "green arm"
+        ],
+        "object_terms": [
+          "truck",
+          "crane vehicle"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E009",
+        "tc_eligibility": "audit_only",
+        "functional_entity_class": "vehicle",
+        "open_world_label": "Heavy truck with crane arm",
+        "visual_state": "clear",
+        "candidate_mechanisms": [
+          "far_distance"
+        ],
+        "candidate_functions": [],
+        "driving_relevance": "supportive",
+        "visual_trigger_reason": "Large vehicle further ahead; visible but distant, useful for anticipating traffic flow in construction zone.",
+        "review_confidence": "confirmed"
+      },
+      "area": "far_ahead",
+      "anchor_terms": [
+        "Heavy truck with crane arm",
+        "truck",
+        "crane vehicle"
+      ],
+      "state_terms": [
+        "Large vehicle with a green crane arm visible further up the road"
+      ],
+      "cue_terms": [
+        "grey cab",
+        "green arm"
+      ],
+      "entity_terms": [
+        "truck",
+        "crane vehicle"
+      ],
+      "element_evidence": {
+        "area": "far_ahead",
+        "anchor_terms": [
+          "Heavy truck with crane arm",
+          "truck",
+          "crane vehicle"
+        ],
+        "state_terms": [
+          "Large vehicle with a green crane arm visible further up the road"
+        ],
+        "cue_terms": [
+          "grey cab",
+          "green arm"
+        ],
+        "entity_terms": [
+          "truck",
+          "crane vehicle"
+        ]
+      },
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "Large vehicle further ahead; visible but distant, useful for anticipating traffic flow in construction zone."
+      ],
+      "eligible_for_tc": false,
+      "eligibility_reason": "Large vehicle further ahead; visible but distant, useful for anticipating traffic flow in construction zone."
+    },
+    {
+      "evidence_id": "W1_E010",
+      "source_ref": "image_direct_W1_E010",
+      "source_bucket": "direct_image",
+      "region": "right_roadside",
+      "raw_visual_claim": "Red and white striped bollards are visible in the bottom right foreground.",
+      "functional_entity_class": "road_structure",
+      "open_world_label": "Red and white bollards",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "temporary_traffic_control"
+      ],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [
+        "road_structure_boundary"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "Red and white bollards",
+        "visible_state": "Vertical posts located in the bottom right foreground",
+        "visual_cues": [
+          "red and white stripes"
+        ],
+        "object_terms": [
+          "bollard",
+          "post"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E010",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "road_structure",
+        "open_world_label": "Red and white bollards",
+        "visual_state": "clear",
+        "candidate_mechanisms": [
+          "temporary_traffic_control"
+        ],
+        "candidate_functions": [
+          "road_structure_boundary"
+        ],
+        "driving_relevance": "supportive",
+        "visual_trigger_reason": "Temporary bollards in foreground marking the right edge of the drivable area; critical for defining free space boundary in construction zone.",
+        "review_confidence": "confirmed"
+      },
+      "area": "right_roadside",
+      "anchor_terms": [
+        "Red and white bollards",
+        "bollard",
+        "post"
+      ],
+      "state_terms": [
+        "Vertical posts located in the bottom right foreground"
+      ],
+      "cue_terms": [
+        "red and white stripes"
+      ],
+      "entity_terms": [
+        "bollard",
+        "post"
+      ],
+      "element_evidence": {
+        "area": "right_roadside",
+        "anchor_terms": [
+          "Red and white bollards",
+          "bollard",
+          "post"
+        ],
+        "state_terms": [
+          "Vertical posts located in the bottom right foreground"
+        ],
+        "cue_terms": [
+          "red and white stripes"
+        ],
+        "entity_terms": [
+          "bollard",
+          "post"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "Temporary bollards in foreground marking the right edge of the drivable area; critical for defining free space boundary in construction zone."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "Temporary bollards in foreground marking the right edge of the drivable area; critical for defining free space boundary in construction zone."
+    },
+    {
+      "evidence_id": "W1_E011",
+      "source_ref": "image_direct_W1_E011",
+      "source_bucket": "direct_image",
+      "region": "front_center",
+      "raw_visual_claim": "A dashed white lane marking is visible on the road surface in the foreground.",
+      "functional_entity_class": "road_structure",
+      "open_world_label": "Dashed white lane line",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "Dashed white lane line",
+        "visible_state": "Marking on the road surface separating the lanes",
+        "visual_cues": [
+          "white paint",
+          "dashed line"
+        ],
+        "object_terms": [
+          "lane marking",
+          "road line"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E011",
+        "tc_eligibility": "audit_only",
+        "functional_entity_class": "road_structure",
+        "open_world_label": "Dashed white lane line",
+        "visual_state": "clear",
+        "candidate_mechanisms": [],
+        "candidate_functions": [],
+        "driving_relevance": "supportive",
+        "visual_trigger_reason": "Standard lane marking; clearly visible and consistent with lane structure, no specific weakness observed.",
+        "review_confidence": "confirmed"
+      },
+      "area": "front_center",
+      "anchor_terms": [
+        "Dashed white lane line",
+        "lane marking",
+        "road line"
+      ],
+      "state_terms": [
+        "Marking on the road surface separating the lanes"
+      ],
+      "cue_terms": [
+        "white paint",
+        "dashed line"
+      ],
+      "entity_terms": [
+        "lane marking",
+        "road line"
+      ],
+      "element_evidence": {
+        "area": "front_center",
+        "anchor_terms": [
+          "Dashed white lane line",
+          "lane marking",
+          "road line"
+        ],
+        "state_terms": [
+          "Marking on the road surface separating the lanes"
+        ],
+        "cue_terms": [
+          "white paint",
+          "dashed line"
+        ],
+        "entity_terms": [
+          "lane marking",
+          "road line"
+        ]
+      },
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "Standard lane marking; clearly visible and consistent with lane structure, no specific weakness observed."
+      ],
+      "eligible_for_tc": false,
+      "eligibility_reason": "Standard lane marking; clearly visible and consistent with lane structure, no specific weakness observed."
+    },
+    {
+      "evidence_id": "W1_E012",
+      "source_ref": "image_direct_W1_E012",
+      "source_bucket": "direct_image",
+      "region": "global_scene",
+      "raw_visual_claim": "The sky is overcast with grey clouds providing diffuse lighting.",
+      "functional_entity_class": "visibility_field",
+      "open_world_label": "Overcast sky",
+      "visual_state": "degraded",
+      "degradation_mechanisms": [
+        "low_light"
+      ],
+      "driving_relevance": "context_only",
+      "affected_driving_question_candidates": [],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "Overcast sky",
+        "visible_state": "Grey cloudy sky covering the entire scene",
+        "visual_cues": [
+          "grey clouds",
+          "diffuse light"
+        ],
+        "object_terms": [
+          "sky",
+          "weather"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E012",
+        "tc_eligibility": "audit_only",
+        "functional_entity_class": "visibility_field",
+        "open_world_label": "Overcast sky",
+        "visual_state": "degraded",
+        "candidate_mechanisms": [
+          "low_light"
+        ],
+        "candidate_functions": [],
+        "driving_relevance": "context_only",
+        "visual_trigger_reason": "Overcast conditions providing diffuse lighting; general environmental context, slightly degraded visibility but not a specific trigger.",
+        "review_confidence": "confirmed"
+      },
+      "area": "global_scene",
+      "anchor_terms": [
+        "Overcast sky",
+        "sky",
+        "weather"
+      ],
+      "state_terms": [
+        "Grey cloudy sky covering the entire scene"
+      ],
+      "cue_terms": [
+        "grey clouds",
+        "diffuse light"
+      ],
+      "entity_terms": [
+        "sky",
+        "weather"
+      ],
+      "element_evidence": {
+        "area": "global_scene",
+        "anchor_terms": [
+          "Overcast sky",
+          "sky",
+          "weather"
+        ],
+        "state_terms": [
+          "Grey cloudy sky covering the entire scene"
+        ],
+        "cue_terms": [
+          "grey clouds",
+          "diffuse light"
+        ],
+        "entity_terms": [
+          "sky",
+          "weather"
+        ]
+      },
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "Overcast conditions providing diffuse lighting; general environmental context, slightly degraded visibility but not a specific trigger."
+      ],
+      "eligible_for_tc": false,
+      "eligibility_reason": "Overcast conditions providing diffuse lighting; general environmental context, slightly degraded visibility but not a specific trigger."
+    }
+  ],
+  "w1_element_evidence_items": [
+    {
+      "evidence_id": "W1_E001",
+      "area": "left_adjacent_lane",
+      "anchor_terms": [
+        "Dark SUV",
+        "SUV",
+        "vehicle"
+      ],
+      "state_terms": [
+        "Driving in the left lane with brake lights illuminated"
+      ],
+      "cue_terms": [
+        "red taillights",
+        "dark paint"
+      ],
+      "entity_terms": [
+        "SUV",
+        "vehicle"
+      ]
+    },
+    {
+      "evidence_id": "W1_E002",
+      "area": "front_left",
+      "anchor_terms": [
+        "White sedan",
+        "sedan",
+        "car"
+      ],
+      "state_terms": [
+        "Positioned in the lane to the left of the center with brake lights on"
+      ],
+      "cue_terms": [
+        "white paint",
+        "red taillights"
+      ],
+      "entity_terms": [
+        "sedan",
+        "car"
+      ]
+    },
+    {
+      "evidence_id": "W1_E003",
+      "area": "front_center",
+      "anchor_terms": [
+        "Blue sedan",
+        "sedan",
+        "car"
+      ],
+      "state_terms": [
+        "Centered in the lane directly ahead with brake lights illuminated"
+      ],
+      "cue_terms": [
+        "blue paint",
+        "red taillights"
+      ],
+      "entity_terms": [
+        "sedan",
+        "car"
+      ]
+    },
+    {
+      "evidence_id": "W1_E004",
+      "area": "front_right",
+      "anchor_terms": [
+        "White sedan",
+        "sedan",
+        "car"
+      ],
+      "state_terms": [
+        "Positioned in the right lane with brake lights illuminated"
+      ],
+      "cue_terms": [
+        "white paint",
+        "red taillights"
+      ],
+      "entity_terms": [
+        "sedan",
+        "car"
+      ]
+    },
+    {
+      "evidence_id": "W1_E005",
+      "area": "far_ahead",
+      "anchor_terms": [
+        "Traffic signal gantry",
+        "traffic light",
+        "signal"
+      ],
+      "state_terms": [
+        "Overhead signals showing a red light on the left and a green light on the right"
+      ],
+      "cue_terms": [
+        "red light",
+        "green light",
+        "overhead structure"
+      ],
+      "entity_terms": [
+        "traffic light",
+        "signal"
+      ]
+    },
+    {
+      "evidence_id": "W1_E006",
+      "area": "left_roadside",
+      "anchor_terms": [
+        "Yellow temporary barriers",
+        "barrier",
+        "fence"
+      ],
+      "state_terms": [
+        "Lining the left side of the road, separating the driving lanes"
+      ],
+      "cue_terms": [
+        "yellow color",
+        "metal rails"
+      ],
+      "entity_terms": [
+        "barrier",
+        "fence"
+      ]
+    },
+    {
+      "evidence_id": "W1_E007",
+      "area": "right_roadside",
+      "anchor_terms": [
+        "Green construction fencing",
+        "fence",
+        "barrier"
+      ],
+      "state_terms": [
+        "Continuous barrier running along the right side of the road"
+      ],
+      "cue_terms": [
+        "green mesh",
+        "metal posts"
+      ],
+      "entity_terms": [
+        "fence",
+        "barrier"
+      ]
+    },
+    {
+      "evidence_id": "W1_E008",
+      "area": "right_roadside",
+      "anchor_terms": [
+        "Tall construction crane",
+        "crane",
+        "construction equipment"
+      ],
+      "state_terms": [
+        "Vertical lattice structure rising high above the construction site"
+      ],
+      "cue_terms": [
+        "lattice structure",
+        "tall tower"
+      ],
+      "entity_terms": [
+        "crane",
+        "construction equipment"
+      ]
+    },
+    {
+      "evidence_id": "W1_E009",
+      "area": "far_ahead",
+      "anchor_terms": [
+        "Heavy truck with crane arm",
+        "truck",
+        "crane vehicle"
+      ],
+      "state_terms": [
+        "Large vehicle with a green crane arm visible further up the road"
+      ],
+      "cue_terms": [
+        "grey cab",
+        "green arm"
+      ],
+      "entity_terms": [
+        "truck",
+        "crane vehicle"
+      ]
+    },
+    {
+      "evidence_id": "W1_E010",
+      "area": "right_roadside",
+      "anchor_terms": [
+        "Red and white bollards",
+        "bollard",
+        "post"
+      ],
+      "state_terms": [
+        "Vertical posts located in the bottom right foreground"
+      ],
+      "cue_terms": [
+        "red and white stripes"
+      ],
+      "entity_terms": [
+        "bollard",
+        "post"
+      ]
+    },
+    {
+      "evidence_id": "W1_E011",
+      "area": "front_center",
+      "anchor_terms": [
+        "Dashed white lane line",
+        "lane marking",
+        "road line"
+      ],
+      "state_terms": [
+        "Marking on the road surface separating the lanes"
+      ],
+      "cue_terms": [
+        "white paint",
+        "dashed line"
+      ],
+      "entity_terms": [
+        "lane marking",
+        "road line"
+      ]
+    },
+    {
+      "evidence_id": "W1_E012",
+      "area": "global_scene",
+      "anchor_terms": [
+        "Overcast sky",
+        "sky",
+        "weather"
+      ],
+      "state_terms": [
+        "Grey cloudy sky covering the entire scene"
+      ],
+      "cue_terms": [
+        "grey clouds",
+        "diffuse light"
+      ],
+      "entity_terms": [
+        "sky",
+        "weather"
+      ]
+    }
+  ],
+  "tc_eligible_evidence_items": [
+    {
+      "evidence_id": "W1_E005",
+      "source_ref": "image_direct_W1_E005",
+      "source_bucket": "direct_image",
+      "region": "far_ahead",
+      "raw_visual_claim": "Overhead traffic signals show a red light and a green light.",
+      "functional_entity_class": "traffic_control",
+      "open_world_label": "Traffic signal gantry",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "temporary_traffic_control",
+        "rule_semantics_ambiguity"
+      ],
+      "driving_relevance": "critical",
+      "affected_driving_question_candidates": [
+        "traffic_control_recognition"
+      ],
+      "confidence_label": "probable",
+      "w1_visual_evidence": {
+        "visible_anchor": "Traffic signal gantry",
+        "visible_state": "Overhead signals showing a red light on the left and a green light on the right",
+        "visual_cues": [
+          "red light",
+          "green light",
+          "overhead structure"
+        ],
+        "object_terms": [
+          "traffic light",
+          "signal"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E005",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "traffic_control",
+        "open_world_label": "Traffic signal gantry",
+        "visual_state": "clear",
+        "candidate_mechanisms": [
+          "temporary_traffic_control",
+          "rule_semantics_ambiguity"
+        ],
+        "candidate_functions": [
+          "traffic_control_recognition"
+        ],
+        "driving_relevance": "critical",
+        "visual_trigger_reason": "Traffic signals showing simultaneous red and green lights in a construction zone context; requires precise recognition of lane-specific rules which may be ambiguous or temporary.",
+        "review_confidence": "probable"
+      },
+      "area": "far_ahead",
+      "anchor_terms": [
+        "Traffic signal gantry",
+        "traffic light",
+        "signal"
+      ],
+      "state_terms": [
+        "Overhead signals showing a red light on the left and a green light on the right"
+      ],
+      "cue_terms": [
+        "red light",
+        "green light",
+        "overhead structure"
+      ],
+      "entity_terms": [
+        "traffic light",
+        "signal"
+      ],
+      "element_evidence": {
+        "area": "far_ahead",
+        "anchor_terms": [
+          "Traffic signal gantry",
+          "traffic light",
+          "signal"
+        ],
+        "state_terms": [
+          "Overhead signals showing a red light on the left and a green light on the right"
+        ],
+        "cue_terms": [
+          "red light",
+          "green light",
+          "overhead structure"
+        ],
+        "entity_terms": [
+          "traffic light",
+          "signal"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "Traffic signals showing simultaneous red and green lights in a construction zone context; requires precise recognition of lane-specific rules which may be ambiguous or temporary."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "Traffic signals showing simultaneous red and green lights in a construction zone context; requires precise recognition of lane-specific rules which may be ambiguous or temporary."
+    },
+    {
+      "evidence_id": "W1_E006",
+      "source_ref": "image_direct_W1_E006",
+      "source_bucket": "direct_image",
+      "region": "left_roadside",
+      "raw_visual_claim": "Yellow temporary barriers line the left side of the road.",
+      "functional_entity_class": "road_structure",
+      "open_world_label": "Yellow temporary barriers",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "temporary_traffic_control"
+      ],
+      "driving_relevance": "critical",
+      "affected_driving_question_candidates": [
+        "road_structure_boundary",
+        "free_space_occupancy"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "Yellow temporary barriers",
+        "visible_state": "Lining the left side of the road, separating the driving lanes",
+        "visual_cues": [
+          "yellow color",
+          "metal rails"
+        ],
+        "object_terms": [
+          "barrier",
+          "fence"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E006",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "road_structure",
+        "open_world_label": "Yellow temporary barriers",
+        "visual_state": "clear",
+        "candidate_mechanisms": [
+          "temporary_traffic_control"
+        ],
+        "candidate_functions": [
+          "road_structure_boundary",
+          "free_space_occupancy"
+        ],
+        "driving_relevance": "critical",
+        "visual_trigger_reason": "Temporary barriers defining the left lane boundary in a construction zone; critical for defining the drivable free space and road structure.",
+        "review_confidence": "confirmed"
+      },
+      "area": "left_roadside",
+      "anchor_terms": [
+        "Yellow temporary barriers",
+        "barrier",
+        "fence"
+      ],
+      "state_terms": [
+        "Lining the left side of the road, separating the driving lanes"
+      ],
+      "cue_terms": [
+        "yellow color",
+        "metal rails"
+      ],
+      "entity_terms": [
+        "barrier",
+        "fence"
+      ],
+      "element_evidence": {
+        "area": "left_roadside",
+        "anchor_terms": [
+          "Yellow temporary barriers",
+          "barrier",
+          "fence"
+        ],
+        "state_terms": [
+          "Lining the left side of the road, separating the driving lanes"
+        ],
+        "cue_terms": [
+          "yellow color",
+          "metal rails"
+        ],
+        "entity_terms": [
+          "barrier",
+          "fence"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "Temporary barriers defining the left lane boundary in a construction zone; critical for defining the drivable free space and road structure."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "Temporary barriers defining the left lane boundary in a construction zone; critical for defining the drivable free space and road structure."
+    },
+    {
+      "evidence_id": "W1_E007",
+      "source_ref": "image_direct_W1_E007",
+      "source_bucket": "direct_image",
+      "region": "right_roadside",
+      "raw_visual_claim": "Green construction fencing runs along the right side of the road.",
+      "functional_entity_class": "road_structure",
+      "open_world_label": "Green construction fencing",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "roadside_screening"
+      ],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [
+        "road_structure_boundary"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "Green construction fencing",
+        "visible_state": "Continuous barrier running along the right side of the road",
+        "visual_cues": [
+          "green mesh",
+          "metal posts"
+        ],
+        "object_terms": [
+          "fence",
+          "barrier"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E007",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "road_structure",
+        "open_world_label": "Green construction fencing",
+        "visual_state": "clear",
+        "candidate_mechanisms": [
+          "roadside_screening"
+        ],
+        "candidate_functions": [
+          "road_structure_boundary"
+        ],
+        "driving_relevance": "supportive",
+        "visual_trigger_reason": "Continuous fencing screening the right roadside construction area; defines the road edge and limits visibility of the roadside environment.",
+        "review_confidence": "confirmed"
+      },
+      "area": "right_roadside",
+      "anchor_terms": [
+        "Green construction fencing",
+        "fence",
+        "barrier"
+      ],
+      "state_terms": [
+        "Continuous barrier running along the right side of the road"
+      ],
+      "cue_terms": [
+        "green mesh",
+        "metal posts"
+      ],
+      "entity_terms": [
+        "fence",
+        "barrier"
+      ],
+      "element_evidence": {
+        "area": "right_roadside",
+        "anchor_terms": [
+          "Green construction fencing",
+          "fence",
+          "barrier"
+        ],
+        "state_terms": [
+          "Continuous barrier running along the right side of the road"
+        ],
+        "cue_terms": [
+          "green mesh",
+          "metal posts"
+        ],
+        "entity_terms": [
+          "fence",
+          "barrier"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "Continuous fencing screening the right roadside construction area; defines the road edge and limits visibility of the roadside environment."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "Continuous fencing screening the right roadside construction area; defines the road edge and limits visibility of the roadside environment."
+    },
+    {
+      "evidence_id": "W1_E010",
+      "source_ref": "image_direct_W1_E010",
+      "source_bucket": "direct_image",
+      "region": "right_roadside",
+      "raw_visual_claim": "Red and white striped bollards are visible in the bottom right foreground.",
+      "functional_entity_class": "road_structure",
+      "open_world_label": "Red and white bollards",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "temporary_traffic_control"
+      ],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [
+        "road_structure_boundary"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "Red and white bollards",
+        "visible_state": "Vertical posts located in the bottom right foreground",
+        "visual_cues": [
+          "red and white stripes"
+        ],
+        "object_terms": [
+          "bollard",
+          "post"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E010",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "road_structure",
+        "open_world_label": "Red and white bollards",
+        "visual_state": "clear",
+        "candidate_mechanisms": [
+          "temporary_traffic_control"
+        ],
+        "candidate_functions": [
+          "road_structure_boundary"
+        ],
+        "driving_relevance": "supportive",
+        "visual_trigger_reason": "Temporary bollards in foreground marking the right edge of the drivable area; critical for defining free space boundary in construction zone.",
+        "review_confidence": "confirmed"
+      },
+      "area": "right_roadside",
+      "anchor_terms": [
+        "Red and white bollards",
+        "bollard",
+        "post"
+      ],
+      "state_terms": [
+        "Vertical posts located in the bottom right foreground"
+      ],
+      "cue_terms": [
+        "red and white stripes"
+      ],
+      "entity_terms": [
+        "bollard",
+        "post"
+      ],
+      "element_evidence": {
+        "area": "right_roadside",
+        "anchor_terms": [
+          "Red and white bollards",
+          "bollard",
+          "post"
+        ],
+        "state_terms": [
+          "Vertical posts located in the bottom right foreground"
+        ],
+        "cue_terms": [
+          "red and white stripes"
+        ],
+        "entity_terms": [
+          "bollard",
+          "post"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "Temporary bollards in foreground marking the right edge of the drivable area; critical for defining free space boundary in construction zone."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "Temporary bollards in foreground marking the right edge of the drivable area; critical for defining free space boundary in construction zone."
+    }
+  ],
+  "w1_admissibility_audit": [
+    {
+      "evidence_id": "W1_E001",
+      "source_ref": "image_direct_W1_E001",
+      "region": "left_adjacent_lane",
+      "functional_entity_class": "vehicle",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [],
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "Standard vehicle in adjacent lane; no specific perception-limiting condition observed, useful for traffic flow context."
+      ],
+      "eligible_for_tc": false
+    },
+    {
+      "evidence_id": "W1_E002",
+      "source_ref": "image_direct_W1_E002",
+      "region": "front_left",
+      "functional_entity_class": "vehicle",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [],
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "Standard vehicle in traffic; no specific perception-limiting condition observed."
+      ],
+      "eligible_for_tc": false
+    },
+    {
+      "evidence_id": "W1_E003",
+      "source_ref": "image_direct_W1_E003",
+      "region": "front_center",
+      "functional_entity_class": "vehicle",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "critical",
+      "affected_driving_question_candidates": [],
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "Lead vehicle directly ahead; clearly visible with brake lights on, standard driving scenario without specific SOTIF trigger ambiguity."
+      ],
+      "eligible_for_tc": false
+    },
+    {
+      "evidence_id": "W1_E004",
+      "source_ref": "image_direct_W1_E004",
+      "region": "front_right",
+      "functional_entity_class": "vehicle",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [],
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "Standard vehicle in right lane; clearly visible."
+      ],
+      "eligible_for_tc": false
+    },
+    {
+      "evidence_id": "W1_E005",
+      "source_ref": "image_direct_W1_E005",
+      "region": "far_ahead",
+      "functional_entity_class": "traffic_control",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "temporary_traffic_control",
+        "rule_semantics_ambiguity"
+      ],
+      "driving_relevance": "critical",
+      "affected_driving_question_candidates": [
+        "traffic_control_recognition"
+      ],
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "Traffic signals showing simultaneous red and green lights in a construction zone context; requires precise recognition of lane-specific rules which may be ambiguous or temporary."
+      ],
+      "eligible_for_tc": true
+    },
+    {
+      "evidence_id": "W1_E006",
+      "source_ref": "image_direct_W1_E006",
+      "region": "left_roadside",
+      "functional_entity_class": "road_structure",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "temporary_traffic_control"
+      ],
+      "driving_relevance": "critical",
+      "affected_driving_question_candidates": [
+        "road_structure_boundary",
+        "free_space_occupancy"
+      ],
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "Temporary barriers defining the left lane boundary in a construction zone; critical for defining the drivable free space and road structure."
+      ],
+      "eligible_for_tc": true
+    },
+    {
+      "evidence_id": "W1_E007",
+      "source_ref": "image_direct_W1_E007",
+      "region": "right_roadside",
+      "functional_entity_class": "road_structure",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "roadside_screening"
+      ],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [
+        "road_structure_boundary"
+      ],
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "Continuous fencing screening the right roadside construction area; defines the road edge and limits visibility of the roadside environment."
+      ],
+      "eligible_for_tc": true
+    },
+    {
+      "evidence_id": "W1_E008",
+      "source_ref": "image_direct_W1_E008",
+      "region": "right_roadside",
+      "functional_entity_class": "background_artifact",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "context_only",
+      "affected_driving_question_candidates": [],
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "Background construction equipment; not directly driving-relevant but provides context for the construction zone."
+      ],
+      "eligible_for_tc": false
+    },
+    {
+      "evidence_id": "W1_E009",
+      "source_ref": "image_direct_W1_E009",
+      "region": "far_ahead",
+      "functional_entity_class": "vehicle",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "far_distance"
+      ],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [],
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "Large vehicle further ahead; visible but distant, useful for anticipating traffic flow in construction zone."
+      ],
+      "eligible_for_tc": false
+    },
+    {
+      "evidence_id": "W1_E010",
+      "source_ref": "image_direct_W1_E010",
+      "region": "right_roadside",
+      "functional_entity_class": "road_structure",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "temporary_traffic_control"
+      ],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [
+        "road_structure_boundary"
+      ],
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "Temporary bollards in foreground marking the right edge of the drivable area; critical for defining free space boundary in construction zone."
+      ],
+      "eligible_for_tc": true
+    },
+    {
+      "evidence_id": "W1_E011",
+      "source_ref": "image_direct_W1_E011",
+      "region": "front_center",
+      "functional_entity_class": "road_structure",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [],
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "Standard lane marking; clearly visible and consistent with lane structure, no specific weakness observed."
+      ],
+      "eligible_for_tc": false
+    },
+    {
+      "evidence_id": "W1_E012",
+      "source_ref": "image_direct_W1_E012",
+      "region": "global_scene",
+      "functional_entity_class": "visibility_field",
+      "visual_state": "degraded",
+      "degradation_mechanisms": [
+        "low_light"
+      ],
+      "driving_relevance": "context_only",
+      "affected_driving_question_candidates": [],
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "Overcast conditions providing diffuse lighting; general environmental context, slightly degraded visibility but not a specific trigger."
+      ],
+      "eligible_for_tc": false
+    }
+  ],
+  "ledger_meta": {
+    "num_evidence": 12,
+    "num_tc_eligible": 4,
+    "num_context_only": 2,
+    "w1_admissibility_distribution": {
+      "audit_only": 8,
+      "admissible": 4
+    },
+    "created_at_unix": 1781510883.4230056,
+    "source": "direct_vlm_w1_evidence_ledger",
+    "primary_source": "image",
+    "legacy_python_semantic_conversion": false,
+    "w1_output_policy": "pure_visual_w1_plus_llm_tc_eligibility_review",
+    "w1_evidence_items_compat_alias": "reviewed_w1_trace_items",
+    "validation": {
+      "valid": true,
+      "issues": [],
+      "item_issues": [],
+      "num_items": 12
+    },
+    "eligibility_review_validation": {
+      "valid": true,
+      "issues": [],
+      "item_issues": [],
+      "num_items": 12
+    },
+    "num_generation_attempts": 1,
+    "repair_policy": "llm_retry_only_no_python_semantic_fill",
+    "w1_tc_eligibility_review_source": "llm"
+  }
+}

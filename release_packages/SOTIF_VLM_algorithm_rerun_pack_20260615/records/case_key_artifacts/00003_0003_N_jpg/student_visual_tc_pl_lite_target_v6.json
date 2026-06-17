@@ -1,0 +1,33 @@
+{
+  "v": "stc6",
+  "decision": "activate",
+  "ve": [
+    {
+      "id": "E1",
+      "area": "left_roadside",
+      "obj": "green construction barrier; barrier; fence; wall",
+      "cue": "green; fence; text"
+    }
+  ],
+  "tc": [
+    {
+      "id": "T1",
+      "ve": [
+        "E1"
+      ],
+      "text": "A continuous green construction barrier with white text runs along the left roadside, creating a hard occlusion boundary that hides the curb and the area under the overpass pillars.",
+      "func": [
+        "road_structure_boundary",
+        "observability"
+      ]
+    }
+  ],
+  "pl": [
+    {
+      "key": "PL_road_structure_limitation",
+      "tc": [
+        "T1"
+      ]
+    }
+  ]
+}

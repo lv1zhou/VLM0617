@@ -1,0 +1,207 @@
+{
+  "schema_version": "v13_w1_visual_evidence_v1",
+  "sample_id": "00015_0015_N_jpg",
+  "records": [
+    {
+      "evidence_id": "W1_E001",
+      "region": "front_left",
+      "visible_anchor": "Three-wheeled delivery vehicle",
+      "visible_state": "Driving away, white cargo box with red and blue lower panels",
+      "visual_cues": [
+        "box shape",
+        "rear view",
+        "wheels",
+        "colored panels"
+      ],
+      "object_terms": [
+        "delivery vehicle",
+        "tricycle"
+      ],
+      "evidence_phrase": "A three-wheeled delivery vehicle with a white cargo box and colored lower panels is driving away in the left lane.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E002",
+      "region": "front_center",
+      "visible_anchor": "Three-wheeled cargo vehicle",
+      "visible_state": "Driving away, loaded with stacked cardboard boxes",
+      "visual_cues": [
+        "stacked boxes",
+        "blue chassis",
+        "rear view"
+      ],
+      "object_terms": [
+        "cargo tricycle",
+        "vehicle"
+      ],
+      "evidence_phrase": "A blue three-wheeled vehicle loaded with stacked boxes is driving ahead in the center lane.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E003",
+      "region": "far_ahead",
+      "visible_anchor": "Blue overhead lane direction sign",
+      "visible_state": "Mounted on a gantry, showing white arrows for lane usage",
+      "visual_cues": [
+        "blue background",
+        "white arrows",
+        "gantry"
+      ],
+      "object_terms": [
+        "traffic sign",
+        "overhead sign"
+      ],
+      "evidence_phrase": "A blue overhead sign displays white arrows indicating lane directions.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E004",
+      "region": "right_roadside",
+      "visible_anchor": "Circular traffic sign",
+      "visible_state": "Red border, white background, displaying '40t'",
+      "visual_cues": [
+        "red circle",
+        "text",
+        "pole mounted"
+      ],
+      "object_terms": [
+        "traffic sign",
+        "limit sign"
+      ],
+      "evidence_phrase": "A circular traffic sign with a red border and '40t' text is visible on a pole to the right.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E005",
+      "region": "far_ahead",
+      "visible_anchor": "High-rise buildings under construction",
+      "visible_state": "Covered in blue safety mesh, with construction cranes on top",
+      "visual_cues": [
+        "blue mesh",
+        "cranes",
+        "unfinished structure"
+      ],
+      "object_terms": [
+        "buildings",
+        "construction site",
+        "cranes"
+      ],
+      "evidence_phrase": "High-rise buildings under construction covered in blue safety mesh and topped with cranes are visible in the distance.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E006",
+      "region": "far_ahead",
+      "visible_anchor": "Green construction barrier",
+      "visible_state": "Running horizontally across the background, separating the road from the construction site",
+      "visual_cues": [
+        "green color",
+        "fence-like structure"
+      ],
+      "object_terms": [
+        "construction barrier",
+        "fence"
+      ],
+      "evidence_phrase": "A green construction barrier runs along the base of the buildings in the background.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E007",
+      "region": "right_roadside",
+      "visible_anchor": "Row of trees",
+      "visible_state": "Large trees with dense foliage lining the right side, casting shadows on the road",
+      "visual_cues": [
+        "green leaves",
+        "trunks",
+        "shadows"
+      ],
+      "object_terms": [
+        "trees",
+        "vegetation"
+      ],
+      "evidence_phrase": "A row of large trees lines the right side of the road, casting shadows on the pavement.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E008",
+      "region": "right_roadside",
+      "visible_anchor": "Parked scooters and motorcycles",
+      "visible_state": "Parked in a row along the curb, various colors including red and orange",
+      "visual_cues": [
+        "handlebars",
+        "wheels",
+        "parked"
+      ],
+      "object_terms": [
+        "scooters",
+        "motorcycles",
+        "e-bikes"
+      ],
+      "evidence_phrase": "Several scooters and motorcycles are parked along the right curb under the trees.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E009",
+      "region": "right_roadside",
+      "visible_anchor": "Pedestrians",
+      "visible_state": "Walking on the sidewalk, some standing near the parked bikes",
+      "visual_cues": [
+        "walking",
+        "standing"
+      ],
+      "object_terms": [
+        "pedestrians",
+        "people"
+      ],
+      "evidence_phrase": "Multiple pedestrians are walking on the sidewalk to the right.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E010",
+      "region": "left_roadside",
+      "visible_anchor": "Pedestrians",
+      "visible_state": "Walking on the sidewalk on the far left",
+      "visual_cues": [
+        "walking"
+      ],
+      "object_terms": [
+        "pedestrians"
+      ],
+      "evidence_phrase": "Pedestrians are walking on the sidewalk on the far left side.",
+      "confidence": "medium"
+    },
+    {
+      "evidence_id": "W1_E011",
+      "region": "front_center",
+      "visible_anchor": "Lane markings",
+      "visible_state": "White dashed lines separating lanes and a solid white line on the right edge",
+      "visual_cues": [
+        "white paint",
+        "dashed",
+        "solid"
+      ],
+      "object_terms": [
+        "road markings",
+        "lane lines"
+      ],
+      "evidence_phrase": "White dashed lane markings separate the driving lanes, with a solid white line marking the right edge.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E012",
+      "region": "left_roadside",
+      "visible_anchor": "Street light pole",
+      "visible_state": "Tall pole with a curved arm extending over the road",
+      "visual_cues": [
+        "metal pole",
+        "lamp head"
+      ],
+      "object_terms": [
+        "street light",
+        "pole"
+      ],
+      "evidence_phrase": "A tall street light pole stands on the left side of the road.",
+      "confidence": "high"
+    }
+  ]
+}

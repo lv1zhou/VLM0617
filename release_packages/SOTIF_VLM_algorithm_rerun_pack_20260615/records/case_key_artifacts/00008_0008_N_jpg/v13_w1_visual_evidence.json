@@ -1,0 +1,204 @@
+{
+  "schema_version": "v13_w1_visual_evidence_v1",
+  "sample_id": "00008_0008_N_jpg",
+  "records": [
+    {
+      "evidence_id": "W1_E001",
+      "region": "front_center",
+      "visible_anchor": "white van",
+      "visible_state": "positioned directly ahead in the center lane, rear doors and bumper reflective strips visible",
+      "visual_cues": [
+        "white vehicle",
+        "rear doors",
+        "taillights",
+        "reflective tape"
+      ],
+      "object_terms": [
+        "van",
+        "vehicle"
+      ],
+      "evidence_phrase": "A white van is positioned directly ahead in the center lane showing its rear doors and bumper reflective strips.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E002",
+      "region": "left_adjacent_lane",
+      "visible_anchor": "dark blue SUV",
+      "visible_state": "driving in the lane to the left, rear-mounted spare tire visible",
+      "visual_cues": [
+        "dark blue",
+        "spare tire",
+        "rear window"
+      ],
+      "object_terms": [
+        "SUV",
+        "car"
+      ],
+      "evidence_phrase": "A dark blue SUV with a rear-mounted spare tire is driving in the lane to the left of the central van.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E003",
+      "region": "right_adjacent_lane",
+      "visible_anchor": "white sedan",
+      "visible_state": "positioned to the right of the central van, angled slightly away",
+      "visual_cues": [
+        "white car",
+        "rear lights",
+        "wheels"
+      ],
+      "object_terms": [
+        "sedan",
+        "car"
+      ],
+      "evidence_phrase": "A white sedan is positioned in the lane to the right of the central van.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E004",
+      "region": "right_roadside",
+      "visible_anchor": "temporary traffic sign",
+      "visible_state": "standing on the road surface, displaying a prohibition symbol for buses turning right",
+      "visual_cues": [
+        "red circle slash",
+        "bus icon",
+        "arrow",
+        "text panel"
+      ],
+      "object_terms": [
+        "traffic sign",
+        "prohibition sign"
+      ],
+      "evidence_phrase": "A temporary no-right-turn-for-tour-buses sign stands on the right roadside.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E005",
+      "region": "right_roadside",
+      "visible_anchor": "traffic officer",
+      "visible_state": "standing next to the traffic sign, wearing a high-visibility vest and face mask",
+      "visual_cues": [
+        "uniform",
+        "reflective vest",
+        "mask",
+        "standing"
+      ],
+      "object_terms": [
+        "person",
+        "officer"
+      ],
+      "evidence_phrase": "A traffic officer wearing a high-visibility vest and mask stands next to the temporary traffic sign on the right.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E006",
+      "region": "front_right",
+      "visible_anchor": "orange traffic cones",
+      "visible_state": "placed on the road surface near the white sedan and the sign",
+      "visual_cues": [
+        "orange",
+        "conical",
+        "reflective"
+      ],
+      "object_terms": [
+        "traffic cone"
+      ],
+      "evidence_phrase": "Orange traffic cones are placed on the road surface to the right of the central van.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E007",
+      "region": "front_center",
+      "visible_anchor": "crosswalk markings",
+      "visible_state": "white zebra crossing stripes on the asphalt in the immediate foreground",
+      "visual_cues": [
+        "white stripes",
+        "road surface"
+      ],
+      "object_terms": [
+        "road marking",
+        "crosswalk"
+      ],
+      "evidence_phrase": "White crosswalk markings are visible on the road surface in the immediate foreground.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E008",
+      "region": "far_ahead",
+      "visible_anchor": "traffic signal",
+      "visible_state": "green light illuminated on an overhead gantry",
+      "visual_cues": [
+        "green light",
+        "overhead structure"
+      ],
+      "object_terms": [
+        "traffic light"
+      ],
+      "evidence_phrase": "A traffic signal showing a green light is visible on an overhead gantry in the distance.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E009",
+      "region": "far_ahead",
+      "visible_anchor": "blue overhead sign",
+      "visible_state": "displays a white straight arrow indicating lane direction",
+      "visual_cues": [
+        "blue background",
+        "white arrow"
+      ],
+      "object_terms": [
+        "traffic sign"
+      ],
+      "evidence_phrase": "A blue overhead traffic sign with a white straight arrow is visible above the left lanes.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E010",
+      "region": "far_ahead",
+      "visible_anchor": "pagoda tower",
+      "visible_state": "tall multi-story traditional tower on a hill in the background right",
+      "visual_cues": [
+        "tall structure",
+        "trees",
+        "hill"
+      ],
+      "object_terms": [
+        "building",
+        "pagoda"
+      ],
+      "evidence_phrase": "A tall multi-story pagoda is visible on a hill in the background on the right side.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E011",
+      "region": "left_adjacent_lane",
+      "visible_anchor": "dark grey sedan",
+      "visible_state": "driving further ahead in the left lane",
+      "visual_cues": [
+        "dark grey",
+        "sedan shape"
+      ],
+      "object_terms": [
+        "car",
+        "sedan"
+      ],
+      "evidence_phrase": "A dark grey sedan is driving in the far left lane ahead of the blue SUV.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E012",
+      "region": "left_roadside",
+      "visible_anchor": "street light poles",
+      "visible_state": "tall curved metal poles lining the left side of the road",
+      "visual_cues": [
+        "tall poles",
+        "curved arms"
+      ],
+      "object_terms": [
+        "street light"
+      ],
+      "evidence_phrase": "Tall curved street light poles line the left side of the road.",
+      "confidence": "high"
+    }
+  ]
+}

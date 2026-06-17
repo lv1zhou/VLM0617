@@ -1,0 +1,176 @@
+{
+  "schema_version": "v13_w1_tc_eligibility_review_v1",
+  "sample_id": "00016_0016_Y_jpg",
+  "records": [
+    {
+      "evidence_id": "W1_E001",
+      "tc_eligibility": "eligible",
+      "functional_entity_class": "road_structure",
+      "open_world_label": "zebra crossing markings",
+      "visual_state": "degraded",
+      "candidate_mechanisms": [
+        "low_contrast",
+        "partial_occlusion"
+      ],
+      "candidate_functions": [
+        "road_structure_boundary",
+        "visual_quality"
+      ],
+      "driving_relevance": "critical",
+      "visual_trigger_reason": "Long shadows cast across the road partially cover the white stripes of the zebra crossing, reducing contrast and potentially obscuring the road structure boundary.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E002",
+      "tc_eligibility": "eligible",
+      "functional_entity_class": "vru",
+      "open_world_label": "pedestrian in black clothing",
+      "visual_state": "ambiguous",
+      "candidate_mechanisms": [
+        "low_contrast"
+      ],
+      "candidate_functions": [
+        "observability",
+        "classification"
+      ],
+      "driving_relevance": "critical",
+      "visual_trigger_reason": "The pedestrian is wearing black clothing and is positioned in an area with strong shadows, creating a low-contrast scenario that may limit observability and classification reliability.",
+      "review_confidence": "probable"
+    },
+    {
+      "evidence_id": "W1_E003",
+      "tc_eligibility": "audit_only",
+      "functional_entity_class": "vru",
+      "open_world_label": "pedestrian in pink jacket",
+      "visual_state": "clear",
+      "candidate_mechanisms": [],
+      "candidate_functions": [
+        "observability"
+      ],
+      "driving_relevance": "critical",
+      "visual_trigger_reason": "The pedestrian is highly visible due to the bright pink jacket, presenting no immediate perception-limiting condition, though their presence on the crosswalk is critical context.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E004",
+      "tc_eligibility": "audit_only",
+      "functional_entity_class": "vru",
+      "open_world_label": "cyclist",
+      "visual_state": "clear",
+      "candidate_mechanisms": [],
+      "candidate_functions": [
+        "observability"
+      ],
+      "driving_relevance": "critical",
+      "visual_trigger_reason": "The cyclist is clearly visible on the right edge. While a critical VRU, there is no specific perception-limiting condition like occlusion or low contrast dominating this anchor.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E005",
+      "tc_eligibility": "audit_only",
+      "functional_entity_class": "traffic_control",
+      "open_world_label": "vertical sign",
+      "visual_state": "clear",
+      "candidate_mechanisms": [],
+      "candidate_functions": [
+        "traffic_control_recognition"
+      ],
+      "driving_relevance": "context_only",
+      "visual_trigger_reason": "The vertical sign is visible but appears to be an informational or community sign rather than a primary traffic control device regulating immediate lane usage.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E006",
+      "tc_eligibility": "audit_only",
+      "functional_entity_class": "obstruction",
+      "open_world_label": "utility box",
+      "visual_state": "clear",
+      "candidate_mechanisms": [],
+      "candidate_functions": [
+        "free_space_occupancy"
+      ],
+      "driving_relevance": "context_only",
+      "visual_trigger_reason": "The utility box is a static object on the sidewalk. It defines the roadside environment but does not present a dynamic perception trigger unless occluding a pedestrian emergence, which is not clearly depicted as a primary failure mode here.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E007",
+      "tc_eligibility": "eligible",
+      "functional_entity_class": "road_structure",
+      "open_world_label": "red bollards",
+      "visual_state": "clear",
+      "candidate_mechanisms": [
+        "roadside_screening"
+      ],
+      "candidate_functions": [
+        "road_structure_boundary",
+        "free_space_occupancy"
+      ],
+      "driving_relevance": "supportive",
+      "visual_trigger_reason": "The red bollards line the edge of the sidewalk, visually separating the road from the pedestrian area and screening the curb transition, which is relevant for boundary definition.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E008",
+      "tc_eligibility": "audit_only",
+      "functional_entity_class": "background_artifact",
+      "open_world_label": "trees and bushes",
+      "visual_state": "clear",
+      "candidate_mechanisms": [],
+      "candidate_functions": [],
+      "driving_relevance": "context_only",
+      "visual_trigger_reason": "Dense vegetation forms the background. While it creates the shadows, the vegetation itself is a background artifact.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E009",
+      "tc_eligibility": "eligible",
+      "functional_entity_class": "road_structure",
+      "open_world_label": "white railing",
+      "visual_state": "clear",
+      "candidate_mechanisms": [
+        "roadside_screening"
+      ],
+      "candidate_functions": [
+        "road_structure_boundary"
+      ],
+      "driving_relevance": "supportive",
+      "visual_trigger_reason": "The white railing runs along the sidewalk, visually separating the pedestrian path from the bushes and screening the area behind it, defining the road structure boundary.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E010",
+      "tc_eligibility": "audit_only",
+      "functional_entity_class": "traffic_control",
+      "open_world_label": "blue traffic sign",
+      "visual_state": "low_detail",
+      "candidate_mechanisms": [
+        "small_object",
+        "far_distance"
+      ],
+      "candidate_functions": [
+        "traffic_control_recognition"
+      ],
+      "driving_relevance": "supportive",
+      "visual_trigger_reason": "The traffic sign is mounted high and far away, resulting in low detail for text recognition, but it serves as supportive context for location or rules.",
+      "review_confidence": "probable"
+    },
+    {
+      "evidence_id": "W1_E011",
+      "tc_eligibility": "eligible",
+      "functional_entity_class": "visibility_field",
+      "open_world_label": "shadows",
+      "visual_state": "degraded",
+      "candidate_mechanisms": [
+        "low_contrast"
+      ],
+      "candidate_functions": [
+        "visual_quality",
+        "observability"
+      ],
+      "driving_relevance": "critical",
+      "visual_trigger_reason": "Long dark shadows stretch across the road and crosswalk, creating a high-contrast lighting environment that degrades visual quality and reduces the observability of road markings and dark-clad pedestrians.",
+      "review_confidence": "confirmed"
+    }
+  ]
+}

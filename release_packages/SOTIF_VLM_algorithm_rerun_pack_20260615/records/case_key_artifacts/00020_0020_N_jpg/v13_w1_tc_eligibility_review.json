@@ -1,0 +1,152 @@
+{
+  "schema_version": "v13_w1_tc_eligibility_review_v1",
+  "sample_id": "00020_0020_N_jpg",
+  "records": [
+    {
+      "evidence_id": "W1_E001",
+      "tc_eligibility": "audit_only",
+      "functional_entity_class": "traffic_control",
+      "open_world_label": "No-left-turn traffic sign",
+      "visual_state": "clear",
+      "candidate_mechanisms": [],
+      "candidate_functions": [],
+      "driving_relevance": "supportive",
+      "visual_trigger_reason": "The sign is clearly visible and standard; no perception-limiting or ambiguity-inducing condition is present in the anchor itself.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E002",
+      "tc_eligibility": "audit_only",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "Silver sedan",
+      "visual_state": "clear",
+      "candidate_mechanisms": [],
+      "candidate_functions": [],
+      "driving_relevance": "critical",
+      "visual_trigger_reason": "The lead vehicle is clearly visible with illuminated brake lights; it represents a standard driving scenario without inherent perception ambiguity for the anchor itself.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E003",
+      "tc_eligibility": "eligible",
+      "functional_entity_class": "traffic_control",
+      "open_world_label": "Orange traffic cones",
+      "visual_state": "clear",
+      "candidate_mechanisms": [
+        "temporary_traffic_control"
+      ],
+      "candidate_functions": [
+        "road_structure_boundary",
+        "traffic_control_recognition"
+      ],
+      "driving_relevance": "critical",
+      "visual_trigger_reason": "The cones form a temporary lane-control setup that redefines the road structure boundary, a known SOTIF trigger condition for temporary traffic control.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E004",
+      "tc_eligibility": "eligible",
+      "functional_entity_class": "vru",
+      "open_world_label": "Group of people and workers",
+      "visual_state": "clear",
+      "candidate_mechanisms": [
+        "temporary_traffic_control"
+      ],
+      "candidate_functions": [
+        "observability",
+        "classification"
+      ],
+      "driving_relevance": "critical",
+      "visual_trigger_reason": "Workers and pedestrians are present within a temporary traffic control zone, creating a complex scene where VRU behavior and classification are critical and potentially ambiguous.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E005",
+      "tc_eligibility": "audit_only",
+      "functional_entity_class": "vru",
+      "open_world_label": "Group of pedestrians",
+      "visual_state": "clear",
+      "candidate_mechanisms": [],
+      "candidate_functions": [],
+      "driving_relevance": "context_only",
+      "visual_trigger_reason": "Pedestrians are on the separated left sidewalk; they provide context but do not present an immediate perception-limiting condition for the driving lane.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E006",
+      "tc_eligibility": "audit_only",
+      "functional_entity_class": "background_artifact",
+      "open_world_label": "Tall trees",
+      "visual_state": "clear",
+      "candidate_mechanisms": [],
+      "candidate_functions": [],
+      "driving_relevance": "context_only",
+      "visual_trigger_reason": "Trees line the road and cast shadows, but the trees themselves are background artifacts; the shadows are captured in W1_E010.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E007",
+      "tc_eligibility": "eligible",
+      "functional_entity_class": "traffic_control",
+      "open_world_label": "Blue traffic sign and striped marker",
+      "visual_state": "low_detail",
+      "candidate_mechanisms": [
+        "far_distance",
+        "small_object"
+      ],
+      "candidate_functions": [
+        "traffic_control_recognition",
+        "classification"
+      ],
+      "driving_relevance": "supportive",
+      "visual_trigger_reason": "The sign and marker are far ahead and appear small, which can limit observability and classification accuracy for traffic control recognition.",
+      "review_confidence": "probable"
+    },
+    {
+      "evidence_id": "W1_E008",
+      "tc_eligibility": "eligible",
+      "functional_entity_class": "traffic_control",
+      "open_world_label": "White information sign",
+      "visual_state": "clear",
+      "candidate_mechanisms": [
+        "temporary_traffic_control",
+        "unusual_placement"
+      ],
+      "candidate_functions": [
+        "traffic_control_recognition"
+      ],
+      "driving_relevance": "supportive",
+      "visual_trigger_reason": "The sign is placed on the ground behind cones, representing an unusual placement and temporary traffic control setup that may affect rule semantics recognition.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E009",
+      "tc_eligibility": "audit_only",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "Bus",
+      "visual_state": "low_detail",
+      "candidate_mechanisms": [],
+      "candidate_functions": [],
+      "driving_relevance": "context_only",
+      "visual_trigger_reason": "The bus is far ahead and low detail, but it is a standard vehicle in traffic flow without specific ambiguity-inducing conditions relative to the immediate driving task.",
+      "review_confidence": "probable"
+    },
+    {
+      "evidence_id": "W1_E010",
+      "tc_eligibility": "eligible",
+      "functional_entity_class": "visibility_field",
+      "open_world_label": "Road surface shadows",
+      "visual_state": "degraded",
+      "candidate_mechanisms": [
+        "low_contrast"
+      ],
+      "candidate_functions": [
+        "visual_quality",
+        "road_structure_boundary"
+      ],
+      "driving_relevance": "supportive",
+      "visual_trigger_reason": "Strong dappled shadows on the road surface degrade visual quality and can reduce contrast for lane markings or small obstacles, supporting a visual quality trigger condition.",
+      "review_confidence": "confirmed"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "v": "stc6",
+  "decision": "activate",
+  "ve": [
+    {
+      "id": "E1",
+      "area": "front_left",
+      "obj": "pedestrian in black clothing; pedestrian; person",
+      "cue": "black clothes; backpack; walking"
+    }
+  ],
+  "tc": [
+    {
+      "id": "T1",
+      "ve": [
+        "E1"
+      ],
+      "text": "A pedestrian wearing black clothing walks across the crosswalk within a large shadowed area, appearing as a dark figure against the shadowed asphalt.",
+      "func": [
+        "observability"
+      ]
+    }
+  ],
+  "pl": [
+    {
+      "key": "PL_vru_observability_limitation",
+      "tc": [
+        "T1"
+      ]
+    }
+  ]
+}

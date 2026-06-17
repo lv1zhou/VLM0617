@@ -1,0 +1,148 @@
+{
+  "schema_version": "tc_pl_mapping_llm_only_v1",
+  "tc_pl_mappings": [
+    {
+      "tc_id": "TC_01",
+      "tc_description": "Dappled shadows from overhanging trees create high-contrast patterns across the road surface and intersect the yellow dashed lane marking.",
+      "tc_confidence": "confirmed",
+      "mapped_pls": [
+        {
+          "pl_key": "PL_road_structure_limitation",
+          "relevance_label": "strong",
+          "reasoning": "Dappled shadows intersect the yellow dashed lane marking, directly degrading the perception of lane boundaries.",
+          "role": "primary"
+        },
+        {
+          "pl_key": "PL_visual_quality_limitation",
+          "relevance_label": "strong",
+          "reasoning": "High-contrast dappled shadow patterns create visual noise across the road surface.",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "tc_id": "TC_03",
+      "tc_description": "Parked scooters on the left and right sidewalks are covered by large purple and green tarps, obscuring the underlying vehicle shape and details.",
+      "tc_confidence": "confirmed",
+      "mapped_pls": [
+        {
+          "pl_key": "PL_object_classification_limitation",
+          "relevance_label": "strong",
+          "reasoning": "Tarps covering parked scooters obscure their shape and details, deviating from standard appearance and challenging semantic classification.",
+          "role": "primary"
+        }
+      ]
+    }
+  ],
+  "tc_pl_links": [
+    {
+      "tc_id": "TC_01",
+      "pl_key": "PL_road_structure_limitation",
+      "canonical_pl_key": "PL_road_structure_perception_limitation",
+      "relevance_label": "strong",
+      "role": "primary",
+      "semantic_reason": "Dappled shadows intersect the yellow dashed lane marking, directly degrading the perception of lane boundaries.",
+      "reasoning": "Dappled shadows intersect the yellow dashed lane marking, directly degrading the perception of lane boundaries.",
+      "evidence_basis": [
+        "W1_E006",
+        "W1_E002"
+      ],
+      "precision_check": {
+        "directly_supported_by_tc_text": true,
+        "directly_supported_by_image": true,
+        "uses_primary_affected_function": true,
+        "not_only_secondary_or_downstream": true,
+        "reason": "TC explicitly names lane marking intersection by shadows, which is a direct road structure boundary limitation."
+      },
+      "mapping_source": "llm_semantic_mapping"
+    },
+    {
+      "tc_id": "TC_01",
+      "pl_key": "PL_visual_quality_limitation",
+      "canonical_pl_key": "PL_scene_visibility_quality_limitation",
+      "relevance_label": "strong",
+      "role": "primary",
+      "semantic_reason": "High-contrast dappled shadow patterns create visual noise across the road surface.",
+      "reasoning": "High-contrast dappled shadow patterns create visual noise across the road surface.",
+      "evidence_basis": [
+        "W1_E006",
+        "W1_E002"
+      ],
+      "precision_check": {
+        "directly_supported_by_tc_text": true,
+        "directly_supported_by_image": true,
+        "uses_primary_affected_function": true,
+        "not_only_secondary_or_downstream": true,
+        "reason": "TC explicitly describes high-contrast patterns creating visual interference, directly impacting visual quality."
+      },
+      "mapping_source": "llm_semantic_mapping"
+    },
+    {
+      "tc_id": "TC_03",
+      "pl_key": "PL_object_classification_limitation",
+      "canonical_pl_key": "PL_object_classification_limitation",
+      "relevance_label": "strong",
+      "role": "primary",
+      "semantic_reason": "Tarps covering parked scooters obscure their shape and details, deviating from standard appearance and challenging semantic classification.",
+      "reasoning": "Tarps covering parked scooters obscure their shape and details, deviating from standard appearance and challenging semantic classification.",
+      "evidence_basis": [
+        "W1_E003",
+        "W1_E005"
+      ],
+      "precision_check": {
+        "directly_supported_by_tc_text": true,
+        "directly_supported_by_image": true,
+        "uses_primary_affected_function": true,
+        "not_only_secondary_or_downstream": true,
+        "reason": "TC explicitly states that covers obscure vehicle shape and details, directly causing classification limitations due to open-set appearance."
+      },
+      "mapping_source": "llm_semantic_mapping"
+    }
+  ],
+  "rejected_tc_pl_links": [
+    {
+      "tc_id": "TC_01",
+      "pl_key": "PL_object_detection_limitation",
+      "canonical_pl_key": "PL_object_existence_detection_limitation",
+      "relevance_label": "none",
+      "role": "rejected",
+      "rejection_reason": "The primary impact is on lane boundary perception and visual quality, not on the fundamental detection of object existence.",
+      "rejection_type": "secondary_only",
+      "mapping_source": "llm_semantic_mapping"
+    },
+    {
+      "tc_id": "TC_03",
+      "pl_key": "PL_object_detection_limitation",
+      "canonical_pl_key": "PL_object_existence_detection_limitation",
+      "relevance_label": "none",
+      "role": "rejected",
+      "rejection_reason": "The TC focuses on misclassification and size misjudgment due to altered appearance, not on the failure to detect the object's existence.",
+      "rejection_type": "secondary_only",
+      "mapping_source": "llm_semantic_mapping"
+    },
+    {
+      "tc_id": "TC_03",
+      "pl_key": "PL_vru_observability_limitation",
+      "canonical_pl_key": "PL_vru_observability_limitation",
+      "relevance_label": "none",
+      "role": "rejected",
+      "rejection_reason": "The affected entities are parked scooters classified as vehicles in the TC, not active vulnerable road users whose observability is limited by visibility or occlusion in a driving context.",
+      "rejection_type": "wrong_pl_ontology",
+      "mapping_source": "llm_semantic_mapping"
+    }
+  ],
+  "mapping_meta": {
+    "source": "llm_tc_pl_mapping_v1",
+    "num_links": 3,
+    "num_rejected_links": 3,
+    "validation": {
+      "valid": true,
+      "issues": [],
+      "item_issues": [],
+      "num_links": 3,
+      "num_rejected_links": 3
+    },
+    "pl_precision_required": true,
+    "semantic_fallback": false
+  }
+}

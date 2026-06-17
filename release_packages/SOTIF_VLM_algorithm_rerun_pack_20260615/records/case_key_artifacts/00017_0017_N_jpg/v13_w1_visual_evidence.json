@@ -1,0 +1,145 @@
+{
+  "schema_version": "v13_w1_visual_evidence_v1",
+  "sample_id": "00017_0017_N_jpg",
+  "records": [
+    {
+      "evidence_id": "W1_E001",
+      "region": "left_roadside",
+      "visible_anchor": "Pedestrian pushing a blue cart",
+      "visible_state": "Walking on the left edge of the road, facing away from the camera, near the guardrail.",
+      "visual_cues": [
+        "blue cart",
+        "dark clothing",
+        "walking away"
+      ],
+      "object_terms": [
+        "pedestrian",
+        "cart",
+        "luggage"
+      ],
+      "evidence_phrase": "A pedestrian pushing a blue cart is walking on the left edge of the road.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E002",
+      "region": "left_roadside",
+      "visible_anchor": "Blue metal guardrail",
+      "visible_state": "Running along the left side, separating the road from the vegetation.",
+      "visual_cues": [
+        "blue",
+        "metal",
+        "barrier"
+      ],
+      "object_terms": [
+        "guardrail",
+        "barrier"
+      ],
+      "evidence_phrase": "A blue metal guardrail runs along the left side of the road.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E003",
+      "region": "left_roadside",
+      "visible_anchor": "Pink flowering bushes",
+      "visible_state": "Dense bushes with pink flowers located on the far left beyond the guardrail.",
+      "visual_cues": [
+        "pink flowers",
+        "green leaves",
+        "dense vegetation"
+      ],
+      "object_terms": [
+        "bushes",
+        "vegetation"
+      ],
+      "evidence_phrase": "Dense bushes with pink flowers are visible on the far left.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E004",
+      "region": "front_center",
+      "visible_anchor": "Black sedan",
+      "visible_state": "Driving in the center lane, moving away from the camera.",
+      "visual_cues": [
+        "black",
+        "sedan",
+        "rear view",
+        "taillights"
+      ],
+      "object_terms": [
+        "car",
+        "vehicle",
+        "sedan"
+      ],
+      "evidence_phrase": "A black sedan is driving ahead in the center lane.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E005",
+      "region": "front_center",
+      "visible_anchor": "Dashed white lane markings",
+      "visible_state": "Separating the lanes on the asphalt road surface.",
+      "visual_cues": [
+        "white",
+        "dashed",
+        "lines"
+      ],
+      "object_terms": [
+        "lane markings",
+        "road lines"
+      ],
+      "evidence_phrase": "Dashed white lines mark the lanes on the road surface.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E006",
+      "region": "right_roadside",
+      "visible_anchor": "Red bollards",
+      "visible_state": "Lining the right side of the road, separating the driving lane from the side path.",
+      "visual_cues": [
+        "red",
+        "vertical posts",
+        "row"
+      ],
+      "object_terms": [
+        "bollards",
+        "posts"
+      ],
+      "evidence_phrase": "A row of red bollards lines the right side of the road.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E007",
+      "region": "global_scene",
+      "visible_anchor": "Roadside trees",
+      "visible_state": "Tall trees lining both sides of the road, casting shadows on the asphalt.",
+      "visual_cues": [
+        "green leaves",
+        "tall trunks",
+        "shadows"
+      ],
+      "object_terms": [
+        "trees",
+        "vegetation"
+      ],
+      "evidence_phrase": "Tall trees line both sides of the road under a clear sky.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E008",
+      "region": "left_roadside",
+      "visible_anchor": "High-rise building",
+      "visible_state": "Partially visible behind the trees in the upper left background.",
+      "visual_cues": [
+        "tall structure",
+        "windows",
+        "white facade"
+      ],
+      "object_terms": [
+        "building",
+        "skyscraper"
+      ],
+      "evidence_phrase": "A high-rise building is partially visible behind the trees on the left.",
+      "confidence": "medium"
+    }
+  ]
+}

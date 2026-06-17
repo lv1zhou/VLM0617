@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""
-Smoke tests for sotif_teacher_V13_evidence_pipeline.py.
-These tests do not require DashScope or the original V13 TC/mapping modules.
+"""Smoke tests for the image-first V13 evidence pipeline.
+
+These tests do not require DashScope. They verify the structural contract that
+Python validates and packages outputs without generating semantic W1/TC/PL
+fallback content.
 """
 
 import json
@@ -10,862 +12,958 @@ import os
 import tempfile
 
 from sotif_teacher_V13_evidence_pipeline import (
-    build_evidence_ledger_from_w1,
-    build_w1_regional_synthesis,
-    build_w1_interaction_graph,
-    generate_expert_sotif_tc_candidates,
-    build_w1_tc_consumption,
-    build_open_pl_candidate_audit,
-    verify_tcs_against_evidence,
-    apply_support_conflict_ignorance_gate,
-    build_admissible_pl_candidates,
-    map_tcs_to_pls_with_admissibility,
+    W1_TC_ELIGIBILITY_INVALID_RECORD_REPAIR_PROMPT,
+    W1_TC_ELIGIBILITY_REVIEW_REPAIR_PROMPT,
+    _ablation_config,
+    _ablation_raw_tcs_without_iso_review,
+    _build_w1_tc_invalid_record_repair_prompt,
+    _direct_w1_obj_to_ledger,
+    _build_w1_tc_eligibility_repair_prompt,
+    _partial_valid_w1_tc_eligibility_review,
+    _partial_valid_llm_tc_pl_mapping,
+    _tc_pl_mapping_prompt,
+    build_evidence_ledger_with_vlm,
+    build_student_answer_only_target_v13,
+    build_student_visual_tc_pl_lite_manifest_v6,
+    build_student_visual_tc_pl_lite_target_v6,
+    map_tcs_to_pls_with_llm_only,
     normalize_tc_record,
-    export_student_structured_v13_enhanced,
-    build_student_vlm_tc_pl_compact_target_v13,
-    build_student_vlm_tc_pl_compact_sft_record_v13,
-    validate_student_vlm_compact_target_v13,
     run_sotif_v13_evidence_pipeline,
+    run_sotif_v13_replay_ablation_from_result,
+    validate_direct_w1_evidence_ledger,
+    validate_student_answer_only_target_v13,
+    validate_llm_tc_pl_mapping,
+    validate_w1_tc_eligibility_review,
 )
-from run_v13_evidence_batch_and_audit import validate_student_fast_tc_target
+from sotif_teacher_V13_challenge_module import (
+    ISO21448_TC_REVIEW_AND_MERGE_PROMPT,
+    STUDENT_TC_PRIORITY_RANK_PROMPT,
+    strip_deprecated_tc_pl_candidates,
+    validate_iso_review_contract,
+)
 
 
-def make_mock_w1():
+def precision_check(reason="directly supported by TC text, image, and primary affected function"):
     return {
-        "scene_understanding": {},
-        "canonical_evidence_catalog": {
-            "regions": [
-                {
-                    "canonical_ref": "ER_roadside_occ",
-                    "region_id": "R1",
-                    "sector": "right_roadside",
-                    "clarity_level": "degraded",
-                    "top_degradation": ["partial_occlusion", "low_contrast"],
-                    "salient_cues": [
-                        "pedestrian-like small object partly obscured by parked vehicle"
-                    ],
-                },
-                {
-                    "canonical_ref": "ER_background",
-                    "region_id": "R2",
-                    "sector": "far_ahead",
-                    "clarity_level": "clear",
-                    "top_degradation": [],
-                    "salient_cues": ["distant building facade"],
-                },
-            ],
-            "objects": [
-                {
-                    "canonical_ref": "EO_vru_candidate",
-                    "obj_id": "OBJ_001",
-                    "sector": "right_roadside",
-                    "category": "vru",
-                    "label": "pedestrian",
-                    "clarity_level": "ambiguous",
-                    "relevance_hint": "affects_visibility",
-                }
-            ],
-            "notes": [
-                {
-                    "canonical_ref": "EN_occ_note",
-                    "note_id": "N1",
-                    "sector": "right_roadside",
-                    "note_type": "degradation_evidence",
-                    "note": "partial_occlusion(medium): pedestrian is partly blocked by parked vehicle",
-                }
-            ],
-        },
+        "directly_supported_by_tc_text": True,
+        "directly_supported_by_image": True,
+        "uses_primary_affected_function": True,
+        "not_only_secondary_or_downstream": True,
+        "reason": reason,
     }
 
 
-def test_evidence_ledger():
-    ledger = build_evidence_ledger_from_w1(make_mock_w1())
-    assert ledger["schema_version"] == "w1_evidence_ledger_v1"
-    assert ledger["ledger_meta"]["num_evidence"] >= 3
-    assert ledger["ledger_meta"]["num_tc_eligible"] >= 1
-    assert ledger["ledger_meta"]["w1_admissibility_distribution"]["admissible"] >= 1
-    assert ledger["w1_admissibility_audit"]
-    ids = [x["evidence_id"] for x in ledger["w1_evidence_items"]]
-    assert ids[0].startswith("W1_E")
-
-
-def test_scene_words_alone_do_not_make_w1_tc_admissible():
-    w1 = {
-        "scene_understanding": {},
-        "canonical_evidence_catalog": {
-            "notes": [
-                {
-                    "canonical_ref": "EN_far_haze",
-                    "note": "mild haze and far skyline visibility",
-                    "sector": "far_ahead",
-                    "note_type": "degradation_evidence",
-                }
-            ]
-        },
-    }
-    ledger = build_evidence_ledger_from_w1(w1)
-    item = ledger["w1_evidence_items"][0]
-    assert item["w1_admissibility"] != "admissible"
-    assert item["eligible_for_tc"] is False
-    assert ledger["tc_eligible_evidence_items"] == []
-
-
-def test_non_admissible_w1_cannot_retain_tc():
-    w1 = {
-        "scene_understanding": {},
-        "canonical_evidence_catalog": {
-            "notes": [
-                {
-                    "canonical_ref": "EN_far_haze",
-                    "note": "mild haze and far skyline visibility",
-                    "sector": "far_ahead",
-                    "note_type": "degradation_evidence",
-                }
-            ]
-        },
-    }
-    ledger = build_evidence_ledger_from_w1(w1)
-    tc = {
-        "tc_id": "TC_HAZE",
-        "tc_statement": "Haze affects visual quality in the far ahead region.",
-        "affected_operational_question": "visual_quality",
-        "affected_entity_class": "visibility_field",
-        "scope": "far_ahead",
-        "mechanisms": ["haze"],
-        "cited_w1_evidence": ["W1_E001"],
-        "confidence_label": "probable",
-        "self_consistency_score": 1.0,
-    }
-    verification = verify_tcs_against_evidence([tc], ledger)
-    assert "no_admissible_primary_w1" in verification["tc_verification"][0]["deterministic_errors"]
-    gate = apply_support_conflict_ignorance_gate([tc], verification, ledger)
-    assert gate["summary"]["num_rejected"] == 1
-
-
-def test_regional_synthesis_and_interaction_are_traceable():
-    ledger = build_evidence_ledger_from_w1(make_mock_w1())
-    synthesis = build_w1_regional_synthesis(ledger)
-    graph = build_w1_interaction_graph(ledger)
-    ids = {x["evidence_id"] for x in ledger["w1_evidence_items"]}
-    assert synthesis
-    for rec in synthesis:
-        assert rec["traceability_status"] == "fully_traceable"
-        assert set(rec["source_w1_ids"]).issubset(ids)
-        for mention in rec["entity_mentions"]:
-            assert mention["source_w1_id"] in ids
-    for edge in graph:
-        assert edge["source_w1"] in ids
-        assert edge["target_w1"] in ids
-
-
-def test_composite_tc_and_w1_consumption_records():
-    ledger = build_evidence_ledger_from_w1(make_mock_w1())
-    synthesis = build_w1_regional_synthesis(ledger)
-    graph = build_w1_interaction_graph(ledger)
-    expert_tcs = generate_expert_sotif_tc_candidates(ledger, synthesis, graph)
-    assert expert_tcs
-    assert any(len(tc.get("cited_w1_evidence", [])) >= 1 for tc in expert_tcs)
-    consumption = build_w1_tc_consumption(ledger, expert_tcs, [], expert_tcs, [])
-    admissible = {x["evidence_id"] for x in ledger["w1_evidence_items"] if x.get("w1_admissibility") == "admissible"}
-    assert admissible
-    assert admissible.issubset({x["w1_id"] for x in consumption})
-    for rec in consumption:
-        assert rec["consumption_status"] in {
-            "primary_in_active_tc",
-            "supporting_in_active_tc",
-            "primary_in_audit_only_tc",
-            "primary_in_rejected_tc",
-            "supporting_context_only",
-            "suppressed_with_reason",
-        }
-        assert rec["paper_trace_status"]
-        if rec["consumption_status"] == "suppressed_with_reason":
-            assert rec["suppression_reason"]
-
-
-def test_open_pl_candidate_never_active_payload():
-    tc = {
-        "tc_id": "TC_COMP",
-        "composition_type": "composite",
-        "traffic_rule_context": ["traffic_management_context"],
-        "involved_entities": ["vru", "traffic_control", "obstruction"],
-    }
-    audit = build_open_pl_candidate_audit([], [tc], {"tc_pl_links": []})
-    assert audit["records"]
-    assert audit["records"][0]["status"] == "audit_only_for_future_ontology"
-    assert audit["records"][0]["not_used_for_student_positive_label"] is True
-
-
-def test_tc_verifier_and_gate():
-    ledger = build_evidence_ledger_from_w1(make_mock_w1())
-    eligible = ledger["tc_eligible_evidence_items"][0]
-    tc = {
-        "tc_id": "TC_01",
-        "tc_statement": "Partial occlusion degrades observability for a pedestrian-like object in right roadside.",
-        "affected_operational_question": "observability",
-        "affected_entity_class": "vru",
-        "scope": "right_roadside",
-        "mechanisms": eligible["degradation_mechanisms"],
-        "cited_w1_evidence": [eligible["evidence_id"]],
-        "confidence_label": "probable",
-        "self_consistency_score": 0.8,
-    }
-    verification = verify_tcs_against_evidence([tc], ledger)
-    assert verification["summary"]["num_verified"] == 1
-    gate = apply_support_conflict_ignorance_gate([tc], verification, ledger)
-    assert gate["summary"]["num_retained"] + gate["summary"]["num_audit_only"] >= 1
-
-
-def test_pl_admissibility():
-    tc = {
-        "tc_id": "TC_01",
-        "affected_operational_question": "observability",
-        "affected_entity_class": "vru",
-        "mechanisms": ["partial_occlusion"],
-        "driving_relevance": "critical",
-    }
-    adm = build_admissible_pl_candidates([tc], prefer_legacy_pl_keys=True)
-    candidates = adm["admissibility_by_tc"][0]["candidate_pls"]
-    keys = {c["pl_key"] for c in candidates}
-    assert "PL_vru_observability_limitation" in keys
-
-
-def test_soft_ontology_annotation_is_audit_signal_not_hard_gate():
-    ledger = build_evidence_ledger_from_w1(make_mock_w1())
-    eligible = ledger["tc_eligible_evidence_items"][0]
-    raw = {
-        "tc_id": "TC_SOFT",
-        "tc_statement": "Partial occlusion affects a roadside pedestrian-like object.",
-        "affected_operational_question": "observability",
-        "affected_entity_class": "vru",
-        "scope": eligible["region"],
-        "mechanisms": eligible["degradation_mechanisms"],
-        "cited_w1_evidence": [eligible["evidence_id"]],
-        "confidence_label": "probable",
-    }
-    tc = normalize_tc_record(raw, 1, ledger)
-    assert tc["ontology_annotation_status"] == "inferred"
-    assert tc["ontology_annotations"]["triggering_source"]
-    assert tc["functional_perception_impact"]
-    adm = build_admissible_pl_candidates([tc], prefer_legacy_pl_keys=True)
-    candidates = adm["admissibility_by_tc"][0]["candidate_pls"]
-    assert candidates
-    assert all("candidate_is_not_activation" in c["gate_reason"] for c in candidates)
-
-
-def test_model_explicit_ontology_annotation_is_recorded():
-    ledger = build_evidence_ledger_from_w1(make_mock_w1())
-    eligible = ledger["tc_eligible_evidence_items"][0]
-    raw = {
-        "tc_id": "TC_EXPLICIT",
-        "tc_statement": "Occlusion reduces observability of a pedestrian-like roadside object.",
-        "affected_operational_question": "observability",
-        "affected_entity_class": "vru",
-        "scope": eligible["region"],
-        "mechanisms": eligible["degradation_mechanisms"],
-        "cited_w1_evidence": [eligible["evidence_id"]],
-        "confidence_label": "probable",
-        "affected_entity_or_scene_element": "pedestrian-like roadside object",
-        "locality_or_region": eligible["region"],
-        "perception_function_hint": "observability",
-        "functional_perception_impact": "reduced object observability",
-        "mechanism_family": ["partial_occlusion"],
-        "triggering_source": "occlusion_relation",
-        "influenced_perception_stage": "observability",
-        "triggering_effect": "reduced_observability",
-    }
-    tc = normalize_tc_record(raw, 1, ledger)
-    assert tc["ontology_annotation_status"] == "model_explicit"
-    assert tc["ontology_annotation_source"] == "model_explicit"
-    assert tc["missing_annotation_fields"] == []
-
-
-def test_partial_ontology_annotation_is_not_hard_failure():
-    ledger = build_evidence_ledger_from_w1(make_mock_w1())
-    eligible = ledger["tc_eligible_evidence_items"][0]
-    raw = {
-        "tc_id": "TC_PARTIAL",
-        "tc_statement": "Occlusion reduces observability of a roadside object.",
-        "affected_operational_question": "observability",
-        "affected_entity_class": "vru",
-        "scope": eligible["region"],
-        "mechanisms": eligible["degradation_mechanisms"],
-        "cited_w1_evidence": [eligible["evidence_id"]],
-        "confidence_label": "probable",
-        "functional_perception_impact": "reduced object observability",
-    }
-    tc = normalize_tc_record(raw, 1, ledger)
-    assert tc["ontology_annotation_status"] == "partial_explicit"
-    adm = build_admissible_pl_candidates([tc], prefer_legacy_pl_keys=True)
-    assert adm["admissibility_by_tc"][0]["candidate_pls"]
-
-
-def test_invalid_ontology_annotation_does_not_create_activation_shortcut():
-    ledger = build_evidence_ledger_from_w1(make_mock_w1())
-    eligible = ledger["tc_eligible_evidence_items"][0]
-    raw = {
-        "tc_id": "TC_BAD_ANN",
-        "tc_statement": "Occlusion affects roadside object observability.",
-        "affected_operational_question": "observability",
-        "affected_entity_class": "vru",
-        "scope": eligible["region"],
-        "mechanisms": eligible["degradation_mechanisms"],
-        "cited_w1_evidence": [eligible["evidence_id"]],
-        "confidence_label": "probable",
-        "triggering_effect": "activate PL_vru_observability_limitation",
-    }
-    tc = normalize_tc_record(raw, 1, ledger)
-    assert tc["ontology_annotation_status"] == "invalid_or_missing"
-    assert "annotation_mentions_pl_name" in tc["ontology_annotation_invalid_reasons"]
-
-
-def test_broad_candidate_does_not_bypass_functional_boundary():
-    ledger = {
-        "schema_version": "w1_evidence_ledger_v1",
+def make_visual_w1():
+    return {
+        "schema_version": "direct_vlm_w1_visual_evidence_v1",
         "w1_evidence_items": [
             {
                 "evidence_id": "W1_E001",
-                "region": "front_center",
-                "raw_visual_claim": "generic visibility degradation in the distant scene",
-                "functional_entity_class": "visibility_field",
-                "visual_state": "degraded",
-                "degradation_mechanisms": ["low_contrast"],
-                "driving_relevance": "supportive",
-                "affected_driving_question_candidates": ["visual_quality"],
-                "confidence_label": "probable",
-                "w1_admissibility": "admissible",
-                "eligible_for_tc": True,
+                "region": "front_right",
+                "visible_anchor": "red traffic signal behind roadside fencing",
+                "visible_state": "partly hidden by vertical fence bars",
+                "visual_cues": ["partial occlusion", "thin vertical bars"],
+                "object_terms": ["traffic signal", "roadside fencing"],
+                "evidence_phrase": "A red traffic signal in the front-right area is partly hidden by roadside fencing.",
+                "confidence": "high",
             }
         ],
-        "tc_eligible_evidence_items": [],
-        "ledger_meta": {"num_tc_eligible": 1},
     }
-    tc = {
-        "tc_id": "TC_ROAD_BROAD",
-        "tc_statement": "Visibility degradation affects road structure boundary perception.",
-        "affected_operational_question": "road_structure_boundary",
-        "affected_entity_class": "visibility_field",
-        "scope": "front_center",
-        "mechanisms": ["low_contrast"],
-        "driving_relevance": "supportive",
-        "cited_w1_evidence": ["W1_E001"],
+
+
+def make_internal_ledger():
+    visual = make_visual_w1()["w1_evidence_items"][0]
+    review = {
+        "evidence_id": "W1_E001",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "traffic_control",
+        "open_world_label": "red traffic signal behind roadside fencing",
+        "visual_state": "occluded",
+        "candidate_mechanisms": ["partial_occlusion"],
+        "candidate_functions": ["traffic_control_recognition"],
+        "driving_relevance": "critical",
+        "visual_trigger_reason": "The signal indication is partly hidden by a visible occluder.",
+        "review_confidence": "probable",
+    }
+    reviewed = {
+        "evidence_id": "W1_E001",
+        "region": "front_right",
+        "raw_visual_claim": "A red traffic signal in the front-right area is partly hidden by roadside fencing.",
+        "functional_entity_class": "traffic_control",
+        "open_world_label": "red traffic signal behind roadside fencing",
+        "visual_state": "occluded",
+        "degradation_mechanisms": ["partial_occlusion"],
+        "driving_relevance": "critical",
+        "affected_driving_question_candidates": ["traffic_control_recognition"],
         "confidence_label": "probable",
-        "tc_activation_tier": "retain_primary",
-        "activation_margin": "active_ready",
-        "eligible_for_pl_activation": True,
-        "ontology_annotation_status": "inferred",
+        "w1_admissibility": "admissible",
+        "eligible_for_tc": True,
+        "w1_visual_evidence": {
+            "visible_anchor": "red traffic signal behind roadside fencing",
+            "visible_state": "partly hidden by vertical fence bars",
+            "visual_cues": ["partial occlusion", "thin vertical bars"],
+            "object_terms": ["traffic signal", "roadside fencing"],
+            "confidence": "high",
+        },
+        "w1_tc_eligibility_review": review,
     }
-    adm = build_admissible_pl_candidates([tc], prefer_legacy_pl_keys=True)
-    candidate_keys = {c["canonical_pl_key"] for c in adm["admissibility_by_tc"][0]["candidate_pls"]}
-    assert "PL_road_structure_perception_limitation" in candidate_keys
-    mapping = map_tcs_to_pls_with_admissibility([tc], ledger, adm, prefer_legacy_pl_keys=True)
-    assert mapping["tc_pl_links"] == []
-    assert any(x["rejection_reason"] == "road_structure_requires_road_or_free_space_anchor" for x in mapping["rejected_tc_pl_links"])
-
-
-def test_rejects_hazard_or_fake_citation_tc():
-    ledger = build_evidence_ledger_from_w1(make_mock_w1())
-    bad_tcs = [
-        {
-            "tc_id": "TC_BAD_01",
-            "tc_statement": "Partial occlusion may cause collision and the vehicle should brake.",
-            "affected_operational_question": "observability",
-            "affected_entity_class": "vru",
-            "scope": "right_roadside",
-            "mechanisms": ["partial_occlusion"],
-            "cited_w1_evidence": ["W1_E999"],
-            "confidence_label": "probable",
-            "self_consistency_score": 1.0,
-        }
-    ]
-    verification = verify_tcs_against_evidence(bad_tcs, ledger)
-    rec = verification["tc_verification"][0]
-    assert rec["verification_pass"] is False
-    assert "nonexistent_w1_citation" in rec["deterministic_errors"]
-    assert "contains_hazard_or_control_advice" in rec["deterministic_errors"]
-    gate = apply_support_conflict_ignorance_gate(bad_tcs, verification, ledger)
-    assert gate["summary"]["num_rejected"] == 1
-    assert gate["rejected_tcs"][0]["tc_activation_tier"] == "reject"
-
-
-def test_context_only_tc_is_audit_only():
-    ledger = build_evidence_ledger_from_w1(make_mock_w1())
-    eligible = ledger["tc_eligible_evidence_items"][0]
-    tc = {
-        "tc_id": "TC_CTX",
-        "tc_statement": "Partial occlusion reduces visual quality in the roadside region.",
-        "affected_operational_question": "visual_quality",
-        "affected_entity_class": "visibility_field",
-        "scope": eligible["region"],
-        "mechanisms": eligible["degradation_mechanisms"],
-        "driving_relevance": "context_only",
-        "cited_w1_evidence": [eligible["evidence_id"]],
-        "confidence_label": "probable",
-        "self_consistency_score": 1.0,
+    return {
+        "schema_version": "w1_evidence_ledger_v3",
+        "w1_visual_evidence_items": [visual],
+        "w1_tc_eligibility_review": [review],
+        "reviewed_w1_trace_items": [reviewed],
+        "w1_evidence_items": [reviewed],
+        "tc_eligible_evidence_items": [reviewed],
+        "w1_admissibility_audit": [],
+        "ledger_meta": {
+            "num_evidence": 1,
+            "num_tc_eligible": 1,
+            "source": "test_internal_ledger_from_llm_review",
+            "legacy_python_semantic_conversion": False,
+        },
     }
-    verification = verify_tcs_against_evidence([tc], ledger)
-    gate = apply_support_conflict_ignorance_gate([tc], verification, ledger)
-    assert gate["summary"]["num_audit_only"] == 1
-    assert gate["audit_only_tcs"][0]["tc_activation_tier"] == "audit_only"
 
 
-def test_retained_secondary_moderate_link_does_not_activate_pl():
-    ledger = build_evidence_ledger_from_w1(make_mock_w1())
-    tc = {
-        "tc_id": "TC_VIS",
-        "tc_statement": "Low contrast degrades visual quality in the right roadside region.",
-        "affected_operational_question": "visual_quality",
-        "affected_entity_class": "visibility_field",
-        "scope": "right_roadside",
-        "mechanisms": ["low_contrast"],
-        "driving_relevance": "supportive",
-        "cited_w1_evidence": ["W1_E001"],
-        "confidence_label": "probable",
-        "self_consistency_score": 0.8,
-        "tc_activation_tier": "retain_secondary",
-        "eligible_for_pl_activation": True,
-    }
-    adm = build_admissible_pl_candidates([tc], prefer_legacy_pl_keys=True)
-    mapping = map_tcs_to_pls_with_admissibility([tc], ledger, adm, prefer_legacy_pl_keys=True)
-    assert mapping["tc_pl_links"] == []
-    assert mapping["rejected_tc_pl_links"]
-    assert mapping["rejected_tc_pl_links"][0]["rejection_reason"] == "retain_secondary_requires_strong_relevance"
+def test_direct_w1_visual_schema_accepts_pure_evidence():
+    validation = validate_direct_w1_evidence_ledger(make_visual_w1())
+    assert validation["valid"], validation
 
 
-def test_classification_pl_requires_class_ambiguity():
-    ledger = {
-        "schema_version": "w1_evidence_ledger_v1",
-        "w1_evidence_items": [
+def test_direct_w1_visual_schema_rejects_semantic_extra_keys():
+    obj = make_visual_w1()
+    obj["w1_evidence_items"][0]["degradation_mechanisms"] = ["partial_occlusion"]
+    validation = validate_direct_w1_evidence_ledger(obj)
+    assert not validation["valid"]
+    assert "w1_visual_item_contains_semantic_or_extra_keys" in validation["item_issues"][0]["issues"]
+
+
+def test_w1_tc_eligibility_review_is_structural_and_trace_checked():
+    review = {
+        "schema_version": "w1_tc_eligibility_review_v1",
+        "reviewed_w1": [
             {
                 "evidence_id": "W1_E001",
-                "region": "front_left",
-                "raw_visual_claim": "orange construction vehicle is visible behind fencing",
+                "tc_eligibility": "eligible",
+                "functional_entity_class": "traffic_control",
+                "open_world_label": "red traffic signal behind roadside fencing",
+                "visual_state": "occluded",
+                "candidate_mechanisms": ["partial_occlusion"],
+                "candidate_functions": ["traffic_control_recognition"],
+                "driving_relevance": "critical",
+                "visual_trigger_reason": "The signal indication is partly hidden by a visible occluder.",
+                "review_confidence": "probable",
+            }
+        ],
+    }
+    validation = validate_w1_tc_eligibility_review(review, ["W1_E001"])
+    assert validation["valid"], validation
+
+
+def test_w1_tc_eligibility_rejects_eligible_context_only_conflict():
+    review = {
+        "schema_version": "w1_tc_eligibility_review_v1",
+        "reviewed_w1": [
+            {
+                "evidence_id": "W1_E001",
+                "tc_eligibility": "eligible",
+                "functional_entity_class": "background_artifact",
+                "open_world_label": "distant skyline",
+                "visual_state": "degraded",
+                "candidate_mechanisms": ["haze_visibility"],
+                "candidate_functions": ["visual_quality"],
+                "driving_relevance": "context_only",
+                "visual_trigger_reason": "Context-only background cannot be an activating TC anchor.",
+                "review_confidence": "probable",
+            }
+        ],
+    }
+    validation = validate_w1_tc_eligibility_review(review, ["W1_E001"])
+    assert not validation["valid"], validation
+    assert "eligible_review_with_context_only_relevance" in validation["item_issues"][0]["issues"]
+
+
+def test_partial_w1_tc_review_is_disabled_no_partial_acceptance():
+    review = {
+        "schema_version": "w1_tc_eligibility_review_v1",
+        "reviewed_w1": [
+            {
+                "evidence_id": "W1_E001",
+                "tc_eligibility": "eligible",
+                "functional_entity_class": "traffic_control",
+                "open_world_label": "red traffic signal behind roadside fencing",
+                "visual_state": "occluded",
+                "candidate_mechanisms": ["partial_occlusion"],
+                "candidate_functions": ["traffic_control_recognition"],
+                "driving_relevance": "critical",
+                "visual_trigger_reason": "The signal indication is partly hidden by a visible occluder.",
+                "review_confidence": "probable",
+            },
+            {
+                "evidence_id": "W1_E002",
+                "tc_eligibility": "eligible",
                 "functional_entity_class": "vehicle",
-                "visual_state": "degraded",
-                "degradation_mechanisms": ["partial_occlusion"],
-                "driving_relevance": "supportive",
-                "affected_driving_question_candidates": ["classification"],
-                "confidence_label": "probable",
-                "eligible_for_tc": True,
+                "open_world_label": "vehicle",
+                "visual_state": "visible-but-not-allowed",
+                "candidate_mechanisms": [],
+                "candidate_functions": ["classification"],
+                "driving_relevance": "critical",
+                "visual_trigger_reason": "Invalid enum should be dropped, not repaired.",
+                "review_confidence": "probable",
+            },
+        ],
+    }
+    original = validate_w1_tc_eligibility_review(review, ["W1_E001", "W1_E002"])
+    partial, validation = _partial_valid_w1_tc_eligibility_review(review, ["W1_E001", "W1_E002"], original)
+    assert not validation["valid"], validation
+    assert validation["partial_accept"] is False
+    assert partial["reviewed_w1"] == []
+    assert "partial_w1_tc_review_disabled_complete_llm_review_required" in validation["issues"]
+    assert "W1_E001" in validation["missing_w1_ids"]
+    assert "W1_E002" in validation["missing_w1_ids"]
+
+
+def test_iso_review_contract_rejects_retained_tc_without_entity_class():
+    review = {
+        "schema_version": "iso21448_tc_review_v1",
+        "review_contract": {
+            "input_candidate_count": 1,
+            "partitioned_source_tc_ids": ["TC_01"],
+            "unassigned_source_tc_ids": [],
+            "all_candidates_partitioned": True,
+            "empty_review_reason": "",
+        },
+        "reviewed_tcs": [
+            {
+                "source_tc_ids": ["TC_01"],
+                "decision": "retain",
+                "strength": "strong",
+                "tc_text": "A roadside barrier partially screens objects behind it.",
+                "visible_condition": "A roadside barrier partially screens objects behind it.",
+                "affected_entity_class": "",
+                "open_world_entity_label": "roadside barrier",
+                "scope": "right_roadside",
+                "mechanisms": ["partial_occlusion"],
+                "support_w1": ["W1_E001"],
+                "sotif_chain": {"primary_affected_functions": [{"function": "observability"}]},
+                "semantic_verdict": {
+                    "ordinary_visible_state": False,
+                    "generic_presence_only": False,
+                    "sotif_trigger_strength": "strong",
+                    "has_visible_perception_limiting_condition": True,
+                    "direct_functional_insufficiency_supported": True,
+                },
             }
         ],
-        "tc_eligible_evidence_items": [],
-        "ledger_meta": {"num_tc_eligible": 1},
+        "audit_only_tcs": [],
+        "dropped_tcs": [],
     }
-    tc = {
-        "tc_id": "TC_CLASS",
-        "tc_statement": "Partial occlusion affects classification of a visible construction vehicle.",
-        "affected_operational_question": "classification",
-        "affected_entity_class": "vehicle",
-        "scope": "front_left",
-        "mechanisms": ["partial_occlusion"],
-        "driving_relevance": "supportive",
-        "cited_w1_evidence": ["W1_E001"],
-        "confidence_label": "probable",
-        "tc_activation_tier": "retain_primary",
-        "activation_margin": "active_ready",
-        "eligible_for_pl_activation": True,
-    }
-    adm = build_admissible_pl_candidates([tc], prefer_legacy_pl_keys=True)
-    mapping = map_tcs_to_pls_with_admissibility([tc], ledger, adm, prefer_legacy_pl_keys=True)
-    assert mapping["tc_pl_links"] == []
-    assert any(x["rejection_reason"] == "classification_requires_class_ambiguity" for x in mapping["rejected_tc_pl_links"])
+    validation = validate_iso_review_contract(review, ["TC_01"])
+    assert not validation["valid"], validation
+    assert "reviewed_tcs[1]_missing_or_invalid_affected_entity_class" in validation["issues"]
 
 
-def test_road_structure_pl_requires_road_anchor():
-    ledger = {
-        "schema_version": "w1_evidence_ledger_v1",
-        "w1_evidence_items": [
+def test_iso_review_contract_reports_invalid_mechanism_values():
+    review = {
+        "schema_version": "iso21448_tc_review_v1",
+        "review_contract": {
+            "input_candidate_count": 1,
+            "partitioned_source_tc_ids": ["TC_01"],
+            "unassigned_source_tc_ids": [],
+            "all_candidates_partitioned": True,
+            "empty_review_reason": "",
+        },
+        "reviewed_tcs": [
+            {
+                "source_tc_ids": ["TC_01"],
+                "decision": "retain",
+                "strength": "strong",
+                "tc_text": "Two small riders are close together near the roadside.",
+                "visible_condition": "Two small riders are close together near the roadside.",
+                "affected_entity_class": "vru",
+                "open_world_entity_label": "rider pair",
+                "scope": "front_right",
+                "mechanisms": ["grouped_movement"],
+                "support_w1": ["W1_E001"],
+                "sotif_chain": {"primary_affected_functions": [{"function": "observability"}]},
+                "semantic_verdict": {
+                    "ordinary_visible_state": False,
+                    "generic_presence_only": False,
+                    "sotif_trigger_strength": "strong",
+                    "has_visible_perception_limiting_condition": True,
+                    "direct_functional_insufficiency_supported": True,
+                },
+            }
+        ],
+        "audit_only_tcs": [],
+        "dropped_tcs": [],
+    }
+    validation = validate_iso_review_contract(review, ["TC_01"])
+    assert not validation["valid"], validation
+    assert "grouped_movement" in validation["item_issues"][0]["invalid_mechanisms"]
+    assert "motion_blur" in validation["item_issues"][0]["allowed_mechanisms"]
+
+
+def test_w1_tc_eligibility_repair_prompt_keeps_llm_only_contract():
+    visual_obj = make_visual_w1()
+    previous = {
+        "schema_version": "w1_tc_eligibility_review_v1",
+        "reviewed_w1": [
             {
                 "evidence_id": "W1_E001",
-                "region": "front_center",
-                "raw_visual_claim": "generic visibility degradation in the distant scene",
-                "functional_entity_class": "visibility_field",
-                "visual_state": "degraded",
-                "degradation_mechanisms": ["low_contrast"],
-                "driving_relevance": "supportive",
-                "affected_driving_question_candidates": ["visual_quality"],
-                "confidence_label": "probable",
-                "eligible_for_tc": True,
+                "tc_eligibility": "eligible",
+                "functional_entity_class": "traffic_control",
+                "open_world_label": "traffic signal",
+                "visual_state": "partly hidden",
+                "candidate_mechanisms": ["occlusion"],
+                "candidate_functions": ["sign recognition"],
+                "driving_relevance": "critical",
+                "visual_trigger_reason": "Previous output used invalid enum values.",
+                "review_confidence": "probable",
             }
         ],
-        "tc_eligible_evidence_items": [],
-        "ledger_meta": {"num_tc_eligible": 1},
     }
-    tc = {
-        "tc_id": "TC_ROAD",
-        "tc_statement": "Visibility degradation affects road structure boundary perception.",
-        "affected_operational_question": "road_structure_boundary",
-        "affected_entity_class": "visibility_field",
-        "scope": "front_center",
-        "mechanisms": ["low_contrast"],
-        "driving_relevance": "supportive",
-        "cited_w1_evidence": ["W1_E001"],
-        "confidence_label": "probable",
-        "tc_activation_tier": "retain_primary",
-        "activation_margin": "active_ready",
-        "eligible_for_pl_activation": True,
-    }
-    adm = build_admissible_pl_candidates([tc], prefer_legacy_pl_keys=True)
-    mapping = map_tcs_to_pls_with_admissibility([tc], ledger, adm, prefer_legacy_pl_keys=True)
-    assert mapping["tc_pl_links"] == []
-    assert any(x["rejection_reason"] == "road_structure_requires_road_or_free_space_anchor" for x in mapping["rejected_tc_pl_links"])
+    validation = validate_w1_tc_eligibility_review(previous, ["W1_E001"])
+    prompt = _build_w1_tc_eligibility_repair_prompt(visual_obj, previous, validation)
+    assert "previous_review_json" in prompt
+    assert "validation_errors" in prompt
+    assert "No Python enum normalization" in prompt
+    assert "no partial acceptance" in prompt
+    assert "Do not create, rename, merge, or drop W1 IDs" in W1_TC_ELIGIBILITY_REVIEW_REPAIR_PROMPT
+    assert "audit_only" in W1_TC_ELIGIBILITY_REVIEW_REPAIR_PROMPT
+    assert "visual_state is also an enum token" in W1_TC_ELIGIBILITY_REVIEW_REPAIR_PROMPT
 
 
-def test_abstention_taxonomy_generated_but_no_retained():
-    ledger = build_evidence_ledger_from_w1(make_mock_w1())
-    generated = [
-        {
-            "tc_id": "TC_AUDIT",
-            "tc_statement": "Single weak evidence affects visibility.",
-            "cited_w1_evidence": ["W1_E001"],
-        }
-    ]
-    student = export_student_structured_v13_enhanced(
-        evidence_ledger=ledger,
-        generated_tcs=generated,
-        retained_tcs=[],
-        rejected_tcs=[],
-        audit_only_tcs=[{"tc_id": "TC_AUDIT", "tc_statement": "Single weak evidence affects visibility."}],
-        tc_pl_links=[],
-        rejected_tc_pl_links=[],
-        pl_hypotheses=[],
-        teacher_full={},
-        image_url="mock.jpg",
+def test_w1_tc_invalid_record_repair_prompt_is_surgical_and_llm_only():
+    visual_obj = make_visual_w1()
+    previous = {
+        "schema_version": "w1_tc_eligibility_review_v1",
+        "reviewed_w1": [
+            {
+                "evidence_id": "W1_E001",
+                "tc_eligibility": "eligible",
+                "functional_entity_class": "traffic_control",
+                "open_world_label": "traffic signal",
+                "visual_state": "clear",
+                "candidate_mechanisms": ["rule uncertainty"],
+                "candidate_functions": ["sign reading"],
+                "driving_relevance": "critical",
+                "visual_trigger_reason": "Invalid enums need LLM re-review.",
+                "review_confidence": "probable",
+            }
+        ],
+    }
+    validation = validate_w1_tc_eligibility_review(previous, ["W1_E001"])
+    prompt = _build_w1_tc_invalid_record_repair_prompt(visual_obj, previous, validation, ["W1_E001"])
+    assert "repair_w1_ids" in prompt
+    assert "previous_invalid_records" in prompt
+    assert "Python will only merge" in prompt
+    assert "Return exactly one reviewed_w1 record for every evidence_id listed" in W1_TC_ELIGIBILITY_INVALID_RECORD_REPAIR_PROMPT
+    assert "no other records" in W1_TC_ELIGIBILITY_INVALID_RECORD_REPAIR_PROMPT
+    assert "visual_state must be exactly one allowed_visual_states token" in W1_TC_ELIGIBILITY_INVALID_RECORD_REPAIR_PROMPT
+
+
+def test_w1_outputs_are_split_after_llm_review():
+    visual_obj = make_visual_w1()
+    review_obj = {
+        "schema_version": "w1_tc_eligibility_review_v1",
+        "reviewed_w1": [
+            {
+                "evidence_id": "W1_E001",
+                "tc_eligibility": "eligible",
+                "functional_entity_class": "traffic_control",
+                "open_world_label": "red traffic signal behind roadside fencing",
+                "visual_state": "occluded",
+                "candidate_mechanisms": ["partial_occlusion"],
+                "candidate_functions": ["traffic_control_recognition"],
+                "driving_relevance": "critical",
+                "visual_trigger_reason": "The signal indication is partly hidden by a visible occluder.",
+                "review_confidence": "probable",
+            }
+        ],
+    }
+    ledger = _direct_w1_obj_to_ledger(
+        visual_obj,
+        validate_direct_w1_evidence_ledger(visual_obj),
+        {},
+        eligibility_review=review_obj,
+        eligibility_validation=validate_w1_tc_eligibility_review(review_obj, ["W1_E001"]),
     )
-    assert student["abstain"] is True
-    assert student["abstain_reason"] == "all_tcs_audit_only_or_rejected"
+    assert ledger["schema_version"] == "w1_evidence_ledger_v3"
+    assert set(ledger["w1_visual_evidence_items"][0]) == {
+        "evidence_id", "region", "visible_anchor", "visible_state", "visual_cues",
+        "object_terms", "evidence_phrase", "confidence",
+    }
+    assert ledger["w1_tc_eligibility_review"][0]["tc_eligibility"] == "eligible"
+    assert ledger["reviewed_w1_trace_items"][0]["eligible_for_tc"] is True
 
 
-def test_rejected_admissibility_reason_is_specific():
-    ledger = build_evidence_ledger_from_w1(make_mock_w1())
-    tc = {
-        "tc_id": "TC_VIS",
-        "tc_statement": "Low contrast degrades visual quality in the right roadside region.",
-        "affected_operational_question": "visual_quality",
-        "affected_entity_class": "visibility_field",
-        "scope": "right_roadside",
-        "mechanisms": ["low_contrast"],
-        "driving_relevance": "supportive",
+def test_no_api_w1_generation_fails_closed_without_legacy_conversion():
+    ledger = build_evidence_ledger_with_vlm(image_file="dummy.jpg", api_key="")
+    assert ledger["ledger_meta"]["source"] == "llm_disabled_no_legacy_w1_conversion"
+    assert ledger["ledger_meta"]["legacy_python_semantic_conversion"] is False
+    assert ledger["w1_evidence_items"] == []
+
+
+def test_tc_normalization_does_not_infer_missing_semantic_fields():
+    raw = {
+        "tc_id": "TC_01",
+        "tc_statement": "A front-right traffic signal is partly hidden by roadside fencing.",
         "cited_w1_evidence": ["W1_E001"],
-        "confidence_label": "probable",
-        "self_consistency_score": 1.0,
-        "tc_activation_tier": "retain_primary",
-        "activation_margin": "active_ready",
-        "eligible_for_pl_activation": True,
+        "confidence": "probable",
     }
-    adm = build_admissible_pl_candidates([tc], prefer_legacy_pl_keys=True)
-    mapping = map_tcs_to_pls_with_admissibility([tc], ledger, adm, prefer_legacy_pl_keys=True)
-    reasons = {x["rejection_reason"] for x in mapping["rejected_tc_pl_links"]}
-    assert "admissibility_gate_failed" not in reasons
-    assert "pl_not_candidate_for_operational_question" in reasons or "visual_quality_target_anchor_too_weak" in reasons
+    tc = normalize_tc_record(raw, 1, make_internal_ledger())
+    assert tc["semantic_completion_source"] == "none_python_structural_only"
+    assert tc["affected_operational_question"] == ""
+    assert tc["affected_entity_class"] == ""
+    assert "affected_operational_question" in tc["tc_structural_issues"]
+    assert "affected_entity_class" in tc["tc_structural_issues"]
 
 
-def test_near_duplicate_tc_demoted_to_audit_only():
-    ledger = build_evidence_ledger_from_w1(make_mock_w1())
-    eligible = ledger["tc_eligible_evidence_items"][0]
-    base = {
-        "affected_operational_question": "observability",
-        "affected_entity_class": "vru",
-        "scope": eligible["region"],
-        "mechanisms": eligible["degradation_mechanisms"],
-        "driving_relevance": "critical",
-        "cited_w1_evidence": [eligible["evidence_id"]],
-        "confidence_label": "probable",
-        "self_consistency_score": 1.0,
+def test_llm_tc_pl_mapping_validation_accepts_traceable_links():
+    obj = {
+        "schema_version": "llm_tc_pl_mapping_v1",
+        "tc_pl_links": [
+            {
+                "tc_id": "TC_01",
+                "pl_key": "PL_traffic_control_limitation",
+                "relevance_label": "strong",
+                "semantic_reason": "The partly hidden signal directly limits recognition of traffic control.",
+                "evidence_basis": ["W1_E001"],
+                "precision_check": precision_check(),
+            }
+        ],
+        "rejected_links": [],
     }
-    tcs = [
-        {
-            "tc_id": "TC_DUP_1",
-            "tc_statement": "A roadside pedestrian is partly hidden behind the barrier, making it harder to see clearly.",
-            **base,
-        },
-        {
-            "tc_id": "TC_DUP_2",
-            "tc_statement": "The barrier partly hides the roadside pedestrian, so the person is harder to observe.",
-            **base,
-        },
-    ]
-    verification = verify_tcs_against_evidence(tcs, ledger)
-    gate = apply_support_conflict_ignorance_gate(tcs, verification, ledger)
-    assert gate["summary"]["num_retained"] == 1
-    assert gate["summary"]["num_audit_only"] == 1
-    assert gate["audit_only_tcs"][0]["tc_activation_tier"] == "audit_only"
-    assert "near_duplicate_tc" in gate["audit_only_tcs"][0]["tc_gate_reasons"]
+    validation = validate_llm_tc_pl_mapping(obj, ["TC_01"], ["W1_E001"], use_student_pl_keys=True)
+    assert validation["valid"], validation
 
 
-def test_student_vlm_compact_target_has_trace_links():
-    ledger = build_evidence_ledger_from_w1(make_mock_w1())
-    eligible = ledger["tc_eligible_evidence_items"][0]
-    student = {
-        "active_tcs": [{
-            "tc_id": "TC_A",
-            "description": "Occlusion affects VRU observability.",
-            "affected_operational_question": "observability",
-            "cited_w1_evidence": [eligible["evidence_id"]],
-            "tc_activation_tier": "retain_primary",
-            "confidence": "probable",
-            "functional_perception_impact": "reduced observability",
-        }],
-        "active_pls": ["PL_vru_observability_limitation"],
-        "tc_pl_links": [{"tc_id": "TC_A", "pl_key": "PL_vru_observability_limitation", "relevance_label": "strong"}],
+def test_partial_tc_pl_mapping_drops_unknown_pl_without_semantic_repair():
+    obj = {
+        "schema_version": "llm_tc_pl_mapping_v1",
+        "tc_pl_links": [
+            {
+                "tc_id": "TC_01",
+                "pl_key": "PL_traffic_control_limitation",
+                "relevance_label": "strong",
+                "semantic_reason": "The partly hidden signal directly limits recognition.",
+                "evidence_basis": ["W1_E001"],
+                "precision_check": precision_check(),
+            },
+            {
+                "tc_id": "TC_01",
+                "pl_key": "PL_free_space_occupancy_limitation",
+                "relevance_label": "strong",
+                "semantic_reason": "Invalid PL key should be dropped, not rewritten.",
+                "evidence_basis": ["W1_E001"],
+                "precision_check": precision_check(),
+            },
+        ],
+        "rejected_links": [],
+    }
+    original = validate_llm_tc_pl_mapping(obj, ["TC_01"], ["W1_E001"], use_student_pl_keys=True)
+    partial, validation = _partial_valid_llm_tc_pl_mapping(obj, ["TC_01"], ["W1_E001"], original, use_student_pl_keys=True)
+    assert validation["valid"], validation
+    assert validation["partial_accept"] is True
+    assert [x["pl_key"] for x in partial["tc_pl_links"]] == ["PL_traffic_control_limitation"]
+    assert "pl_key" not in validation["dropped_invalid_items"][0]
+    assert validation["dropped_invalid_items"][0]["pl_key_status"] == "invalid_or_unaccepted"
+    assert "pl_key" not in validation["original_validation"]["item_issues"][0]
+
+
+def test_iso_review_contract_rejects_empty_partition_for_nonempty_input():
+    review = {
+        "schema_version": "iso21448_tc_review_v1",
+        "review_contract": {
+            "input_candidate_count": 1,
+            "partitioned_source_tc_ids": [],
+            "unassigned_source_tc_ids": ["TC_01"],
+            "all_candidates_partitioned": False,
+            "empty_review_reason": "bad empty partition",
+        },
+        "reviewed_tcs": [],
         "audit_only_tcs": [],
-        "rejected_tcs": [],
-        "rejected_tc_pl_links": [],
-        "abstain": False,
-        "abstain_reason": "none",
+        "dropped_tcs": [],
     }
-    target = build_student_vlm_tc_pl_compact_target_v13(student, ledger, sample_id="mock")
-    quality = validate_student_vlm_compact_target_v13(target)
-    assert quality["valid"], quality
-    assert target["decision"] == "activate"
-    assert target["pl"][0]["tc"]
-    assert target["tc"][0]["evidence"]
+    validation = validate_iso_review_contract(review, ["TC_01"])
+    assert not validation["valid"]
+    assert "empty_review_partition_for_nonempty_input" in validation["issues"]
+    assert "unassigned_source_tc_ids" in validation["issues"]
 
 
-def test_student_vlm_compact_target_merges_same_mechanism_tcs():
-    ledger = build_evidence_ledger_from_w1(make_mock_w1())
-    evidence_id = ledger["tc_eligible_evidence_items"][0]["evidence_id"]
+def test_iso_review_contract_accepts_all_audit_or_drop_partition():
+    review = {
+        "schema_version": "iso21448_tc_review_v1",
+        "review_contract": {
+            "input_candidate_count": 2,
+            "partitioned_source_tc_ids": ["TC_01", "TC_02"],
+            "unassigned_source_tc_ids": [],
+            "all_candidates_partitioned": True,
+            "empty_review_reason": "all candidates are ordinary presence only",
+        },
+        "reviewed_tcs": [],
+        "audit_only_tcs": [{"source_tc_ids": ["TC_01"], "reason": "weak"}],
+        "dropped_tcs": [{"source_tc_ids": ["TC_02"], "reason": "not a TC"}],
+    }
+    validation = validate_iso_review_contract(review, ["TC_01", "TC_02"])
+    assert validation["valid"], validation
+
+
+def test_deprecated_pl_candidates_removed_from_tc_chain_without_semantic_repair():
+    rec = {"sotif_chain": {"primary_affected_functions": [], "pl_candidates": ["PL_free_space_occupancy_limitation"]}}
+    removed = strip_deprecated_tc_pl_candidates(rec)
+    assert removed is True
+    assert "pl_candidates" not in rec["sotif_chain"]
+    assert rec["removed_deprecated_tc_pl_candidate_field"] is True
+
+
+def test_tc_pl_mapping_requires_precision_check_for_strong_links():
+    obj = {
+        "schema_version": "llm_tc_pl_mapping_v1",
+        "tc_pl_links": [
+            {
+                "tc_id": "TC_01",
+                "pl_key": "PL_traffic_control_limitation",
+                "relevance_label": "strong",
+                "semantic_reason": "reason exists but precision contract is missing",
+                "evidence_basis": ["W1_E001"],
+            }
+        ],
+        "rejected_links": [],
+    }
+    validation = validate_llm_tc_pl_mapping(obj, ["TC_01"], ["W1_E001"], use_student_pl_keys=True)
+    assert not validation["valid"]
+    assert "missing_precision_check" in validation["item_issues"][0]["issues"]
+
+
+def test_prompts_encode_contracts_without_python_semantic_fallback():
+    assert "Never return" in ISO21448_TC_REVIEW_AND_MERGE_PROMPT
+    assert "review_contract" in ISO21448_TC_REVIEW_AND_MERGE_PROMPT
+    assert "Do not output pl_candidates" in ISO21448_TC_REVIEW_AND_MERGE_PROMPT
+    assert "exact identifiers" in STUDENT_TC_PRIORITY_RANK_PROMPT
+    assert "Do not use keyword matching" in STUDENT_TC_PRIORITY_RANK_PROMPT
+    assert "license" in ISO21448_TC_REVIEW_AND_MERGE_PROMPT
+    assert "plate strings" in ISO21448_TC_REVIEW_AND_MERGE_PROMPT
+    assert "traffic-control rule semantics" in ISO21448_TC_REVIEW_AND_MERGE_PROMPT
+    assert "speed-limit-30" in ISO21448_TC_REVIEW_AND_MERGE_PROMPT
+    assert "Do not require the hidden object or future hazard to be visible" in ISO21448_TC_REVIEW_AND_MERGE_PROMPT
+    assert "blocked line-of-sight or boundary ambiguity" in ISO21448_TC_REVIEW_AND_MERGE_PROMPT
+    assert "mechanisms must contain only exact allowed enum tokens" in ISO21448_TC_REVIEW_AND_MERGE_PROMPT
+    assert "temporary_traffic_control" in ISO21448_TC_REVIEW_AND_MERGE_PROMPT
+    assert "bus restriction" in STUDENT_TC_PRIORITY_RANK_PROMPT
+    assert "direct_support_w1" in ISO21448_TC_REVIEW_AND_MERGE_PROMPT
+    assert "main visible anchor" in ISO21448_TC_REVIEW_AND_MERGE_PROMPT
+    assert "Cover all active PLs" in STUDENT_TC_PRIORITY_RANK_PROMPT
+    assert "license plate area" in ISO21448_TC_REVIEW_AND_MERGE_PROMPT
+    assert "advertisement text or graphics" in ISO21448_TC_REVIEW_AND_MERGE_PROMPT
+
+
+def test_llm_tc_pl_mapping_without_api_fails_closed():
+    tc = {
+        "tc_id": "TC_01",
+        "tc_statement": "A front-right traffic signal is partly hidden by roadside fencing.",
+        "affected_operational_question": "traffic_control_recognition",
+        "affected_entity_class": "traffic_control",
+        "scope": "front_right",
+        "mechanisms": ["partial_occlusion"],
+        "confidence_label": "probable",
+        "cited_w1_evidence": ["W1_E001"],
+    }
+    mapping = map_tcs_to_pls_with_llm_only([tc], make_internal_ledger(), image_file="dummy.jpg", api_key="")
+    assert mapping["tc_pl_links"] == []
+    assert mapping["mapping_meta"]["source"] == "llm_tc_pl_mapping_unavailable_no_fallback"
+    assert mapping["mapping_meta"]["semantic_fallback"] is False
+
+
+def test_pipeline_no_api_uses_direct_path_and_writes_outputs():
+    with tempfile.TemporaryDirectory() as tmp:
+        result = run_sotif_v13_evidence_pipeline(
+            w1_norm={"legacy": "ignored"},
+            teacher_full={},
+            image_file="dummy.jpg",
+            output_dir=tmp,
+            model="qwen-vl-max",
+            api_key="",
+            write_outputs=True,
+        )
+        assert result["evidence_ledger"]["ledger_meta"]["legacy_python_semantic_conversion"] is False
+        assert result["tc_pl_mapping"]["mapping_meta"]["semantic_fallback"] is False
+        assert "tc_pl_mapping_policy" in result
+        assert ("pl_" + "admissibility") not in result
+        assert ("student_visual_tc_pl_" + "target") not in result
+        assert ("student_visual_tc_pl_" + "sft") not in result
+        assert ("student_visual_tc_pl_" + "quality") not in result
+        assert os.path.exists(os.path.join(tmp, "audit_export_v13.jsonl"))
+        assert os.path.exists(os.path.join(tmp, "v13_w1_visual_evidence.json"))
+        assert os.path.exists(os.path.join(tmp, "v13_w1_tc_eligibility_review.json"))
+        assert os.path.exists(os.path.join(tmp, "v13_reviewed_w1_trace.json"))
+        assert os.path.exists(os.path.join(tmp, "v13_tc_pl_mapping_policy.json"))
+        assert not os.path.exists(os.path.join(tmp, "v13_pl_" + "admissibility.json"))
+        with open(os.path.join(tmp, "audit_export_v13.jsonl"), "r", encoding="utf-8") as f:
+            audit = json.loads(f.readline())
+        assert audit["schema_version"] == "audit_export_v13_evidence_v1"
+        assert "tc_pl_mapping_policy" in audit
+
+
+def test_student_target_blocked_without_llm_rank():
     student = {
         "active_tcs": [
             {
-                "tc_id": "TC_A",
-                "description": "A roadside pedestrian is partly hidden by the barrier, making it harder to observe.",
-                "affected_operational_question": "observability",
-                "cited_w1_evidence": [evidence_id],
-                "primary_w1_ids": [evidence_id],
-                "region_scope": ["right_roadside"],
-                "mechanisms": ["partial_occlusion"],
-                "tc_activation_tier": "retain_primary",
-                "confidence": "probable",
-                "functional_perception_impact": "reduced observability of roadside objects",
-            },
-            {
-                "tc_id": "TC_B",
-                "description": "The same barrier hides the roadside pedestrian, reducing object detection confidence.",
-                "affected_operational_question": "classification",
-                "cited_w1_evidence": [evidence_id],
-                "primary_w1_ids": [evidence_id],
-                "region_scope": ["right_roadside"],
-                "mechanisms": ["partial_occlusion"],
-                "tc_activation_tier": "retain_secondary",
-                "confidence": "probable",
-                "functional_perception_impact": "reduced detection confidence for roadside objects",
-            },
+                "tc_id": "TC_01",
+                "tc_statement": "A front-right traffic signal is partly hidden by roadside fencing.",
+                "affected_functions": ["traffic_control_recognition"],
+                "primary_w1_ids": ["W1_E001"],
+            }
         ],
-        "active_pls": ["PL_vru_observability_limitation", "PL_object_detection_limitation"],
+        "active_pls": ["PL_traffic_control_limitation"],
         "tc_pl_links": [
-            {"tc_id": "TC_A", "pl_key": "PL_vru_observability_limitation", "relevance_label": "strong"},
-            {"tc_id": "TC_B", "pl_key": "PL_object_detection_limitation", "relevance_label": "strong"},
+            {
+                "tc_id": "TC_01",
+                "pl_key": "PL_traffic_control_limitation",
+                "relevance_label": "strong",
+            }
         ],
-        "audit_only_tcs": [],
-        "rejected_tcs": [],
-        "rejected_tc_pl_links": [],
-        "abstain": False,
-        "abstain_reason": "none",
     }
-    target = build_student_vlm_tc_pl_compact_target_v13(student, ledger, sample_id="mock")
-    assert len(target["tc"]) == 1
-    assert target["tc"][0]["merged_tc_count"] == 2
-    assert sorted(target["tc"][0]["merged_tc_ids"]) == ["TC_A", "TC_B"]
-    assert target["tc"][0]["question"] == "observability"
-    assert "classification" in target["tc"][0]["secondary_questions"]
-    assert all(pl["tc"] == ["T1"] for pl in target["pl"])
+    target = build_student_visual_tc_pl_lite_target_v6(student, make_internal_ledger(), student_tc_rank={"ranked_tcs": []})
+    quality = {"valid": True, "issues": []}
+    manifest = build_student_visual_tc_pl_lite_manifest_v6(target, student, {"ranked_tcs": []}, quality)
+    assert target == {"v": "stc6", "decision": "abstain", "ve": [], "tc": [], "pl": []}
+    assert manifest["not_for_training"] is True
+    assert manifest["student_target_status"] == "blocked_no_llm_rank"
+    assert manifest["blocked_reason"] == "student_tc_rank_unavailable_no_python_fallback"
 
 
-def test_student_vlm_compact_target_preserves_premerged_tc_metadata():
-    ledger = build_evidence_ledger_from_w1(make_mock_w1())
-    evidence_id = ledger["tc_eligible_evidence_items"][0]["evidence_id"]
+def test_student_target_uses_llm_strong_links_without_python_pl_function_filter():
     student = {
-        "active_tcs": [{
-            "tc_id": "TC_B",
-            "description": "The same barrier hides the roadside pedestrian, reducing object detection confidence.",
-            "affected_operational_question": "classification",
-            "secondary_questions": ["observability"],
-            "cited_w1_evidence": [evidence_id],
-            "primary_w1_ids": [evidence_id],
-            "region_scope": ["right_roadside"],
-            "mechanisms": ["partial_occlusion"],
-            "tc_activation_tier": "retain_primary",
-            "confidence": "probable",
-            "functional_perception_impact": "reduced detection confidence for roadside objects",
-            "secondary_impacts": ["reduced observability of roadside objects"],
-            "merged_tc_ids": ["TC_A", "TC_B"],
-            "merged_tc_count": 2,
-        }],
+        "active_tcs": [
+            {
+                "tc_id": "TC_01",
+                "tc_statement": "A white van partially occludes a sedan in the adjacent lane.",
+                "affected_functions": ["observability"],
+                "primary_w1_ids": ["W1_E001"],
+                "sotif_chain": {
+                    "primary_affected_functions": [
+                        {"function": "observability", "directness": "direct"}
+                    ]
+                },
+            }
+        ],
         "active_pls": ["PL_object_detection_limitation"],
         "tc_pl_links": [
-            {"tc_id": "TC_B", "pl_key": "PL_object_detection_limitation", "relevance_label": "strong"},
+            {
+                "tc_id": "TC_01",
+                "pl_key": "PL_object_detection_limitation",
+                "relevance_label": "strong",
+            }
         ],
-        "audit_only_tcs": [],
-        "rejected_tcs": [],
-        "rejected_tc_pl_links": [],
-        "abstain": False,
-        "abstain_reason": "none",
     }
-    target = build_student_vlm_tc_pl_compact_target_v13(student, ledger, sample_id="mock")
-    assert target["tc"][0]["merged_tc_count"] == 2
-    assert sorted(target["tc"][0]["merged_tc_ids"]) == ["TC_A", "TC_B"]
-    assert target["tc"][0]["question"] == "classification"
-    assert "observability" in target["tc"][0]["secondary_questions"]
+    rank = {
+        "ranking_meta": {"source": "llm_student_tc_priority_rank"},
+        "ranked_tcs": [
+            {
+                "tc_id": "TC_01",
+                "student_priority_rank": 1,
+                "student_keep": True,
+                "priority_reason": "direct LLM strong TC-PL link",
+                "unique_pl_coverage": ["PL_object_detection_limitation"],
+            }
+        ],
+    }
+    target = build_student_visual_tc_pl_lite_target_v6(student, make_internal_ledger(), student_tc_rank=rank)
+    assert target["decision"] == "activate", target
+    assert target["pl"] == [{"key": "PL_object_detection_limitation", "tc": ["T1"]}]
 
 
-def test_student_vlm_compact_target_preserves_full_tc_text():
-    ledger = build_evidence_ledger_from_w1(make_mock_w1())
-    long_text = "The left adjacent lane is partially occluded by construction barriers and fencing, making the lane edge difficult to separate from the roadside surface."
+def test_student_target_blocks_when_active_pl_would_be_dropped():
     student = {
-        "active_tcs": [{
-            "tc_id": "TC_A",
-            "description": long_text,
-            "affected_operational_question": "road_structure_boundary",
-            "cited_w1_evidence": [ledger["tc_eligible_evidence_items"][0]["evidence_id"]],
-            "tc_activation_tier": "retain_primary",
-            "confidence": "probable",
-            "functional_perception_impact": "reduced lane boundary visibility",
-        }],
+        "active_tcs": [
+            {
+                "tc_id": "TC_01",
+                "tc_statement": "A front-right traffic signal is partly hidden by roadside fencing.",
+                "affected_functions": ["traffic_control_recognition"],
+                "primary_w1_ids": ["W1_E001"],
+            },
+            {
+                "tc_id": "TC_02",
+                "tc_statement": "A lane marking is partly hidden by glare.",
+                "affected_functions": ["road_structure_boundary"],
+                "primary_w1_ids": ["W1_E001"],
+            },
+        ],
+        "active_pls": ["PL_traffic_control_limitation", "PL_road_structure_limitation"],
+        "tc_pl_links": [
+            {
+                "tc_id": "TC_01",
+                "pl_key": "PL_traffic_control_limitation",
+                "relevance_label": "strong",
+            },
+            {
+                "tc_id": "TC_02",
+                "pl_key": "PL_road_structure_limitation",
+                "relevance_label": "strong",
+            },
+        ],
+    }
+    rank = {
+        "ranking_meta": {"source": "llm_student_tc_priority_rank"},
+        "ranked_tcs": [
+            {
+                "tc_id": "TC_01",
+                "student_priority_rank": 1,
+                "student_keep": True,
+                "priority_reason": "traffic signal is compact",
+                "unique_pl_coverage": ["PL_traffic_control_limitation"],
+            }
+        ],
+    }
+    target = build_student_visual_tc_pl_lite_target_v6(student, make_internal_ledger(), student_tc_rank=rank)
+    quality = {"valid": True, "issues": []}
+    manifest = build_student_visual_tc_pl_lite_manifest_v6(target, student, rank, quality)
+    assert target == {"v": "stc6", "decision": "abstain", "ve": [], "tc": [], "pl": []}
+    assert manifest["not_for_training"] is True
+    assert manifest["blocked_reason"] == "student_lite_dropped_active_pl_no_python_coverage_fallback"
+
+
+def test_student_target_keeps_llm_salient_distinct_tc_with_overlapping_pl():
+    student = {
+        "active_tcs": [
+            {
+                "tc_id": "TC_01",
+                "tc_statement": "A continuous construction barrier screens the roadside behind the guardrail.",
+                "affected_functions": ["observability", "road_structure_boundary"],
+                "primary_w1_ids": ["W1_E001"],
+            },
+            {
+                "tc_id": "TC_02",
+                "tc_statement": "Traffic cones partially cover the striped curb edge near the left roadside.",
+                "affected_functions": ["road_structure_boundary"],
+                "primary_w1_ids": ["W1_E002"],
+            },
+        ],
         "active_pls": ["PL_road_structure_limitation"],
-        "tc_pl_links": [{"tc_id": "TC_A", "pl_key": "PL_road_structure_limitation", "relevance_label": "strong"}],
-        "audit_only_tcs": [],
-        "rejected_tcs": [],
-        "rejected_tc_pl_links": [],
-        "abstain": False,
-        "abstain_reason": "none",
-    }
-    target = build_student_vlm_tc_pl_compact_target_v13(student, ledger, sample_id="mock")
-    assert target["tc"][0]["text"] == long_text
-
-
-def test_fast_tc_validator_rejects_ellipsis():
-    target = {
-        "v": "ftc2",
-        "tc": [
-            {"peu": "left_adjacent_lane|road_structure|partial_occlusion", "text": "Construction barriers hide the lane edge...", "pl": 3}
+        "tc_pl_links": [
+            {
+                "tc_id": "TC_01",
+                "pl_key": "PL_road_structure_limitation",
+                "relevance_label": "strong",
+            },
+            {
+                "tc_id": "TC_02",
+                "pl_key": "PL_road_structure_limitation",
+                "relevance_label": "strong",
+            },
         ],
-        "ab": 0,
     }
-    issues = validate_student_fast_tc_target(target)
-    assert "fast_tc_text_has_ellipsis" in issues
+    rank = {
+        "ranking_meta": {"source": "llm_student_tc_priority_rank"},
+        "ranked_tcs": [
+            {
+                "tc_id": "TC_01",
+                "student_priority_rank": 1,
+                "student_keep": True,
+                "priority_reason": "salient roadside screening anchor",
+                "unique_pl_coverage": ["PL_road_structure_limitation"],
+            },
+            {
+                "tc_id": "TC_02",
+                "student_priority_rank": 2,
+                "student_keep": True,
+                "priority_reason": "distinct cone-curb occlusion anchor with overlapping PL",
+                "unique_pl_coverage": [],
+            },
+        ],
+    }
+    target = build_student_visual_tc_pl_lite_target_v6(student, make_internal_ledger(), student_tc_rank=rank)
+    assert target["decision"] == "activate", target
+    assert [tc["id"] for tc in target["tc"]] == ["T1", "T2"]
+    assert target["pl"] == [{"key": "PL_road_structure_limitation", "tc": ["T1", "T2"]}]
 
 
-def test_student_vlm_compact_abstain_has_no_fake_tc_or_pl():
-    ledger = build_evidence_ledger_from_w1(make_mock_w1())
+def test_student_no_salient_overlap_ablation_drops_overlapping_tc():
     student = {
-        "active_tcs": [],
-        "active_pls": [],
-        "tc_pl_links": [],
-        "audit_only_tcs": [],
-        "rejected_tcs": [],
-        "rejected_tc_pl_links": [],
-        "abstain": True,
-        "abstain_reason": "clean_scene",
+        "active_tcs": [
+            {
+                "tc_id": "TC_01",
+                "tc_statement": "A continuous construction barrier screens the roadside behind the guardrail.",
+                "affected_functions": ["road_structure_boundary"],
+                "primary_w1_ids": ["W1_E001"],
+            },
+            {
+                "tc_id": "TC_02",
+                "tc_statement": "Traffic cones partially cover the striped curb edge near the left roadside.",
+                "affected_functions": ["road_structure_boundary"],
+                "primary_w1_ids": ["W1_E002"],
+            },
+        ],
+        "active_pls": ["PL_road_structure_limitation"],
+        "tc_pl_links": [
+            {"tc_id": "TC_01", "pl_key": "PL_road_structure_limitation", "relevance_label": "strong"},
+            {"tc_id": "TC_02", "pl_key": "PL_road_structure_limitation", "relevance_label": "strong"},
+        ],
     }
-    target = build_student_vlm_tc_pl_compact_target_v13(student, ledger, sample_id="mock")
-    quality = validate_student_vlm_compact_target_v13(target)
-    assert quality["valid"], quality
-    assert target["decision"] == "abstain"
-    assert target["tc"] == []
-    assert target["pl"] == []
-
-
-def test_student_vlm_compact_sft_record_is_qwen_style():
-    target = {
-        "schema_version": "student_vlm_tc_pl_compact_v13",
-        "decision": "abstain",
-        "evidence": [],
-        "tc": [],
-        "pl": [],
-        "boundary": {"has_boundary": False, "reason": "none"},
-        "abstain_reason": "clean_scene",
-        "short_reason": "No TC-eligible perception limitation is observed.",
+    rank = {
+        "ranking_meta": {"source": "llm_student_tc_priority_rank"},
+        "ranked_tcs": [
+            {"tc_id": "TC_01", "student_priority_rank": 1, "student_keep": True, "priority_reason": "first anchor"},
+            {"tc_id": "TC_02", "student_priority_rank": 2, "student_keep": True, "priority_reason": "second anchor"},
+        ],
     }
-    rec = build_student_vlm_tc_pl_compact_sft_record_v13(target, sample_id="mock", image_url="mock.jpg")
-    assert rec["schema_version"] == "student_vlm_tc_pl_compact_sft_v13"
-    assert rec["messages"][0]["content"][0]["type"] == "image"
-    parsed = json.loads(rec["messages"][1]["content"])
-    assert parsed["decision"] == "abstain"
+    target = build_student_visual_tc_pl_lite_target_v6(
+        student,
+        make_internal_ledger(),
+        student_tc_rank=rank,
+        keep_salient_overlap=False,
+    )
+    assert target["decision"] == "activate", target
+    assert [tc["id"] for tc in target["tc"]] == ["T1"]
+    assert target["pl"] == [{"key": "PL_road_structure_limitation", "tc": ["T1"]}]
 
 
-def test_full_pipeline_no_external_modules_required():
-    with tempfile.TemporaryDirectory() as tmp:
-        result = run_sotif_v13_evidence_pipeline(
-            w1_norm=make_mock_w1(),
-            teacher_full={"distillation_seed": {"quality_gate": {"grounding_pass": True}, "retained_exports": []}},
-            image_url="mock.jpg",
-            output_dir=tmp,
-            write_outputs=True,
-            allow_deterministic_fallback=False,
-        )
-        summary = result["pipeline_summary"]
-        assert summary["num_w1_evidence"] >= 3
-        assert "student_structured" in result
-        assert "tc_candidate_lifecycle" in result
-        assert result["student_structured"]["schema_version"] == "student_structured_v13"
-        assert os.path.exists(os.path.join(tmp, "v13_evidence_pipeline_result.json"))
-        assert os.path.exists(os.path.join(tmp, "v13_w1_admissibility_audit.json"))
-        assert os.path.exists(os.path.join(tmp, "v13_w1_admissibility_audit.jsonl"))
-        assert os.path.exists(os.path.join(tmp, "v13_w1_regional_synthesis.json"))
-        assert os.path.exists(os.path.join(tmp, "v13_w1_interaction_graph.json"))
-        assert os.path.exists(os.path.join(tmp, "v13_w1_tc_consumption.json"))
-        assert os.path.exists(os.path.join(tmp, "v13_w1_admissibility_review_report.json"))
-        assert os.path.exists(os.path.join(tmp, "v13_w1_admissibility_review_report.md"))
-        assert os.path.exists(os.path.join(tmp, "v13_open_pl_candidate_audit.json"))
-        assert os.path.exists(os.path.join(tmp, "v13_tc_candidate_pool.json"))
-        assert os.path.exists(os.path.join(tmp, "v13_tc_candidate_pool.jsonl"))
-        assert os.path.exists(os.path.join(tmp, "audit_export_v13.jsonl"))
-        assert os.path.exists(os.path.join(tmp, "student_train_manifest_v13.json"))
-        assert os.path.exists(os.path.join(tmp, "student_train_decision_compact_v13.jsonl"))
-        assert os.path.exists(os.path.join(tmp, "student_train_boundary_compact_v13.jsonl"))
-        assert os.path.exists(os.path.join(tmp, "student_train_tc_composition_compact_v13.jsonl"))
-        assert os.path.exists(os.path.join(tmp, "student_vlm_tc_pl_compact_sft_v13.jsonl"))
-        assert os.path.exists(os.path.join(tmp, "student_vlm_tc_pl_compact_target_v13.json"))
-        assert os.path.exists(os.path.join(tmp, "student_vlm_tc_pl_compact_manifest_v13.json"))
-        assert os.path.exists(os.path.join(tmp, "student_train_sampling_manifest_v13.json"))
-        reasoning = [
-            json.loads(line)
-            for line in open(os.path.join(tmp, "student_train_reasoning_light_v13.jsonl"), encoding="utf-8")
-            if line.strip()
-        ]
-        assert reasoning
-        result_json = json.load(open(os.path.join(tmp, "v13_evidence_pipeline_result.json"), encoding="utf-8"))
-        assert "tc_candidate_pool" in result_json
-        assert "w1_admissibility_review_report" in result_json
-        assert result_json["student_vlm_tc_pl_compact_quality"]["valid"]
-        audit_record = [
-            json.loads(line)
-            for line in open(os.path.join(tmp, "audit_export_v13.jsonl"), encoding="utf-8")
-            if line.strip()
-        ][0]
-        assert audit_record["human_label_fields"]["label_source"] == "assistant_expert_gold"
-        assert audit_record["human_label_fields"]["human_verify_label"] == "verified_by_assistant_expert"
-        for pl in result_json["student_structured"]["active_pls"]:
-            assert any(r.get("unit_type") == "active_pl" and r.get("unit_id") == pl for r in reasoning)
+def test_student_answer_only_target_v13():
+    student = {
+        "active_pls": ["PL_road_structure_limitation", "PL_traffic_control_limitation"],
+        "abstain": False,
+    }
+    target = build_student_answer_only_target_v13(student)
+    quality = validate_student_answer_only_target_v13(target)
+    assert target == {
+        "v": "ans1",
+        "decision": "activate",
+        "pl": ["PL_road_structure_limitation", "PL_traffic_control_limitation"],
+    }
+    assert quality["valid"] is True
+
+
+def test_ablation_config_and_no_iso_raw_tc_routing():
+    cfg = _ablation_config("no_iso_review")
+    assert cfg["use_iso_review"] is False
+    tc_generation = {
+        "image_first_tc_generation": {
+            "raw_tc_candidates": [
+                {
+                    "tc_id": "TC_01",
+                    "tc_statement": "A van blocks the crosswalk ahead.",
+                    "affected_entity_class": "vehicle",
+                    "scope": "front_center",
+                    "mechanisms": ["partial_occlusion"],
+                    "cited_w1_evidence": ["W1_E001"],
+                }
+            ]
+        },
+        "triggering_conditions": [],
+        "generation_meta": {"source": "image_first"},
+    }
+    routed, generated = _ablation_raw_tcs_without_iso_review(tc_generation)
+    assert len(generated) == 1
+    assert generated[0]["source"] == "ablation_no_iso_review_raw_tc"
+    assert routed["generation_meta"]["ablation_mode"] == "no_iso_review"
+    assert routed["image_first_tc_generation"]["iso21448_tc_review"]["review_meta"]["source"] == "ablation_no_iso_review_skipped"
+
+
+def test_pl_precision_validation_can_be_disabled_for_ablation():
+    obj = {
+        "schema_version": "llm_tc_pl_mapping_v1",
+        "tc_pl_links": [
+            {
+                "tc_id": "TC_01",
+                "pl_key": "PL_road_structure_limitation",
+                "relevance_label": "strong",
+                "semantic_reason": "direct but precision field intentionally absent for ablation",
+                "evidence_basis": ["W1_E001"],
+            }
+        ],
+        "rejected_links": [],
+    }
+    strict = validate_llm_tc_pl_mapping(
+        obj,
+        ["TC_01"],
+        ["W1_E001"],
+        require_precision_check=True,
+    )
+    loose = validate_llm_tc_pl_mapping(
+        obj,
+        ["TC_01"],
+        ["W1_E001"],
+        require_precision_check=False,
+    )
+    assert strict["valid"] is False
+    assert loose["valid"] is True
+
+
+def test_no_pl_precision_ablation_uses_prompt_level_ablation_contract():
+    strict_prompt = _tc_pl_mapping_prompt(require_precision_check=True)
+    ablation_prompt = _tc_pl_mapping_prompt(require_precision_check=False)
+    assert "Every strong tc_pl_links item must pass the precision_check" in strict_prompt
+    assert "intentionally does not require the precision_check object" in ablation_prompt
+    assert "Every strong tc_pl_links item must pass the precision_check" not in ablation_prompt
+
+
+def test_replay_student_answer_only_from_full_trace_without_api():
+    full = {
+        "sample_id": "mock",
+        "evidence_ledger": make_internal_ledger(),
+        "tc_generation": {
+            "triggering_conditions": [
+                {
+                    "tc_id": "TC_01",
+                    "tc_statement": "A construction barrier screens the left roadside curb.",
+                    "affected_functions": ["road_structure_boundary"],
+                    "primary_w1_ids": ["W1_E001"],
+                    "cited_w1_evidence": ["W1_E001"],
+                }
+            ],
+            "generation_meta": {"source": "mock_full_trace"},
+        },
+        "tc_verification_report": {"records": []},
+        "tc_reliability_gate": {
+            "retained_tcs": [
+                {
+                    "tc_id": "TC_01",
+                    "tc_statement": "A construction barrier screens the left roadside curb.",
+                    "affected_functions": ["road_structure_boundary"],
+                    "primary_w1_ids": ["W1_E001"],
+                    "cited_w1_evidence": ["W1_E001"],
+                    "confidence_label": "confirmed",
+                }
+            ],
+            "audit_only_tcs": [],
+            "rejected_tcs": [],
+        },
+        "tc_pl_mapping": {
+            "tc_pl_links": [
+                {
+                    "tc_id": "TC_01",
+                    "pl_key": "PL_road_structure_limitation",
+                    "relevance_label": "strong",
+                }
+            ],
+            "rejected_tc_pl_links": [],
+        },
+        "student_tc_priority_rank": {
+            "ranking_meta": {"source": "llm_student_tc_priority_rank"},
+            "ranked_tcs": [
+                {
+                    "tc_id": "TC_01",
+                    "student_priority_rank": 1,
+                    "student_keep": True,
+                    "priority_reason": "direct road-structure limitation",
+                }
+            ],
+        },
+    }
+    result = run_sotif_v13_replay_ablation_from_result(
+        full,
+        ablation_mode="student_answer_only",
+        write_outputs=False,
+    )
+    assert result["student_ablation_target"]["v"] == "ans1"
+    assert result["student_ablation_target"]["decision"] == "activate"
+    assert result["student_ablation_target"]["pl"] == ["PL_road_structure_limitation"]
+    assert result["pipeline_summary"]["ablation_mode"] == "student_answer_only"
 
 
 if __name__ == "__main__":
-    test_evidence_ledger()
-    test_scene_words_alone_do_not_make_w1_tc_admissible()
-    test_non_admissible_w1_cannot_retain_tc()
-    test_regional_synthesis_and_interaction_are_traceable()
-    test_composite_tc_and_w1_consumption_records()
-    test_open_pl_candidate_never_active_payload()
-    test_tc_verifier_and_gate()
-    test_pl_admissibility()
-    test_soft_ontology_annotation_is_audit_signal_not_hard_gate()
-    test_model_explicit_ontology_annotation_is_recorded()
-    test_partial_ontology_annotation_is_not_hard_failure()
-    test_invalid_ontology_annotation_does_not_create_activation_shortcut()
-    test_broad_candidate_does_not_bypass_functional_boundary()
-    test_rejects_hazard_or_fake_citation_tc()
-    test_context_only_tc_is_audit_only()
-    test_retained_secondary_moderate_link_does_not_activate_pl()
-    test_classification_pl_requires_class_ambiguity()
-    test_road_structure_pl_requires_road_anchor()
-    test_abstention_taxonomy_generated_but_no_retained()
-    test_rejected_admissibility_reason_is_specific()
-    test_near_duplicate_tc_demoted_to_audit_only()
-    test_student_vlm_compact_target_has_trace_links()
-    test_student_vlm_compact_target_merges_same_mechanism_tcs()
-    test_student_vlm_compact_abstain_has_no_fake_tc_or_pl()
-    test_student_vlm_compact_sft_record_is_qwen_style()
-    test_full_pipeline_no_external_modules_required()
-    print("[SUCCESS] V13 evidence pipeline smoke tests passed.")
+    for name, fn in sorted(globals().items()):
+        if name.startswith("test_") and callable(fn):
+            fn()
+            print(f"PASS {name}")

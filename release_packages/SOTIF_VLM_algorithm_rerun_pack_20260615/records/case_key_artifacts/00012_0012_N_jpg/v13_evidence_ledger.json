@@ -1,0 +1,2950 @@
+{
+  "schema_version": "w1_evidence_ledger_v3",
+  "w1_visual_evidence_items": [
+    {
+      "evidence_id": "W1_E001",
+      "region": "front_left",
+      "visible_anchor": "White SUV",
+      "visible_state": "Driving in the oncoming lane towards the camera with daytime running lights illuminated",
+      "visual_cues": [
+        "white vehicle",
+        "SUV",
+        "headlights on",
+        "blue license plate area"
+      ],
+      "object_terms": [
+        "car",
+        "SUV",
+        "vehicle"
+      ],
+      "evidence_phrase": "A white SUV is driving in the oncoming lane with its daytime running lights on.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E002",
+      "region": "front_center",
+      "visible_anchor": "Yellow dashed road marking",
+      "visible_state": "Visible center line separating the two directions of traffic",
+      "visual_cues": [
+        "yellow line",
+        "dashed line",
+        "asphalt road"
+      ],
+      "object_terms": [
+        "road marking",
+        "lane line"
+      ],
+      "evidence_phrase": "A yellow dashed line marks the center of the road separating traffic directions.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E003",
+      "region": "front_center",
+      "visible_anchor": "Pedestrian",
+      "visible_state": "Walking across the road in the middle distance, wearing light-colored clothing",
+      "visual_cues": [
+        "person",
+        "walking",
+        "crossing road"
+      ],
+      "object_terms": [
+        "pedestrian",
+        "person"
+      ],
+      "evidence_phrase": "A pedestrian is walking across the road in the distance.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E004",
+      "region": "right_roadside",
+      "visible_anchor": "Parked scooters and three-wheeled vehicle",
+      "visible_state": "Parked in a row along the right curb, appearing cluttered",
+      "visual_cues": [
+        "scooters",
+        "motorcycles",
+        "three-wheeler",
+        "cargo bed",
+        "blue/green vehicle"
+      ],
+      "object_terms": [
+        "motorcycle",
+        "scooter",
+        "tricycle",
+        "vehicle"
+      ],
+      "evidence_phrase": "A row of parked scooters and a three-wheeled cargo vehicle are situated along the right roadside.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E005",
+      "region": "left_roadside",
+      "visible_anchor": "Stone sphere bollards and striped cones",
+      "visible_state": "Lining the edge of the road to separate the sidewalk",
+      "visual_cues": [
+        "stone spheres",
+        "black and white cones",
+        "barriers"
+      ],
+      "object_terms": [
+        "bollard",
+        "traffic cone",
+        "barrier"
+      ],
+      "evidence_phrase": "Stone sphere bollards and striped traffic cones line the left edge of the road.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E006",
+      "region": "far_ahead",
+      "visible_anchor": "Building overpass structure",
+      "visible_state": "Spanning across the road with a glass facade and large mounted displays",
+      "visual_cues": [
+        "bridge",
+        "building",
+        "glass facade",
+        "overpass"
+      ],
+      "object_terms": [
+        "overpass",
+        "building",
+        "structure"
+      ],
+      "evidence_phrase": "A large building structure with a glass facade spans over the road ahead.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E007",
+      "region": "left_roadside",
+      "visible_anchor": "Circular traffic sign",
+      "visible_state": "Red circle with number 5, indicating a speed limit",
+      "visual_cues": [
+        "red circle",
+        "number 5",
+        "sign post"
+      ],
+      "object_terms": [
+        "traffic sign",
+        "speed limit sign"
+      ],
+      "evidence_phrase": "A circular speed limit sign showing the number 5 is visible on the left roadside.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E008",
+      "region": "right_adjacent_lane",
+      "visible_anchor": "Parked white sedan and dark vehicle",
+      "visible_state": "Stopped or parked in the right lane/shoulder area facing away from camera",
+      "visual_cues": [
+        "white car",
+        "dark car",
+        "rear view"
+      ],
+      "object_terms": [
+        "car",
+        "vehicle"
+      ],
+      "evidence_phrase": "A white sedan and a dark vehicle are parked on the right side of the road.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E009",
+      "region": "far_ahead",
+      "visible_anchor": "Large rectangular display screen",
+      "visible_state": "Mounted on the center of the overpass building, currently dark or off",
+      "visual_cues": [
+        "black rectangle",
+        "frame",
+        "large screen"
+      ],
+      "object_terms": [
+        "screen",
+        "display",
+        "billboard"
+      ],
+      "evidence_phrase": "A large dark rectangular screen is mounted on the center of the overpass building.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E010",
+      "region": "left_roadside",
+      "visible_anchor": "Person on sidewalk",
+      "visible_state": "Walking behind a white metal fence on the left sidewalk",
+      "visual_cues": [
+        "person",
+        "walking",
+        "white fence"
+      ],
+      "object_terms": [
+        "pedestrian",
+        "person"
+      ],
+      "evidence_phrase": "A person is walking on the sidewalk behind a white fence on the left.",
+      "confidence": "medium"
+    }
+  ],
+  "w1_tc_eligibility_review": [
+    {
+      "evidence_id": "W1_E001",
+      "tc_eligibility": "audit_only",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "White SUV",
+      "visual_state": "clear",
+      "candidate_mechanisms": [],
+      "candidate_functions": [
+        "existence_identity",
+        "classification"
+      ],
+      "driving_relevance": "critical",
+      "visual_trigger_reason": "The white SUV is a clearly visible oncoming vehicle. While critical for driving, there are no immediate perception-limiting conditions or ambiguities visible in this anchor to support a specific SOTIF trigger condition.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E002",
+      "tc_eligibility": "audit_only",
+      "functional_entity_class": "road_structure",
+      "open_world_label": "Yellow dashed road marking",
+      "visual_state": "clear",
+      "candidate_mechanisms": [],
+      "candidate_functions": [
+        "road_structure_boundary"
+      ],
+      "driving_relevance": "critical",
+      "visual_trigger_reason": "The yellow dashed center line is clearly visible and defines the lane boundary. No degradation or ambiguity is present to trigger a SOTIF condition.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E003",
+      "tc_eligibility": "eligible",
+      "functional_entity_class": "vru",
+      "open_world_label": "Pedestrian",
+      "visual_state": "clear",
+      "candidate_mechanisms": [
+        "small_object",
+        "far_distance"
+      ],
+      "candidate_functions": [
+        "observability",
+        "classification"
+      ],
+      "driving_relevance": "critical",
+      "visual_trigger_reason": "A pedestrian is crossing the road in the middle distance. Due to the distance and relatively small visual footprint, this represents a potential observability challenge for detection systems, supporting a trigger condition related to small or distant VRUs.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E004",
+      "tc_eligibility": "eligible",
+      "functional_entity_class": "obstruction",
+      "open_world_label": "Parked scooters and three-wheeled vehicle",
+      "visual_state": "clear",
+      "candidate_mechanisms": [
+        "roadside_screening"
+      ],
+      "candidate_functions": [
+        "free_space_occupancy",
+        "observability"
+      ],
+      "driving_relevance": "supportive",
+      "visual_trigger_reason": "The cluttered row of parked scooters and the three-wheeled vehicle on the right roadside creates a screening effect that could hide pedestrians or other hazards emerging from behind them.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E005",
+      "tc_eligibility": "audit_only",
+      "functional_entity_class": "road_structure",
+      "open_world_label": "Stone sphere bollards and striped cones",
+      "visual_state": "clear",
+      "candidate_mechanisms": [],
+      "candidate_functions": [
+        "road_structure_boundary"
+      ],
+      "driving_relevance": "supportive",
+      "visual_trigger_reason": "The bollards and cones clearly delineate the road edge and sidewalk separation. They are distinct and do not appear to obscure critical driving cues in a way that generates a specific trigger condition.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E006",
+      "tc_eligibility": "audit_only",
+      "functional_entity_class": "road_structure",
+      "open_world_label": "Building overpass structure",
+      "visual_state": "clear",
+      "candidate_mechanisms": [],
+      "candidate_functions": [],
+      "driving_relevance": "context_only",
+      "visual_trigger_reason": "The overpass structure provides environmental context but does not present a direct perception limitation or ambiguity in its current visible state.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E007",
+      "tc_eligibility": "audit_only",
+      "functional_entity_class": "traffic_control",
+      "open_world_label": "Circular traffic sign",
+      "visual_state": "clear",
+      "candidate_mechanisms": [],
+      "candidate_functions": [
+        "traffic_control_recognition"
+      ],
+      "driving_relevance": "critical",
+      "visual_trigger_reason": "The speed limit sign (5) is visible and legible. While critical for rule recognition, it is clearly presented without obvious occlusion or ambiguity that would constitute a SOTIF trigger in this specific view.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E008",
+      "tc_eligibility": "audit_only",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "Parked white sedan and dark vehicle",
+      "visual_state": "clear",
+      "candidate_mechanisms": [],
+      "candidate_functions": [
+        "free_space_occupancy"
+      ],
+      "driving_relevance": "supportive",
+      "visual_trigger_reason": "The parked vehicles occupy the roadside space but are clearly visible and do not present a complex occlusion or ambiguity scenario.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E009",
+      "tc_eligibility": "reject",
+      "functional_entity_class": "background_artifact",
+      "open_world_label": "Large rectangular display screen",
+      "visual_state": "clear",
+      "candidate_mechanisms": [],
+      "candidate_functions": [],
+      "driving_relevance": "context_only",
+      "visual_trigger_reason": "The large dark screen is a background element on the building facade. It is currently off and does not impact driving perception or traffic rules.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E010",
+      "tc_eligibility": "eligible",
+      "functional_entity_class": "vru",
+      "open_world_label": "Person on sidewalk",
+      "visual_state": "clear",
+      "candidate_mechanisms": [
+        "partial_occlusion",
+        "roadside_screening"
+      ],
+      "candidate_functions": [
+        "observability"
+      ],
+      "driving_relevance": "supportive",
+      "visual_trigger_reason": "The person is walking behind a white metal fence. The fence partially occludes the pedestrian, which can degrade observability and support a trigger condition related to partially hidden VRUs.",
+      "review_confidence": "confirmed"
+    }
+  ],
+  "reviewed_w1_trace_items": [
+    {
+      "evidence_id": "W1_E001",
+      "source_ref": "image_direct_W1_E001",
+      "source_bucket": "direct_image",
+      "region": "front_left",
+      "raw_visual_claim": "A white SUV is driving in the oncoming lane with its daytime running lights on.",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "White SUV",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "critical",
+      "affected_driving_question_candidates": [
+        "existence_identity",
+        "classification"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "White SUV",
+        "visible_state": "Driving in the oncoming lane towards the camera with daytime running lights illuminated",
+        "visual_cues": [
+          "white vehicle",
+          "SUV",
+          "headlights on",
+          "blue license plate area"
+        ],
+        "object_terms": [
+          "car",
+          "SUV",
+          "vehicle"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E001",
+        "tc_eligibility": "audit_only",
+        "functional_entity_class": "vehicle",
+        "open_world_label": "White SUV",
+        "visual_state": "clear",
+        "candidate_mechanisms": [],
+        "candidate_functions": [
+          "existence_identity",
+          "classification"
+        ],
+        "driving_relevance": "critical",
+        "visual_trigger_reason": "The white SUV is a clearly visible oncoming vehicle. While critical for driving, there are no immediate perception-limiting conditions or ambiguities visible in this anchor to support a specific SOTIF trigger condition.",
+        "review_confidence": "confirmed"
+      },
+      "area": "front_left",
+      "anchor_terms": [
+        "White SUV",
+        "car",
+        "SUV",
+        "vehicle"
+      ],
+      "state_terms": [
+        "Driving in the oncoming lane towards the camera with daytime running lights illuminated"
+      ],
+      "cue_terms": [
+        "white vehicle",
+        "SUV",
+        "headlights on",
+        "blue license plate area"
+      ],
+      "entity_terms": [
+        "car",
+        "SUV",
+        "vehicle"
+      ],
+      "element_evidence": {
+        "area": "front_left",
+        "anchor_terms": [
+          "White SUV",
+          "car",
+          "SUV",
+          "vehicle"
+        ],
+        "state_terms": [
+          "Driving in the oncoming lane towards the camera with daytime running lights illuminated"
+        ],
+        "cue_terms": [
+          "white vehicle",
+          "SUV",
+          "headlights on",
+          "blue license plate area"
+        ],
+        "entity_terms": [
+          "car",
+          "SUV",
+          "vehicle"
+        ]
+      },
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "The white SUV is a clearly visible oncoming vehicle. While critical for driving, there are no immediate perception-limiting conditions or ambiguities visible in this anchor to support a specific SOTIF trigger condition."
+      ],
+      "eligible_for_tc": false,
+      "eligibility_reason": "The white SUV is a clearly visible oncoming vehicle. While critical for driving, there are no immediate perception-limiting conditions or ambiguities visible in this anchor to support a specific SOTIF trigger condition."
+    },
+    {
+      "evidence_id": "W1_E002",
+      "source_ref": "image_direct_W1_E002",
+      "source_bucket": "direct_image",
+      "region": "front_center",
+      "raw_visual_claim": "A yellow dashed line marks the center of the road separating traffic directions.",
+      "functional_entity_class": "road_structure",
+      "open_world_label": "Yellow dashed road marking",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "critical",
+      "affected_driving_question_candidates": [
+        "road_structure_boundary"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "Yellow dashed road marking",
+        "visible_state": "Visible center line separating the two directions of traffic",
+        "visual_cues": [
+          "yellow line",
+          "dashed line",
+          "asphalt road"
+        ],
+        "object_terms": [
+          "road marking",
+          "lane line"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E002",
+        "tc_eligibility": "audit_only",
+        "functional_entity_class": "road_structure",
+        "open_world_label": "Yellow dashed road marking",
+        "visual_state": "clear",
+        "candidate_mechanisms": [],
+        "candidate_functions": [
+          "road_structure_boundary"
+        ],
+        "driving_relevance": "critical",
+        "visual_trigger_reason": "The yellow dashed center line is clearly visible and defines the lane boundary. No degradation or ambiguity is present to trigger a SOTIF condition.",
+        "review_confidence": "confirmed"
+      },
+      "area": "front_center",
+      "anchor_terms": [
+        "Yellow dashed road marking",
+        "road marking",
+        "lane line"
+      ],
+      "state_terms": [
+        "Visible center line separating the two directions of traffic"
+      ],
+      "cue_terms": [
+        "yellow line",
+        "dashed line",
+        "asphalt road"
+      ],
+      "entity_terms": [
+        "road marking",
+        "lane line"
+      ],
+      "element_evidence": {
+        "area": "front_center",
+        "anchor_terms": [
+          "Yellow dashed road marking",
+          "road marking",
+          "lane line"
+        ],
+        "state_terms": [
+          "Visible center line separating the two directions of traffic"
+        ],
+        "cue_terms": [
+          "yellow line",
+          "dashed line",
+          "asphalt road"
+        ],
+        "entity_terms": [
+          "road marking",
+          "lane line"
+        ]
+      },
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "The yellow dashed center line is clearly visible and defines the lane boundary. No degradation or ambiguity is present to trigger a SOTIF condition."
+      ],
+      "eligible_for_tc": false,
+      "eligibility_reason": "The yellow dashed center line is clearly visible and defines the lane boundary. No degradation or ambiguity is present to trigger a SOTIF condition."
+    },
+    {
+      "evidence_id": "W1_E003",
+      "source_ref": "image_direct_W1_E003",
+      "source_bucket": "direct_image",
+      "region": "front_center",
+      "raw_visual_claim": "A pedestrian is walking across the road in the distance.",
+      "functional_entity_class": "vru",
+      "open_world_label": "Pedestrian",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "small_object",
+        "far_distance"
+      ],
+      "driving_relevance": "critical",
+      "affected_driving_question_candidates": [
+        "observability",
+        "classification"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "Pedestrian",
+        "visible_state": "Walking across the road in the middle distance, wearing light-colored clothing",
+        "visual_cues": [
+          "person",
+          "walking",
+          "crossing road"
+        ],
+        "object_terms": [
+          "pedestrian",
+          "person"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E003",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "vru",
+        "open_world_label": "Pedestrian",
+        "visual_state": "clear",
+        "candidate_mechanisms": [
+          "small_object",
+          "far_distance"
+        ],
+        "candidate_functions": [
+          "observability",
+          "classification"
+        ],
+        "driving_relevance": "critical",
+        "visual_trigger_reason": "A pedestrian is crossing the road in the middle distance. Due to the distance and relatively small visual footprint, this represents a potential observability challenge for detection systems, supporting a trigger condition related to small or distant VRUs.",
+        "review_confidence": "confirmed"
+      },
+      "area": "front_center",
+      "anchor_terms": [
+        "Pedestrian",
+        "pedestrian",
+        "person"
+      ],
+      "state_terms": [
+        "Walking across the road in the middle distance, wearing light-colored clothing"
+      ],
+      "cue_terms": [
+        "person",
+        "walking",
+        "crossing road"
+      ],
+      "entity_terms": [
+        "pedestrian",
+        "person"
+      ],
+      "element_evidence": {
+        "area": "front_center",
+        "anchor_terms": [
+          "Pedestrian",
+          "pedestrian",
+          "person"
+        ],
+        "state_terms": [
+          "Walking across the road in the middle distance, wearing light-colored clothing"
+        ],
+        "cue_terms": [
+          "person",
+          "walking",
+          "crossing road"
+        ],
+        "entity_terms": [
+          "pedestrian",
+          "person"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "A pedestrian is crossing the road in the middle distance. Due to the distance and relatively small visual footprint, this represents a potential observability challenge for detection systems, supporting a trigger condition related to small or distant VRUs."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "A pedestrian is crossing the road in the middle distance. Due to the distance and relatively small visual footprint, this represents a potential observability challenge for detection systems, supporting a trigger condition related to small or distant VRUs."
+    },
+    {
+      "evidence_id": "W1_E004",
+      "source_ref": "image_direct_W1_E004",
+      "source_bucket": "direct_image",
+      "region": "right_roadside",
+      "raw_visual_claim": "A row of parked scooters and a three-wheeled cargo vehicle are situated along the right roadside.",
+      "functional_entity_class": "obstruction",
+      "open_world_label": "Parked scooters and three-wheeled vehicle",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "roadside_screening"
+      ],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [
+        "free_space_occupancy",
+        "observability"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "Parked scooters and three-wheeled vehicle",
+        "visible_state": "Parked in a row along the right curb, appearing cluttered",
+        "visual_cues": [
+          "scooters",
+          "motorcycles",
+          "three-wheeler",
+          "cargo bed",
+          "blue/green vehicle"
+        ],
+        "object_terms": [
+          "motorcycle",
+          "scooter",
+          "tricycle",
+          "vehicle"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E004",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "obstruction",
+        "open_world_label": "Parked scooters and three-wheeled vehicle",
+        "visual_state": "clear",
+        "candidate_mechanisms": [
+          "roadside_screening"
+        ],
+        "candidate_functions": [
+          "free_space_occupancy",
+          "observability"
+        ],
+        "driving_relevance": "supportive",
+        "visual_trigger_reason": "The cluttered row of parked scooters and the three-wheeled vehicle on the right roadside creates a screening effect that could hide pedestrians or other hazards emerging from behind them.",
+        "review_confidence": "confirmed"
+      },
+      "area": "right_roadside",
+      "anchor_terms": [
+        "Parked scooters and three-wheeled vehicle",
+        "motorcycle",
+        "scooter",
+        "tricycle",
+        "vehicle"
+      ],
+      "state_terms": [
+        "Parked in a row along the right curb, appearing cluttered"
+      ],
+      "cue_terms": [
+        "scooters",
+        "motorcycles",
+        "three-wheeler",
+        "cargo bed",
+        "blue/green vehicle"
+      ],
+      "entity_terms": [
+        "motorcycle",
+        "scooter",
+        "tricycle",
+        "vehicle"
+      ],
+      "element_evidence": {
+        "area": "right_roadside",
+        "anchor_terms": [
+          "Parked scooters and three-wheeled vehicle",
+          "motorcycle",
+          "scooter",
+          "tricycle",
+          "vehicle"
+        ],
+        "state_terms": [
+          "Parked in a row along the right curb, appearing cluttered"
+        ],
+        "cue_terms": [
+          "scooters",
+          "motorcycles",
+          "three-wheeler",
+          "cargo bed",
+          "blue/green vehicle"
+        ],
+        "entity_terms": [
+          "motorcycle",
+          "scooter",
+          "tricycle",
+          "vehicle"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "The cluttered row of parked scooters and the three-wheeled vehicle on the right roadside creates a screening effect that could hide pedestrians or other hazards emerging from behind them."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "The cluttered row of parked scooters and the three-wheeled vehicle on the right roadside creates a screening effect that could hide pedestrians or other hazards emerging from behind them."
+    },
+    {
+      "evidence_id": "W1_E005",
+      "source_ref": "image_direct_W1_E005",
+      "source_bucket": "direct_image",
+      "region": "left_roadside",
+      "raw_visual_claim": "Stone sphere bollards and striped traffic cones line the left edge of the road.",
+      "functional_entity_class": "road_structure",
+      "open_world_label": "Stone sphere bollards and striped cones",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [
+        "road_structure_boundary"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "Stone sphere bollards and striped cones",
+        "visible_state": "Lining the edge of the road to separate the sidewalk",
+        "visual_cues": [
+          "stone spheres",
+          "black and white cones",
+          "barriers"
+        ],
+        "object_terms": [
+          "bollard",
+          "traffic cone",
+          "barrier"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E005",
+        "tc_eligibility": "audit_only",
+        "functional_entity_class": "road_structure",
+        "open_world_label": "Stone sphere bollards and striped cones",
+        "visual_state": "clear",
+        "candidate_mechanisms": [],
+        "candidate_functions": [
+          "road_structure_boundary"
+        ],
+        "driving_relevance": "supportive",
+        "visual_trigger_reason": "The bollards and cones clearly delineate the road edge and sidewalk separation. They are distinct and do not appear to obscure critical driving cues in a way that generates a specific trigger condition.",
+        "review_confidence": "confirmed"
+      },
+      "area": "left_roadside",
+      "anchor_terms": [
+        "Stone sphere bollards and striped cones",
+        "bollard",
+        "traffic cone",
+        "barrier"
+      ],
+      "state_terms": [
+        "Lining the edge of the road to separate the sidewalk"
+      ],
+      "cue_terms": [
+        "stone spheres",
+        "black and white cones",
+        "barriers"
+      ],
+      "entity_terms": [
+        "bollard",
+        "traffic cone",
+        "barrier"
+      ],
+      "element_evidence": {
+        "area": "left_roadside",
+        "anchor_terms": [
+          "Stone sphere bollards and striped cones",
+          "bollard",
+          "traffic cone",
+          "barrier"
+        ],
+        "state_terms": [
+          "Lining the edge of the road to separate the sidewalk"
+        ],
+        "cue_terms": [
+          "stone spheres",
+          "black and white cones",
+          "barriers"
+        ],
+        "entity_terms": [
+          "bollard",
+          "traffic cone",
+          "barrier"
+        ]
+      },
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "The bollards and cones clearly delineate the road edge and sidewalk separation. They are distinct and do not appear to obscure critical driving cues in a way that generates a specific trigger condition."
+      ],
+      "eligible_for_tc": false,
+      "eligibility_reason": "The bollards and cones clearly delineate the road edge and sidewalk separation. They are distinct and do not appear to obscure critical driving cues in a way that generates a specific trigger condition."
+    },
+    {
+      "evidence_id": "W1_E006",
+      "source_ref": "image_direct_W1_E006",
+      "source_bucket": "direct_image",
+      "region": "far_ahead",
+      "raw_visual_claim": "A large building structure with a glass facade spans over the road ahead.",
+      "functional_entity_class": "road_structure",
+      "open_world_label": "Building overpass structure",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "context_only",
+      "affected_driving_question_candidates": [],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "Building overpass structure",
+        "visible_state": "Spanning across the road with a glass facade and large mounted displays",
+        "visual_cues": [
+          "bridge",
+          "building",
+          "glass facade",
+          "overpass"
+        ],
+        "object_terms": [
+          "overpass",
+          "building",
+          "structure"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E006",
+        "tc_eligibility": "audit_only",
+        "functional_entity_class": "road_structure",
+        "open_world_label": "Building overpass structure",
+        "visual_state": "clear",
+        "candidate_mechanisms": [],
+        "candidate_functions": [],
+        "driving_relevance": "context_only",
+        "visual_trigger_reason": "The overpass structure provides environmental context but does not present a direct perception limitation or ambiguity in its current visible state.",
+        "review_confidence": "confirmed"
+      },
+      "area": "far_ahead",
+      "anchor_terms": [
+        "Building overpass structure",
+        "overpass",
+        "building",
+        "structure"
+      ],
+      "state_terms": [
+        "Spanning across the road with a glass facade and large mounted displays"
+      ],
+      "cue_terms": [
+        "bridge",
+        "building",
+        "glass facade",
+        "overpass"
+      ],
+      "entity_terms": [
+        "overpass",
+        "building",
+        "structure"
+      ],
+      "element_evidence": {
+        "area": "far_ahead",
+        "anchor_terms": [
+          "Building overpass structure",
+          "overpass",
+          "building",
+          "structure"
+        ],
+        "state_terms": [
+          "Spanning across the road with a glass facade and large mounted displays"
+        ],
+        "cue_terms": [
+          "bridge",
+          "building",
+          "glass facade",
+          "overpass"
+        ],
+        "entity_terms": [
+          "overpass",
+          "building",
+          "structure"
+        ]
+      },
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "The overpass structure provides environmental context but does not present a direct perception limitation or ambiguity in its current visible state."
+      ],
+      "eligible_for_tc": false,
+      "eligibility_reason": "The overpass structure provides environmental context but does not present a direct perception limitation or ambiguity in its current visible state."
+    },
+    {
+      "evidence_id": "W1_E007",
+      "source_ref": "image_direct_W1_E007",
+      "source_bucket": "direct_image",
+      "region": "left_roadside",
+      "raw_visual_claim": "A circular speed limit sign showing the number 5 is visible on the left roadside.",
+      "functional_entity_class": "traffic_control",
+      "open_world_label": "Circular traffic sign",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "critical",
+      "affected_driving_question_candidates": [
+        "traffic_control_recognition"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "Circular traffic sign",
+        "visible_state": "Red circle with number 5, indicating a speed limit",
+        "visual_cues": [
+          "red circle",
+          "number 5",
+          "sign post"
+        ],
+        "object_terms": [
+          "traffic sign",
+          "speed limit sign"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E007",
+        "tc_eligibility": "audit_only",
+        "functional_entity_class": "traffic_control",
+        "open_world_label": "Circular traffic sign",
+        "visual_state": "clear",
+        "candidate_mechanisms": [],
+        "candidate_functions": [
+          "traffic_control_recognition"
+        ],
+        "driving_relevance": "critical",
+        "visual_trigger_reason": "The speed limit sign (5) is visible and legible. While critical for rule recognition, it is clearly presented without obvious occlusion or ambiguity that would constitute a SOTIF trigger in this specific view.",
+        "review_confidence": "confirmed"
+      },
+      "area": "left_roadside",
+      "anchor_terms": [
+        "Circular traffic sign",
+        "traffic sign",
+        "speed limit sign"
+      ],
+      "state_terms": [
+        "Red circle with number 5, indicating a speed limit"
+      ],
+      "cue_terms": [
+        "red circle",
+        "number 5",
+        "sign post"
+      ],
+      "entity_terms": [
+        "traffic sign",
+        "speed limit sign"
+      ],
+      "element_evidence": {
+        "area": "left_roadside",
+        "anchor_terms": [
+          "Circular traffic sign",
+          "traffic sign",
+          "speed limit sign"
+        ],
+        "state_terms": [
+          "Red circle with number 5, indicating a speed limit"
+        ],
+        "cue_terms": [
+          "red circle",
+          "number 5",
+          "sign post"
+        ],
+        "entity_terms": [
+          "traffic sign",
+          "speed limit sign"
+        ]
+      },
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "The speed limit sign (5) is visible and legible. While critical for rule recognition, it is clearly presented without obvious occlusion or ambiguity that would constitute a SOTIF trigger in this specific view."
+      ],
+      "eligible_for_tc": false,
+      "eligibility_reason": "The speed limit sign (5) is visible and legible. While critical for rule recognition, it is clearly presented without obvious occlusion or ambiguity that would constitute a SOTIF trigger in this specific view."
+    },
+    {
+      "evidence_id": "W1_E008",
+      "source_ref": "image_direct_W1_E008",
+      "source_bucket": "direct_image",
+      "region": "right_adjacent_lane",
+      "raw_visual_claim": "A white sedan and a dark vehicle are parked on the right side of the road.",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "Parked white sedan and dark vehicle",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [
+        "free_space_occupancy"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "Parked white sedan and dark vehicle",
+        "visible_state": "Stopped or parked in the right lane/shoulder area facing away from camera",
+        "visual_cues": [
+          "white car",
+          "dark car",
+          "rear view"
+        ],
+        "object_terms": [
+          "car",
+          "vehicle"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E008",
+        "tc_eligibility": "audit_only",
+        "functional_entity_class": "vehicle",
+        "open_world_label": "Parked white sedan and dark vehicle",
+        "visual_state": "clear",
+        "candidate_mechanisms": [],
+        "candidate_functions": [
+          "free_space_occupancy"
+        ],
+        "driving_relevance": "supportive",
+        "visual_trigger_reason": "The parked vehicles occupy the roadside space but are clearly visible and do not present a complex occlusion or ambiguity scenario.",
+        "review_confidence": "confirmed"
+      },
+      "area": "right_adjacent_lane",
+      "anchor_terms": [
+        "Parked white sedan and dark vehicle",
+        "car",
+        "vehicle"
+      ],
+      "state_terms": [
+        "Stopped or parked in the right lane/shoulder area facing away from camera"
+      ],
+      "cue_terms": [
+        "white car",
+        "dark car",
+        "rear view"
+      ],
+      "entity_terms": [
+        "car",
+        "vehicle"
+      ],
+      "element_evidence": {
+        "area": "right_adjacent_lane",
+        "anchor_terms": [
+          "Parked white sedan and dark vehicle",
+          "car",
+          "vehicle"
+        ],
+        "state_terms": [
+          "Stopped or parked in the right lane/shoulder area facing away from camera"
+        ],
+        "cue_terms": [
+          "white car",
+          "dark car",
+          "rear view"
+        ],
+        "entity_terms": [
+          "car",
+          "vehicle"
+        ]
+      },
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "The parked vehicles occupy the roadside space but are clearly visible and do not present a complex occlusion or ambiguity scenario."
+      ],
+      "eligible_for_tc": false,
+      "eligibility_reason": "The parked vehicles occupy the roadside space but are clearly visible and do not present a complex occlusion or ambiguity scenario."
+    },
+    {
+      "evidence_id": "W1_E009",
+      "source_ref": "image_direct_W1_E009",
+      "source_bucket": "direct_image",
+      "region": "far_ahead",
+      "raw_visual_claim": "A large dark rectangular screen is mounted on the center of the overpass building.",
+      "functional_entity_class": "background_artifact",
+      "open_world_label": "Large rectangular display screen",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "context_only",
+      "affected_driving_question_candidates": [],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "Large rectangular display screen",
+        "visible_state": "Mounted on the center of the overpass building, currently dark or off",
+        "visual_cues": [
+          "black rectangle",
+          "frame",
+          "large screen"
+        ],
+        "object_terms": [
+          "screen",
+          "display",
+          "billboard"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E009",
+        "tc_eligibility": "reject",
+        "functional_entity_class": "background_artifact",
+        "open_world_label": "Large rectangular display screen",
+        "visual_state": "clear",
+        "candidate_mechanisms": [],
+        "candidate_functions": [],
+        "driving_relevance": "context_only",
+        "visual_trigger_reason": "The large dark screen is a background element on the building facade. It is currently off and does not impact driving perception or traffic rules.",
+        "review_confidence": "confirmed"
+      },
+      "area": "far_ahead",
+      "anchor_terms": [
+        "Large rectangular display screen",
+        "screen",
+        "display",
+        "billboard"
+      ],
+      "state_terms": [
+        "Mounted on the center of the overpass building, currently dark or off"
+      ],
+      "cue_terms": [
+        "black rectangle",
+        "frame",
+        "large screen"
+      ],
+      "entity_terms": [
+        "screen",
+        "display",
+        "billboard"
+      ],
+      "element_evidence": {
+        "area": "far_ahead",
+        "anchor_terms": [
+          "Large rectangular display screen",
+          "screen",
+          "display",
+          "billboard"
+        ],
+        "state_terms": [
+          "Mounted on the center of the overpass building, currently dark or off"
+        ],
+        "cue_terms": [
+          "black rectangle",
+          "frame",
+          "large screen"
+        ],
+        "entity_terms": [
+          "screen",
+          "display",
+          "billboard"
+        ]
+      },
+      "w1_admissibility": "rejected",
+      "w1_admissibility_reasons": [
+        "The large dark screen is a background element on the building facade. It is currently off and does not impact driving perception or traffic rules."
+      ],
+      "eligible_for_tc": false,
+      "eligibility_reason": "The large dark screen is a background element on the building facade. It is currently off and does not impact driving perception or traffic rules."
+    },
+    {
+      "evidence_id": "W1_E010",
+      "source_ref": "image_direct_W1_E010",
+      "source_bucket": "direct_image",
+      "region": "left_roadside",
+      "raw_visual_claim": "A person is walking on the sidewalk behind a white fence on the left.",
+      "functional_entity_class": "vru",
+      "open_world_label": "Person on sidewalk",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "partial_occlusion",
+        "roadside_screening"
+      ],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [
+        "observability"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "Person on sidewalk",
+        "visible_state": "Walking behind a white metal fence on the left sidewalk",
+        "visual_cues": [
+          "person",
+          "walking",
+          "white fence"
+        ],
+        "object_terms": [
+          "pedestrian",
+          "person"
+        ],
+        "confidence": "medium"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E010",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "vru",
+        "open_world_label": "Person on sidewalk",
+        "visual_state": "clear",
+        "candidate_mechanisms": [
+          "partial_occlusion",
+          "roadside_screening"
+        ],
+        "candidate_functions": [
+          "observability"
+        ],
+        "driving_relevance": "supportive",
+        "visual_trigger_reason": "The person is walking behind a white metal fence. The fence partially occludes the pedestrian, which can degrade observability and support a trigger condition related to partially hidden VRUs.",
+        "review_confidence": "confirmed"
+      },
+      "area": "left_roadside",
+      "anchor_terms": [
+        "Person on sidewalk",
+        "pedestrian",
+        "person"
+      ],
+      "state_terms": [
+        "Walking behind a white metal fence on the left sidewalk"
+      ],
+      "cue_terms": [
+        "person",
+        "walking",
+        "white fence"
+      ],
+      "entity_terms": [
+        "pedestrian",
+        "person"
+      ],
+      "element_evidence": {
+        "area": "left_roadside",
+        "anchor_terms": [
+          "Person on sidewalk",
+          "pedestrian",
+          "person"
+        ],
+        "state_terms": [
+          "Walking behind a white metal fence on the left sidewalk"
+        ],
+        "cue_terms": [
+          "person",
+          "walking",
+          "white fence"
+        ],
+        "entity_terms": [
+          "pedestrian",
+          "person"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "The person is walking behind a white metal fence. The fence partially occludes the pedestrian, which can degrade observability and support a trigger condition related to partially hidden VRUs."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "The person is walking behind a white metal fence. The fence partially occludes the pedestrian, which can degrade observability and support a trigger condition related to partially hidden VRUs."
+    }
+  ],
+  "w1_evidence_items": [
+    {
+      "evidence_id": "W1_E001",
+      "source_ref": "image_direct_W1_E001",
+      "source_bucket": "direct_image",
+      "region": "front_left",
+      "raw_visual_claim": "A white SUV is driving in the oncoming lane with its daytime running lights on.",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "White SUV",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "critical",
+      "affected_driving_question_candidates": [
+        "existence_identity",
+        "classification"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "White SUV",
+        "visible_state": "Driving in the oncoming lane towards the camera with daytime running lights illuminated",
+        "visual_cues": [
+          "white vehicle",
+          "SUV",
+          "headlights on",
+          "blue license plate area"
+        ],
+        "object_terms": [
+          "car",
+          "SUV",
+          "vehicle"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E001",
+        "tc_eligibility": "audit_only",
+        "functional_entity_class": "vehicle",
+        "open_world_label": "White SUV",
+        "visual_state": "clear",
+        "candidate_mechanisms": [],
+        "candidate_functions": [
+          "existence_identity",
+          "classification"
+        ],
+        "driving_relevance": "critical",
+        "visual_trigger_reason": "The white SUV is a clearly visible oncoming vehicle. While critical for driving, there are no immediate perception-limiting conditions or ambiguities visible in this anchor to support a specific SOTIF trigger condition.",
+        "review_confidence": "confirmed"
+      },
+      "area": "front_left",
+      "anchor_terms": [
+        "White SUV",
+        "car",
+        "SUV",
+        "vehicle"
+      ],
+      "state_terms": [
+        "Driving in the oncoming lane towards the camera with daytime running lights illuminated"
+      ],
+      "cue_terms": [
+        "white vehicle",
+        "SUV",
+        "headlights on",
+        "blue license plate area"
+      ],
+      "entity_terms": [
+        "car",
+        "SUV",
+        "vehicle"
+      ],
+      "element_evidence": {
+        "area": "front_left",
+        "anchor_terms": [
+          "White SUV",
+          "car",
+          "SUV",
+          "vehicle"
+        ],
+        "state_terms": [
+          "Driving in the oncoming lane towards the camera with daytime running lights illuminated"
+        ],
+        "cue_terms": [
+          "white vehicle",
+          "SUV",
+          "headlights on",
+          "blue license plate area"
+        ],
+        "entity_terms": [
+          "car",
+          "SUV",
+          "vehicle"
+        ]
+      },
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "The white SUV is a clearly visible oncoming vehicle. While critical for driving, there are no immediate perception-limiting conditions or ambiguities visible in this anchor to support a specific SOTIF trigger condition."
+      ],
+      "eligible_for_tc": false,
+      "eligibility_reason": "The white SUV is a clearly visible oncoming vehicle. While critical for driving, there are no immediate perception-limiting conditions or ambiguities visible in this anchor to support a specific SOTIF trigger condition."
+    },
+    {
+      "evidence_id": "W1_E002",
+      "source_ref": "image_direct_W1_E002",
+      "source_bucket": "direct_image",
+      "region": "front_center",
+      "raw_visual_claim": "A yellow dashed line marks the center of the road separating traffic directions.",
+      "functional_entity_class": "road_structure",
+      "open_world_label": "Yellow dashed road marking",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "critical",
+      "affected_driving_question_candidates": [
+        "road_structure_boundary"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "Yellow dashed road marking",
+        "visible_state": "Visible center line separating the two directions of traffic",
+        "visual_cues": [
+          "yellow line",
+          "dashed line",
+          "asphalt road"
+        ],
+        "object_terms": [
+          "road marking",
+          "lane line"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E002",
+        "tc_eligibility": "audit_only",
+        "functional_entity_class": "road_structure",
+        "open_world_label": "Yellow dashed road marking",
+        "visual_state": "clear",
+        "candidate_mechanisms": [],
+        "candidate_functions": [
+          "road_structure_boundary"
+        ],
+        "driving_relevance": "critical",
+        "visual_trigger_reason": "The yellow dashed center line is clearly visible and defines the lane boundary. No degradation or ambiguity is present to trigger a SOTIF condition.",
+        "review_confidence": "confirmed"
+      },
+      "area": "front_center",
+      "anchor_terms": [
+        "Yellow dashed road marking",
+        "road marking",
+        "lane line"
+      ],
+      "state_terms": [
+        "Visible center line separating the two directions of traffic"
+      ],
+      "cue_terms": [
+        "yellow line",
+        "dashed line",
+        "asphalt road"
+      ],
+      "entity_terms": [
+        "road marking",
+        "lane line"
+      ],
+      "element_evidence": {
+        "area": "front_center",
+        "anchor_terms": [
+          "Yellow dashed road marking",
+          "road marking",
+          "lane line"
+        ],
+        "state_terms": [
+          "Visible center line separating the two directions of traffic"
+        ],
+        "cue_terms": [
+          "yellow line",
+          "dashed line",
+          "asphalt road"
+        ],
+        "entity_terms": [
+          "road marking",
+          "lane line"
+        ]
+      },
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "The yellow dashed center line is clearly visible and defines the lane boundary. No degradation or ambiguity is present to trigger a SOTIF condition."
+      ],
+      "eligible_for_tc": false,
+      "eligibility_reason": "The yellow dashed center line is clearly visible and defines the lane boundary. No degradation or ambiguity is present to trigger a SOTIF condition."
+    },
+    {
+      "evidence_id": "W1_E003",
+      "source_ref": "image_direct_W1_E003",
+      "source_bucket": "direct_image",
+      "region": "front_center",
+      "raw_visual_claim": "A pedestrian is walking across the road in the distance.",
+      "functional_entity_class": "vru",
+      "open_world_label": "Pedestrian",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "small_object",
+        "far_distance"
+      ],
+      "driving_relevance": "critical",
+      "affected_driving_question_candidates": [
+        "observability",
+        "classification"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "Pedestrian",
+        "visible_state": "Walking across the road in the middle distance, wearing light-colored clothing",
+        "visual_cues": [
+          "person",
+          "walking",
+          "crossing road"
+        ],
+        "object_terms": [
+          "pedestrian",
+          "person"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E003",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "vru",
+        "open_world_label": "Pedestrian",
+        "visual_state": "clear",
+        "candidate_mechanisms": [
+          "small_object",
+          "far_distance"
+        ],
+        "candidate_functions": [
+          "observability",
+          "classification"
+        ],
+        "driving_relevance": "critical",
+        "visual_trigger_reason": "A pedestrian is crossing the road in the middle distance. Due to the distance and relatively small visual footprint, this represents a potential observability challenge for detection systems, supporting a trigger condition related to small or distant VRUs.",
+        "review_confidence": "confirmed"
+      },
+      "area": "front_center",
+      "anchor_terms": [
+        "Pedestrian",
+        "pedestrian",
+        "person"
+      ],
+      "state_terms": [
+        "Walking across the road in the middle distance, wearing light-colored clothing"
+      ],
+      "cue_terms": [
+        "person",
+        "walking",
+        "crossing road"
+      ],
+      "entity_terms": [
+        "pedestrian",
+        "person"
+      ],
+      "element_evidence": {
+        "area": "front_center",
+        "anchor_terms": [
+          "Pedestrian",
+          "pedestrian",
+          "person"
+        ],
+        "state_terms": [
+          "Walking across the road in the middle distance, wearing light-colored clothing"
+        ],
+        "cue_terms": [
+          "person",
+          "walking",
+          "crossing road"
+        ],
+        "entity_terms": [
+          "pedestrian",
+          "person"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "A pedestrian is crossing the road in the middle distance. Due to the distance and relatively small visual footprint, this represents a potential observability challenge for detection systems, supporting a trigger condition related to small or distant VRUs."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "A pedestrian is crossing the road in the middle distance. Due to the distance and relatively small visual footprint, this represents a potential observability challenge for detection systems, supporting a trigger condition related to small or distant VRUs."
+    },
+    {
+      "evidence_id": "W1_E004",
+      "source_ref": "image_direct_W1_E004",
+      "source_bucket": "direct_image",
+      "region": "right_roadside",
+      "raw_visual_claim": "A row of parked scooters and a three-wheeled cargo vehicle are situated along the right roadside.",
+      "functional_entity_class": "obstruction",
+      "open_world_label": "Parked scooters and three-wheeled vehicle",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "roadside_screening"
+      ],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [
+        "free_space_occupancy",
+        "observability"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "Parked scooters and three-wheeled vehicle",
+        "visible_state": "Parked in a row along the right curb, appearing cluttered",
+        "visual_cues": [
+          "scooters",
+          "motorcycles",
+          "three-wheeler",
+          "cargo bed",
+          "blue/green vehicle"
+        ],
+        "object_terms": [
+          "motorcycle",
+          "scooter",
+          "tricycle",
+          "vehicle"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E004",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "obstruction",
+        "open_world_label": "Parked scooters and three-wheeled vehicle",
+        "visual_state": "clear",
+        "candidate_mechanisms": [
+          "roadside_screening"
+        ],
+        "candidate_functions": [
+          "free_space_occupancy",
+          "observability"
+        ],
+        "driving_relevance": "supportive",
+        "visual_trigger_reason": "The cluttered row of parked scooters and the three-wheeled vehicle on the right roadside creates a screening effect that could hide pedestrians or other hazards emerging from behind them.",
+        "review_confidence": "confirmed"
+      },
+      "area": "right_roadside",
+      "anchor_terms": [
+        "Parked scooters and three-wheeled vehicle",
+        "motorcycle",
+        "scooter",
+        "tricycle",
+        "vehicle"
+      ],
+      "state_terms": [
+        "Parked in a row along the right curb, appearing cluttered"
+      ],
+      "cue_terms": [
+        "scooters",
+        "motorcycles",
+        "three-wheeler",
+        "cargo bed",
+        "blue/green vehicle"
+      ],
+      "entity_terms": [
+        "motorcycle",
+        "scooter",
+        "tricycle",
+        "vehicle"
+      ],
+      "element_evidence": {
+        "area": "right_roadside",
+        "anchor_terms": [
+          "Parked scooters and three-wheeled vehicle",
+          "motorcycle",
+          "scooter",
+          "tricycle",
+          "vehicle"
+        ],
+        "state_terms": [
+          "Parked in a row along the right curb, appearing cluttered"
+        ],
+        "cue_terms": [
+          "scooters",
+          "motorcycles",
+          "three-wheeler",
+          "cargo bed",
+          "blue/green vehicle"
+        ],
+        "entity_terms": [
+          "motorcycle",
+          "scooter",
+          "tricycle",
+          "vehicle"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "The cluttered row of parked scooters and the three-wheeled vehicle on the right roadside creates a screening effect that could hide pedestrians or other hazards emerging from behind them."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "The cluttered row of parked scooters and the three-wheeled vehicle on the right roadside creates a screening effect that could hide pedestrians or other hazards emerging from behind them."
+    },
+    {
+      "evidence_id": "W1_E005",
+      "source_ref": "image_direct_W1_E005",
+      "source_bucket": "direct_image",
+      "region": "left_roadside",
+      "raw_visual_claim": "Stone sphere bollards and striped traffic cones line the left edge of the road.",
+      "functional_entity_class": "road_structure",
+      "open_world_label": "Stone sphere bollards and striped cones",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [
+        "road_structure_boundary"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "Stone sphere bollards and striped cones",
+        "visible_state": "Lining the edge of the road to separate the sidewalk",
+        "visual_cues": [
+          "stone spheres",
+          "black and white cones",
+          "barriers"
+        ],
+        "object_terms": [
+          "bollard",
+          "traffic cone",
+          "barrier"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E005",
+        "tc_eligibility": "audit_only",
+        "functional_entity_class": "road_structure",
+        "open_world_label": "Stone sphere bollards and striped cones",
+        "visual_state": "clear",
+        "candidate_mechanisms": [],
+        "candidate_functions": [
+          "road_structure_boundary"
+        ],
+        "driving_relevance": "supportive",
+        "visual_trigger_reason": "The bollards and cones clearly delineate the road edge and sidewalk separation. They are distinct and do not appear to obscure critical driving cues in a way that generates a specific trigger condition.",
+        "review_confidence": "confirmed"
+      },
+      "area": "left_roadside",
+      "anchor_terms": [
+        "Stone sphere bollards and striped cones",
+        "bollard",
+        "traffic cone",
+        "barrier"
+      ],
+      "state_terms": [
+        "Lining the edge of the road to separate the sidewalk"
+      ],
+      "cue_terms": [
+        "stone spheres",
+        "black and white cones",
+        "barriers"
+      ],
+      "entity_terms": [
+        "bollard",
+        "traffic cone",
+        "barrier"
+      ],
+      "element_evidence": {
+        "area": "left_roadside",
+        "anchor_terms": [
+          "Stone sphere bollards and striped cones",
+          "bollard",
+          "traffic cone",
+          "barrier"
+        ],
+        "state_terms": [
+          "Lining the edge of the road to separate the sidewalk"
+        ],
+        "cue_terms": [
+          "stone spheres",
+          "black and white cones",
+          "barriers"
+        ],
+        "entity_terms": [
+          "bollard",
+          "traffic cone",
+          "barrier"
+        ]
+      },
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "The bollards and cones clearly delineate the road edge and sidewalk separation. They are distinct and do not appear to obscure critical driving cues in a way that generates a specific trigger condition."
+      ],
+      "eligible_for_tc": false,
+      "eligibility_reason": "The bollards and cones clearly delineate the road edge and sidewalk separation. They are distinct and do not appear to obscure critical driving cues in a way that generates a specific trigger condition."
+    },
+    {
+      "evidence_id": "W1_E006",
+      "source_ref": "image_direct_W1_E006",
+      "source_bucket": "direct_image",
+      "region": "far_ahead",
+      "raw_visual_claim": "A large building structure with a glass facade spans over the road ahead.",
+      "functional_entity_class": "road_structure",
+      "open_world_label": "Building overpass structure",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "context_only",
+      "affected_driving_question_candidates": [],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "Building overpass structure",
+        "visible_state": "Spanning across the road with a glass facade and large mounted displays",
+        "visual_cues": [
+          "bridge",
+          "building",
+          "glass facade",
+          "overpass"
+        ],
+        "object_terms": [
+          "overpass",
+          "building",
+          "structure"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E006",
+        "tc_eligibility": "audit_only",
+        "functional_entity_class": "road_structure",
+        "open_world_label": "Building overpass structure",
+        "visual_state": "clear",
+        "candidate_mechanisms": [],
+        "candidate_functions": [],
+        "driving_relevance": "context_only",
+        "visual_trigger_reason": "The overpass structure provides environmental context but does not present a direct perception limitation or ambiguity in its current visible state.",
+        "review_confidence": "confirmed"
+      },
+      "area": "far_ahead",
+      "anchor_terms": [
+        "Building overpass structure",
+        "overpass",
+        "building",
+        "structure"
+      ],
+      "state_terms": [
+        "Spanning across the road with a glass facade and large mounted displays"
+      ],
+      "cue_terms": [
+        "bridge",
+        "building",
+        "glass facade",
+        "overpass"
+      ],
+      "entity_terms": [
+        "overpass",
+        "building",
+        "structure"
+      ],
+      "element_evidence": {
+        "area": "far_ahead",
+        "anchor_terms": [
+          "Building overpass structure",
+          "overpass",
+          "building",
+          "structure"
+        ],
+        "state_terms": [
+          "Spanning across the road with a glass facade and large mounted displays"
+        ],
+        "cue_terms": [
+          "bridge",
+          "building",
+          "glass facade",
+          "overpass"
+        ],
+        "entity_terms": [
+          "overpass",
+          "building",
+          "structure"
+        ]
+      },
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "The overpass structure provides environmental context but does not present a direct perception limitation or ambiguity in its current visible state."
+      ],
+      "eligible_for_tc": false,
+      "eligibility_reason": "The overpass structure provides environmental context but does not present a direct perception limitation or ambiguity in its current visible state."
+    },
+    {
+      "evidence_id": "W1_E007",
+      "source_ref": "image_direct_W1_E007",
+      "source_bucket": "direct_image",
+      "region": "left_roadside",
+      "raw_visual_claim": "A circular speed limit sign showing the number 5 is visible on the left roadside.",
+      "functional_entity_class": "traffic_control",
+      "open_world_label": "Circular traffic sign",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "critical",
+      "affected_driving_question_candidates": [
+        "traffic_control_recognition"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "Circular traffic sign",
+        "visible_state": "Red circle with number 5, indicating a speed limit",
+        "visual_cues": [
+          "red circle",
+          "number 5",
+          "sign post"
+        ],
+        "object_terms": [
+          "traffic sign",
+          "speed limit sign"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E007",
+        "tc_eligibility": "audit_only",
+        "functional_entity_class": "traffic_control",
+        "open_world_label": "Circular traffic sign",
+        "visual_state": "clear",
+        "candidate_mechanisms": [],
+        "candidate_functions": [
+          "traffic_control_recognition"
+        ],
+        "driving_relevance": "critical",
+        "visual_trigger_reason": "The speed limit sign (5) is visible and legible. While critical for rule recognition, it is clearly presented without obvious occlusion or ambiguity that would constitute a SOTIF trigger in this specific view.",
+        "review_confidence": "confirmed"
+      },
+      "area": "left_roadside",
+      "anchor_terms": [
+        "Circular traffic sign",
+        "traffic sign",
+        "speed limit sign"
+      ],
+      "state_terms": [
+        "Red circle with number 5, indicating a speed limit"
+      ],
+      "cue_terms": [
+        "red circle",
+        "number 5",
+        "sign post"
+      ],
+      "entity_terms": [
+        "traffic sign",
+        "speed limit sign"
+      ],
+      "element_evidence": {
+        "area": "left_roadside",
+        "anchor_terms": [
+          "Circular traffic sign",
+          "traffic sign",
+          "speed limit sign"
+        ],
+        "state_terms": [
+          "Red circle with number 5, indicating a speed limit"
+        ],
+        "cue_terms": [
+          "red circle",
+          "number 5",
+          "sign post"
+        ],
+        "entity_terms": [
+          "traffic sign",
+          "speed limit sign"
+        ]
+      },
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "The speed limit sign (5) is visible and legible. While critical for rule recognition, it is clearly presented without obvious occlusion or ambiguity that would constitute a SOTIF trigger in this specific view."
+      ],
+      "eligible_for_tc": false,
+      "eligibility_reason": "The speed limit sign (5) is visible and legible. While critical for rule recognition, it is clearly presented without obvious occlusion or ambiguity that would constitute a SOTIF trigger in this specific view."
+    },
+    {
+      "evidence_id": "W1_E008",
+      "source_ref": "image_direct_W1_E008",
+      "source_bucket": "direct_image",
+      "region": "right_adjacent_lane",
+      "raw_visual_claim": "A white sedan and a dark vehicle are parked on the right side of the road.",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "Parked white sedan and dark vehicle",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [
+        "free_space_occupancy"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "Parked white sedan and dark vehicle",
+        "visible_state": "Stopped or parked in the right lane/shoulder area facing away from camera",
+        "visual_cues": [
+          "white car",
+          "dark car",
+          "rear view"
+        ],
+        "object_terms": [
+          "car",
+          "vehicle"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E008",
+        "tc_eligibility": "audit_only",
+        "functional_entity_class": "vehicle",
+        "open_world_label": "Parked white sedan and dark vehicle",
+        "visual_state": "clear",
+        "candidate_mechanisms": [],
+        "candidate_functions": [
+          "free_space_occupancy"
+        ],
+        "driving_relevance": "supportive",
+        "visual_trigger_reason": "The parked vehicles occupy the roadside space but are clearly visible and do not present a complex occlusion or ambiguity scenario.",
+        "review_confidence": "confirmed"
+      },
+      "area": "right_adjacent_lane",
+      "anchor_terms": [
+        "Parked white sedan and dark vehicle",
+        "car",
+        "vehicle"
+      ],
+      "state_terms": [
+        "Stopped or parked in the right lane/shoulder area facing away from camera"
+      ],
+      "cue_terms": [
+        "white car",
+        "dark car",
+        "rear view"
+      ],
+      "entity_terms": [
+        "car",
+        "vehicle"
+      ],
+      "element_evidence": {
+        "area": "right_adjacent_lane",
+        "anchor_terms": [
+          "Parked white sedan and dark vehicle",
+          "car",
+          "vehicle"
+        ],
+        "state_terms": [
+          "Stopped or parked in the right lane/shoulder area facing away from camera"
+        ],
+        "cue_terms": [
+          "white car",
+          "dark car",
+          "rear view"
+        ],
+        "entity_terms": [
+          "car",
+          "vehicle"
+        ]
+      },
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "The parked vehicles occupy the roadside space but are clearly visible and do not present a complex occlusion or ambiguity scenario."
+      ],
+      "eligible_for_tc": false,
+      "eligibility_reason": "The parked vehicles occupy the roadside space but are clearly visible and do not present a complex occlusion or ambiguity scenario."
+    },
+    {
+      "evidence_id": "W1_E009",
+      "source_ref": "image_direct_W1_E009",
+      "source_bucket": "direct_image",
+      "region": "far_ahead",
+      "raw_visual_claim": "A large dark rectangular screen is mounted on the center of the overpass building.",
+      "functional_entity_class": "background_artifact",
+      "open_world_label": "Large rectangular display screen",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "context_only",
+      "affected_driving_question_candidates": [],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "Large rectangular display screen",
+        "visible_state": "Mounted on the center of the overpass building, currently dark or off",
+        "visual_cues": [
+          "black rectangle",
+          "frame",
+          "large screen"
+        ],
+        "object_terms": [
+          "screen",
+          "display",
+          "billboard"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E009",
+        "tc_eligibility": "reject",
+        "functional_entity_class": "background_artifact",
+        "open_world_label": "Large rectangular display screen",
+        "visual_state": "clear",
+        "candidate_mechanisms": [],
+        "candidate_functions": [],
+        "driving_relevance": "context_only",
+        "visual_trigger_reason": "The large dark screen is a background element on the building facade. It is currently off and does not impact driving perception or traffic rules.",
+        "review_confidence": "confirmed"
+      },
+      "area": "far_ahead",
+      "anchor_terms": [
+        "Large rectangular display screen",
+        "screen",
+        "display",
+        "billboard"
+      ],
+      "state_terms": [
+        "Mounted on the center of the overpass building, currently dark or off"
+      ],
+      "cue_terms": [
+        "black rectangle",
+        "frame",
+        "large screen"
+      ],
+      "entity_terms": [
+        "screen",
+        "display",
+        "billboard"
+      ],
+      "element_evidence": {
+        "area": "far_ahead",
+        "anchor_terms": [
+          "Large rectangular display screen",
+          "screen",
+          "display",
+          "billboard"
+        ],
+        "state_terms": [
+          "Mounted on the center of the overpass building, currently dark or off"
+        ],
+        "cue_terms": [
+          "black rectangle",
+          "frame",
+          "large screen"
+        ],
+        "entity_terms": [
+          "screen",
+          "display",
+          "billboard"
+        ]
+      },
+      "w1_admissibility": "rejected",
+      "w1_admissibility_reasons": [
+        "The large dark screen is a background element on the building facade. It is currently off and does not impact driving perception or traffic rules."
+      ],
+      "eligible_for_tc": false,
+      "eligibility_reason": "The large dark screen is a background element on the building facade. It is currently off and does not impact driving perception or traffic rules."
+    },
+    {
+      "evidence_id": "W1_E010",
+      "source_ref": "image_direct_W1_E010",
+      "source_bucket": "direct_image",
+      "region": "left_roadside",
+      "raw_visual_claim": "A person is walking on the sidewalk behind a white fence on the left.",
+      "functional_entity_class": "vru",
+      "open_world_label": "Person on sidewalk",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "partial_occlusion",
+        "roadside_screening"
+      ],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [
+        "observability"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "Person on sidewalk",
+        "visible_state": "Walking behind a white metal fence on the left sidewalk",
+        "visual_cues": [
+          "person",
+          "walking",
+          "white fence"
+        ],
+        "object_terms": [
+          "pedestrian",
+          "person"
+        ],
+        "confidence": "medium"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E010",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "vru",
+        "open_world_label": "Person on sidewalk",
+        "visual_state": "clear",
+        "candidate_mechanisms": [
+          "partial_occlusion",
+          "roadside_screening"
+        ],
+        "candidate_functions": [
+          "observability"
+        ],
+        "driving_relevance": "supportive",
+        "visual_trigger_reason": "The person is walking behind a white metal fence. The fence partially occludes the pedestrian, which can degrade observability and support a trigger condition related to partially hidden VRUs.",
+        "review_confidence": "confirmed"
+      },
+      "area": "left_roadside",
+      "anchor_terms": [
+        "Person on sidewalk",
+        "pedestrian",
+        "person"
+      ],
+      "state_terms": [
+        "Walking behind a white metal fence on the left sidewalk"
+      ],
+      "cue_terms": [
+        "person",
+        "walking",
+        "white fence"
+      ],
+      "entity_terms": [
+        "pedestrian",
+        "person"
+      ],
+      "element_evidence": {
+        "area": "left_roadside",
+        "anchor_terms": [
+          "Person on sidewalk",
+          "pedestrian",
+          "person"
+        ],
+        "state_terms": [
+          "Walking behind a white metal fence on the left sidewalk"
+        ],
+        "cue_terms": [
+          "person",
+          "walking",
+          "white fence"
+        ],
+        "entity_terms": [
+          "pedestrian",
+          "person"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "The person is walking behind a white metal fence. The fence partially occludes the pedestrian, which can degrade observability and support a trigger condition related to partially hidden VRUs."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "The person is walking behind a white metal fence. The fence partially occludes the pedestrian, which can degrade observability and support a trigger condition related to partially hidden VRUs."
+    }
+  ],
+  "w1_element_evidence_items": [
+    {
+      "evidence_id": "W1_E001",
+      "area": "front_left",
+      "anchor_terms": [
+        "White SUV",
+        "car",
+        "SUV",
+        "vehicle"
+      ],
+      "state_terms": [
+        "Driving in the oncoming lane towards the camera with daytime running lights illuminated"
+      ],
+      "cue_terms": [
+        "white vehicle",
+        "SUV",
+        "headlights on",
+        "blue license plate area"
+      ],
+      "entity_terms": [
+        "car",
+        "SUV",
+        "vehicle"
+      ]
+    },
+    {
+      "evidence_id": "W1_E002",
+      "area": "front_center",
+      "anchor_terms": [
+        "Yellow dashed road marking",
+        "road marking",
+        "lane line"
+      ],
+      "state_terms": [
+        "Visible center line separating the two directions of traffic"
+      ],
+      "cue_terms": [
+        "yellow line",
+        "dashed line",
+        "asphalt road"
+      ],
+      "entity_terms": [
+        "road marking",
+        "lane line"
+      ]
+    },
+    {
+      "evidence_id": "W1_E003",
+      "area": "front_center",
+      "anchor_terms": [
+        "Pedestrian",
+        "pedestrian",
+        "person"
+      ],
+      "state_terms": [
+        "Walking across the road in the middle distance, wearing light-colored clothing"
+      ],
+      "cue_terms": [
+        "person",
+        "walking",
+        "crossing road"
+      ],
+      "entity_terms": [
+        "pedestrian",
+        "person"
+      ]
+    },
+    {
+      "evidence_id": "W1_E004",
+      "area": "right_roadside",
+      "anchor_terms": [
+        "Parked scooters and three-wheeled vehicle",
+        "motorcycle",
+        "scooter",
+        "tricycle",
+        "vehicle"
+      ],
+      "state_terms": [
+        "Parked in a row along the right curb, appearing cluttered"
+      ],
+      "cue_terms": [
+        "scooters",
+        "motorcycles",
+        "three-wheeler",
+        "cargo bed",
+        "blue/green vehicle"
+      ],
+      "entity_terms": [
+        "motorcycle",
+        "scooter",
+        "tricycle",
+        "vehicle"
+      ]
+    },
+    {
+      "evidence_id": "W1_E005",
+      "area": "left_roadside",
+      "anchor_terms": [
+        "Stone sphere bollards and striped cones",
+        "bollard",
+        "traffic cone",
+        "barrier"
+      ],
+      "state_terms": [
+        "Lining the edge of the road to separate the sidewalk"
+      ],
+      "cue_terms": [
+        "stone spheres",
+        "black and white cones",
+        "barriers"
+      ],
+      "entity_terms": [
+        "bollard",
+        "traffic cone",
+        "barrier"
+      ]
+    },
+    {
+      "evidence_id": "W1_E006",
+      "area": "far_ahead",
+      "anchor_terms": [
+        "Building overpass structure",
+        "overpass",
+        "building",
+        "structure"
+      ],
+      "state_terms": [
+        "Spanning across the road with a glass facade and large mounted displays"
+      ],
+      "cue_terms": [
+        "bridge",
+        "building",
+        "glass facade",
+        "overpass"
+      ],
+      "entity_terms": [
+        "overpass",
+        "building",
+        "structure"
+      ]
+    },
+    {
+      "evidence_id": "W1_E007",
+      "area": "left_roadside",
+      "anchor_terms": [
+        "Circular traffic sign",
+        "traffic sign",
+        "speed limit sign"
+      ],
+      "state_terms": [
+        "Red circle with number 5, indicating a speed limit"
+      ],
+      "cue_terms": [
+        "red circle",
+        "number 5",
+        "sign post"
+      ],
+      "entity_terms": [
+        "traffic sign",
+        "speed limit sign"
+      ]
+    },
+    {
+      "evidence_id": "W1_E008",
+      "area": "right_adjacent_lane",
+      "anchor_terms": [
+        "Parked white sedan and dark vehicle",
+        "car",
+        "vehicle"
+      ],
+      "state_terms": [
+        "Stopped or parked in the right lane/shoulder area facing away from camera"
+      ],
+      "cue_terms": [
+        "white car",
+        "dark car",
+        "rear view"
+      ],
+      "entity_terms": [
+        "car",
+        "vehicle"
+      ]
+    },
+    {
+      "evidence_id": "W1_E009",
+      "area": "far_ahead",
+      "anchor_terms": [
+        "Large rectangular display screen",
+        "screen",
+        "display",
+        "billboard"
+      ],
+      "state_terms": [
+        "Mounted on the center of the overpass building, currently dark or off"
+      ],
+      "cue_terms": [
+        "black rectangle",
+        "frame",
+        "large screen"
+      ],
+      "entity_terms": [
+        "screen",
+        "display",
+        "billboard"
+      ]
+    },
+    {
+      "evidence_id": "W1_E010",
+      "area": "left_roadside",
+      "anchor_terms": [
+        "Person on sidewalk",
+        "pedestrian",
+        "person"
+      ],
+      "state_terms": [
+        "Walking behind a white metal fence on the left sidewalk"
+      ],
+      "cue_terms": [
+        "person",
+        "walking",
+        "white fence"
+      ],
+      "entity_terms": [
+        "pedestrian",
+        "person"
+      ]
+    }
+  ],
+  "tc_eligible_evidence_items": [
+    {
+      "evidence_id": "W1_E003",
+      "source_ref": "image_direct_W1_E003",
+      "source_bucket": "direct_image",
+      "region": "front_center",
+      "raw_visual_claim": "A pedestrian is walking across the road in the distance.",
+      "functional_entity_class": "vru",
+      "open_world_label": "Pedestrian",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "small_object",
+        "far_distance"
+      ],
+      "driving_relevance": "critical",
+      "affected_driving_question_candidates": [
+        "observability",
+        "classification"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "Pedestrian",
+        "visible_state": "Walking across the road in the middle distance, wearing light-colored clothing",
+        "visual_cues": [
+          "person",
+          "walking",
+          "crossing road"
+        ],
+        "object_terms": [
+          "pedestrian",
+          "person"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E003",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "vru",
+        "open_world_label": "Pedestrian",
+        "visual_state": "clear",
+        "candidate_mechanisms": [
+          "small_object",
+          "far_distance"
+        ],
+        "candidate_functions": [
+          "observability",
+          "classification"
+        ],
+        "driving_relevance": "critical",
+        "visual_trigger_reason": "A pedestrian is crossing the road in the middle distance. Due to the distance and relatively small visual footprint, this represents a potential observability challenge for detection systems, supporting a trigger condition related to small or distant VRUs.",
+        "review_confidence": "confirmed"
+      },
+      "area": "front_center",
+      "anchor_terms": [
+        "Pedestrian",
+        "pedestrian",
+        "person"
+      ],
+      "state_terms": [
+        "Walking across the road in the middle distance, wearing light-colored clothing"
+      ],
+      "cue_terms": [
+        "person",
+        "walking",
+        "crossing road"
+      ],
+      "entity_terms": [
+        "pedestrian",
+        "person"
+      ],
+      "element_evidence": {
+        "area": "front_center",
+        "anchor_terms": [
+          "Pedestrian",
+          "pedestrian",
+          "person"
+        ],
+        "state_terms": [
+          "Walking across the road in the middle distance, wearing light-colored clothing"
+        ],
+        "cue_terms": [
+          "person",
+          "walking",
+          "crossing road"
+        ],
+        "entity_terms": [
+          "pedestrian",
+          "person"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "A pedestrian is crossing the road in the middle distance. Due to the distance and relatively small visual footprint, this represents a potential observability challenge for detection systems, supporting a trigger condition related to small or distant VRUs."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "A pedestrian is crossing the road in the middle distance. Due to the distance and relatively small visual footprint, this represents a potential observability challenge for detection systems, supporting a trigger condition related to small or distant VRUs."
+    },
+    {
+      "evidence_id": "W1_E004",
+      "source_ref": "image_direct_W1_E004",
+      "source_bucket": "direct_image",
+      "region": "right_roadside",
+      "raw_visual_claim": "A row of parked scooters and a three-wheeled cargo vehicle are situated along the right roadside.",
+      "functional_entity_class": "obstruction",
+      "open_world_label": "Parked scooters and three-wheeled vehicle",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "roadside_screening"
+      ],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [
+        "free_space_occupancy",
+        "observability"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "Parked scooters and three-wheeled vehicle",
+        "visible_state": "Parked in a row along the right curb, appearing cluttered",
+        "visual_cues": [
+          "scooters",
+          "motorcycles",
+          "three-wheeler",
+          "cargo bed",
+          "blue/green vehicle"
+        ],
+        "object_terms": [
+          "motorcycle",
+          "scooter",
+          "tricycle",
+          "vehicle"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E004",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "obstruction",
+        "open_world_label": "Parked scooters and three-wheeled vehicle",
+        "visual_state": "clear",
+        "candidate_mechanisms": [
+          "roadside_screening"
+        ],
+        "candidate_functions": [
+          "free_space_occupancy",
+          "observability"
+        ],
+        "driving_relevance": "supportive",
+        "visual_trigger_reason": "The cluttered row of parked scooters and the three-wheeled vehicle on the right roadside creates a screening effect that could hide pedestrians or other hazards emerging from behind them.",
+        "review_confidence": "confirmed"
+      },
+      "area": "right_roadside",
+      "anchor_terms": [
+        "Parked scooters and three-wheeled vehicle",
+        "motorcycle",
+        "scooter",
+        "tricycle",
+        "vehicle"
+      ],
+      "state_terms": [
+        "Parked in a row along the right curb, appearing cluttered"
+      ],
+      "cue_terms": [
+        "scooters",
+        "motorcycles",
+        "three-wheeler",
+        "cargo bed",
+        "blue/green vehicle"
+      ],
+      "entity_terms": [
+        "motorcycle",
+        "scooter",
+        "tricycle",
+        "vehicle"
+      ],
+      "element_evidence": {
+        "area": "right_roadside",
+        "anchor_terms": [
+          "Parked scooters and three-wheeled vehicle",
+          "motorcycle",
+          "scooter",
+          "tricycle",
+          "vehicle"
+        ],
+        "state_terms": [
+          "Parked in a row along the right curb, appearing cluttered"
+        ],
+        "cue_terms": [
+          "scooters",
+          "motorcycles",
+          "three-wheeler",
+          "cargo bed",
+          "blue/green vehicle"
+        ],
+        "entity_terms": [
+          "motorcycle",
+          "scooter",
+          "tricycle",
+          "vehicle"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "The cluttered row of parked scooters and the three-wheeled vehicle on the right roadside creates a screening effect that could hide pedestrians or other hazards emerging from behind them."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "The cluttered row of parked scooters and the three-wheeled vehicle on the right roadside creates a screening effect that could hide pedestrians or other hazards emerging from behind them."
+    },
+    {
+      "evidence_id": "W1_E010",
+      "source_ref": "image_direct_W1_E010",
+      "source_bucket": "direct_image",
+      "region": "left_roadside",
+      "raw_visual_claim": "A person is walking on the sidewalk behind a white fence on the left.",
+      "functional_entity_class": "vru",
+      "open_world_label": "Person on sidewalk",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "partial_occlusion",
+        "roadside_screening"
+      ],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [
+        "observability"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "Person on sidewalk",
+        "visible_state": "Walking behind a white metal fence on the left sidewalk",
+        "visual_cues": [
+          "person",
+          "walking",
+          "white fence"
+        ],
+        "object_terms": [
+          "pedestrian",
+          "person"
+        ],
+        "confidence": "medium"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E010",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "vru",
+        "open_world_label": "Person on sidewalk",
+        "visual_state": "clear",
+        "candidate_mechanisms": [
+          "partial_occlusion",
+          "roadside_screening"
+        ],
+        "candidate_functions": [
+          "observability"
+        ],
+        "driving_relevance": "supportive",
+        "visual_trigger_reason": "The person is walking behind a white metal fence. The fence partially occludes the pedestrian, which can degrade observability and support a trigger condition related to partially hidden VRUs.",
+        "review_confidence": "confirmed"
+      },
+      "area": "left_roadside",
+      "anchor_terms": [
+        "Person on sidewalk",
+        "pedestrian",
+        "person"
+      ],
+      "state_terms": [
+        "Walking behind a white metal fence on the left sidewalk"
+      ],
+      "cue_terms": [
+        "person",
+        "walking",
+        "white fence"
+      ],
+      "entity_terms": [
+        "pedestrian",
+        "person"
+      ],
+      "element_evidence": {
+        "area": "left_roadside",
+        "anchor_terms": [
+          "Person on sidewalk",
+          "pedestrian",
+          "person"
+        ],
+        "state_terms": [
+          "Walking behind a white metal fence on the left sidewalk"
+        ],
+        "cue_terms": [
+          "person",
+          "walking",
+          "white fence"
+        ],
+        "entity_terms": [
+          "pedestrian",
+          "person"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "The person is walking behind a white metal fence. The fence partially occludes the pedestrian, which can degrade observability and support a trigger condition related to partially hidden VRUs."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "The person is walking behind a white metal fence. The fence partially occludes the pedestrian, which can degrade observability and support a trigger condition related to partially hidden VRUs."
+    }
+  ],
+  "w1_admissibility_audit": [
+    {
+      "evidence_id": "W1_E001",
+      "source_ref": "image_direct_W1_E001",
+      "region": "front_left",
+      "functional_entity_class": "vehicle",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "critical",
+      "affected_driving_question_candidates": [
+        "existence_identity",
+        "classification"
+      ],
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "The white SUV is a clearly visible oncoming vehicle. While critical for driving, there are no immediate perception-limiting conditions or ambiguities visible in this anchor to support a specific SOTIF trigger condition."
+      ],
+      "eligible_for_tc": false
+    },
+    {
+      "evidence_id": "W1_E002",
+      "source_ref": "image_direct_W1_E002",
+      "region": "front_center",
+      "functional_entity_class": "road_structure",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "critical",
+      "affected_driving_question_candidates": [
+        "road_structure_boundary"
+      ],
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "The yellow dashed center line is clearly visible and defines the lane boundary. No degradation or ambiguity is present to trigger a SOTIF condition."
+      ],
+      "eligible_for_tc": false
+    },
+    {
+      "evidence_id": "W1_E003",
+      "source_ref": "image_direct_W1_E003",
+      "region": "front_center",
+      "functional_entity_class": "vru",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "small_object",
+        "far_distance"
+      ],
+      "driving_relevance": "critical",
+      "affected_driving_question_candidates": [
+        "observability",
+        "classification"
+      ],
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "A pedestrian is crossing the road in the middle distance. Due to the distance and relatively small visual footprint, this represents a potential observability challenge for detection systems, supporting a trigger condition related to small or distant VRUs."
+      ],
+      "eligible_for_tc": true
+    },
+    {
+      "evidence_id": "W1_E004",
+      "source_ref": "image_direct_W1_E004",
+      "region": "right_roadside",
+      "functional_entity_class": "obstruction",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "roadside_screening"
+      ],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [
+        "free_space_occupancy",
+        "observability"
+      ],
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "The cluttered row of parked scooters and the three-wheeled vehicle on the right roadside creates a screening effect that could hide pedestrians or other hazards emerging from behind them."
+      ],
+      "eligible_for_tc": true
+    },
+    {
+      "evidence_id": "W1_E005",
+      "source_ref": "image_direct_W1_E005",
+      "region": "left_roadside",
+      "functional_entity_class": "road_structure",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [
+        "road_structure_boundary"
+      ],
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "The bollards and cones clearly delineate the road edge and sidewalk separation. They are distinct and do not appear to obscure critical driving cues in a way that generates a specific trigger condition."
+      ],
+      "eligible_for_tc": false
+    },
+    {
+      "evidence_id": "W1_E006",
+      "source_ref": "image_direct_W1_E006",
+      "region": "far_ahead",
+      "functional_entity_class": "road_structure",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "context_only",
+      "affected_driving_question_candidates": [],
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "The overpass structure provides environmental context but does not present a direct perception limitation or ambiguity in its current visible state."
+      ],
+      "eligible_for_tc": false
+    },
+    {
+      "evidence_id": "W1_E007",
+      "source_ref": "image_direct_W1_E007",
+      "region": "left_roadside",
+      "functional_entity_class": "traffic_control",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "critical",
+      "affected_driving_question_candidates": [
+        "traffic_control_recognition"
+      ],
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "The speed limit sign (5) is visible and legible. While critical for rule recognition, it is clearly presented without obvious occlusion or ambiguity that would constitute a SOTIF trigger in this specific view."
+      ],
+      "eligible_for_tc": false
+    },
+    {
+      "evidence_id": "W1_E008",
+      "source_ref": "image_direct_W1_E008",
+      "region": "right_adjacent_lane",
+      "functional_entity_class": "vehicle",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [
+        "free_space_occupancy"
+      ],
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "The parked vehicles occupy the roadside space but are clearly visible and do not present a complex occlusion or ambiguity scenario."
+      ],
+      "eligible_for_tc": false
+    },
+    {
+      "evidence_id": "W1_E009",
+      "source_ref": "image_direct_W1_E009",
+      "region": "far_ahead",
+      "functional_entity_class": "background_artifact",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "context_only",
+      "affected_driving_question_candidates": [],
+      "w1_admissibility": "rejected",
+      "w1_admissibility_reasons": [
+        "The large dark screen is a background element on the building facade. It is currently off and does not impact driving perception or traffic rules."
+      ],
+      "eligible_for_tc": false
+    },
+    {
+      "evidence_id": "W1_E010",
+      "source_ref": "image_direct_W1_E010",
+      "region": "left_roadside",
+      "functional_entity_class": "vru",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "partial_occlusion",
+        "roadside_screening"
+      ],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [
+        "observability"
+      ],
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "The person is walking behind a white metal fence. The fence partially occludes the pedestrian, which can degrade observability and support a trigger condition related to partially hidden VRUs."
+      ],
+      "eligible_for_tc": true
+    }
+  ],
+  "ledger_meta": {
+    "num_evidence": 10,
+    "num_tc_eligible": 3,
+    "num_context_only": 2,
+    "w1_admissibility_distribution": {
+      "audit_only": 6,
+      "admissible": 3,
+      "rejected": 1
+    },
+    "created_at_unix": 1781516526.2311132,
+    "source": "direct_vlm_w1_evidence_ledger",
+    "primary_source": "image",
+    "legacy_python_semantic_conversion": false,
+    "w1_output_policy": "pure_visual_w1_plus_llm_tc_eligibility_review",
+    "w1_evidence_items_compat_alias": "reviewed_w1_trace_items",
+    "validation": {
+      "valid": true,
+      "issues": [],
+      "item_issues": [],
+      "num_items": 10
+    },
+    "eligibility_review_validation": {
+      "valid": true,
+      "issues": [],
+      "item_issues": [],
+      "num_items": 10
+    },
+    "num_generation_attempts": 1,
+    "repair_policy": "llm_retry_only_no_python_semantic_fill",
+    "w1_tc_eligibility_review_source": "llm"
+  }
+}

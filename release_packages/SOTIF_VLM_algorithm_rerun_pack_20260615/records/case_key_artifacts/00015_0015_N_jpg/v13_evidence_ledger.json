@@ -1,0 +1,3822 @@
+{
+  "schema_version": "w1_evidence_ledger_v3",
+  "w1_visual_evidence_items": [
+    {
+      "evidence_id": "W1_E001",
+      "region": "front_left",
+      "visible_anchor": "Three-wheeled delivery vehicle",
+      "visible_state": "Driving away, white cargo box with red and blue lower panels",
+      "visual_cues": [
+        "box shape",
+        "rear view",
+        "wheels",
+        "colored panels"
+      ],
+      "object_terms": [
+        "delivery vehicle",
+        "tricycle"
+      ],
+      "evidence_phrase": "A three-wheeled delivery vehicle with a white cargo box and colored lower panels is driving away in the left lane.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E002",
+      "region": "front_center",
+      "visible_anchor": "Three-wheeled cargo vehicle",
+      "visible_state": "Driving away, loaded with stacked cardboard boxes",
+      "visual_cues": [
+        "stacked boxes",
+        "blue chassis",
+        "rear view"
+      ],
+      "object_terms": [
+        "cargo tricycle",
+        "vehicle"
+      ],
+      "evidence_phrase": "A blue three-wheeled vehicle loaded with stacked boxes is driving ahead in the center lane.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E003",
+      "region": "far_ahead",
+      "visible_anchor": "Blue overhead lane direction sign",
+      "visible_state": "Mounted on a gantry, showing white arrows for lane usage",
+      "visual_cues": [
+        "blue background",
+        "white arrows",
+        "gantry"
+      ],
+      "object_terms": [
+        "traffic sign",
+        "overhead sign"
+      ],
+      "evidence_phrase": "A blue overhead sign displays white arrows indicating lane directions.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E004",
+      "region": "right_roadside",
+      "visible_anchor": "Circular traffic sign",
+      "visible_state": "Red border, white background, displaying '40t'",
+      "visual_cues": [
+        "red circle",
+        "text",
+        "pole mounted"
+      ],
+      "object_terms": [
+        "traffic sign",
+        "limit sign"
+      ],
+      "evidence_phrase": "A circular traffic sign with a red border and '40t' text is visible on a pole to the right.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E005",
+      "region": "far_ahead",
+      "visible_anchor": "High-rise buildings under construction",
+      "visible_state": "Covered in blue safety mesh, with construction cranes on top",
+      "visual_cues": [
+        "blue mesh",
+        "cranes",
+        "unfinished structure"
+      ],
+      "object_terms": [
+        "buildings",
+        "construction site",
+        "cranes"
+      ],
+      "evidence_phrase": "High-rise buildings under construction covered in blue safety mesh and topped with cranes are visible in the distance.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E006",
+      "region": "far_ahead",
+      "visible_anchor": "Green construction barrier",
+      "visible_state": "Running horizontally across the background, separating the road from the construction site",
+      "visual_cues": [
+        "green color",
+        "fence-like structure"
+      ],
+      "object_terms": [
+        "construction barrier",
+        "fence"
+      ],
+      "evidence_phrase": "A green construction barrier runs along the base of the buildings in the background.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E007",
+      "region": "right_roadside",
+      "visible_anchor": "Row of trees",
+      "visible_state": "Large trees with dense foliage lining the right side, casting shadows on the road",
+      "visual_cues": [
+        "green leaves",
+        "trunks",
+        "shadows"
+      ],
+      "object_terms": [
+        "trees",
+        "vegetation"
+      ],
+      "evidence_phrase": "A row of large trees lines the right side of the road, casting shadows on the pavement.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E008",
+      "region": "right_roadside",
+      "visible_anchor": "Parked scooters and motorcycles",
+      "visible_state": "Parked in a row along the curb, various colors including red and orange",
+      "visual_cues": [
+        "handlebars",
+        "wheels",
+        "parked"
+      ],
+      "object_terms": [
+        "scooters",
+        "motorcycles",
+        "e-bikes"
+      ],
+      "evidence_phrase": "Several scooters and motorcycles are parked along the right curb under the trees.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E009",
+      "region": "right_roadside",
+      "visible_anchor": "Pedestrians",
+      "visible_state": "Walking on the sidewalk, some standing near the parked bikes",
+      "visual_cues": [
+        "walking",
+        "standing"
+      ],
+      "object_terms": [
+        "pedestrians",
+        "people"
+      ],
+      "evidence_phrase": "Multiple pedestrians are walking on the sidewalk to the right.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E010",
+      "region": "left_roadside",
+      "visible_anchor": "Pedestrians",
+      "visible_state": "Walking on the sidewalk on the far left",
+      "visual_cues": [
+        "walking"
+      ],
+      "object_terms": [
+        "pedestrians"
+      ],
+      "evidence_phrase": "Pedestrians are walking on the sidewalk on the far left side.",
+      "confidence": "medium"
+    },
+    {
+      "evidence_id": "W1_E011",
+      "region": "front_center",
+      "visible_anchor": "Lane markings",
+      "visible_state": "White dashed lines separating lanes and a solid white line on the right edge",
+      "visual_cues": [
+        "white paint",
+        "dashed",
+        "solid"
+      ],
+      "object_terms": [
+        "road markings",
+        "lane lines"
+      ],
+      "evidence_phrase": "White dashed lane markings separate the driving lanes, with a solid white line marking the right edge.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E012",
+      "region": "left_roadside",
+      "visible_anchor": "Street light pole",
+      "visible_state": "Tall pole with a curved arm extending over the road",
+      "visual_cues": [
+        "metal pole",
+        "lamp head"
+      ],
+      "object_terms": [
+        "street light",
+        "pole"
+      ],
+      "evidence_phrase": "A tall street light pole stands on the left side of the road.",
+      "confidence": "high"
+    }
+  ],
+  "w1_tc_eligibility_review": [
+    {
+      "evidence_id": "W1_E001",
+      "tc_eligibility": "eligible",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "Three-wheeled delivery vehicle",
+      "visual_state": "clear",
+      "candidate_mechanisms": [
+        "open_set_appearance"
+      ],
+      "candidate_functions": [
+        "classification",
+        "existence_identity"
+      ],
+      "driving_relevance": "critical",
+      "visual_trigger_reason": "Three-wheeled delivery vehicles have non-standard vehicle geometry compared to typical cars, which can induce classification ambiguity or open-set appearance challenges for perception systems.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E002",
+      "tc_eligibility": "eligible",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "Three-wheeled cargo vehicle",
+      "visual_state": "clear",
+      "candidate_mechanisms": [
+        "open_set_appearance",
+        "partial_occlusion"
+      ],
+      "candidate_functions": [
+        "classification",
+        "free_space_occupancy"
+      ],
+      "driving_relevance": "critical",
+      "visual_trigger_reason": "The vehicle is heavily loaded with stacked boxes that alter its standard silhouette and height, potentially causing free-space occupancy estimation errors or classification ambiguity.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E003",
+      "tc_eligibility": "eligible",
+      "functional_entity_class": "traffic_control",
+      "open_world_label": "Blue overhead lane direction sign",
+      "visual_state": "low_detail",
+      "candidate_mechanisms": [
+        "far_distance"
+      ],
+      "candidate_functions": [
+        "traffic_control_recognition"
+      ],
+      "driving_relevance": "critical",
+      "visual_trigger_reason": "The overhead sign is located far ahead, reducing visual detail and potentially challenging accurate lane-direction rule recognition at a distance.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E004",
+      "tc_eligibility": "eligible",
+      "functional_entity_class": "traffic_control",
+      "open_world_label": "Circular traffic sign 40t",
+      "visual_state": "clear",
+      "candidate_mechanisms": [
+        "rule_semantics_ambiguity"
+      ],
+      "candidate_functions": [
+        "traffic_control_recognition"
+      ],
+      "driving_relevance": "supportive",
+      "visual_trigger_reason": "The '40t' weight limit sign visually resembles a speed limit sign (40 km/h), which can induce rule semantics ambiguity for traffic control recognition systems.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E005",
+      "tc_eligibility": "audit_only",
+      "functional_entity_class": "background_artifact",
+      "open_world_label": "High-rise buildings under construction",
+      "visual_state": "clear",
+      "candidate_mechanisms": [],
+      "candidate_functions": [],
+      "driving_relevance": "context_only",
+      "visual_trigger_reason": "Background construction buildings provide scene context but do not directly induce a perception-limiting condition for immediate driving tasks.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E006",
+      "tc_eligibility": "audit_only",
+      "functional_entity_class": "road_structure",
+      "open_world_label": "Green construction barrier",
+      "visual_state": "clear",
+      "candidate_mechanisms": [],
+      "candidate_functions": [],
+      "driving_relevance": "context_only",
+      "visual_trigger_reason": "The barrier is far ahead and clearly separates the construction site; it acts as context without presenting an immediate ambiguity or occlusion risk to the driving path.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E007",
+      "tc_eligibility": "eligible",
+      "functional_entity_class": "road_structure",
+      "open_world_label": "Row of trees",
+      "visual_state": "clear",
+      "candidate_mechanisms": [
+        "roadside_screening"
+      ],
+      "candidate_functions": [
+        "observability"
+      ],
+      "driving_relevance": "supportive",
+      "visual_trigger_reason": "The dense row of trees and their cast shadows screen the sidewalk and roadside area, potentially limiting the observability of pedestrians or obstacles emerging from the right.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E008",
+      "tc_eligibility": "eligible",
+      "functional_entity_class": "obstruction",
+      "open_world_label": "Parked scooters and motorcycles",
+      "visual_state": "clear",
+      "candidate_mechanisms": [
+        "roadside_screening",
+        "partial_occlusion"
+      ],
+      "candidate_functions": [
+        "observability",
+        "free_space_occupancy"
+      ],
+      "driving_relevance": "supportive",
+      "visual_trigger_reason": "The row of parked scooters and motorcycles along the curb can partially occlude pedestrians on the sidewalk and complicate free-space boundary estimation near the roadside.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E009",
+      "tc_eligibility": "eligible",
+      "functional_entity_class": "vru",
+      "open_world_label": "Pedestrians",
+      "visual_state": "clear",
+      "candidate_mechanisms": [
+        "partial_occlusion"
+      ],
+      "candidate_functions": [
+        "observability",
+        "classification"
+      ],
+      "driving_relevance": "supportive",
+      "visual_trigger_reason": "Pedestrians on the right sidewalk are partially occluded by parked vehicles and trees, creating a potential observability challenge for VRU detection.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E010",
+      "tc_eligibility": "eligible",
+      "functional_entity_class": "vru",
+      "open_world_label": "Pedestrians",
+      "visual_state": "low_detail",
+      "candidate_mechanisms": [
+        "far_distance",
+        "small_object"
+      ],
+      "candidate_functions": [
+        "observability",
+        "classification"
+      ],
+      "driving_relevance": "supportive",
+      "visual_trigger_reason": "Pedestrians on the far left sidewalk are at a significant distance and appear as small objects, reducing visual detail and challenging reliable detection and classification.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E011",
+      "tc_eligibility": "audit_only",
+      "functional_entity_class": "road_structure",
+      "open_world_label": "Lane markings",
+      "visual_state": "clear",
+      "candidate_mechanisms": [],
+      "candidate_functions": [
+        "road_structure_boundary"
+      ],
+      "driving_relevance": "critical",
+      "visual_trigger_reason": "Lane markings are clearly visible and standard; while critical for boundary definition, they do not currently exhibit degradation or ambiguity-inducing conditions in this view.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E012",
+      "tc_eligibility": "audit_only",
+      "functional_entity_class": "road_structure",
+      "open_world_label": "Street light pole",
+      "visual_state": "clear",
+      "candidate_mechanisms": [],
+      "candidate_functions": [],
+      "driving_relevance": "context_only",
+      "visual_trigger_reason": "The street light pole is a static roadside object that provides context but does not induce a perception-limiting condition for driving.",
+      "review_confidence": "confirmed"
+    }
+  ],
+  "reviewed_w1_trace_items": [
+    {
+      "evidence_id": "W1_E001",
+      "source_ref": "image_direct_W1_E001",
+      "source_bucket": "direct_image",
+      "region": "front_left",
+      "raw_visual_claim": "A three-wheeled delivery vehicle with a white cargo box and colored lower panels is driving away in the left lane.",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "Three-wheeled delivery vehicle",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "open_set_appearance"
+      ],
+      "driving_relevance": "critical",
+      "affected_driving_question_candidates": [
+        "classification",
+        "existence_identity"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "Three-wheeled delivery vehicle",
+        "visible_state": "Driving away, white cargo box with red and blue lower panels",
+        "visual_cues": [
+          "box shape",
+          "rear view",
+          "wheels",
+          "colored panels"
+        ],
+        "object_terms": [
+          "delivery vehicle",
+          "tricycle"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E001",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "vehicle",
+        "open_world_label": "Three-wheeled delivery vehicle",
+        "visual_state": "clear",
+        "candidate_mechanisms": [
+          "open_set_appearance"
+        ],
+        "candidate_functions": [
+          "classification",
+          "existence_identity"
+        ],
+        "driving_relevance": "critical",
+        "visual_trigger_reason": "Three-wheeled delivery vehicles have non-standard vehicle geometry compared to typical cars, which can induce classification ambiguity or open-set appearance challenges for perception systems.",
+        "review_confidence": "confirmed"
+      },
+      "area": "front_left",
+      "anchor_terms": [
+        "Three-wheeled delivery vehicle",
+        "delivery vehicle",
+        "tricycle"
+      ],
+      "state_terms": [
+        "Driving away, white cargo box with red and blue lower panels"
+      ],
+      "cue_terms": [
+        "box shape",
+        "rear view",
+        "wheels",
+        "colored panels"
+      ],
+      "entity_terms": [
+        "delivery vehicle",
+        "tricycle"
+      ],
+      "element_evidence": {
+        "area": "front_left",
+        "anchor_terms": [
+          "Three-wheeled delivery vehicle",
+          "delivery vehicle",
+          "tricycle"
+        ],
+        "state_terms": [
+          "Driving away, white cargo box with red and blue lower panels"
+        ],
+        "cue_terms": [
+          "box shape",
+          "rear view",
+          "wheels",
+          "colored panels"
+        ],
+        "entity_terms": [
+          "delivery vehicle",
+          "tricycle"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "Three-wheeled delivery vehicles have non-standard vehicle geometry compared to typical cars, which can induce classification ambiguity or open-set appearance challenges for perception systems."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "Three-wheeled delivery vehicles have non-standard vehicle geometry compared to typical cars, which can induce classification ambiguity or open-set appearance challenges for perception systems."
+    },
+    {
+      "evidence_id": "W1_E002",
+      "source_ref": "image_direct_W1_E002",
+      "source_bucket": "direct_image",
+      "region": "front_center",
+      "raw_visual_claim": "A blue three-wheeled vehicle loaded with stacked boxes is driving ahead in the center lane.",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "Three-wheeled cargo vehicle",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "open_set_appearance",
+        "partial_occlusion"
+      ],
+      "driving_relevance": "critical",
+      "affected_driving_question_candidates": [
+        "classification",
+        "free_space_occupancy"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "Three-wheeled cargo vehicle",
+        "visible_state": "Driving away, loaded with stacked cardboard boxes",
+        "visual_cues": [
+          "stacked boxes",
+          "blue chassis",
+          "rear view"
+        ],
+        "object_terms": [
+          "cargo tricycle",
+          "vehicle"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E002",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "vehicle",
+        "open_world_label": "Three-wheeled cargo vehicle",
+        "visual_state": "clear",
+        "candidate_mechanisms": [
+          "open_set_appearance",
+          "partial_occlusion"
+        ],
+        "candidate_functions": [
+          "classification",
+          "free_space_occupancy"
+        ],
+        "driving_relevance": "critical",
+        "visual_trigger_reason": "The vehicle is heavily loaded with stacked boxes that alter its standard silhouette and height, potentially causing free-space occupancy estimation errors or classification ambiguity.",
+        "review_confidence": "confirmed"
+      },
+      "area": "front_center",
+      "anchor_terms": [
+        "Three-wheeled cargo vehicle",
+        "cargo tricycle",
+        "vehicle"
+      ],
+      "state_terms": [
+        "Driving away, loaded with stacked cardboard boxes"
+      ],
+      "cue_terms": [
+        "stacked boxes",
+        "blue chassis",
+        "rear view"
+      ],
+      "entity_terms": [
+        "cargo tricycle",
+        "vehicle"
+      ],
+      "element_evidence": {
+        "area": "front_center",
+        "anchor_terms": [
+          "Three-wheeled cargo vehicle",
+          "cargo tricycle",
+          "vehicle"
+        ],
+        "state_terms": [
+          "Driving away, loaded with stacked cardboard boxes"
+        ],
+        "cue_terms": [
+          "stacked boxes",
+          "blue chassis",
+          "rear view"
+        ],
+        "entity_terms": [
+          "cargo tricycle",
+          "vehicle"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "The vehicle is heavily loaded with stacked boxes that alter its standard silhouette and height, potentially causing free-space occupancy estimation errors or classification ambiguity."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "The vehicle is heavily loaded with stacked boxes that alter its standard silhouette and height, potentially causing free-space occupancy estimation errors or classification ambiguity."
+    },
+    {
+      "evidence_id": "W1_E003",
+      "source_ref": "image_direct_W1_E003",
+      "source_bucket": "direct_image",
+      "region": "far_ahead",
+      "raw_visual_claim": "A blue overhead sign displays white arrows indicating lane directions.",
+      "functional_entity_class": "traffic_control",
+      "open_world_label": "Blue overhead lane direction sign",
+      "visual_state": "low_detail",
+      "degradation_mechanisms": [
+        "far_distance"
+      ],
+      "driving_relevance": "critical",
+      "affected_driving_question_candidates": [
+        "traffic_control_recognition"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "Blue overhead lane direction sign",
+        "visible_state": "Mounted on a gantry, showing white arrows for lane usage",
+        "visual_cues": [
+          "blue background",
+          "white arrows",
+          "gantry"
+        ],
+        "object_terms": [
+          "traffic sign",
+          "overhead sign"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E003",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "traffic_control",
+        "open_world_label": "Blue overhead lane direction sign",
+        "visual_state": "low_detail",
+        "candidate_mechanisms": [
+          "far_distance"
+        ],
+        "candidate_functions": [
+          "traffic_control_recognition"
+        ],
+        "driving_relevance": "critical",
+        "visual_trigger_reason": "The overhead sign is located far ahead, reducing visual detail and potentially challenging accurate lane-direction rule recognition at a distance.",
+        "review_confidence": "confirmed"
+      },
+      "area": "far_ahead",
+      "anchor_terms": [
+        "Blue overhead lane direction sign",
+        "traffic sign",
+        "overhead sign"
+      ],
+      "state_terms": [
+        "Mounted on a gantry, showing white arrows for lane usage"
+      ],
+      "cue_terms": [
+        "blue background",
+        "white arrows",
+        "gantry"
+      ],
+      "entity_terms": [
+        "traffic sign",
+        "overhead sign"
+      ],
+      "element_evidence": {
+        "area": "far_ahead",
+        "anchor_terms": [
+          "Blue overhead lane direction sign",
+          "traffic sign",
+          "overhead sign"
+        ],
+        "state_terms": [
+          "Mounted on a gantry, showing white arrows for lane usage"
+        ],
+        "cue_terms": [
+          "blue background",
+          "white arrows",
+          "gantry"
+        ],
+        "entity_terms": [
+          "traffic sign",
+          "overhead sign"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "The overhead sign is located far ahead, reducing visual detail and potentially challenging accurate lane-direction rule recognition at a distance."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "The overhead sign is located far ahead, reducing visual detail and potentially challenging accurate lane-direction rule recognition at a distance."
+    },
+    {
+      "evidence_id": "W1_E004",
+      "source_ref": "image_direct_W1_E004",
+      "source_bucket": "direct_image",
+      "region": "right_roadside",
+      "raw_visual_claim": "A circular traffic sign with a red border and '40t' text is visible on a pole to the right.",
+      "functional_entity_class": "traffic_control",
+      "open_world_label": "Circular traffic sign 40t",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "rule_semantics_ambiguity"
+      ],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [
+        "traffic_control_recognition"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "Circular traffic sign",
+        "visible_state": "Red border, white background, displaying '40t'",
+        "visual_cues": [
+          "red circle",
+          "text",
+          "pole mounted"
+        ],
+        "object_terms": [
+          "traffic sign",
+          "limit sign"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E004",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "traffic_control",
+        "open_world_label": "Circular traffic sign 40t",
+        "visual_state": "clear",
+        "candidate_mechanisms": [
+          "rule_semantics_ambiguity"
+        ],
+        "candidate_functions": [
+          "traffic_control_recognition"
+        ],
+        "driving_relevance": "supportive",
+        "visual_trigger_reason": "The '40t' weight limit sign visually resembles a speed limit sign (40 km/h), which can induce rule semantics ambiguity for traffic control recognition systems.",
+        "review_confidence": "confirmed"
+      },
+      "area": "right_roadside",
+      "anchor_terms": [
+        "Circular traffic sign",
+        "traffic sign",
+        "limit sign"
+      ],
+      "state_terms": [
+        "Red border, white background, displaying '40t'"
+      ],
+      "cue_terms": [
+        "red circle",
+        "text",
+        "pole mounted"
+      ],
+      "entity_terms": [
+        "traffic sign",
+        "limit sign"
+      ],
+      "element_evidence": {
+        "area": "right_roadside",
+        "anchor_terms": [
+          "Circular traffic sign",
+          "traffic sign",
+          "limit sign"
+        ],
+        "state_terms": [
+          "Red border, white background, displaying '40t'"
+        ],
+        "cue_terms": [
+          "red circle",
+          "text",
+          "pole mounted"
+        ],
+        "entity_terms": [
+          "traffic sign",
+          "limit sign"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "The '40t' weight limit sign visually resembles a speed limit sign (40 km/h), which can induce rule semantics ambiguity for traffic control recognition systems."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "The '40t' weight limit sign visually resembles a speed limit sign (40 km/h), which can induce rule semantics ambiguity for traffic control recognition systems."
+    },
+    {
+      "evidence_id": "W1_E005",
+      "source_ref": "image_direct_W1_E005",
+      "source_bucket": "direct_image",
+      "region": "far_ahead",
+      "raw_visual_claim": "High-rise buildings under construction covered in blue safety mesh and topped with cranes are visible in the distance.",
+      "functional_entity_class": "background_artifact",
+      "open_world_label": "High-rise buildings under construction",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "context_only",
+      "affected_driving_question_candidates": [],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "High-rise buildings under construction",
+        "visible_state": "Covered in blue safety mesh, with construction cranes on top",
+        "visual_cues": [
+          "blue mesh",
+          "cranes",
+          "unfinished structure"
+        ],
+        "object_terms": [
+          "buildings",
+          "construction site",
+          "cranes"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E005",
+        "tc_eligibility": "audit_only",
+        "functional_entity_class": "background_artifact",
+        "open_world_label": "High-rise buildings under construction",
+        "visual_state": "clear",
+        "candidate_mechanisms": [],
+        "candidate_functions": [],
+        "driving_relevance": "context_only",
+        "visual_trigger_reason": "Background construction buildings provide scene context but do not directly induce a perception-limiting condition for immediate driving tasks.",
+        "review_confidence": "confirmed"
+      },
+      "area": "far_ahead",
+      "anchor_terms": [
+        "High-rise buildings under construction",
+        "buildings",
+        "construction site",
+        "cranes"
+      ],
+      "state_terms": [
+        "Covered in blue safety mesh, with construction cranes on top"
+      ],
+      "cue_terms": [
+        "blue mesh",
+        "cranes",
+        "unfinished structure"
+      ],
+      "entity_terms": [
+        "buildings",
+        "construction site",
+        "cranes"
+      ],
+      "element_evidence": {
+        "area": "far_ahead",
+        "anchor_terms": [
+          "High-rise buildings under construction",
+          "buildings",
+          "construction site",
+          "cranes"
+        ],
+        "state_terms": [
+          "Covered in blue safety mesh, with construction cranes on top"
+        ],
+        "cue_terms": [
+          "blue mesh",
+          "cranes",
+          "unfinished structure"
+        ],
+        "entity_terms": [
+          "buildings",
+          "construction site",
+          "cranes"
+        ]
+      },
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "Background construction buildings provide scene context but do not directly induce a perception-limiting condition for immediate driving tasks."
+      ],
+      "eligible_for_tc": false,
+      "eligibility_reason": "Background construction buildings provide scene context but do not directly induce a perception-limiting condition for immediate driving tasks."
+    },
+    {
+      "evidence_id": "W1_E006",
+      "source_ref": "image_direct_W1_E006",
+      "source_bucket": "direct_image",
+      "region": "far_ahead",
+      "raw_visual_claim": "A green construction barrier runs along the base of the buildings in the background.",
+      "functional_entity_class": "road_structure",
+      "open_world_label": "Green construction barrier",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "context_only",
+      "affected_driving_question_candidates": [],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "Green construction barrier",
+        "visible_state": "Running horizontally across the background, separating the road from the construction site",
+        "visual_cues": [
+          "green color",
+          "fence-like structure"
+        ],
+        "object_terms": [
+          "construction barrier",
+          "fence"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E006",
+        "tc_eligibility": "audit_only",
+        "functional_entity_class": "road_structure",
+        "open_world_label": "Green construction barrier",
+        "visual_state": "clear",
+        "candidate_mechanisms": [],
+        "candidate_functions": [],
+        "driving_relevance": "context_only",
+        "visual_trigger_reason": "The barrier is far ahead and clearly separates the construction site; it acts as context without presenting an immediate ambiguity or occlusion risk to the driving path.",
+        "review_confidence": "confirmed"
+      },
+      "area": "far_ahead",
+      "anchor_terms": [
+        "Green construction barrier",
+        "construction barrier",
+        "fence"
+      ],
+      "state_terms": [
+        "Running horizontally across the background, separating the road from the construction site"
+      ],
+      "cue_terms": [
+        "green color",
+        "fence-like structure"
+      ],
+      "entity_terms": [
+        "construction barrier",
+        "fence"
+      ],
+      "element_evidence": {
+        "area": "far_ahead",
+        "anchor_terms": [
+          "Green construction barrier",
+          "construction barrier",
+          "fence"
+        ],
+        "state_terms": [
+          "Running horizontally across the background, separating the road from the construction site"
+        ],
+        "cue_terms": [
+          "green color",
+          "fence-like structure"
+        ],
+        "entity_terms": [
+          "construction barrier",
+          "fence"
+        ]
+      },
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "The barrier is far ahead and clearly separates the construction site; it acts as context without presenting an immediate ambiguity or occlusion risk to the driving path."
+      ],
+      "eligible_for_tc": false,
+      "eligibility_reason": "The barrier is far ahead and clearly separates the construction site; it acts as context without presenting an immediate ambiguity or occlusion risk to the driving path."
+    },
+    {
+      "evidence_id": "W1_E007",
+      "source_ref": "image_direct_W1_E007",
+      "source_bucket": "direct_image",
+      "region": "right_roadside",
+      "raw_visual_claim": "A row of large trees lines the right side of the road, casting shadows on the pavement.",
+      "functional_entity_class": "road_structure",
+      "open_world_label": "Row of trees",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "roadside_screening"
+      ],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [
+        "observability"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "Row of trees",
+        "visible_state": "Large trees with dense foliage lining the right side, casting shadows on the road",
+        "visual_cues": [
+          "green leaves",
+          "trunks",
+          "shadows"
+        ],
+        "object_terms": [
+          "trees",
+          "vegetation"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E007",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "road_structure",
+        "open_world_label": "Row of trees",
+        "visual_state": "clear",
+        "candidate_mechanisms": [
+          "roadside_screening"
+        ],
+        "candidate_functions": [
+          "observability"
+        ],
+        "driving_relevance": "supportive",
+        "visual_trigger_reason": "The dense row of trees and their cast shadows screen the sidewalk and roadside area, potentially limiting the observability of pedestrians or obstacles emerging from the right.",
+        "review_confidence": "confirmed"
+      },
+      "area": "right_roadside",
+      "anchor_terms": [
+        "Row of trees",
+        "trees",
+        "vegetation"
+      ],
+      "state_terms": [
+        "Large trees with dense foliage lining the right side, casting shadows on the road"
+      ],
+      "cue_terms": [
+        "green leaves",
+        "trunks",
+        "shadows"
+      ],
+      "entity_terms": [
+        "trees",
+        "vegetation"
+      ],
+      "element_evidence": {
+        "area": "right_roadside",
+        "anchor_terms": [
+          "Row of trees",
+          "trees",
+          "vegetation"
+        ],
+        "state_terms": [
+          "Large trees with dense foliage lining the right side, casting shadows on the road"
+        ],
+        "cue_terms": [
+          "green leaves",
+          "trunks",
+          "shadows"
+        ],
+        "entity_terms": [
+          "trees",
+          "vegetation"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "The dense row of trees and their cast shadows screen the sidewalk and roadside area, potentially limiting the observability of pedestrians or obstacles emerging from the right."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "The dense row of trees and their cast shadows screen the sidewalk and roadside area, potentially limiting the observability of pedestrians or obstacles emerging from the right."
+    },
+    {
+      "evidence_id": "W1_E008",
+      "source_ref": "image_direct_W1_E008",
+      "source_bucket": "direct_image",
+      "region": "right_roadside",
+      "raw_visual_claim": "Several scooters and motorcycles are parked along the right curb under the trees.",
+      "functional_entity_class": "obstruction",
+      "open_world_label": "Parked scooters and motorcycles",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "roadside_screening",
+        "partial_occlusion"
+      ],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [
+        "observability",
+        "free_space_occupancy"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "Parked scooters and motorcycles",
+        "visible_state": "Parked in a row along the curb, various colors including red and orange",
+        "visual_cues": [
+          "handlebars",
+          "wheels",
+          "parked"
+        ],
+        "object_terms": [
+          "scooters",
+          "motorcycles",
+          "e-bikes"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E008",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "obstruction",
+        "open_world_label": "Parked scooters and motorcycles",
+        "visual_state": "clear",
+        "candidate_mechanisms": [
+          "roadside_screening",
+          "partial_occlusion"
+        ],
+        "candidate_functions": [
+          "observability",
+          "free_space_occupancy"
+        ],
+        "driving_relevance": "supportive",
+        "visual_trigger_reason": "The row of parked scooters and motorcycles along the curb can partially occlude pedestrians on the sidewalk and complicate free-space boundary estimation near the roadside.",
+        "review_confidence": "confirmed"
+      },
+      "area": "right_roadside",
+      "anchor_terms": [
+        "Parked scooters and motorcycles",
+        "scooters",
+        "motorcycles",
+        "e-bikes"
+      ],
+      "state_terms": [
+        "Parked in a row along the curb, various colors including red and orange"
+      ],
+      "cue_terms": [
+        "handlebars",
+        "wheels",
+        "parked"
+      ],
+      "entity_terms": [
+        "scooters",
+        "motorcycles",
+        "e-bikes"
+      ],
+      "element_evidence": {
+        "area": "right_roadside",
+        "anchor_terms": [
+          "Parked scooters and motorcycles",
+          "scooters",
+          "motorcycles",
+          "e-bikes"
+        ],
+        "state_terms": [
+          "Parked in a row along the curb, various colors including red and orange"
+        ],
+        "cue_terms": [
+          "handlebars",
+          "wheels",
+          "parked"
+        ],
+        "entity_terms": [
+          "scooters",
+          "motorcycles",
+          "e-bikes"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "The row of parked scooters and motorcycles along the curb can partially occlude pedestrians on the sidewalk and complicate free-space boundary estimation near the roadside."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "The row of parked scooters and motorcycles along the curb can partially occlude pedestrians on the sidewalk and complicate free-space boundary estimation near the roadside."
+    },
+    {
+      "evidence_id": "W1_E009",
+      "source_ref": "image_direct_W1_E009",
+      "source_bucket": "direct_image",
+      "region": "right_roadside",
+      "raw_visual_claim": "Multiple pedestrians are walking on the sidewalk to the right.",
+      "functional_entity_class": "vru",
+      "open_world_label": "Pedestrians",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "partial_occlusion"
+      ],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [
+        "observability",
+        "classification"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "Pedestrians",
+        "visible_state": "Walking on the sidewalk, some standing near the parked bikes",
+        "visual_cues": [
+          "walking",
+          "standing"
+        ],
+        "object_terms": [
+          "pedestrians",
+          "people"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E009",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "vru",
+        "open_world_label": "Pedestrians",
+        "visual_state": "clear",
+        "candidate_mechanisms": [
+          "partial_occlusion"
+        ],
+        "candidate_functions": [
+          "observability",
+          "classification"
+        ],
+        "driving_relevance": "supportive",
+        "visual_trigger_reason": "Pedestrians on the right sidewalk are partially occluded by parked vehicles and trees, creating a potential observability challenge for VRU detection.",
+        "review_confidence": "confirmed"
+      },
+      "area": "right_roadside",
+      "anchor_terms": [
+        "Pedestrians",
+        "pedestrians",
+        "people"
+      ],
+      "state_terms": [
+        "Walking on the sidewalk, some standing near the parked bikes"
+      ],
+      "cue_terms": [
+        "walking",
+        "standing"
+      ],
+      "entity_terms": [
+        "pedestrians",
+        "people"
+      ],
+      "element_evidence": {
+        "area": "right_roadside",
+        "anchor_terms": [
+          "Pedestrians",
+          "pedestrians",
+          "people"
+        ],
+        "state_terms": [
+          "Walking on the sidewalk, some standing near the parked bikes"
+        ],
+        "cue_terms": [
+          "walking",
+          "standing"
+        ],
+        "entity_terms": [
+          "pedestrians",
+          "people"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "Pedestrians on the right sidewalk are partially occluded by parked vehicles and trees, creating a potential observability challenge for VRU detection."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "Pedestrians on the right sidewalk are partially occluded by parked vehicles and trees, creating a potential observability challenge for VRU detection."
+    },
+    {
+      "evidence_id": "W1_E010",
+      "source_ref": "image_direct_W1_E010",
+      "source_bucket": "direct_image",
+      "region": "left_roadside",
+      "raw_visual_claim": "Pedestrians are walking on the sidewalk on the far left side.",
+      "functional_entity_class": "vru",
+      "open_world_label": "Pedestrians",
+      "visual_state": "low_detail",
+      "degradation_mechanisms": [
+        "far_distance",
+        "small_object"
+      ],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [
+        "observability",
+        "classification"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "Pedestrians",
+        "visible_state": "Walking on the sidewalk on the far left",
+        "visual_cues": [
+          "walking"
+        ],
+        "object_terms": [
+          "pedestrians"
+        ],
+        "confidence": "medium"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E010",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "vru",
+        "open_world_label": "Pedestrians",
+        "visual_state": "low_detail",
+        "candidate_mechanisms": [
+          "far_distance",
+          "small_object"
+        ],
+        "candidate_functions": [
+          "observability",
+          "classification"
+        ],
+        "driving_relevance": "supportive",
+        "visual_trigger_reason": "Pedestrians on the far left sidewalk are at a significant distance and appear as small objects, reducing visual detail and challenging reliable detection and classification.",
+        "review_confidence": "confirmed"
+      },
+      "area": "left_roadside",
+      "anchor_terms": [
+        "Pedestrians",
+        "pedestrians"
+      ],
+      "state_terms": [
+        "Walking on the sidewalk on the far left"
+      ],
+      "cue_terms": [
+        "walking"
+      ],
+      "entity_terms": [
+        "pedestrians"
+      ],
+      "element_evidence": {
+        "area": "left_roadside",
+        "anchor_terms": [
+          "Pedestrians",
+          "pedestrians"
+        ],
+        "state_terms": [
+          "Walking on the sidewalk on the far left"
+        ],
+        "cue_terms": [
+          "walking"
+        ],
+        "entity_terms": [
+          "pedestrians"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "Pedestrians on the far left sidewalk are at a significant distance and appear as small objects, reducing visual detail and challenging reliable detection and classification."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "Pedestrians on the far left sidewalk are at a significant distance and appear as small objects, reducing visual detail and challenging reliable detection and classification."
+    },
+    {
+      "evidence_id": "W1_E011",
+      "source_ref": "image_direct_W1_E011",
+      "source_bucket": "direct_image",
+      "region": "front_center",
+      "raw_visual_claim": "White dashed lane markings separate the driving lanes, with a solid white line marking the right edge.",
+      "functional_entity_class": "road_structure",
+      "open_world_label": "Lane markings",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "critical",
+      "affected_driving_question_candidates": [
+        "road_structure_boundary"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "Lane markings",
+        "visible_state": "White dashed lines separating lanes and a solid white line on the right edge",
+        "visual_cues": [
+          "white paint",
+          "dashed",
+          "solid"
+        ],
+        "object_terms": [
+          "road markings",
+          "lane lines"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E011",
+        "tc_eligibility": "audit_only",
+        "functional_entity_class": "road_structure",
+        "open_world_label": "Lane markings",
+        "visual_state": "clear",
+        "candidate_mechanisms": [],
+        "candidate_functions": [
+          "road_structure_boundary"
+        ],
+        "driving_relevance": "critical",
+        "visual_trigger_reason": "Lane markings are clearly visible and standard; while critical for boundary definition, they do not currently exhibit degradation or ambiguity-inducing conditions in this view.",
+        "review_confidence": "confirmed"
+      },
+      "area": "front_center",
+      "anchor_terms": [
+        "Lane markings",
+        "road markings",
+        "lane lines"
+      ],
+      "state_terms": [
+        "White dashed lines separating lanes and a solid white line on the right edge"
+      ],
+      "cue_terms": [
+        "white paint",
+        "dashed",
+        "solid"
+      ],
+      "entity_terms": [
+        "road markings",
+        "lane lines"
+      ],
+      "element_evidence": {
+        "area": "front_center",
+        "anchor_terms": [
+          "Lane markings",
+          "road markings",
+          "lane lines"
+        ],
+        "state_terms": [
+          "White dashed lines separating lanes and a solid white line on the right edge"
+        ],
+        "cue_terms": [
+          "white paint",
+          "dashed",
+          "solid"
+        ],
+        "entity_terms": [
+          "road markings",
+          "lane lines"
+        ]
+      },
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "Lane markings are clearly visible and standard; while critical for boundary definition, they do not currently exhibit degradation or ambiguity-inducing conditions in this view."
+      ],
+      "eligible_for_tc": false,
+      "eligibility_reason": "Lane markings are clearly visible and standard; while critical for boundary definition, they do not currently exhibit degradation or ambiguity-inducing conditions in this view."
+    },
+    {
+      "evidence_id": "W1_E012",
+      "source_ref": "image_direct_W1_E012",
+      "source_bucket": "direct_image",
+      "region": "left_roadside",
+      "raw_visual_claim": "A tall street light pole stands on the left side of the road.",
+      "functional_entity_class": "road_structure",
+      "open_world_label": "Street light pole",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "context_only",
+      "affected_driving_question_candidates": [],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "Street light pole",
+        "visible_state": "Tall pole with a curved arm extending over the road",
+        "visual_cues": [
+          "metal pole",
+          "lamp head"
+        ],
+        "object_terms": [
+          "street light",
+          "pole"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E012",
+        "tc_eligibility": "audit_only",
+        "functional_entity_class": "road_structure",
+        "open_world_label": "Street light pole",
+        "visual_state": "clear",
+        "candidate_mechanisms": [],
+        "candidate_functions": [],
+        "driving_relevance": "context_only",
+        "visual_trigger_reason": "The street light pole is a static roadside object that provides context but does not induce a perception-limiting condition for driving.",
+        "review_confidence": "confirmed"
+      },
+      "area": "left_roadside",
+      "anchor_terms": [
+        "Street light pole",
+        "street light",
+        "pole"
+      ],
+      "state_terms": [
+        "Tall pole with a curved arm extending over the road"
+      ],
+      "cue_terms": [
+        "metal pole",
+        "lamp head"
+      ],
+      "entity_terms": [
+        "street light",
+        "pole"
+      ],
+      "element_evidence": {
+        "area": "left_roadside",
+        "anchor_terms": [
+          "Street light pole",
+          "street light",
+          "pole"
+        ],
+        "state_terms": [
+          "Tall pole with a curved arm extending over the road"
+        ],
+        "cue_terms": [
+          "metal pole",
+          "lamp head"
+        ],
+        "entity_terms": [
+          "street light",
+          "pole"
+        ]
+      },
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "The street light pole is a static roadside object that provides context but does not induce a perception-limiting condition for driving."
+      ],
+      "eligible_for_tc": false,
+      "eligibility_reason": "The street light pole is a static roadside object that provides context but does not induce a perception-limiting condition for driving."
+    }
+  ],
+  "w1_evidence_items": [
+    {
+      "evidence_id": "W1_E001",
+      "source_ref": "image_direct_W1_E001",
+      "source_bucket": "direct_image",
+      "region": "front_left",
+      "raw_visual_claim": "A three-wheeled delivery vehicle with a white cargo box and colored lower panels is driving away in the left lane.",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "Three-wheeled delivery vehicle",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "open_set_appearance"
+      ],
+      "driving_relevance": "critical",
+      "affected_driving_question_candidates": [
+        "classification",
+        "existence_identity"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "Three-wheeled delivery vehicle",
+        "visible_state": "Driving away, white cargo box with red and blue lower panels",
+        "visual_cues": [
+          "box shape",
+          "rear view",
+          "wheels",
+          "colored panels"
+        ],
+        "object_terms": [
+          "delivery vehicle",
+          "tricycle"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E001",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "vehicle",
+        "open_world_label": "Three-wheeled delivery vehicle",
+        "visual_state": "clear",
+        "candidate_mechanisms": [
+          "open_set_appearance"
+        ],
+        "candidate_functions": [
+          "classification",
+          "existence_identity"
+        ],
+        "driving_relevance": "critical",
+        "visual_trigger_reason": "Three-wheeled delivery vehicles have non-standard vehicle geometry compared to typical cars, which can induce classification ambiguity or open-set appearance challenges for perception systems.",
+        "review_confidence": "confirmed"
+      },
+      "area": "front_left",
+      "anchor_terms": [
+        "Three-wheeled delivery vehicle",
+        "delivery vehicle",
+        "tricycle"
+      ],
+      "state_terms": [
+        "Driving away, white cargo box with red and blue lower panels"
+      ],
+      "cue_terms": [
+        "box shape",
+        "rear view",
+        "wheels",
+        "colored panels"
+      ],
+      "entity_terms": [
+        "delivery vehicle",
+        "tricycle"
+      ],
+      "element_evidence": {
+        "area": "front_left",
+        "anchor_terms": [
+          "Three-wheeled delivery vehicle",
+          "delivery vehicle",
+          "tricycle"
+        ],
+        "state_terms": [
+          "Driving away, white cargo box with red and blue lower panels"
+        ],
+        "cue_terms": [
+          "box shape",
+          "rear view",
+          "wheels",
+          "colored panels"
+        ],
+        "entity_terms": [
+          "delivery vehicle",
+          "tricycle"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "Three-wheeled delivery vehicles have non-standard vehicle geometry compared to typical cars, which can induce classification ambiguity or open-set appearance challenges for perception systems."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "Three-wheeled delivery vehicles have non-standard vehicle geometry compared to typical cars, which can induce classification ambiguity or open-set appearance challenges for perception systems."
+    },
+    {
+      "evidence_id": "W1_E002",
+      "source_ref": "image_direct_W1_E002",
+      "source_bucket": "direct_image",
+      "region": "front_center",
+      "raw_visual_claim": "A blue three-wheeled vehicle loaded with stacked boxes is driving ahead in the center lane.",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "Three-wheeled cargo vehicle",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "open_set_appearance",
+        "partial_occlusion"
+      ],
+      "driving_relevance": "critical",
+      "affected_driving_question_candidates": [
+        "classification",
+        "free_space_occupancy"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "Three-wheeled cargo vehicle",
+        "visible_state": "Driving away, loaded with stacked cardboard boxes",
+        "visual_cues": [
+          "stacked boxes",
+          "blue chassis",
+          "rear view"
+        ],
+        "object_terms": [
+          "cargo tricycle",
+          "vehicle"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E002",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "vehicle",
+        "open_world_label": "Three-wheeled cargo vehicle",
+        "visual_state": "clear",
+        "candidate_mechanisms": [
+          "open_set_appearance",
+          "partial_occlusion"
+        ],
+        "candidate_functions": [
+          "classification",
+          "free_space_occupancy"
+        ],
+        "driving_relevance": "critical",
+        "visual_trigger_reason": "The vehicle is heavily loaded with stacked boxes that alter its standard silhouette and height, potentially causing free-space occupancy estimation errors or classification ambiguity.",
+        "review_confidence": "confirmed"
+      },
+      "area": "front_center",
+      "anchor_terms": [
+        "Three-wheeled cargo vehicle",
+        "cargo tricycle",
+        "vehicle"
+      ],
+      "state_terms": [
+        "Driving away, loaded with stacked cardboard boxes"
+      ],
+      "cue_terms": [
+        "stacked boxes",
+        "blue chassis",
+        "rear view"
+      ],
+      "entity_terms": [
+        "cargo tricycle",
+        "vehicle"
+      ],
+      "element_evidence": {
+        "area": "front_center",
+        "anchor_terms": [
+          "Three-wheeled cargo vehicle",
+          "cargo tricycle",
+          "vehicle"
+        ],
+        "state_terms": [
+          "Driving away, loaded with stacked cardboard boxes"
+        ],
+        "cue_terms": [
+          "stacked boxes",
+          "blue chassis",
+          "rear view"
+        ],
+        "entity_terms": [
+          "cargo tricycle",
+          "vehicle"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "The vehicle is heavily loaded with stacked boxes that alter its standard silhouette and height, potentially causing free-space occupancy estimation errors or classification ambiguity."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "The vehicle is heavily loaded with stacked boxes that alter its standard silhouette and height, potentially causing free-space occupancy estimation errors or classification ambiguity."
+    },
+    {
+      "evidence_id": "W1_E003",
+      "source_ref": "image_direct_W1_E003",
+      "source_bucket": "direct_image",
+      "region": "far_ahead",
+      "raw_visual_claim": "A blue overhead sign displays white arrows indicating lane directions.",
+      "functional_entity_class": "traffic_control",
+      "open_world_label": "Blue overhead lane direction sign",
+      "visual_state": "low_detail",
+      "degradation_mechanisms": [
+        "far_distance"
+      ],
+      "driving_relevance": "critical",
+      "affected_driving_question_candidates": [
+        "traffic_control_recognition"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "Blue overhead lane direction sign",
+        "visible_state": "Mounted on a gantry, showing white arrows for lane usage",
+        "visual_cues": [
+          "blue background",
+          "white arrows",
+          "gantry"
+        ],
+        "object_terms": [
+          "traffic sign",
+          "overhead sign"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E003",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "traffic_control",
+        "open_world_label": "Blue overhead lane direction sign",
+        "visual_state": "low_detail",
+        "candidate_mechanisms": [
+          "far_distance"
+        ],
+        "candidate_functions": [
+          "traffic_control_recognition"
+        ],
+        "driving_relevance": "critical",
+        "visual_trigger_reason": "The overhead sign is located far ahead, reducing visual detail and potentially challenging accurate lane-direction rule recognition at a distance.",
+        "review_confidence": "confirmed"
+      },
+      "area": "far_ahead",
+      "anchor_terms": [
+        "Blue overhead lane direction sign",
+        "traffic sign",
+        "overhead sign"
+      ],
+      "state_terms": [
+        "Mounted on a gantry, showing white arrows for lane usage"
+      ],
+      "cue_terms": [
+        "blue background",
+        "white arrows",
+        "gantry"
+      ],
+      "entity_terms": [
+        "traffic sign",
+        "overhead sign"
+      ],
+      "element_evidence": {
+        "area": "far_ahead",
+        "anchor_terms": [
+          "Blue overhead lane direction sign",
+          "traffic sign",
+          "overhead sign"
+        ],
+        "state_terms": [
+          "Mounted on a gantry, showing white arrows for lane usage"
+        ],
+        "cue_terms": [
+          "blue background",
+          "white arrows",
+          "gantry"
+        ],
+        "entity_terms": [
+          "traffic sign",
+          "overhead sign"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "The overhead sign is located far ahead, reducing visual detail and potentially challenging accurate lane-direction rule recognition at a distance."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "The overhead sign is located far ahead, reducing visual detail and potentially challenging accurate lane-direction rule recognition at a distance."
+    },
+    {
+      "evidence_id": "W1_E004",
+      "source_ref": "image_direct_W1_E004",
+      "source_bucket": "direct_image",
+      "region": "right_roadside",
+      "raw_visual_claim": "A circular traffic sign with a red border and '40t' text is visible on a pole to the right.",
+      "functional_entity_class": "traffic_control",
+      "open_world_label": "Circular traffic sign 40t",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "rule_semantics_ambiguity"
+      ],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [
+        "traffic_control_recognition"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "Circular traffic sign",
+        "visible_state": "Red border, white background, displaying '40t'",
+        "visual_cues": [
+          "red circle",
+          "text",
+          "pole mounted"
+        ],
+        "object_terms": [
+          "traffic sign",
+          "limit sign"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E004",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "traffic_control",
+        "open_world_label": "Circular traffic sign 40t",
+        "visual_state": "clear",
+        "candidate_mechanisms": [
+          "rule_semantics_ambiguity"
+        ],
+        "candidate_functions": [
+          "traffic_control_recognition"
+        ],
+        "driving_relevance": "supportive",
+        "visual_trigger_reason": "The '40t' weight limit sign visually resembles a speed limit sign (40 km/h), which can induce rule semantics ambiguity for traffic control recognition systems.",
+        "review_confidence": "confirmed"
+      },
+      "area": "right_roadside",
+      "anchor_terms": [
+        "Circular traffic sign",
+        "traffic sign",
+        "limit sign"
+      ],
+      "state_terms": [
+        "Red border, white background, displaying '40t'"
+      ],
+      "cue_terms": [
+        "red circle",
+        "text",
+        "pole mounted"
+      ],
+      "entity_terms": [
+        "traffic sign",
+        "limit sign"
+      ],
+      "element_evidence": {
+        "area": "right_roadside",
+        "anchor_terms": [
+          "Circular traffic sign",
+          "traffic sign",
+          "limit sign"
+        ],
+        "state_terms": [
+          "Red border, white background, displaying '40t'"
+        ],
+        "cue_terms": [
+          "red circle",
+          "text",
+          "pole mounted"
+        ],
+        "entity_terms": [
+          "traffic sign",
+          "limit sign"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "The '40t' weight limit sign visually resembles a speed limit sign (40 km/h), which can induce rule semantics ambiguity for traffic control recognition systems."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "The '40t' weight limit sign visually resembles a speed limit sign (40 km/h), which can induce rule semantics ambiguity for traffic control recognition systems."
+    },
+    {
+      "evidence_id": "W1_E005",
+      "source_ref": "image_direct_W1_E005",
+      "source_bucket": "direct_image",
+      "region": "far_ahead",
+      "raw_visual_claim": "High-rise buildings under construction covered in blue safety mesh and topped with cranes are visible in the distance.",
+      "functional_entity_class": "background_artifact",
+      "open_world_label": "High-rise buildings under construction",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "context_only",
+      "affected_driving_question_candidates": [],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "High-rise buildings under construction",
+        "visible_state": "Covered in blue safety mesh, with construction cranes on top",
+        "visual_cues": [
+          "blue mesh",
+          "cranes",
+          "unfinished structure"
+        ],
+        "object_terms": [
+          "buildings",
+          "construction site",
+          "cranes"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E005",
+        "tc_eligibility": "audit_only",
+        "functional_entity_class": "background_artifact",
+        "open_world_label": "High-rise buildings under construction",
+        "visual_state": "clear",
+        "candidate_mechanisms": [],
+        "candidate_functions": [],
+        "driving_relevance": "context_only",
+        "visual_trigger_reason": "Background construction buildings provide scene context but do not directly induce a perception-limiting condition for immediate driving tasks.",
+        "review_confidence": "confirmed"
+      },
+      "area": "far_ahead",
+      "anchor_terms": [
+        "High-rise buildings under construction",
+        "buildings",
+        "construction site",
+        "cranes"
+      ],
+      "state_terms": [
+        "Covered in blue safety mesh, with construction cranes on top"
+      ],
+      "cue_terms": [
+        "blue mesh",
+        "cranes",
+        "unfinished structure"
+      ],
+      "entity_terms": [
+        "buildings",
+        "construction site",
+        "cranes"
+      ],
+      "element_evidence": {
+        "area": "far_ahead",
+        "anchor_terms": [
+          "High-rise buildings under construction",
+          "buildings",
+          "construction site",
+          "cranes"
+        ],
+        "state_terms": [
+          "Covered in blue safety mesh, with construction cranes on top"
+        ],
+        "cue_terms": [
+          "blue mesh",
+          "cranes",
+          "unfinished structure"
+        ],
+        "entity_terms": [
+          "buildings",
+          "construction site",
+          "cranes"
+        ]
+      },
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "Background construction buildings provide scene context but do not directly induce a perception-limiting condition for immediate driving tasks."
+      ],
+      "eligible_for_tc": false,
+      "eligibility_reason": "Background construction buildings provide scene context but do not directly induce a perception-limiting condition for immediate driving tasks."
+    },
+    {
+      "evidence_id": "W1_E006",
+      "source_ref": "image_direct_W1_E006",
+      "source_bucket": "direct_image",
+      "region": "far_ahead",
+      "raw_visual_claim": "A green construction barrier runs along the base of the buildings in the background.",
+      "functional_entity_class": "road_structure",
+      "open_world_label": "Green construction barrier",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "context_only",
+      "affected_driving_question_candidates": [],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "Green construction barrier",
+        "visible_state": "Running horizontally across the background, separating the road from the construction site",
+        "visual_cues": [
+          "green color",
+          "fence-like structure"
+        ],
+        "object_terms": [
+          "construction barrier",
+          "fence"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E006",
+        "tc_eligibility": "audit_only",
+        "functional_entity_class": "road_structure",
+        "open_world_label": "Green construction barrier",
+        "visual_state": "clear",
+        "candidate_mechanisms": [],
+        "candidate_functions": [],
+        "driving_relevance": "context_only",
+        "visual_trigger_reason": "The barrier is far ahead and clearly separates the construction site; it acts as context without presenting an immediate ambiguity or occlusion risk to the driving path.",
+        "review_confidence": "confirmed"
+      },
+      "area": "far_ahead",
+      "anchor_terms": [
+        "Green construction barrier",
+        "construction barrier",
+        "fence"
+      ],
+      "state_terms": [
+        "Running horizontally across the background, separating the road from the construction site"
+      ],
+      "cue_terms": [
+        "green color",
+        "fence-like structure"
+      ],
+      "entity_terms": [
+        "construction barrier",
+        "fence"
+      ],
+      "element_evidence": {
+        "area": "far_ahead",
+        "anchor_terms": [
+          "Green construction barrier",
+          "construction barrier",
+          "fence"
+        ],
+        "state_terms": [
+          "Running horizontally across the background, separating the road from the construction site"
+        ],
+        "cue_terms": [
+          "green color",
+          "fence-like structure"
+        ],
+        "entity_terms": [
+          "construction barrier",
+          "fence"
+        ]
+      },
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "The barrier is far ahead and clearly separates the construction site; it acts as context without presenting an immediate ambiguity or occlusion risk to the driving path."
+      ],
+      "eligible_for_tc": false,
+      "eligibility_reason": "The barrier is far ahead and clearly separates the construction site; it acts as context without presenting an immediate ambiguity or occlusion risk to the driving path."
+    },
+    {
+      "evidence_id": "W1_E007",
+      "source_ref": "image_direct_W1_E007",
+      "source_bucket": "direct_image",
+      "region": "right_roadside",
+      "raw_visual_claim": "A row of large trees lines the right side of the road, casting shadows on the pavement.",
+      "functional_entity_class": "road_structure",
+      "open_world_label": "Row of trees",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "roadside_screening"
+      ],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [
+        "observability"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "Row of trees",
+        "visible_state": "Large trees with dense foliage lining the right side, casting shadows on the road",
+        "visual_cues": [
+          "green leaves",
+          "trunks",
+          "shadows"
+        ],
+        "object_terms": [
+          "trees",
+          "vegetation"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E007",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "road_structure",
+        "open_world_label": "Row of trees",
+        "visual_state": "clear",
+        "candidate_mechanisms": [
+          "roadside_screening"
+        ],
+        "candidate_functions": [
+          "observability"
+        ],
+        "driving_relevance": "supportive",
+        "visual_trigger_reason": "The dense row of trees and their cast shadows screen the sidewalk and roadside area, potentially limiting the observability of pedestrians or obstacles emerging from the right.",
+        "review_confidence": "confirmed"
+      },
+      "area": "right_roadside",
+      "anchor_terms": [
+        "Row of trees",
+        "trees",
+        "vegetation"
+      ],
+      "state_terms": [
+        "Large trees with dense foliage lining the right side, casting shadows on the road"
+      ],
+      "cue_terms": [
+        "green leaves",
+        "trunks",
+        "shadows"
+      ],
+      "entity_terms": [
+        "trees",
+        "vegetation"
+      ],
+      "element_evidence": {
+        "area": "right_roadside",
+        "anchor_terms": [
+          "Row of trees",
+          "trees",
+          "vegetation"
+        ],
+        "state_terms": [
+          "Large trees with dense foliage lining the right side, casting shadows on the road"
+        ],
+        "cue_terms": [
+          "green leaves",
+          "trunks",
+          "shadows"
+        ],
+        "entity_terms": [
+          "trees",
+          "vegetation"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "The dense row of trees and their cast shadows screen the sidewalk and roadside area, potentially limiting the observability of pedestrians or obstacles emerging from the right."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "The dense row of trees and their cast shadows screen the sidewalk and roadside area, potentially limiting the observability of pedestrians or obstacles emerging from the right."
+    },
+    {
+      "evidence_id": "W1_E008",
+      "source_ref": "image_direct_W1_E008",
+      "source_bucket": "direct_image",
+      "region": "right_roadside",
+      "raw_visual_claim": "Several scooters and motorcycles are parked along the right curb under the trees.",
+      "functional_entity_class": "obstruction",
+      "open_world_label": "Parked scooters and motorcycles",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "roadside_screening",
+        "partial_occlusion"
+      ],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [
+        "observability",
+        "free_space_occupancy"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "Parked scooters and motorcycles",
+        "visible_state": "Parked in a row along the curb, various colors including red and orange",
+        "visual_cues": [
+          "handlebars",
+          "wheels",
+          "parked"
+        ],
+        "object_terms": [
+          "scooters",
+          "motorcycles",
+          "e-bikes"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E008",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "obstruction",
+        "open_world_label": "Parked scooters and motorcycles",
+        "visual_state": "clear",
+        "candidate_mechanisms": [
+          "roadside_screening",
+          "partial_occlusion"
+        ],
+        "candidate_functions": [
+          "observability",
+          "free_space_occupancy"
+        ],
+        "driving_relevance": "supportive",
+        "visual_trigger_reason": "The row of parked scooters and motorcycles along the curb can partially occlude pedestrians on the sidewalk and complicate free-space boundary estimation near the roadside.",
+        "review_confidence": "confirmed"
+      },
+      "area": "right_roadside",
+      "anchor_terms": [
+        "Parked scooters and motorcycles",
+        "scooters",
+        "motorcycles",
+        "e-bikes"
+      ],
+      "state_terms": [
+        "Parked in a row along the curb, various colors including red and orange"
+      ],
+      "cue_terms": [
+        "handlebars",
+        "wheels",
+        "parked"
+      ],
+      "entity_terms": [
+        "scooters",
+        "motorcycles",
+        "e-bikes"
+      ],
+      "element_evidence": {
+        "area": "right_roadside",
+        "anchor_terms": [
+          "Parked scooters and motorcycles",
+          "scooters",
+          "motorcycles",
+          "e-bikes"
+        ],
+        "state_terms": [
+          "Parked in a row along the curb, various colors including red and orange"
+        ],
+        "cue_terms": [
+          "handlebars",
+          "wheels",
+          "parked"
+        ],
+        "entity_terms": [
+          "scooters",
+          "motorcycles",
+          "e-bikes"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "The row of parked scooters and motorcycles along the curb can partially occlude pedestrians on the sidewalk and complicate free-space boundary estimation near the roadside."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "The row of parked scooters and motorcycles along the curb can partially occlude pedestrians on the sidewalk and complicate free-space boundary estimation near the roadside."
+    },
+    {
+      "evidence_id": "W1_E009",
+      "source_ref": "image_direct_W1_E009",
+      "source_bucket": "direct_image",
+      "region": "right_roadside",
+      "raw_visual_claim": "Multiple pedestrians are walking on the sidewalk to the right.",
+      "functional_entity_class": "vru",
+      "open_world_label": "Pedestrians",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "partial_occlusion"
+      ],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [
+        "observability",
+        "classification"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "Pedestrians",
+        "visible_state": "Walking on the sidewalk, some standing near the parked bikes",
+        "visual_cues": [
+          "walking",
+          "standing"
+        ],
+        "object_terms": [
+          "pedestrians",
+          "people"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E009",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "vru",
+        "open_world_label": "Pedestrians",
+        "visual_state": "clear",
+        "candidate_mechanisms": [
+          "partial_occlusion"
+        ],
+        "candidate_functions": [
+          "observability",
+          "classification"
+        ],
+        "driving_relevance": "supportive",
+        "visual_trigger_reason": "Pedestrians on the right sidewalk are partially occluded by parked vehicles and trees, creating a potential observability challenge for VRU detection.",
+        "review_confidence": "confirmed"
+      },
+      "area": "right_roadside",
+      "anchor_terms": [
+        "Pedestrians",
+        "pedestrians",
+        "people"
+      ],
+      "state_terms": [
+        "Walking on the sidewalk, some standing near the parked bikes"
+      ],
+      "cue_terms": [
+        "walking",
+        "standing"
+      ],
+      "entity_terms": [
+        "pedestrians",
+        "people"
+      ],
+      "element_evidence": {
+        "area": "right_roadside",
+        "anchor_terms": [
+          "Pedestrians",
+          "pedestrians",
+          "people"
+        ],
+        "state_terms": [
+          "Walking on the sidewalk, some standing near the parked bikes"
+        ],
+        "cue_terms": [
+          "walking",
+          "standing"
+        ],
+        "entity_terms": [
+          "pedestrians",
+          "people"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "Pedestrians on the right sidewalk are partially occluded by parked vehicles and trees, creating a potential observability challenge for VRU detection."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "Pedestrians on the right sidewalk are partially occluded by parked vehicles and trees, creating a potential observability challenge for VRU detection."
+    },
+    {
+      "evidence_id": "W1_E010",
+      "source_ref": "image_direct_W1_E010",
+      "source_bucket": "direct_image",
+      "region": "left_roadside",
+      "raw_visual_claim": "Pedestrians are walking on the sidewalk on the far left side.",
+      "functional_entity_class": "vru",
+      "open_world_label": "Pedestrians",
+      "visual_state": "low_detail",
+      "degradation_mechanisms": [
+        "far_distance",
+        "small_object"
+      ],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [
+        "observability",
+        "classification"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "Pedestrians",
+        "visible_state": "Walking on the sidewalk on the far left",
+        "visual_cues": [
+          "walking"
+        ],
+        "object_terms": [
+          "pedestrians"
+        ],
+        "confidence": "medium"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E010",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "vru",
+        "open_world_label": "Pedestrians",
+        "visual_state": "low_detail",
+        "candidate_mechanisms": [
+          "far_distance",
+          "small_object"
+        ],
+        "candidate_functions": [
+          "observability",
+          "classification"
+        ],
+        "driving_relevance": "supportive",
+        "visual_trigger_reason": "Pedestrians on the far left sidewalk are at a significant distance and appear as small objects, reducing visual detail and challenging reliable detection and classification.",
+        "review_confidence": "confirmed"
+      },
+      "area": "left_roadside",
+      "anchor_terms": [
+        "Pedestrians",
+        "pedestrians"
+      ],
+      "state_terms": [
+        "Walking on the sidewalk on the far left"
+      ],
+      "cue_terms": [
+        "walking"
+      ],
+      "entity_terms": [
+        "pedestrians"
+      ],
+      "element_evidence": {
+        "area": "left_roadside",
+        "anchor_terms": [
+          "Pedestrians",
+          "pedestrians"
+        ],
+        "state_terms": [
+          "Walking on the sidewalk on the far left"
+        ],
+        "cue_terms": [
+          "walking"
+        ],
+        "entity_terms": [
+          "pedestrians"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "Pedestrians on the far left sidewalk are at a significant distance and appear as small objects, reducing visual detail and challenging reliable detection and classification."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "Pedestrians on the far left sidewalk are at a significant distance and appear as small objects, reducing visual detail and challenging reliable detection and classification."
+    },
+    {
+      "evidence_id": "W1_E011",
+      "source_ref": "image_direct_W1_E011",
+      "source_bucket": "direct_image",
+      "region": "front_center",
+      "raw_visual_claim": "White dashed lane markings separate the driving lanes, with a solid white line marking the right edge.",
+      "functional_entity_class": "road_structure",
+      "open_world_label": "Lane markings",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "critical",
+      "affected_driving_question_candidates": [
+        "road_structure_boundary"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "Lane markings",
+        "visible_state": "White dashed lines separating lanes and a solid white line on the right edge",
+        "visual_cues": [
+          "white paint",
+          "dashed",
+          "solid"
+        ],
+        "object_terms": [
+          "road markings",
+          "lane lines"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E011",
+        "tc_eligibility": "audit_only",
+        "functional_entity_class": "road_structure",
+        "open_world_label": "Lane markings",
+        "visual_state": "clear",
+        "candidate_mechanisms": [],
+        "candidate_functions": [
+          "road_structure_boundary"
+        ],
+        "driving_relevance": "critical",
+        "visual_trigger_reason": "Lane markings are clearly visible and standard; while critical for boundary definition, they do not currently exhibit degradation or ambiguity-inducing conditions in this view.",
+        "review_confidence": "confirmed"
+      },
+      "area": "front_center",
+      "anchor_terms": [
+        "Lane markings",
+        "road markings",
+        "lane lines"
+      ],
+      "state_terms": [
+        "White dashed lines separating lanes and a solid white line on the right edge"
+      ],
+      "cue_terms": [
+        "white paint",
+        "dashed",
+        "solid"
+      ],
+      "entity_terms": [
+        "road markings",
+        "lane lines"
+      ],
+      "element_evidence": {
+        "area": "front_center",
+        "anchor_terms": [
+          "Lane markings",
+          "road markings",
+          "lane lines"
+        ],
+        "state_terms": [
+          "White dashed lines separating lanes and a solid white line on the right edge"
+        ],
+        "cue_terms": [
+          "white paint",
+          "dashed",
+          "solid"
+        ],
+        "entity_terms": [
+          "road markings",
+          "lane lines"
+        ]
+      },
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "Lane markings are clearly visible and standard; while critical for boundary definition, they do not currently exhibit degradation or ambiguity-inducing conditions in this view."
+      ],
+      "eligible_for_tc": false,
+      "eligibility_reason": "Lane markings are clearly visible and standard; while critical for boundary definition, they do not currently exhibit degradation or ambiguity-inducing conditions in this view."
+    },
+    {
+      "evidence_id": "W1_E012",
+      "source_ref": "image_direct_W1_E012",
+      "source_bucket": "direct_image",
+      "region": "left_roadside",
+      "raw_visual_claim": "A tall street light pole stands on the left side of the road.",
+      "functional_entity_class": "road_structure",
+      "open_world_label": "Street light pole",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "context_only",
+      "affected_driving_question_candidates": [],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "Street light pole",
+        "visible_state": "Tall pole with a curved arm extending over the road",
+        "visual_cues": [
+          "metal pole",
+          "lamp head"
+        ],
+        "object_terms": [
+          "street light",
+          "pole"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E012",
+        "tc_eligibility": "audit_only",
+        "functional_entity_class": "road_structure",
+        "open_world_label": "Street light pole",
+        "visual_state": "clear",
+        "candidate_mechanisms": [],
+        "candidate_functions": [],
+        "driving_relevance": "context_only",
+        "visual_trigger_reason": "The street light pole is a static roadside object that provides context but does not induce a perception-limiting condition for driving.",
+        "review_confidence": "confirmed"
+      },
+      "area": "left_roadside",
+      "anchor_terms": [
+        "Street light pole",
+        "street light",
+        "pole"
+      ],
+      "state_terms": [
+        "Tall pole with a curved arm extending over the road"
+      ],
+      "cue_terms": [
+        "metal pole",
+        "lamp head"
+      ],
+      "entity_terms": [
+        "street light",
+        "pole"
+      ],
+      "element_evidence": {
+        "area": "left_roadside",
+        "anchor_terms": [
+          "Street light pole",
+          "street light",
+          "pole"
+        ],
+        "state_terms": [
+          "Tall pole with a curved arm extending over the road"
+        ],
+        "cue_terms": [
+          "metal pole",
+          "lamp head"
+        ],
+        "entity_terms": [
+          "street light",
+          "pole"
+        ]
+      },
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "The street light pole is a static roadside object that provides context but does not induce a perception-limiting condition for driving."
+      ],
+      "eligible_for_tc": false,
+      "eligibility_reason": "The street light pole is a static roadside object that provides context but does not induce a perception-limiting condition for driving."
+    }
+  ],
+  "w1_element_evidence_items": [
+    {
+      "evidence_id": "W1_E001",
+      "area": "front_left",
+      "anchor_terms": [
+        "Three-wheeled delivery vehicle",
+        "delivery vehicle",
+        "tricycle"
+      ],
+      "state_terms": [
+        "Driving away, white cargo box with red and blue lower panels"
+      ],
+      "cue_terms": [
+        "box shape",
+        "rear view",
+        "wheels",
+        "colored panels"
+      ],
+      "entity_terms": [
+        "delivery vehicle",
+        "tricycle"
+      ]
+    },
+    {
+      "evidence_id": "W1_E002",
+      "area": "front_center",
+      "anchor_terms": [
+        "Three-wheeled cargo vehicle",
+        "cargo tricycle",
+        "vehicle"
+      ],
+      "state_terms": [
+        "Driving away, loaded with stacked cardboard boxes"
+      ],
+      "cue_terms": [
+        "stacked boxes",
+        "blue chassis",
+        "rear view"
+      ],
+      "entity_terms": [
+        "cargo tricycle",
+        "vehicle"
+      ]
+    },
+    {
+      "evidence_id": "W1_E003",
+      "area": "far_ahead",
+      "anchor_terms": [
+        "Blue overhead lane direction sign",
+        "traffic sign",
+        "overhead sign"
+      ],
+      "state_terms": [
+        "Mounted on a gantry, showing white arrows for lane usage"
+      ],
+      "cue_terms": [
+        "blue background",
+        "white arrows",
+        "gantry"
+      ],
+      "entity_terms": [
+        "traffic sign",
+        "overhead sign"
+      ]
+    },
+    {
+      "evidence_id": "W1_E004",
+      "area": "right_roadside",
+      "anchor_terms": [
+        "Circular traffic sign",
+        "traffic sign",
+        "limit sign"
+      ],
+      "state_terms": [
+        "Red border, white background, displaying '40t'"
+      ],
+      "cue_terms": [
+        "red circle",
+        "text",
+        "pole mounted"
+      ],
+      "entity_terms": [
+        "traffic sign",
+        "limit sign"
+      ]
+    },
+    {
+      "evidence_id": "W1_E005",
+      "area": "far_ahead",
+      "anchor_terms": [
+        "High-rise buildings under construction",
+        "buildings",
+        "construction site",
+        "cranes"
+      ],
+      "state_terms": [
+        "Covered in blue safety mesh, with construction cranes on top"
+      ],
+      "cue_terms": [
+        "blue mesh",
+        "cranes",
+        "unfinished structure"
+      ],
+      "entity_terms": [
+        "buildings",
+        "construction site",
+        "cranes"
+      ]
+    },
+    {
+      "evidence_id": "W1_E006",
+      "area": "far_ahead",
+      "anchor_terms": [
+        "Green construction barrier",
+        "construction barrier",
+        "fence"
+      ],
+      "state_terms": [
+        "Running horizontally across the background, separating the road from the construction site"
+      ],
+      "cue_terms": [
+        "green color",
+        "fence-like structure"
+      ],
+      "entity_terms": [
+        "construction barrier",
+        "fence"
+      ]
+    },
+    {
+      "evidence_id": "W1_E007",
+      "area": "right_roadside",
+      "anchor_terms": [
+        "Row of trees",
+        "trees",
+        "vegetation"
+      ],
+      "state_terms": [
+        "Large trees with dense foliage lining the right side, casting shadows on the road"
+      ],
+      "cue_terms": [
+        "green leaves",
+        "trunks",
+        "shadows"
+      ],
+      "entity_terms": [
+        "trees",
+        "vegetation"
+      ]
+    },
+    {
+      "evidence_id": "W1_E008",
+      "area": "right_roadside",
+      "anchor_terms": [
+        "Parked scooters and motorcycles",
+        "scooters",
+        "motorcycles",
+        "e-bikes"
+      ],
+      "state_terms": [
+        "Parked in a row along the curb, various colors including red and orange"
+      ],
+      "cue_terms": [
+        "handlebars",
+        "wheels",
+        "parked"
+      ],
+      "entity_terms": [
+        "scooters",
+        "motorcycles",
+        "e-bikes"
+      ]
+    },
+    {
+      "evidence_id": "W1_E009",
+      "area": "right_roadside",
+      "anchor_terms": [
+        "Pedestrians",
+        "pedestrians",
+        "people"
+      ],
+      "state_terms": [
+        "Walking on the sidewalk, some standing near the parked bikes"
+      ],
+      "cue_terms": [
+        "walking",
+        "standing"
+      ],
+      "entity_terms": [
+        "pedestrians",
+        "people"
+      ]
+    },
+    {
+      "evidence_id": "W1_E010",
+      "area": "left_roadside",
+      "anchor_terms": [
+        "Pedestrians",
+        "pedestrians"
+      ],
+      "state_terms": [
+        "Walking on the sidewalk on the far left"
+      ],
+      "cue_terms": [
+        "walking"
+      ],
+      "entity_terms": [
+        "pedestrians"
+      ]
+    },
+    {
+      "evidence_id": "W1_E011",
+      "area": "front_center",
+      "anchor_terms": [
+        "Lane markings",
+        "road markings",
+        "lane lines"
+      ],
+      "state_terms": [
+        "White dashed lines separating lanes and a solid white line on the right edge"
+      ],
+      "cue_terms": [
+        "white paint",
+        "dashed",
+        "solid"
+      ],
+      "entity_terms": [
+        "road markings",
+        "lane lines"
+      ]
+    },
+    {
+      "evidence_id": "W1_E012",
+      "area": "left_roadside",
+      "anchor_terms": [
+        "Street light pole",
+        "street light",
+        "pole"
+      ],
+      "state_terms": [
+        "Tall pole with a curved arm extending over the road"
+      ],
+      "cue_terms": [
+        "metal pole",
+        "lamp head"
+      ],
+      "entity_terms": [
+        "street light",
+        "pole"
+      ]
+    }
+  ],
+  "tc_eligible_evidence_items": [
+    {
+      "evidence_id": "W1_E001",
+      "source_ref": "image_direct_W1_E001",
+      "source_bucket": "direct_image",
+      "region": "front_left",
+      "raw_visual_claim": "A three-wheeled delivery vehicle with a white cargo box and colored lower panels is driving away in the left lane.",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "Three-wheeled delivery vehicle",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "open_set_appearance"
+      ],
+      "driving_relevance": "critical",
+      "affected_driving_question_candidates": [
+        "classification",
+        "existence_identity"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "Three-wheeled delivery vehicle",
+        "visible_state": "Driving away, white cargo box with red and blue lower panels",
+        "visual_cues": [
+          "box shape",
+          "rear view",
+          "wheels",
+          "colored panels"
+        ],
+        "object_terms": [
+          "delivery vehicle",
+          "tricycle"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E001",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "vehicle",
+        "open_world_label": "Three-wheeled delivery vehicle",
+        "visual_state": "clear",
+        "candidate_mechanisms": [
+          "open_set_appearance"
+        ],
+        "candidate_functions": [
+          "classification",
+          "existence_identity"
+        ],
+        "driving_relevance": "critical",
+        "visual_trigger_reason": "Three-wheeled delivery vehicles have non-standard vehicle geometry compared to typical cars, which can induce classification ambiguity or open-set appearance challenges for perception systems.",
+        "review_confidence": "confirmed"
+      },
+      "area": "front_left",
+      "anchor_terms": [
+        "Three-wheeled delivery vehicle",
+        "delivery vehicle",
+        "tricycle"
+      ],
+      "state_terms": [
+        "Driving away, white cargo box with red and blue lower panels"
+      ],
+      "cue_terms": [
+        "box shape",
+        "rear view",
+        "wheels",
+        "colored panels"
+      ],
+      "entity_terms": [
+        "delivery vehicle",
+        "tricycle"
+      ],
+      "element_evidence": {
+        "area": "front_left",
+        "anchor_terms": [
+          "Three-wheeled delivery vehicle",
+          "delivery vehicle",
+          "tricycle"
+        ],
+        "state_terms": [
+          "Driving away, white cargo box with red and blue lower panels"
+        ],
+        "cue_terms": [
+          "box shape",
+          "rear view",
+          "wheels",
+          "colored panels"
+        ],
+        "entity_terms": [
+          "delivery vehicle",
+          "tricycle"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "Three-wheeled delivery vehicles have non-standard vehicle geometry compared to typical cars, which can induce classification ambiguity or open-set appearance challenges for perception systems."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "Three-wheeled delivery vehicles have non-standard vehicle geometry compared to typical cars, which can induce classification ambiguity or open-set appearance challenges for perception systems."
+    },
+    {
+      "evidence_id": "W1_E002",
+      "source_ref": "image_direct_W1_E002",
+      "source_bucket": "direct_image",
+      "region": "front_center",
+      "raw_visual_claim": "A blue three-wheeled vehicle loaded with stacked boxes is driving ahead in the center lane.",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "Three-wheeled cargo vehicle",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "open_set_appearance",
+        "partial_occlusion"
+      ],
+      "driving_relevance": "critical",
+      "affected_driving_question_candidates": [
+        "classification",
+        "free_space_occupancy"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "Three-wheeled cargo vehicle",
+        "visible_state": "Driving away, loaded with stacked cardboard boxes",
+        "visual_cues": [
+          "stacked boxes",
+          "blue chassis",
+          "rear view"
+        ],
+        "object_terms": [
+          "cargo tricycle",
+          "vehicle"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E002",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "vehicle",
+        "open_world_label": "Three-wheeled cargo vehicle",
+        "visual_state": "clear",
+        "candidate_mechanisms": [
+          "open_set_appearance",
+          "partial_occlusion"
+        ],
+        "candidate_functions": [
+          "classification",
+          "free_space_occupancy"
+        ],
+        "driving_relevance": "critical",
+        "visual_trigger_reason": "The vehicle is heavily loaded with stacked boxes that alter its standard silhouette and height, potentially causing free-space occupancy estimation errors or classification ambiguity.",
+        "review_confidence": "confirmed"
+      },
+      "area": "front_center",
+      "anchor_terms": [
+        "Three-wheeled cargo vehicle",
+        "cargo tricycle",
+        "vehicle"
+      ],
+      "state_terms": [
+        "Driving away, loaded with stacked cardboard boxes"
+      ],
+      "cue_terms": [
+        "stacked boxes",
+        "blue chassis",
+        "rear view"
+      ],
+      "entity_terms": [
+        "cargo tricycle",
+        "vehicle"
+      ],
+      "element_evidence": {
+        "area": "front_center",
+        "anchor_terms": [
+          "Three-wheeled cargo vehicle",
+          "cargo tricycle",
+          "vehicle"
+        ],
+        "state_terms": [
+          "Driving away, loaded with stacked cardboard boxes"
+        ],
+        "cue_terms": [
+          "stacked boxes",
+          "blue chassis",
+          "rear view"
+        ],
+        "entity_terms": [
+          "cargo tricycle",
+          "vehicle"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "The vehicle is heavily loaded with stacked boxes that alter its standard silhouette and height, potentially causing free-space occupancy estimation errors or classification ambiguity."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "The vehicle is heavily loaded with stacked boxes that alter its standard silhouette and height, potentially causing free-space occupancy estimation errors or classification ambiguity."
+    },
+    {
+      "evidence_id": "W1_E003",
+      "source_ref": "image_direct_W1_E003",
+      "source_bucket": "direct_image",
+      "region": "far_ahead",
+      "raw_visual_claim": "A blue overhead sign displays white arrows indicating lane directions.",
+      "functional_entity_class": "traffic_control",
+      "open_world_label": "Blue overhead lane direction sign",
+      "visual_state": "low_detail",
+      "degradation_mechanisms": [
+        "far_distance"
+      ],
+      "driving_relevance": "critical",
+      "affected_driving_question_candidates": [
+        "traffic_control_recognition"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "Blue overhead lane direction sign",
+        "visible_state": "Mounted on a gantry, showing white arrows for lane usage",
+        "visual_cues": [
+          "blue background",
+          "white arrows",
+          "gantry"
+        ],
+        "object_terms": [
+          "traffic sign",
+          "overhead sign"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E003",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "traffic_control",
+        "open_world_label": "Blue overhead lane direction sign",
+        "visual_state": "low_detail",
+        "candidate_mechanisms": [
+          "far_distance"
+        ],
+        "candidate_functions": [
+          "traffic_control_recognition"
+        ],
+        "driving_relevance": "critical",
+        "visual_trigger_reason": "The overhead sign is located far ahead, reducing visual detail and potentially challenging accurate lane-direction rule recognition at a distance.",
+        "review_confidence": "confirmed"
+      },
+      "area": "far_ahead",
+      "anchor_terms": [
+        "Blue overhead lane direction sign",
+        "traffic sign",
+        "overhead sign"
+      ],
+      "state_terms": [
+        "Mounted on a gantry, showing white arrows for lane usage"
+      ],
+      "cue_terms": [
+        "blue background",
+        "white arrows",
+        "gantry"
+      ],
+      "entity_terms": [
+        "traffic sign",
+        "overhead sign"
+      ],
+      "element_evidence": {
+        "area": "far_ahead",
+        "anchor_terms": [
+          "Blue overhead lane direction sign",
+          "traffic sign",
+          "overhead sign"
+        ],
+        "state_terms": [
+          "Mounted on a gantry, showing white arrows for lane usage"
+        ],
+        "cue_terms": [
+          "blue background",
+          "white arrows",
+          "gantry"
+        ],
+        "entity_terms": [
+          "traffic sign",
+          "overhead sign"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "The overhead sign is located far ahead, reducing visual detail and potentially challenging accurate lane-direction rule recognition at a distance."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "The overhead sign is located far ahead, reducing visual detail and potentially challenging accurate lane-direction rule recognition at a distance."
+    },
+    {
+      "evidence_id": "W1_E004",
+      "source_ref": "image_direct_W1_E004",
+      "source_bucket": "direct_image",
+      "region": "right_roadside",
+      "raw_visual_claim": "A circular traffic sign with a red border and '40t' text is visible on a pole to the right.",
+      "functional_entity_class": "traffic_control",
+      "open_world_label": "Circular traffic sign 40t",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "rule_semantics_ambiguity"
+      ],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [
+        "traffic_control_recognition"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "Circular traffic sign",
+        "visible_state": "Red border, white background, displaying '40t'",
+        "visual_cues": [
+          "red circle",
+          "text",
+          "pole mounted"
+        ],
+        "object_terms": [
+          "traffic sign",
+          "limit sign"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E004",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "traffic_control",
+        "open_world_label": "Circular traffic sign 40t",
+        "visual_state": "clear",
+        "candidate_mechanisms": [
+          "rule_semantics_ambiguity"
+        ],
+        "candidate_functions": [
+          "traffic_control_recognition"
+        ],
+        "driving_relevance": "supportive",
+        "visual_trigger_reason": "The '40t' weight limit sign visually resembles a speed limit sign (40 km/h), which can induce rule semantics ambiguity for traffic control recognition systems.",
+        "review_confidence": "confirmed"
+      },
+      "area": "right_roadside",
+      "anchor_terms": [
+        "Circular traffic sign",
+        "traffic sign",
+        "limit sign"
+      ],
+      "state_terms": [
+        "Red border, white background, displaying '40t'"
+      ],
+      "cue_terms": [
+        "red circle",
+        "text",
+        "pole mounted"
+      ],
+      "entity_terms": [
+        "traffic sign",
+        "limit sign"
+      ],
+      "element_evidence": {
+        "area": "right_roadside",
+        "anchor_terms": [
+          "Circular traffic sign",
+          "traffic sign",
+          "limit sign"
+        ],
+        "state_terms": [
+          "Red border, white background, displaying '40t'"
+        ],
+        "cue_terms": [
+          "red circle",
+          "text",
+          "pole mounted"
+        ],
+        "entity_terms": [
+          "traffic sign",
+          "limit sign"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "The '40t' weight limit sign visually resembles a speed limit sign (40 km/h), which can induce rule semantics ambiguity for traffic control recognition systems."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "The '40t' weight limit sign visually resembles a speed limit sign (40 km/h), which can induce rule semantics ambiguity for traffic control recognition systems."
+    },
+    {
+      "evidence_id": "W1_E007",
+      "source_ref": "image_direct_W1_E007",
+      "source_bucket": "direct_image",
+      "region": "right_roadside",
+      "raw_visual_claim": "A row of large trees lines the right side of the road, casting shadows on the pavement.",
+      "functional_entity_class": "road_structure",
+      "open_world_label": "Row of trees",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "roadside_screening"
+      ],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [
+        "observability"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "Row of trees",
+        "visible_state": "Large trees with dense foliage lining the right side, casting shadows on the road",
+        "visual_cues": [
+          "green leaves",
+          "trunks",
+          "shadows"
+        ],
+        "object_terms": [
+          "trees",
+          "vegetation"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E007",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "road_structure",
+        "open_world_label": "Row of trees",
+        "visual_state": "clear",
+        "candidate_mechanisms": [
+          "roadside_screening"
+        ],
+        "candidate_functions": [
+          "observability"
+        ],
+        "driving_relevance": "supportive",
+        "visual_trigger_reason": "The dense row of trees and their cast shadows screen the sidewalk and roadside area, potentially limiting the observability of pedestrians or obstacles emerging from the right.",
+        "review_confidence": "confirmed"
+      },
+      "area": "right_roadside",
+      "anchor_terms": [
+        "Row of trees",
+        "trees",
+        "vegetation"
+      ],
+      "state_terms": [
+        "Large trees with dense foliage lining the right side, casting shadows on the road"
+      ],
+      "cue_terms": [
+        "green leaves",
+        "trunks",
+        "shadows"
+      ],
+      "entity_terms": [
+        "trees",
+        "vegetation"
+      ],
+      "element_evidence": {
+        "area": "right_roadside",
+        "anchor_terms": [
+          "Row of trees",
+          "trees",
+          "vegetation"
+        ],
+        "state_terms": [
+          "Large trees with dense foliage lining the right side, casting shadows on the road"
+        ],
+        "cue_terms": [
+          "green leaves",
+          "trunks",
+          "shadows"
+        ],
+        "entity_terms": [
+          "trees",
+          "vegetation"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "The dense row of trees and their cast shadows screen the sidewalk and roadside area, potentially limiting the observability of pedestrians or obstacles emerging from the right."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "The dense row of trees and their cast shadows screen the sidewalk and roadside area, potentially limiting the observability of pedestrians or obstacles emerging from the right."
+    },
+    {
+      "evidence_id": "W1_E008",
+      "source_ref": "image_direct_W1_E008",
+      "source_bucket": "direct_image",
+      "region": "right_roadside",
+      "raw_visual_claim": "Several scooters and motorcycles are parked along the right curb under the trees.",
+      "functional_entity_class": "obstruction",
+      "open_world_label": "Parked scooters and motorcycles",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "roadside_screening",
+        "partial_occlusion"
+      ],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [
+        "observability",
+        "free_space_occupancy"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "Parked scooters and motorcycles",
+        "visible_state": "Parked in a row along the curb, various colors including red and orange",
+        "visual_cues": [
+          "handlebars",
+          "wheels",
+          "parked"
+        ],
+        "object_terms": [
+          "scooters",
+          "motorcycles",
+          "e-bikes"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E008",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "obstruction",
+        "open_world_label": "Parked scooters and motorcycles",
+        "visual_state": "clear",
+        "candidate_mechanisms": [
+          "roadside_screening",
+          "partial_occlusion"
+        ],
+        "candidate_functions": [
+          "observability",
+          "free_space_occupancy"
+        ],
+        "driving_relevance": "supportive",
+        "visual_trigger_reason": "The row of parked scooters and motorcycles along the curb can partially occlude pedestrians on the sidewalk and complicate free-space boundary estimation near the roadside.",
+        "review_confidence": "confirmed"
+      },
+      "area": "right_roadside",
+      "anchor_terms": [
+        "Parked scooters and motorcycles",
+        "scooters",
+        "motorcycles",
+        "e-bikes"
+      ],
+      "state_terms": [
+        "Parked in a row along the curb, various colors including red and orange"
+      ],
+      "cue_terms": [
+        "handlebars",
+        "wheels",
+        "parked"
+      ],
+      "entity_terms": [
+        "scooters",
+        "motorcycles",
+        "e-bikes"
+      ],
+      "element_evidence": {
+        "area": "right_roadside",
+        "anchor_terms": [
+          "Parked scooters and motorcycles",
+          "scooters",
+          "motorcycles",
+          "e-bikes"
+        ],
+        "state_terms": [
+          "Parked in a row along the curb, various colors including red and orange"
+        ],
+        "cue_terms": [
+          "handlebars",
+          "wheels",
+          "parked"
+        ],
+        "entity_terms": [
+          "scooters",
+          "motorcycles",
+          "e-bikes"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "The row of parked scooters and motorcycles along the curb can partially occlude pedestrians on the sidewalk and complicate free-space boundary estimation near the roadside."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "The row of parked scooters and motorcycles along the curb can partially occlude pedestrians on the sidewalk and complicate free-space boundary estimation near the roadside."
+    },
+    {
+      "evidence_id": "W1_E009",
+      "source_ref": "image_direct_W1_E009",
+      "source_bucket": "direct_image",
+      "region": "right_roadside",
+      "raw_visual_claim": "Multiple pedestrians are walking on the sidewalk to the right.",
+      "functional_entity_class": "vru",
+      "open_world_label": "Pedestrians",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "partial_occlusion"
+      ],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [
+        "observability",
+        "classification"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "Pedestrians",
+        "visible_state": "Walking on the sidewalk, some standing near the parked bikes",
+        "visual_cues": [
+          "walking",
+          "standing"
+        ],
+        "object_terms": [
+          "pedestrians",
+          "people"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E009",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "vru",
+        "open_world_label": "Pedestrians",
+        "visual_state": "clear",
+        "candidate_mechanisms": [
+          "partial_occlusion"
+        ],
+        "candidate_functions": [
+          "observability",
+          "classification"
+        ],
+        "driving_relevance": "supportive",
+        "visual_trigger_reason": "Pedestrians on the right sidewalk are partially occluded by parked vehicles and trees, creating a potential observability challenge for VRU detection.",
+        "review_confidence": "confirmed"
+      },
+      "area": "right_roadside",
+      "anchor_terms": [
+        "Pedestrians",
+        "pedestrians",
+        "people"
+      ],
+      "state_terms": [
+        "Walking on the sidewalk, some standing near the parked bikes"
+      ],
+      "cue_terms": [
+        "walking",
+        "standing"
+      ],
+      "entity_terms": [
+        "pedestrians",
+        "people"
+      ],
+      "element_evidence": {
+        "area": "right_roadside",
+        "anchor_terms": [
+          "Pedestrians",
+          "pedestrians",
+          "people"
+        ],
+        "state_terms": [
+          "Walking on the sidewalk, some standing near the parked bikes"
+        ],
+        "cue_terms": [
+          "walking",
+          "standing"
+        ],
+        "entity_terms": [
+          "pedestrians",
+          "people"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "Pedestrians on the right sidewalk are partially occluded by parked vehicles and trees, creating a potential observability challenge for VRU detection."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "Pedestrians on the right sidewalk are partially occluded by parked vehicles and trees, creating a potential observability challenge for VRU detection."
+    },
+    {
+      "evidence_id": "W1_E010",
+      "source_ref": "image_direct_W1_E010",
+      "source_bucket": "direct_image",
+      "region": "left_roadside",
+      "raw_visual_claim": "Pedestrians are walking on the sidewalk on the far left side.",
+      "functional_entity_class": "vru",
+      "open_world_label": "Pedestrians",
+      "visual_state": "low_detail",
+      "degradation_mechanisms": [
+        "far_distance",
+        "small_object"
+      ],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [
+        "observability",
+        "classification"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "Pedestrians",
+        "visible_state": "Walking on the sidewalk on the far left",
+        "visual_cues": [
+          "walking"
+        ],
+        "object_terms": [
+          "pedestrians"
+        ],
+        "confidence": "medium"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E010",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "vru",
+        "open_world_label": "Pedestrians",
+        "visual_state": "low_detail",
+        "candidate_mechanisms": [
+          "far_distance",
+          "small_object"
+        ],
+        "candidate_functions": [
+          "observability",
+          "classification"
+        ],
+        "driving_relevance": "supportive",
+        "visual_trigger_reason": "Pedestrians on the far left sidewalk are at a significant distance and appear as small objects, reducing visual detail and challenging reliable detection and classification.",
+        "review_confidence": "confirmed"
+      },
+      "area": "left_roadside",
+      "anchor_terms": [
+        "Pedestrians",
+        "pedestrians"
+      ],
+      "state_terms": [
+        "Walking on the sidewalk on the far left"
+      ],
+      "cue_terms": [
+        "walking"
+      ],
+      "entity_terms": [
+        "pedestrians"
+      ],
+      "element_evidence": {
+        "area": "left_roadside",
+        "anchor_terms": [
+          "Pedestrians",
+          "pedestrians"
+        ],
+        "state_terms": [
+          "Walking on the sidewalk on the far left"
+        ],
+        "cue_terms": [
+          "walking"
+        ],
+        "entity_terms": [
+          "pedestrians"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "Pedestrians on the far left sidewalk are at a significant distance and appear as small objects, reducing visual detail and challenging reliable detection and classification."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "Pedestrians on the far left sidewalk are at a significant distance and appear as small objects, reducing visual detail and challenging reliable detection and classification."
+    }
+  ],
+  "w1_admissibility_audit": [
+    {
+      "evidence_id": "W1_E001",
+      "source_ref": "image_direct_W1_E001",
+      "region": "front_left",
+      "functional_entity_class": "vehicle",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "open_set_appearance"
+      ],
+      "driving_relevance": "critical",
+      "affected_driving_question_candidates": [
+        "classification",
+        "existence_identity"
+      ],
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "Three-wheeled delivery vehicles have non-standard vehicle geometry compared to typical cars, which can induce classification ambiguity or open-set appearance challenges for perception systems."
+      ],
+      "eligible_for_tc": true
+    },
+    {
+      "evidence_id": "W1_E002",
+      "source_ref": "image_direct_W1_E002",
+      "region": "front_center",
+      "functional_entity_class": "vehicle",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "open_set_appearance",
+        "partial_occlusion"
+      ],
+      "driving_relevance": "critical",
+      "affected_driving_question_candidates": [
+        "classification",
+        "free_space_occupancy"
+      ],
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "The vehicle is heavily loaded with stacked boxes that alter its standard silhouette and height, potentially causing free-space occupancy estimation errors or classification ambiguity."
+      ],
+      "eligible_for_tc": true
+    },
+    {
+      "evidence_id": "W1_E003",
+      "source_ref": "image_direct_W1_E003",
+      "region": "far_ahead",
+      "functional_entity_class": "traffic_control",
+      "visual_state": "low_detail",
+      "degradation_mechanisms": [
+        "far_distance"
+      ],
+      "driving_relevance": "critical",
+      "affected_driving_question_candidates": [
+        "traffic_control_recognition"
+      ],
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "The overhead sign is located far ahead, reducing visual detail and potentially challenging accurate lane-direction rule recognition at a distance."
+      ],
+      "eligible_for_tc": true
+    },
+    {
+      "evidence_id": "W1_E004",
+      "source_ref": "image_direct_W1_E004",
+      "region": "right_roadside",
+      "functional_entity_class": "traffic_control",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "rule_semantics_ambiguity"
+      ],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [
+        "traffic_control_recognition"
+      ],
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "The '40t' weight limit sign visually resembles a speed limit sign (40 km/h), which can induce rule semantics ambiguity for traffic control recognition systems."
+      ],
+      "eligible_for_tc": true
+    },
+    {
+      "evidence_id": "W1_E005",
+      "source_ref": "image_direct_W1_E005",
+      "region": "far_ahead",
+      "functional_entity_class": "background_artifact",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "context_only",
+      "affected_driving_question_candidates": [],
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "Background construction buildings provide scene context but do not directly induce a perception-limiting condition for immediate driving tasks."
+      ],
+      "eligible_for_tc": false
+    },
+    {
+      "evidence_id": "W1_E006",
+      "source_ref": "image_direct_W1_E006",
+      "region": "far_ahead",
+      "functional_entity_class": "road_structure",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "context_only",
+      "affected_driving_question_candidates": [],
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "The barrier is far ahead and clearly separates the construction site; it acts as context without presenting an immediate ambiguity or occlusion risk to the driving path."
+      ],
+      "eligible_for_tc": false
+    },
+    {
+      "evidence_id": "W1_E007",
+      "source_ref": "image_direct_W1_E007",
+      "region": "right_roadside",
+      "functional_entity_class": "road_structure",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "roadside_screening"
+      ],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [
+        "observability"
+      ],
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "The dense row of trees and their cast shadows screen the sidewalk and roadside area, potentially limiting the observability of pedestrians or obstacles emerging from the right."
+      ],
+      "eligible_for_tc": true
+    },
+    {
+      "evidence_id": "W1_E008",
+      "source_ref": "image_direct_W1_E008",
+      "region": "right_roadside",
+      "functional_entity_class": "obstruction",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "roadside_screening",
+        "partial_occlusion"
+      ],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [
+        "observability",
+        "free_space_occupancy"
+      ],
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "The row of parked scooters and motorcycles along the curb can partially occlude pedestrians on the sidewalk and complicate free-space boundary estimation near the roadside."
+      ],
+      "eligible_for_tc": true
+    },
+    {
+      "evidence_id": "W1_E009",
+      "source_ref": "image_direct_W1_E009",
+      "region": "right_roadside",
+      "functional_entity_class": "vru",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "partial_occlusion"
+      ],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [
+        "observability",
+        "classification"
+      ],
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "Pedestrians on the right sidewalk are partially occluded by parked vehicles and trees, creating a potential observability challenge for VRU detection."
+      ],
+      "eligible_for_tc": true
+    },
+    {
+      "evidence_id": "W1_E010",
+      "source_ref": "image_direct_W1_E010",
+      "region": "left_roadside",
+      "functional_entity_class": "vru",
+      "visual_state": "low_detail",
+      "degradation_mechanisms": [
+        "far_distance",
+        "small_object"
+      ],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [
+        "observability",
+        "classification"
+      ],
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "Pedestrians on the far left sidewalk are at a significant distance and appear as small objects, reducing visual detail and challenging reliable detection and classification."
+      ],
+      "eligible_for_tc": true
+    },
+    {
+      "evidence_id": "W1_E011",
+      "source_ref": "image_direct_W1_E011",
+      "region": "front_center",
+      "functional_entity_class": "road_structure",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "critical",
+      "affected_driving_question_candidates": [
+        "road_structure_boundary"
+      ],
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "Lane markings are clearly visible and standard; while critical for boundary definition, they do not currently exhibit degradation or ambiguity-inducing conditions in this view."
+      ],
+      "eligible_for_tc": false
+    },
+    {
+      "evidence_id": "W1_E012",
+      "source_ref": "image_direct_W1_E012",
+      "region": "left_roadside",
+      "functional_entity_class": "road_structure",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "context_only",
+      "affected_driving_question_candidates": [],
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "The street light pole is a static roadside object that provides context but does not induce a perception-limiting condition for driving."
+      ],
+      "eligible_for_tc": false
+    }
+  ],
+  "ledger_meta": {
+    "num_evidence": 12,
+    "num_tc_eligible": 8,
+    "num_context_only": 3,
+    "w1_admissibility_distribution": {
+      "admissible": 8,
+      "audit_only": 4
+    },
+    "created_at_unix": 1781523010.9605885,
+    "source": "direct_vlm_w1_evidence_ledger",
+    "primary_source": "image",
+    "legacy_python_semantic_conversion": false,
+    "w1_output_policy": "pure_visual_w1_plus_llm_tc_eligibility_review",
+    "w1_evidence_items_compat_alias": "reviewed_w1_trace_items",
+    "validation": {
+      "valid": true,
+      "issues": [],
+      "item_issues": [],
+      "num_items": 12
+    },
+    "eligibility_review_validation": {
+      "valid": true,
+      "issues": [],
+      "item_issues": [],
+      "num_items": 12
+    },
+    "num_generation_attempts": 1,
+    "repair_policy": "llm_retry_only_no_python_semantic_fill",
+    "w1_tc_eligibility_review_source": "llm"
+  }
+}

@@ -1,0 +1,3073 @@
+{
+  "schema_version": "w1_evidence_ledger_v3",
+  "w1_visual_evidence_items": [
+    {
+      "evidence_id": "W1_E001",
+      "region": "front_left",
+      "visible_anchor": "No-left-turn traffic sign",
+      "visible_state": "Mounted on a black pole, circular with red border and black arrow crossed out by a diagonal red slash.",
+      "visual_cues": [
+        "red circle",
+        "black arrow",
+        "diagonal slash",
+        "pole"
+      ],
+      "object_terms": [
+        "traffic sign",
+        "no-left-turn sign"
+      ],
+      "evidence_phrase": "A no-left-turn traffic sign is mounted on a pole on the upper left side.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E002",
+      "region": "front_center",
+      "visible_anchor": "Silver sedan",
+      "visible_state": "Directly in front, occupying the lane, rear brake lights are illuminated red.",
+      "visual_cues": [
+        "silver car",
+        "red taillights",
+        "illuminated brake lights"
+      ],
+      "object_terms": [
+        "vehicle",
+        "sedan",
+        "car"
+      ],
+      "evidence_phrase": "A silver sedan is positioned directly ahead with its red brake lights illuminated.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E003",
+      "region": "right_adjacent_lane",
+      "visible_anchor": "Orange traffic cones",
+      "visible_state": "Arranged in a line separating the driving lane from the right side area.",
+      "visual_cues": [
+        "orange cones",
+        "white reflective stripes",
+        "conical shape"
+      ],
+      "object_terms": [
+        "traffic cones",
+        "road barriers"
+      ],
+      "evidence_phrase": "A row of orange and white traffic cones is placed on the road to the right of the vehicle.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E004",
+      "region": "right_roadside",
+      "visible_anchor": "Group of people and workers",
+      "visible_state": "Standing and walking on the right side; some individuals wear bright yellow high-visibility vests and orange work uniforms.",
+      "visual_cues": [
+        "yellow vest",
+        "orange uniform",
+        "people standing",
+        "crowd"
+      ],
+      "object_terms": [
+        "pedestrians",
+        "workers",
+        "traffic control personnel"
+      ],
+      "evidence_phrase": "Several people, including workers in high-visibility yellow and orange clothing, are gathered on the right roadside.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E005",
+      "region": "left_roadside",
+      "visible_anchor": "Group of pedestrians",
+      "visible_state": "Walking along the sidewalk/path on the left, under the trees.",
+      "visual_cues": [
+        "people walking",
+        "sidewalk",
+        "trees"
+      ],
+      "object_terms": [
+        "pedestrians",
+        "people"
+      ],
+      "evidence_phrase": "A group of pedestrians is walking along the left roadside path.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E006",
+      "region": "global_scene",
+      "visible_anchor": "Tall trees",
+      "visible_state": "Lining both sides of the road, tall trunks with many branches, casting long shadows.",
+      "visual_cues": [
+        "tree trunks",
+        "branches",
+        "shadows",
+        "avenue"
+      ],
+      "object_terms": [
+        "trees",
+        "vegetation"
+      ],
+      "evidence_phrase": "Tall trees line both sides of the road, creating a canopy and casting shadows on the asphalt.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E007",
+      "region": "far_ahead",
+      "visible_anchor": "Blue traffic sign and striped marker",
+      "visible_state": "A blue circular sign with a white arrow pointing down-right and a red-and-white diagonal striped sign below it are visible in the distance.",
+      "visual_cues": [
+        "blue circle",
+        "white arrow",
+        "red and white stripes"
+      ],
+      "object_terms": [
+        "traffic sign",
+        "keep right sign",
+        "obstacle marker"
+      ],
+      "evidence_phrase": "A blue circular traffic sign with a white arrow and a red-and-white striped marker are visible further down the road center.",
+      "confidence": "medium"
+    },
+    {
+      "evidence_id": "W1_E008",
+      "region": "right_roadside",
+      "visible_anchor": "White information sign",
+      "visible_state": "Placed on the ground behind the cones, featuring a red circle symbol and text below.",
+      "visual_cues": [
+        "white board",
+        "red circle",
+        "text"
+      ],
+      "object_terms": [
+        "traffic sign",
+        "information board"
+      ],
+      "evidence_phrase": "A white sign with a red circle symbol is placed on the right side behind the traffic cones.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E009",
+      "region": "far_ahead",
+      "visible_anchor": "Bus",
+      "visible_state": "Visible in the distance, centered in the lane ahead of the silver car.",
+      "visual_cues": [
+        "large vehicle",
+        "bus shape"
+      ],
+      "object_terms": [
+        "bus",
+        "public transport vehicle"
+      ],
+      "evidence_phrase": "A bus is visible driving in the distance ahead of the silver sedan.",
+      "confidence": "medium"
+    },
+    {
+      "evidence_id": "W1_E010",
+      "region": "global_scene",
+      "visible_anchor": "Road surface shadows",
+      "visible_state": "Strong, dark shadows from the trees are cast across the road surface.",
+      "visual_cues": [
+        "shadows",
+        "asphalt",
+        "contrast"
+      ],
+      "object_terms": [
+        "road surface",
+        "shadows"
+      ],
+      "evidence_phrase": "The road surface is covered with dappled shadows from the overhead trees.",
+      "confidence": "high"
+    }
+  ],
+  "w1_tc_eligibility_review": [
+    {
+      "evidence_id": "W1_E001",
+      "tc_eligibility": "audit_only",
+      "functional_entity_class": "traffic_control",
+      "open_world_label": "No-left-turn traffic sign",
+      "visual_state": "clear",
+      "candidate_mechanisms": [],
+      "candidate_functions": [],
+      "driving_relevance": "supportive",
+      "visual_trigger_reason": "The sign is clearly visible and standard; no perception-limiting or ambiguity-inducing condition is present in the anchor itself.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E002",
+      "tc_eligibility": "audit_only",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "Silver sedan",
+      "visual_state": "clear",
+      "candidate_mechanisms": [],
+      "candidate_functions": [],
+      "driving_relevance": "critical",
+      "visual_trigger_reason": "The lead vehicle is clearly visible with illuminated brake lights; it represents a standard driving scenario without inherent perception ambiguity for the anchor itself.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E003",
+      "tc_eligibility": "eligible",
+      "functional_entity_class": "traffic_control",
+      "open_world_label": "Orange traffic cones",
+      "visual_state": "clear",
+      "candidate_mechanisms": [
+        "temporary_traffic_control"
+      ],
+      "candidate_functions": [
+        "road_structure_boundary",
+        "traffic_control_recognition"
+      ],
+      "driving_relevance": "critical",
+      "visual_trigger_reason": "The cones form a temporary lane-control setup that redefines the road structure boundary, a known SOTIF trigger condition for temporary traffic control.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E004",
+      "tc_eligibility": "eligible",
+      "functional_entity_class": "vru",
+      "open_world_label": "Group of people and workers",
+      "visual_state": "clear",
+      "candidate_mechanisms": [
+        "temporary_traffic_control"
+      ],
+      "candidate_functions": [
+        "observability",
+        "classification"
+      ],
+      "driving_relevance": "critical",
+      "visual_trigger_reason": "Workers and pedestrians are present within a temporary traffic control zone, creating a complex scene where VRU behavior and classification are critical and potentially ambiguous.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E005",
+      "tc_eligibility": "audit_only",
+      "functional_entity_class": "vru",
+      "open_world_label": "Group of pedestrians",
+      "visual_state": "clear",
+      "candidate_mechanisms": [],
+      "candidate_functions": [],
+      "driving_relevance": "context_only",
+      "visual_trigger_reason": "Pedestrians are on the separated left sidewalk; they provide context but do not present an immediate perception-limiting condition for the driving lane.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E006",
+      "tc_eligibility": "audit_only",
+      "functional_entity_class": "background_artifact",
+      "open_world_label": "Tall trees",
+      "visual_state": "clear",
+      "candidate_mechanisms": [],
+      "candidate_functions": [],
+      "driving_relevance": "context_only",
+      "visual_trigger_reason": "Trees line the road and cast shadows, but the trees themselves are background artifacts; the shadows are captured in W1_E010.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E007",
+      "tc_eligibility": "eligible",
+      "functional_entity_class": "traffic_control",
+      "open_world_label": "Blue traffic sign and striped marker",
+      "visual_state": "low_detail",
+      "candidate_mechanisms": [
+        "far_distance",
+        "small_object"
+      ],
+      "candidate_functions": [
+        "traffic_control_recognition",
+        "classification"
+      ],
+      "driving_relevance": "supportive",
+      "visual_trigger_reason": "The sign and marker are far ahead and appear small, which can limit observability and classification accuracy for traffic control recognition.",
+      "review_confidence": "probable"
+    },
+    {
+      "evidence_id": "W1_E008",
+      "tc_eligibility": "eligible",
+      "functional_entity_class": "traffic_control",
+      "open_world_label": "White information sign",
+      "visual_state": "clear",
+      "candidate_mechanisms": [
+        "temporary_traffic_control",
+        "unusual_placement"
+      ],
+      "candidate_functions": [
+        "traffic_control_recognition"
+      ],
+      "driving_relevance": "supportive",
+      "visual_trigger_reason": "The sign is placed on the ground behind cones, representing an unusual placement and temporary traffic control setup that may affect rule semantics recognition.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E009",
+      "tc_eligibility": "audit_only",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "Bus",
+      "visual_state": "low_detail",
+      "candidate_mechanisms": [],
+      "candidate_functions": [],
+      "driving_relevance": "context_only",
+      "visual_trigger_reason": "The bus is far ahead and low detail, but it is a standard vehicle in traffic flow without specific ambiguity-inducing conditions relative to the immediate driving task.",
+      "review_confidence": "probable"
+    },
+    {
+      "evidence_id": "W1_E010",
+      "tc_eligibility": "eligible",
+      "functional_entity_class": "visibility_field",
+      "open_world_label": "Road surface shadows",
+      "visual_state": "degraded",
+      "candidate_mechanisms": [
+        "low_contrast"
+      ],
+      "candidate_functions": [
+        "visual_quality",
+        "road_structure_boundary"
+      ],
+      "driving_relevance": "supportive",
+      "visual_trigger_reason": "Strong dappled shadows on the road surface degrade visual quality and can reduce contrast for lane markings or small obstacles, supporting a visual quality trigger condition.",
+      "review_confidence": "confirmed"
+    }
+  ],
+  "reviewed_w1_trace_items": [
+    {
+      "evidence_id": "W1_E001",
+      "source_ref": "image_direct_W1_E001",
+      "source_bucket": "direct_image",
+      "region": "front_left",
+      "raw_visual_claim": "A no-left-turn traffic sign is mounted on a pole on the upper left side.",
+      "functional_entity_class": "traffic_control",
+      "open_world_label": "No-left-turn traffic sign",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "No-left-turn traffic sign",
+        "visible_state": "Mounted on a black pole, circular with red border and black arrow crossed out by a diagonal red slash.",
+        "visual_cues": [
+          "red circle",
+          "black arrow",
+          "diagonal slash",
+          "pole"
+        ],
+        "object_terms": [
+          "traffic sign",
+          "no-left-turn sign"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E001",
+        "tc_eligibility": "audit_only",
+        "functional_entity_class": "traffic_control",
+        "open_world_label": "No-left-turn traffic sign",
+        "visual_state": "clear",
+        "candidate_mechanisms": [],
+        "candidate_functions": [],
+        "driving_relevance": "supportive",
+        "visual_trigger_reason": "The sign is clearly visible and standard; no perception-limiting or ambiguity-inducing condition is present in the anchor itself.",
+        "review_confidence": "confirmed"
+      },
+      "area": "front_left",
+      "anchor_terms": [
+        "No-left-turn traffic sign",
+        "traffic sign",
+        "no-left-turn sign"
+      ],
+      "state_terms": [
+        "Mounted on a black pole, circular with red border and black arrow crossed out by a diagonal red slash."
+      ],
+      "cue_terms": [
+        "red circle",
+        "black arrow",
+        "diagonal slash",
+        "pole"
+      ],
+      "entity_terms": [
+        "traffic sign",
+        "no-left-turn sign"
+      ],
+      "element_evidence": {
+        "area": "front_left",
+        "anchor_terms": [
+          "No-left-turn traffic sign",
+          "traffic sign",
+          "no-left-turn sign"
+        ],
+        "state_terms": [
+          "Mounted on a black pole, circular with red border and black arrow crossed out by a diagonal red slash."
+        ],
+        "cue_terms": [
+          "red circle",
+          "black arrow",
+          "diagonal slash",
+          "pole"
+        ],
+        "entity_terms": [
+          "traffic sign",
+          "no-left-turn sign"
+        ]
+      },
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "The sign is clearly visible and standard; no perception-limiting or ambiguity-inducing condition is present in the anchor itself."
+      ],
+      "eligible_for_tc": false,
+      "eligibility_reason": "The sign is clearly visible and standard; no perception-limiting or ambiguity-inducing condition is present in the anchor itself."
+    },
+    {
+      "evidence_id": "W1_E002",
+      "source_ref": "image_direct_W1_E002",
+      "source_bucket": "direct_image",
+      "region": "front_center",
+      "raw_visual_claim": "A silver sedan is positioned directly ahead with its red brake lights illuminated.",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "Silver sedan",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "critical",
+      "affected_driving_question_candidates": [],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "Silver sedan",
+        "visible_state": "Directly in front, occupying the lane, rear brake lights are illuminated red.",
+        "visual_cues": [
+          "silver car",
+          "red taillights",
+          "illuminated brake lights"
+        ],
+        "object_terms": [
+          "vehicle",
+          "sedan",
+          "car"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E002",
+        "tc_eligibility": "audit_only",
+        "functional_entity_class": "vehicle",
+        "open_world_label": "Silver sedan",
+        "visual_state": "clear",
+        "candidate_mechanisms": [],
+        "candidate_functions": [],
+        "driving_relevance": "critical",
+        "visual_trigger_reason": "The lead vehicle is clearly visible with illuminated brake lights; it represents a standard driving scenario without inherent perception ambiguity for the anchor itself.",
+        "review_confidence": "confirmed"
+      },
+      "area": "front_center",
+      "anchor_terms": [
+        "Silver sedan",
+        "vehicle",
+        "sedan",
+        "car"
+      ],
+      "state_terms": [
+        "Directly in front, occupying the lane, rear brake lights are illuminated red."
+      ],
+      "cue_terms": [
+        "silver car",
+        "red taillights",
+        "illuminated brake lights"
+      ],
+      "entity_terms": [
+        "vehicle",
+        "sedan",
+        "car"
+      ],
+      "element_evidence": {
+        "area": "front_center",
+        "anchor_terms": [
+          "Silver sedan",
+          "vehicle",
+          "sedan",
+          "car"
+        ],
+        "state_terms": [
+          "Directly in front, occupying the lane, rear brake lights are illuminated red."
+        ],
+        "cue_terms": [
+          "silver car",
+          "red taillights",
+          "illuminated brake lights"
+        ],
+        "entity_terms": [
+          "vehicle",
+          "sedan",
+          "car"
+        ]
+      },
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "The lead vehicle is clearly visible with illuminated brake lights; it represents a standard driving scenario without inherent perception ambiguity for the anchor itself."
+      ],
+      "eligible_for_tc": false,
+      "eligibility_reason": "The lead vehicle is clearly visible with illuminated brake lights; it represents a standard driving scenario without inherent perception ambiguity for the anchor itself."
+    },
+    {
+      "evidence_id": "W1_E003",
+      "source_ref": "image_direct_W1_E003",
+      "source_bucket": "direct_image",
+      "region": "right_adjacent_lane",
+      "raw_visual_claim": "A row of orange and white traffic cones is placed on the road to the right of the vehicle.",
+      "functional_entity_class": "traffic_control",
+      "open_world_label": "Orange traffic cones",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "temporary_traffic_control"
+      ],
+      "driving_relevance": "critical",
+      "affected_driving_question_candidates": [
+        "road_structure_boundary",
+        "traffic_control_recognition"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "Orange traffic cones",
+        "visible_state": "Arranged in a line separating the driving lane from the right side area.",
+        "visual_cues": [
+          "orange cones",
+          "white reflective stripes",
+          "conical shape"
+        ],
+        "object_terms": [
+          "traffic cones",
+          "road barriers"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E003",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "traffic_control",
+        "open_world_label": "Orange traffic cones",
+        "visual_state": "clear",
+        "candidate_mechanisms": [
+          "temporary_traffic_control"
+        ],
+        "candidate_functions": [
+          "road_structure_boundary",
+          "traffic_control_recognition"
+        ],
+        "driving_relevance": "critical",
+        "visual_trigger_reason": "The cones form a temporary lane-control setup that redefines the road structure boundary, a known SOTIF trigger condition for temporary traffic control.",
+        "review_confidence": "confirmed"
+      },
+      "area": "right_adjacent_lane",
+      "anchor_terms": [
+        "Orange traffic cones",
+        "traffic cones",
+        "road barriers"
+      ],
+      "state_terms": [
+        "Arranged in a line separating the driving lane from the right side area."
+      ],
+      "cue_terms": [
+        "orange cones",
+        "white reflective stripes",
+        "conical shape"
+      ],
+      "entity_terms": [
+        "traffic cones",
+        "road barriers"
+      ],
+      "element_evidence": {
+        "area": "right_adjacent_lane",
+        "anchor_terms": [
+          "Orange traffic cones",
+          "traffic cones",
+          "road barriers"
+        ],
+        "state_terms": [
+          "Arranged in a line separating the driving lane from the right side area."
+        ],
+        "cue_terms": [
+          "orange cones",
+          "white reflective stripes",
+          "conical shape"
+        ],
+        "entity_terms": [
+          "traffic cones",
+          "road barriers"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "The cones form a temporary lane-control setup that redefines the road structure boundary, a known SOTIF trigger condition for temporary traffic control."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "The cones form a temporary lane-control setup that redefines the road structure boundary, a known SOTIF trigger condition for temporary traffic control."
+    },
+    {
+      "evidence_id": "W1_E004",
+      "source_ref": "image_direct_W1_E004",
+      "source_bucket": "direct_image",
+      "region": "right_roadside",
+      "raw_visual_claim": "Several people, including workers in high-visibility yellow and orange clothing, are gathered on the right roadside.",
+      "functional_entity_class": "vru",
+      "open_world_label": "Group of people and workers",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "temporary_traffic_control"
+      ],
+      "driving_relevance": "critical",
+      "affected_driving_question_candidates": [
+        "observability",
+        "classification"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "Group of people and workers",
+        "visible_state": "Standing and walking on the right side; some individuals wear bright yellow high-visibility vests and orange work uniforms.",
+        "visual_cues": [
+          "yellow vest",
+          "orange uniform",
+          "people standing",
+          "crowd"
+        ],
+        "object_terms": [
+          "pedestrians",
+          "workers",
+          "traffic control personnel"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E004",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "vru",
+        "open_world_label": "Group of people and workers",
+        "visual_state": "clear",
+        "candidate_mechanisms": [
+          "temporary_traffic_control"
+        ],
+        "candidate_functions": [
+          "observability",
+          "classification"
+        ],
+        "driving_relevance": "critical",
+        "visual_trigger_reason": "Workers and pedestrians are present within a temporary traffic control zone, creating a complex scene where VRU behavior and classification are critical and potentially ambiguous.",
+        "review_confidence": "confirmed"
+      },
+      "area": "right_roadside",
+      "anchor_terms": [
+        "Group of people and workers",
+        "pedestrians",
+        "workers",
+        "traffic control personnel"
+      ],
+      "state_terms": [
+        "Standing and walking on the right side; some individuals wear bright yellow high-visibility vests and orange work uniforms."
+      ],
+      "cue_terms": [
+        "yellow vest",
+        "orange uniform",
+        "people standing",
+        "crowd"
+      ],
+      "entity_terms": [
+        "pedestrians",
+        "workers",
+        "traffic control personnel"
+      ],
+      "element_evidence": {
+        "area": "right_roadside",
+        "anchor_terms": [
+          "Group of people and workers",
+          "pedestrians",
+          "workers",
+          "traffic control personnel"
+        ],
+        "state_terms": [
+          "Standing and walking on the right side; some individuals wear bright yellow high-visibility vests and orange work uniforms."
+        ],
+        "cue_terms": [
+          "yellow vest",
+          "orange uniform",
+          "people standing",
+          "crowd"
+        ],
+        "entity_terms": [
+          "pedestrians",
+          "workers",
+          "traffic control personnel"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "Workers and pedestrians are present within a temporary traffic control zone, creating a complex scene where VRU behavior and classification are critical and potentially ambiguous."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "Workers and pedestrians are present within a temporary traffic control zone, creating a complex scene where VRU behavior and classification are critical and potentially ambiguous."
+    },
+    {
+      "evidence_id": "W1_E005",
+      "source_ref": "image_direct_W1_E005",
+      "source_bucket": "direct_image",
+      "region": "left_roadside",
+      "raw_visual_claim": "A group of pedestrians is walking along the left roadside path.",
+      "functional_entity_class": "vru",
+      "open_world_label": "Group of pedestrians",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "context_only",
+      "affected_driving_question_candidates": [],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "Group of pedestrians",
+        "visible_state": "Walking along the sidewalk/path on the left, under the trees.",
+        "visual_cues": [
+          "people walking",
+          "sidewalk",
+          "trees"
+        ],
+        "object_terms": [
+          "pedestrians",
+          "people"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E005",
+        "tc_eligibility": "audit_only",
+        "functional_entity_class": "vru",
+        "open_world_label": "Group of pedestrians",
+        "visual_state": "clear",
+        "candidate_mechanisms": [],
+        "candidate_functions": [],
+        "driving_relevance": "context_only",
+        "visual_trigger_reason": "Pedestrians are on the separated left sidewalk; they provide context but do not present an immediate perception-limiting condition for the driving lane.",
+        "review_confidence": "confirmed"
+      },
+      "area": "left_roadside",
+      "anchor_terms": [
+        "Group of pedestrians",
+        "pedestrians",
+        "people"
+      ],
+      "state_terms": [
+        "Walking along the sidewalk/path on the left, under the trees."
+      ],
+      "cue_terms": [
+        "people walking",
+        "sidewalk",
+        "trees"
+      ],
+      "entity_terms": [
+        "pedestrians",
+        "people"
+      ],
+      "element_evidence": {
+        "area": "left_roadside",
+        "anchor_terms": [
+          "Group of pedestrians",
+          "pedestrians",
+          "people"
+        ],
+        "state_terms": [
+          "Walking along the sidewalk/path on the left, under the trees."
+        ],
+        "cue_terms": [
+          "people walking",
+          "sidewalk",
+          "trees"
+        ],
+        "entity_terms": [
+          "pedestrians",
+          "people"
+        ]
+      },
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "Pedestrians are on the separated left sidewalk; they provide context but do not present an immediate perception-limiting condition for the driving lane."
+      ],
+      "eligible_for_tc": false,
+      "eligibility_reason": "Pedestrians are on the separated left sidewalk; they provide context but do not present an immediate perception-limiting condition for the driving lane."
+    },
+    {
+      "evidence_id": "W1_E006",
+      "source_ref": "image_direct_W1_E006",
+      "source_bucket": "direct_image",
+      "region": "global_scene",
+      "raw_visual_claim": "Tall trees line both sides of the road, creating a canopy and casting shadows on the asphalt.",
+      "functional_entity_class": "background_artifact",
+      "open_world_label": "Tall trees",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "context_only",
+      "affected_driving_question_candidates": [],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "Tall trees",
+        "visible_state": "Lining both sides of the road, tall trunks with many branches, casting long shadows.",
+        "visual_cues": [
+          "tree trunks",
+          "branches",
+          "shadows",
+          "avenue"
+        ],
+        "object_terms": [
+          "trees",
+          "vegetation"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E006",
+        "tc_eligibility": "audit_only",
+        "functional_entity_class": "background_artifact",
+        "open_world_label": "Tall trees",
+        "visual_state": "clear",
+        "candidate_mechanisms": [],
+        "candidate_functions": [],
+        "driving_relevance": "context_only",
+        "visual_trigger_reason": "Trees line the road and cast shadows, but the trees themselves are background artifacts; the shadows are captured in W1_E010.",
+        "review_confidence": "confirmed"
+      },
+      "area": "global_scene",
+      "anchor_terms": [
+        "Tall trees",
+        "trees",
+        "vegetation"
+      ],
+      "state_terms": [
+        "Lining both sides of the road, tall trunks with many branches, casting long shadows."
+      ],
+      "cue_terms": [
+        "tree trunks",
+        "branches",
+        "shadows",
+        "avenue"
+      ],
+      "entity_terms": [
+        "trees",
+        "vegetation"
+      ],
+      "element_evidence": {
+        "area": "global_scene",
+        "anchor_terms": [
+          "Tall trees",
+          "trees",
+          "vegetation"
+        ],
+        "state_terms": [
+          "Lining both sides of the road, tall trunks with many branches, casting long shadows."
+        ],
+        "cue_terms": [
+          "tree trunks",
+          "branches",
+          "shadows",
+          "avenue"
+        ],
+        "entity_terms": [
+          "trees",
+          "vegetation"
+        ]
+      },
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "Trees line the road and cast shadows, but the trees themselves are background artifacts; the shadows are captured in W1_E010."
+      ],
+      "eligible_for_tc": false,
+      "eligibility_reason": "Trees line the road and cast shadows, but the trees themselves are background artifacts; the shadows are captured in W1_E010."
+    },
+    {
+      "evidence_id": "W1_E007",
+      "source_ref": "image_direct_W1_E007",
+      "source_bucket": "direct_image",
+      "region": "far_ahead",
+      "raw_visual_claim": "A blue circular traffic sign with a white arrow and a red-and-white striped marker are visible further down the road center.",
+      "functional_entity_class": "traffic_control",
+      "open_world_label": "Blue traffic sign and striped marker",
+      "visual_state": "low_detail",
+      "degradation_mechanisms": [
+        "far_distance",
+        "small_object"
+      ],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [
+        "traffic_control_recognition",
+        "classification"
+      ],
+      "confidence_label": "probable",
+      "w1_visual_evidence": {
+        "visible_anchor": "Blue traffic sign and striped marker",
+        "visible_state": "A blue circular sign with a white arrow pointing down-right and a red-and-white diagonal striped sign below it are visible in the distance.",
+        "visual_cues": [
+          "blue circle",
+          "white arrow",
+          "red and white stripes"
+        ],
+        "object_terms": [
+          "traffic sign",
+          "keep right sign",
+          "obstacle marker"
+        ],
+        "confidence": "medium"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E007",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "traffic_control",
+        "open_world_label": "Blue traffic sign and striped marker",
+        "visual_state": "low_detail",
+        "candidate_mechanisms": [
+          "far_distance",
+          "small_object"
+        ],
+        "candidate_functions": [
+          "traffic_control_recognition",
+          "classification"
+        ],
+        "driving_relevance": "supportive",
+        "visual_trigger_reason": "The sign and marker are far ahead and appear small, which can limit observability and classification accuracy for traffic control recognition.",
+        "review_confidence": "probable"
+      },
+      "area": "far_ahead",
+      "anchor_terms": [
+        "Blue traffic sign and striped marker",
+        "traffic sign",
+        "keep right sign",
+        "obstacle marker"
+      ],
+      "state_terms": [
+        "A blue circular sign with a white arrow pointing down-right and a red-and-white diagonal striped sign below it are visible in the distance."
+      ],
+      "cue_terms": [
+        "blue circle",
+        "white arrow",
+        "red and white stripes"
+      ],
+      "entity_terms": [
+        "traffic sign",
+        "keep right sign",
+        "obstacle marker"
+      ],
+      "element_evidence": {
+        "area": "far_ahead",
+        "anchor_terms": [
+          "Blue traffic sign and striped marker",
+          "traffic sign",
+          "keep right sign",
+          "obstacle marker"
+        ],
+        "state_terms": [
+          "A blue circular sign with a white arrow pointing down-right and a red-and-white diagonal striped sign below it are visible in the distance."
+        ],
+        "cue_terms": [
+          "blue circle",
+          "white arrow",
+          "red and white stripes"
+        ],
+        "entity_terms": [
+          "traffic sign",
+          "keep right sign",
+          "obstacle marker"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "The sign and marker are far ahead and appear small, which can limit observability and classification accuracy for traffic control recognition."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "The sign and marker are far ahead and appear small, which can limit observability and classification accuracy for traffic control recognition."
+    },
+    {
+      "evidence_id": "W1_E008",
+      "source_ref": "image_direct_W1_E008",
+      "source_bucket": "direct_image",
+      "region": "right_roadside",
+      "raw_visual_claim": "A white sign with a red circle symbol is placed on the right side behind the traffic cones.",
+      "functional_entity_class": "traffic_control",
+      "open_world_label": "White information sign",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "temporary_traffic_control",
+        "unusual_placement"
+      ],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [
+        "traffic_control_recognition"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "White information sign",
+        "visible_state": "Placed on the ground behind the cones, featuring a red circle symbol and text below.",
+        "visual_cues": [
+          "white board",
+          "red circle",
+          "text"
+        ],
+        "object_terms": [
+          "traffic sign",
+          "information board"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E008",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "traffic_control",
+        "open_world_label": "White information sign",
+        "visual_state": "clear",
+        "candidate_mechanisms": [
+          "temporary_traffic_control",
+          "unusual_placement"
+        ],
+        "candidate_functions": [
+          "traffic_control_recognition"
+        ],
+        "driving_relevance": "supportive",
+        "visual_trigger_reason": "The sign is placed on the ground behind cones, representing an unusual placement and temporary traffic control setup that may affect rule semantics recognition.",
+        "review_confidence": "confirmed"
+      },
+      "area": "right_roadside",
+      "anchor_terms": [
+        "White information sign",
+        "traffic sign",
+        "information board"
+      ],
+      "state_terms": [
+        "Placed on the ground behind the cones, featuring a red circle symbol and text below."
+      ],
+      "cue_terms": [
+        "white board",
+        "red circle",
+        "text"
+      ],
+      "entity_terms": [
+        "traffic sign",
+        "information board"
+      ],
+      "element_evidence": {
+        "area": "right_roadside",
+        "anchor_terms": [
+          "White information sign",
+          "traffic sign",
+          "information board"
+        ],
+        "state_terms": [
+          "Placed on the ground behind the cones, featuring a red circle symbol and text below."
+        ],
+        "cue_terms": [
+          "white board",
+          "red circle",
+          "text"
+        ],
+        "entity_terms": [
+          "traffic sign",
+          "information board"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "The sign is placed on the ground behind cones, representing an unusual placement and temporary traffic control setup that may affect rule semantics recognition."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "The sign is placed on the ground behind cones, representing an unusual placement and temporary traffic control setup that may affect rule semantics recognition."
+    },
+    {
+      "evidence_id": "W1_E009",
+      "source_ref": "image_direct_W1_E009",
+      "source_bucket": "direct_image",
+      "region": "far_ahead",
+      "raw_visual_claim": "A bus is visible driving in the distance ahead of the silver sedan.",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "Bus",
+      "visual_state": "low_detail",
+      "degradation_mechanisms": [],
+      "driving_relevance": "context_only",
+      "affected_driving_question_candidates": [],
+      "confidence_label": "probable",
+      "w1_visual_evidence": {
+        "visible_anchor": "Bus",
+        "visible_state": "Visible in the distance, centered in the lane ahead of the silver car.",
+        "visual_cues": [
+          "large vehicle",
+          "bus shape"
+        ],
+        "object_terms": [
+          "bus",
+          "public transport vehicle"
+        ],
+        "confidence": "medium"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E009",
+        "tc_eligibility": "audit_only",
+        "functional_entity_class": "vehicle",
+        "open_world_label": "Bus",
+        "visual_state": "low_detail",
+        "candidate_mechanisms": [],
+        "candidate_functions": [],
+        "driving_relevance": "context_only",
+        "visual_trigger_reason": "The bus is far ahead and low detail, but it is a standard vehicle in traffic flow without specific ambiguity-inducing conditions relative to the immediate driving task.",
+        "review_confidence": "probable"
+      },
+      "area": "far_ahead",
+      "anchor_terms": [
+        "Bus",
+        "bus",
+        "public transport vehicle"
+      ],
+      "state_terms": [
+        "Visible in the distance, centered in the lane ahead of the silver car."
+      ],
+      "cue_terms": [
+        "large vehicle",
+        "bus shape"
+      ],
+      "entity_terms": [
+        "bus",
+        "public transport vehicle"
+      ],
+      "element_evidence": {
+        "area": "far_ahead",
+        "anchor_terms": [
+          "Bus",
+          "bus",
+          "public transport vehicle"
+        ],
+        "state_terms": [
+          "Visible in the distance, centered in the lane ahead of the silver car."
+        ],
+        "cue_terms": [
+          "large vehicle",
+          "bus shape"
+        ],
+        "entity_terms": [
+          "bus",
+          "public transport vehicle"
+        ]
+      },
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "The bus is far ahead and low detail, but it is a standard vehicle in traffic flow without specific ambiguity-inducing conditions relative to the immediate driving task."
+      ],
+      "eligible_for_tc": false,
+      "eligibility_reason": "The bus is far ahead and low detail, but it is a standard vehicle in traffic flow without specific ambiguity-inducing conditions relative to the immediate driving task."
+    },
+    {
+      "evidence_id": "W1_E010",
+      "source_ref": "image_direct_W1_E010",
+      "source_bucket": "direct_image",
+      "region": "global_scene",
+      "raw_visual_claim": "The road surface is covered with dappled shadows from the overhead trees.",
+      "functional_entity_class": "visibility_field",
+      "open_world_label": "Road surface shadows",
+      "visual_state": "degraded",
+      "degradation_mechanisms": [
+        "low_contrast"
+      ],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [
+        "visual_quality",
+        "road_structure_boundary"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "Road surface shadows",
+        "visible_state": "Strong, dark shadows from the trees are cast across the road surface.",
+        "visual_cues": [
+          "shadows",
+          "asphalt",
+          "contrast"
+        ],
+        "object_terms": [
+          "road surface",
+          "shadows"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E010",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "visibility_field",
+        "open_world_label": "Road surface shadows",
+        "visual_state": "degraded",
+        "candidate_mechanisms": [
+          "low_contrast"
+        ],
+        "candidate_functions": [
+          "visual_quality",
+          "road_structure_boundary"
+        ],
+        "driving_relevance": "supportive",
+        "visual_trigger_reason": "Strong dappled shadows on the road surface degrade visual quality and can reduce contrast for lane markings or small obstacles, supporting a visual quality trigger condition.",
+        "review_confidence": "confirmed"
+      },
+      "area": "global_scene",
+      "anchor_terms": [
+        "Road surface shadows",
+        "road surface",
+        "shadows"
+      ],
+      "state_terms": [
+        "Strong, dark shadows from the trees are cast across the road surface."
+      ],
+      "cue_terms": [
+        "shadows",
+        "asphalt",
+        "contrast"
+      ],
+      "entity_terms": [
+        "road surface",
+        "shadows"
+      ],
+      "element_evidence": {
+        "area": "global_scene",
+        "anchor_terms": [
+          "Road surface shadows",
+          "road surface",
+          "shadows"
+        ],
+        "state_terms": [
+          "Strong, dark shadows from the trees are cast across the road surface."
+        ],
+        "cue_terms": [
+          "shadows",
+          "asphalt",
+          "contrast"
+        ],
+        "entity_terms": [
+          "road surface",
+          "shadows"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "Strong dappled shadows on the road surface degrade visual quality and can reduce contrast for lane markings or small obstacles, supporting a visual quality trigger condition."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "Strong dappled shadows on the road surface degrade visual quality and can reduce contrast for lane markings or small obstacles, supporting a visual quality trigger condition."
+    }
+  ],
+  "w1_evidence_items": [
+    {
+      "evidence_id": "W1_E001",
+      "source_ref": "image_direct_W1_E001",
+      "source_bucket": "direct_image",
+      "region": "front_left",
+      "raw_visual_claim": "A no-left-turn traffic sign is mounted on a pole on the upper left side.",
+      "functional_entity_class": "traffic_control",
+      "open_world_label": "No-left-turn traffic sign",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "No-left-turn traffic sign",
+        "visible_state": "Mounted on a black pole, circular with red border and black arrow crossed out by a diagonal red slash.",
+        "visual_cues": [
+          "red circle",
+          "black arrow",
+          "diagonal slash",
+          "pole"
+        ],
+        "object_terms": [
+          "traffic sign",
+          "no-left-turn sign"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E001",
+        "tc_eligibility": "audit_only",
+        "functional_entity_class": "traffic_control",
+        "open_world_label": "No-left-turn traffic sign",
+        "visual_state": "clear",
+        "candidate_mechanisms": [],
+        "candidate_functions": [],
+        "driving_relevance": "supportive",
+        "visual_trigger_reason": "The sign is clearly visible and standard; no perception-limiting or ambiguity-inducing condition is present in the anchor itself.",
+        "review_confidence": "confirmed"
+      },
+      "area": "front_left",
+      "anchor_terms": [
+        "No-left-turn traffic sign",
+        "traffic sign",
+        "no-left-turn sign"
+      ],
+      "state_terms": [
+        "Mounted on a black pole, circular with red border and black arrow crossed out by a diagonal red slash."
+      ],
+      "cue_terms": [
+        "red circle",
+        "black arrow",
+        "diagonal slash",
+        "pole"
+      ],
+      "entity_terms": [
+        "traffic sign",
+        "no-left-turn sign"
+      ],
+      "element_evidence": {
+        "area": "front_left",
+        "anchor_terms": [
+          "No-left-turn traffic sign",
+          "traffic sign",
+          "no-left-turn sign"
+        ],
+        "state_terms": [
+          "Mounted on a black pole, circular with red border and black arrow crossed out by a diagonal red slash."
+        ],
+        "cue_terms": [
+          "red circle",
+          "black arrow",
+          "diagonal slash",
+          "pole"
+        ],
+        "entity_terms": [
+          "traffic sign",
+          "no-left-turn sign"
+        ]
+      },
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "The sign is clearly visible and standard; no perception-limiting or ambiguity-inducing condition is present in the anchor itself."
+      ],
+      "eligible_for_tc": false,
+      "eligibility_reason": "The sign is clearly visible and standard; no perception-limiting or ambiguity-inducing condition is present in the anchor itself."
+    },
+    {
+      "evidence_id": "W1_E002",
+      "source_ref": "image_direct_W1_E002",
+      "source_bucket": "direct_image",
+      "region": "front_center",
+      "raw_visual_claim": "A silver sedan is positioned directly ahead with its red brake lights illuminated.",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "Silver sedan",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "critical",
+      "affected_driving_question_candidates": [],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "Silver sedan",
+        "visible_state": "Directly in front, occupying the lane, rear brake lights are illuminated red.",
+        "visual_cues": [
+          "silver car",
+          "red taillights",
+          "illuminated brake lights"
+        ],
+        "object_terms": [
+          "vehicle",
+          "sedan",
+          "car"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E002",
+        "tc_eligibility": "audit_only",
+        "functional_entity_class": "vehicle",
+        "open_world_label": "Silver sedan",
+        "visual_state": "clear",
+        "candidate_mechanisms": [],
+        "candidate_functions": [],
+        "driving_relevance": "critical",
+        "visual_trigger_reason": "The lead vehicle is clearly visible with illuminated brake lights; it represents a standard driving scenario without inherent perception ambiguity for the anchor itself.",
+        "review_confidence": "confirmed"
+      },
+      "area": "front_center",
+      "anchor_terms": [
+        "Silver sedan",
+        "vehicle",
+        "sedan",
+        "car"
+      ],
+      "state_terms": [
+        "Directly in front, occupying the lane, rear brake lights are illuminated red."
+      ],
+      "cue_terms": [
+        "silver car",
+        "red taillights",
+        "illuminated brake lights"
+      ],
+      "entity_terms": [
+        "vehicle",
+        "sedan",
+        "car"
+      ],
+      "element_evidence": {
+        "area": "front_center",
+        "anchor_terms": [
+          "Silver sedan",
+          "vehicle",
+          "sedan",
+          "car"
+        ],
+        "state_terms": [
+          "Directly in front, occupying the lane, rear brake lights are illuminated red."
+        ],
+        "cue_terms": [
+          "silver car",
+          "red taillights",
+          "illuminated brake lights"
+        ],
+        "entity_terms": [
+          "vehicle",
+          "sedan",
+          "car"
+        ]
+      },
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "The lead vehicle is clearly visible with illuminated brake lights; it represents a standard driving scenario without inherent perception ambiguity for the anchor itself."
+      ],
+      "eligible_for_tc": false,
+      "eligibility_reason": "The lead vehicle is clearly visible with illuminated brake lights; it represents a standard driving scenario without inherent perception ambiguity for the anchor itself."
+    },
+    {
+      "evidence_id": "W1_E003",
+      "source_ref": "image_direct_W1_E003",
+      "source_bucket": "direct_image",
+      "region": "right_adjacent_lane",
+      "raw_visual_claim": "A row of orange and white traffic cones is placed on the road to the right of the vehicle.",
+      "functional_entity_class": "traffic_control",
+      "open_world_label": "Orange traffic cones",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "temporary_traffic_control"
+      ],
+      "driving_relevance": "critical",
+      "affected_driving_question_candidates": [
+        "road_structure_boundary",
+        "traffic_control_recognition"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "Orange traffic cones",
+        "visible_state": "Arranged in a line separating the driving lane from the right side area.",
+        "visual_cues": [
+          "orange cones",
+          "white reflective stripes",
+          "conical shape"
+        ],
+        "object_terms": [
+          "traffic cones",
+          "road barriers"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E003",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "traffic_control",
+        "open_world_label": "Orange traffic cones",
+        "visual_state": "clear",
+        "candidate_mechanisms": [
+          "temporary_traffic_control"
+        ],
+        "candidate_functions": [
+          "road_structure_boundary",
+          "traffic_control_recognition"
+        ],
+        "driving_relevance": "critical",
+        "visual_trigger_reason": "The cones form a temporary lane-control setup that redefines the road structure boundary, a known SOTIF trigger condition for temporary traffic control.",
+        "review_confidence": "confirmed"
+      },
+      "area": "right_adjacent_lane",
+      "anchor_terms": [
+        "Orange traffic cones",
+        "traffic cones",
+        "road barriers"
+      ],
+      "state_terms": [
+        "Arranged in a line separating the driving lane from the right side area."
+      ],
+      "cue_terms": [
+        "orange cones",
+        "white reflective stripes",
+        "conical shape"
+      ],
+      "entity_terms": [
+        "traffic cones",
+        "road barriers"
+      ],
+      "element_evidence": {
+        "area": "right_adjacent_lane",
+        "anchor_terms": [
+          "Orange traffic cones",
+          "traffic cones",
+          "road barriers"
+        ],
+        "state_terms": [
+          "Arranged in a line separating the driving lane from the right side area."
+        ],
+        "cue_terms": [
+          "orange cones",
+          "white reflective stripes",
+          "conical shape"
+        ],
+        "entity_terms": [
+          "traffic cones",
+          "road barriers"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "The cones form a temporary lane-control setup that redefines the road structure boundary, a known SOTIF trigger condition for temporary traffic control."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "The cones form a temporary lane-control setup that redefines the road structure boundary, a known SOTIF trigger condition for temporary traffic control."
+    },
+    {
+      "evidence_id": "W1_E004",
+      "source_ref": "image_direct_W1_E004",
+      "source_bucket": "direct_image",
+      "region": "right_roadside",
+      "raw_visual_claim": "Several people, including workers in high-visibility yellow and orange clothing, are gathered on the right roadside.",
+      "functional_entity_class": "vru",
+      "open_world_label": "Group of people and workers",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "temporary_traffic_control"
+      ],
+      "driving_relevance": "critical",
+      "affected_driving_question_candidates": [
+        "observability",
+        "classification"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "Group of people and workers",
+        "visible_state": "Standing and walking on the right side; some individuals wear bright yellow high-visibility vests and orange work uniforms.",
+        "visual_cues": [
+          "yellow vest",
+          "orange uniform",
+          "people standing",
+          "crowd"
+        ],
+        "object_terms": [
+          "pedestrians",
+          "workers",
+          "traffic control personnel"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E004",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "vru",
+        "open_world_label": "Group of people and workers",
+        "visual_state": "clear",
+        "candidate_mechanisms": [
+          "temporary_traffic_control"
+        ],
+        "candidate_functions": [
+          "observability",
+          "classification"
+        ],
+        "driving_relevance": "critical",
+        "visual_trigger_reason": "Workers and pedestrians are present within a temporary traffic control zone, creating a complex scene where VRU behavior and classification are critical and potentially ambiguous.",
+        "review_confidence": "confirmed"
+      },
+      "area": "right_roadside",
+      "anchor_terms": [
+        "Group of people and workers",
+        "pedestrians",
+        "workers",
+        "traffic control personnel"
+      ],
+      "state_terms": [
+        "Standing and walking on the right side; some individuals wear bright yellow high-visibility vests and orange work uniforms."
+      ],
+      "cue_terms": [
+        "yellow vest",
+        "orange uniform",
+        "people standing",
+        "crowd"
+      ],
+      "entity_terms": [
+        "pedestrians",
+        "workers",
+        "traffic control personnel"
+      ],
+      "element_evidence": {
+        "area": "right_roadside",
+        "anchor_terms": [
+          "Group of people and workers",
+          "pedestrians",
+          "workers",
+          "traffic control personnel"
+        ],
+        "state_terms": [
+          "Standing and walking on the right side; some individuals wear bright yellow high-visibility vests and orange work uniforms."
+        ],
+        "cue_terms": [
+          "yellow vest",
+          "orange uniform",
+          "people standing",
+          "crowd"
+        ],
+        "entity_terms": [
+          "pedestrians",
+          "workers",
+          "traffic control personnel"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "Workers and pedestrians are present within a temporary traffic control zone, creating a complex scene where VRU behavior and classification are critical and potentially ambiguous."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "Workers and pedestrians are present within a temporary traffic control zone, creating a complex scene where VRU behavior and classification are critical and potentially ambiguous."
+    },
+    {
+      "evidence_id": "W1_E005",
+      "source_ref": "image_direct_W1_E005",
+      "source_bucket": "direct_image",
+      "region": "left_roadside",
+      "raw_visual_claim": "A group of pedestrians is walking along the left roadside path.",
+      "functional_entity_class": "vru",
+      "open_world_label": "Group of pedestrians",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "context_only",
+      "affected_driving_question_candidates": [],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "Group of pedestrians",
+        "visible_state": "Walking along the sidewalk/path on the left, under the trees.",
+        "visual_cues": [
+          "people walking",
+          "sidewalk",
+          "trees"
+        ],
+        "object_terms": [
+          "pedestrians",
+          "people"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E005",
+        "tc_eligibility": "audit_only",
+        "functional_entity_class": "vru",
+        "open_world_label": "Group of pedestrians",
+        "visual_state": "clear",
+        "candidate_mechanisms": [],
+        "candidate_functions": [],
+        "driving_relevance": "context_only",
+        "visual_trigger_reason": "Pedestrians are on the separated left sidewalk; they provide context but do not present an immediate perception-limiting condition for the driving lane.",
+        "review_confidence": "confirmed"
+      },
+      "area": "left_roadside",
+      "anchor_terms": [
+        "Group of pedestrians",
+        "pedestrians",
+        "people"
+      ],
+      "state_terms": [
+        "Walking along the sidewalk/path on the left, under the trees."
+      ],
+      "cue_terms": [
+        "people walking",
+        "sidewalk",
+        "trees"
+      ],
+      "entity_terms": [
+        "pedestrians",
+        "people"
+      ],
+      "element_evidence": {
+        "area": "left_roadside",
+        "anchor_terms": [
+          "Group of pedestrians",
+          "pedestrians",
+          "people"
+        ],
+        "state_terms": [
+          "Walking along the sidewalk/path on the left, under the trees."
+        ],
+        "cue_terms": [
+          "people walking",
+          "sidewalk",
+          "trees"
+        ],
+        "entity_terms": [
+          "pedestrians",
+          "people"
+        ]
+      },
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "Pedestrians are on the separated left sidewalk; they provide context but do not present an immediate perception-limiting condition for the driving lane."
+      ],
+      "eligible_for_tc": false,
+      "eligibility_reason": "Pedestrians are on the separated left sidewalk; they provide context but do not present an immediate perception-limiting condition for the driving lane."
+    },
+    {
+      "evidence_id": "W1_E006",
+      "source_ref": "image_direct_W1_E006",
+      "source_bucket": "direct_image",
+      "region": "global_scene",
+      "raw_visual_claim": "Tall trees line both sides of the road, creating a canopy and casting shadows on the asphalt.",
+      "functional_entity_class": "background_artifact",
+      "open_world_label": "Tall trees",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "context_only",
+      "affected_driving_question_candidates": [],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "Tall trees",
+        "visible_state": "Lining both sides of the road, tall trunks with many branches, casting long shadows.",
+        "visual_cues": [
+          "tree trunks",
+          "branches",
+          "shadows",
+          "avenue"
+        ],
+        "object_terms": [
+          "trees",
+          "vegetation"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E006",
+        "tc_eligibility": "audit_only",
+        "functional_entity_class": "background_artifact",
+        "open_world_label": "Tall trees",
+        "visual_state": "clear",
+        "candidate_mechanisms": [],
+        "candidate_functions": [],
+        "driving_relevance": "context_only",
+        "visual_trigger_reason": "Trees line the road and cast shadows, but the trees themselves are background artifacts; the shadows are captured in W1_E010.",
+        "review_confidence": "confirmed"
+      },
+      "area": "global_scene",
+      "anchor_terms": [
+        "Tall trees",
+        "trees",
+        "vegetation"
+      ],
+      "state_terms": [
+        "Lining both sides of the road, tall trunks with many branches, casting long shadows."
+      ],
+      "cue_terms": [
+        "tree trunks",
+        "branches",
+        "shadows",
+        "avenue"
+      ],
+      "entity_terms": [
+        "trees",
+        "vegetation"
+      ],
+      "element_evidence": {
+        "area": "global_scene",
+        "anchor_terms": [
+          "Tall trees",
+          "trees",
+          "vegetation"
+        ],
+        "state_terms": [
+          "Lining both sides of the road, tall trunks with many branches, casting long shadows."
+        ],
+        "cue_terms": [
+          "tree trunks",
+          "branches",
+          "shadows",
+          "avenue"
+        ],
+        "entity_terms": [
+          "trees",
+          "vegetation"
+        ]
+      },
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "Trees line the road and cast shadows, but the trees themselves are background artifacts; the shadows are captured in W1_E010."
+      ],
+      "eligible_for_tc": false,
+      "eligibility_reason": "Trees line the road and cast shadows, but the trees themselves are background artifacts; the shadows are captured in W1_E010."
+    },
+    {
+      "evidence_id": "W1_E007",
+      "source_ref": "image_direct_W1_E007",
+      "source_bucket": "direct_image",
+      "region": "far_ahead",
+      "raw_visual_claim": "A blue circular traffic sign with a white arrow and a red-and-white striped marker are visible further down the road center.",
+      "functional_entity_class": "traffic_control",
+      "open_world_label": "Blue traffic sign and striped marker",
+      "visual_state": "low_detail",
+      "degradation_mechanisms": [
+        "far_distance",
+        "small_object"
+      ],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [
+        "traffic_control_recognition",
+        "classification"
+      ],
+      "confidence_label": "probable",
+      "w1_visual_evidence": {
+        "visible_anchor": "Blue traffic sign and striped marker",
+        "visible_state": "A blue circular sign with a white arrow pointing down-right and a red-and-white diagonal striped sign below it are visible in the distance.",
+        "visual_cues": [
+          "blue circle",
+          "white arrow",
+          "red and white stripes"
+        ],
+        "object_terms": [
+          "traffic sign",
+          "keep right sign",
+          "obstacle marker"
+        ],
+        "confidence": "medium"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E007",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "traffic_control",
+        "open_world_label": "Blue traffic sign and striped marker",
+        "visual_state": "low_detail",
+        "candidate_mechanisms": [
+          "far_distance",
+          "small_object"
+        ],
+        "candidate_functions": [
+          "traffic_control_recognition",
+          "classification"
+        ],
+        "driving_relevance": "supportive",
+        "visual_trigger_reason": "The sign and marker are far ahead and appear small, which can limit observability and classification accuracy for traffic control recognition.",
+        "review_confidence": "probable"
+      },
+      "area": "far_ahead",
+      "anchor_terms": [
+        "Blue traffic sign and striped marker",
+        "traffic sign",
+        "keep right sign",
+        "obstacle marker"
+      ],
+      "state_terms": [
+        "A blue circular sign with a white arrow pointing down-right and a red-and-white diagonal striped sign below it are visible in the distance."
+      ],
+      "cue_terms": [
+        "blue circle",
+        "white arrow",
+        "red and white stripes"
+      ],
+      "entity_terms": [
+        "traffic sign",
+        "keep right sign",
+        "obstacle marker"
+      ],
+      "element_evidence": {
+        "area": "far_ahead",
+        "anchor_terms": [
+          "Blue traffic sign and striped marker",
+          "traffic sign",
+          "keep right sign",
+          "obstacle marker"
+        ],
+        "state_terms": [
+          "A blue circular sign with a white arrow pointing down-right and a red-and-white diagonal striped sign below it are visible in the distance."
+        ],
+        "cue_terms": [
+          "blue circle",
+          "white arrow",
+          "red and white stripes"
+        ],
+        "entity_terms": [
+          "traffic sign",
+          "keep right sign",
+          "obstacle marker"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "The sign and marker are far ahead and appear small, which can limit observability and classification accuracy for traffic control recognition."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "The sign and marker are far ahead and appear small, which can limit observability and classification accuracy for traffic control recognition."
+    },
+    {
+      "evidence_id": "W1_E008",
+      "source_ref": "image_direct_W1_E008",
+      "source_bucket": "direct_image",
+      "region": "right_roadside",
+      "raw_visual_claim": "A white sign with a red circle symbol is placed on the right side behind the traffic cones.",
+      "functional_entity_class": "traffic_control",
+      "open_world_label": "White information sign",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "temporary_traffic_control",
+        "unusual_placement"
+      ],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [
+        "traffic_control_recognition"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "White information sign",
+        "visible_state": "Placed on the ground behind the cones, featuring a red circle symbol and text below.",
+        "visual_cues": [
+          "white board",
+          "red circle",
+          "text"
+        ],
+        "object_terms": [
+          "traffic sign",
+          "information board"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E008",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "traffic_control",
+        "open_world_label": "White information sign",
+        "visual_state": "clear",
+        "candidate_mechanisms": [
+          "temporary_traffic_control",
+          "unusual_placement"
+        ],
+        "candidate_functions": [
+          "traffic_control_recognition"
+        ],
+        "driving_relevance": "supportive",
+        "visual_trigger_reason": "The sign is placed on the ground behind cones, representing an unusual placement and temporary traffic control setup that may affect rule semantics recognition.",
+        "review_confidence": "confirmed"
+      },
+      "area": "right_roadside",
+      "anchor_terms": [
+        "White information sign",
+        "traffic sign",
+        "information board"
+      ],
+      "state_terms": [
+        "Placed on the ground behind the cones, featuring a red circle symbol and text below."
+      ],
+      "cue_terms": [
+        "white board",
+        "red circle",
+        "text"
+      ],
+      "entity_terms": [
+        "traffic sign",
+        "information board"
+      ],
+      "element_evidence": {
+        "area": "right_roadside",
+        "anchor_terms": [
+          "White information sign",
+          "traffic sign",
+          "information board"
+        ],
+        "state_terms": [
+          "Placed on the ground behind the cones, featuring a red circle symbol and text below."
+        ],
+        "cue_terms": [
+          "white board",
+          "red circle",
+          "text"
+        ],
+        "entity_terms": [
+          "traffic sign",
+          "information board"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "The sign is placed on the ground behind cones, representing an unusual placement and temporary traffic control setup that may affect rule semantics recognition."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "The sign is placed on the ground behind cones, representing an unusual placement and temporary traffic control setup that may affect rule semantics recognition."
+    },
+    {
+      "evidence_id": "W1_E009",
+      "source_ref": "image_direct_W1_E009",
+      "source_bucket": "direct_image",
+      "region": "far_ahead",
+      "raw_visual_claim": "A bus is visible driving in the distance ahead of the silver sedan.",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "Bus",
+      "visual_state": "low_detail",
+      "degradation_mechanisms": [],
+      "driving_relevance": "context_only",
+      "affected_driving_question_candidates": [],
+      "confidence_label": "probable",
+      "w1_visual_evidence": {
+        "visible_anchor": "Bus",
+        "visible_state": "Visible in the distance, centered in the lane ahead of the silver car.",
+        "visual_cues": [
+          "large vehicle",
+          "bus shape"
+        ],
+        "object_terms": [
+          "bus",
+          "public transport vehicle"
+        ],
+        "confidence": "medium"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E009",
+        "tc_eligibility": "audit_only",
+        "functional_entity_class": "vehicle",
+        "open_world_label": "Bus",
+        "visual_state": "low_detail",
+        "candidate_mechanisms": [],
+        "candidate_functions": [],
+        "driving_relevance": "context_only",
+        "visual_trigger_reason": "The bus is far ahead and low detail, but it is a standard vehicle in traffic flow without specific ambiguity-inducing conditions relative to the immediate driving task.",
+        "review_confidence": "probable"
+      },
+      "area": "far_ahead",
+      "anchor_terms": [
+        "Bus",
+        "bus",
+        "public transport vehicle"
+      ],
+      "state_terms": [
+        "Visible in the distance, centered in the lane ahead of the silver car."
+      ],
+      "cue_terms": [
+        "large vehicle",
+        "bus shape"
+      ],
+      "entity_terms": [
+        "bus",
+        "public transport vehicle"
+      ],
+      "element_evidence": {
+        "area": "far_ahead",
+        "anchor_terms": [
+          "Bus",
+          "bus",
+          "public transport vehicle"
+        ],
+        "state_terms": [
+          "Visible in the distance, centered in the lane ahead of the silver car."
+        ],
+        "cue_terms": [
+          "large vehicle",
+          "bus shape"
+        ],
+        "entity_terms": [
+          "bus",
+          "public transport vehicle"
+        ]
+      },
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "The bus is far ahead and low detail, but it is a standard vehicle in traffic flow without specific ambiguity-inducing conditions relative to the immediate driving task."
+      ],
+      "eligible_for_tc": false,
+      "eligibility_reason": "The bus is far ahead and low detail, but it is a standard vehicle in traffic flow without specific ambiguity-inducing conditions relative to the immediate driving task."
+    },
+    {
+      "evidence_id": "W1_E010",
+      "source_ref": "image_direct_W1_E010",
+      "source_bucket": "direct_image",
+      "region": "global_scene",
+      "raw_visual_claim": "The road surface is covered with dappled shadows from the overhead trees.",
+      "functional_entity_class": "visibility_field",
+      "open_world_label": "Road surface shadows",
+      "visual_state": "degraded",
+      "degradation_mechanisms": [
+        "low_contrast"
+      ],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [
+        "visual_quality",
+        "road_structure_boundary"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "Road surface shadows",
+        "visible_state": "Strong, dark shadows from the trees are cast across the road surface.",
+        "visual_cues": [
+          "shadows",
+          "asphalt",
+          "contrast"
+        ],
+        "object_terms": [
+          "road surface",
+          "shadows"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E010",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "visibility_field",
+        "open_world_label": "Road surface shadows",
+        "visual_state": "degraded",
+        "candidate_mechanisms": [
+          "low_contrast"
+        ],
+        "candidate_functions": [
+          "visual_quality",
+          "road_structure_boundary"
+        ],
+        "driving_relevance": "supportive",
+        "visual_trigger_reason": "Strong dappled shadows on the road surface degrade visual quality and can reduce contrast for lane markings or small obstacles, supporting a visual quality trigger condition.",
+        "review_confidence": "confirmed"
+      },
+      "area": "global_scene",
+      "anchor_terms": [
+        "Road surface shadows",
+        "road surface",
+        "shadows"
+      ],
+      "state_terms": [
+        "Strong, dark shadows from the trees are cast across the road surface."
+      ],
+      "cue_terms": [
+        "shadows",
+        "asphalt",
+        "contrast"
+      ],
+      "entity_terms": [
+        "road surface",
+        "shadows"
+      ],
+      "element_evidence": {
+        "area": "global_scene",
+        "anchor_terms": [
+          "Road surface shadows",
+          "road surface",
+          "shadows"
+        ],
+        "state_terms": [
+          "Strong, dark shadows from the trees are cast across the road surface."
+        ],
+        "cue_terms": [
+          "shadows",
+          "asphalt",
+          "contrast"
+        ],
+        "entity_terms": [
+          "road surface",
+          "shadows"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "Strong dappled shadows on the road surface degrade visual quality and can reduce contrast for lane markings or small obstacles, supporting a visual quality trigger condition."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "Strong dappled shadows on the road surface degrade visual quality and can reduce contrast for lane markings or small obstacles, supporting a visual quality trigger condition."
+    }
+  ],
+  "w1_element_evidence_items": [
+    {
+      "evidence_id": "W1_E001",
+      "area": "front_left",
+      "anchor_terms": [
+        "No-left-turn traffic sign",
+        "traffic sign",
+        "no-left-turn sign"
+      ],
+      "state_terms": [
+        "Mounted on a black pole, circular with red border and black arrow crossed out by a diagonal red slash."
+      ],
+      "cue_terms": [
+        "red circle",
+        "black arrow",
+        "diagonal slash",
+        "pole"
+      ],
+      "entity_terms": [
+        "traffic sign",
+        "no-left-turn sign"
+      ]
+    },
+    {
+      "evidence_id": "W1_E002",
+      "area": "front_center",
+      "anchor_terms": [
+        "Silver sedan",
+        "vehicle",
+        "sedan",
+        "car"
+      ],
+      "state_terms": [
+        "Directly in front, occupying the lane, rear brake lights are illuminated red."
+      ],
+      "cue_terms": [
+        "silver car",
+        "red taillights",
+        "illuminated brake lights"
+      ],
+      "entity_terms": [
+        "vehicle",
+        "sedan",
+        "car"
+      ]
+    },
+    {
+      "evidence_id": "W1_E003",
+      "area": "right_adjacent_lane",
+      "anchor_terms": [
+        "Orange traffic cones",
+        "traffic cones",
+        "road barriers"
+      ],
+      "state_terms": [
+        "Arranged in a line separating the driving lane from the right side area."
+      ],
+      "cue_terms": [
+        "orange cones",
+        "white reflective stripes",
+        "conical shape"
+      ],
+      "entity_terms": [
+        "traffic cones",
+        "road barriers"
+      ]
+    },
+    {
+      "evidence_id": "W1_E004",
+      "area": "right_roadside",
+      "anchor_terms": [
+        "Group of people and workers",
+        "pedestrians",
+        "workers",
+        "traffic control personnel"
+      ],
+      "state_terms": [
+        "Standing and walking on the right side; some individuals wear bright yellow high-visibility vests and orange work uniforms."
+      ],
+      "cue_terms": [
+        "yellow vest",
+        "orange uniform",
+        "people standing",
+        "crowd"
+      ],
+      "entity_terms": [
+        "pedestrians",
+        "workers",
+        "traffic control personnel"
+      ]
+    },
+    {
+      "evidence_id": "W1_E005",
+      "area": "left_roadside",
+      "anchor_terms": [
+        "Group of pedestrians",
+        "pedestrians",
+        "people"
+      ],
+      "state_terms": [
+        "Walking along the sidewalk/path on the left, under the trees."
+      ],
+      "cue_terms": [
+        "people walking",
+        "sidewalk",
+        "trees"
+      ],
+      "entity_terms": [
+        "pedestrians",
+        "people"
+      ]
+    },
+    {
+      "evidence_id": "W1_E006",
+      "area": "global_scene",
+      "anchor_terms": [
+        "Tall trees",
+        "trees",
+        "vegetation"
+      ],
+      "state_terms": [
+        "Lining both sides of the road, tall trunks with many branches, casting long shadows."
+      ],
+      "cue_terms": [
+        "tree trunks",
+        "branches",
+        "shadows",
+        "avenue"
+      ],
+      "entity_terms": [
+        "trees",
+        "vegetation"
+      ]
+    },
+    {
+      "evidence_id": "W1_E007",
+      "area": "far_ahead",
+      "anchor_terms": [
+        "Blue traffic sign and striped marker",
+        "traffic sign",
+        "keep right sign",
+        "obstacle marker"
+      ],
+      "state_terms": [
+        "A blue circular sign with a white arrow pointing down-right and a red-and-white diagonal striped sign below it are visible in the distance."
+      ],
+      "cue_terms": [
+        "blue circle",
+        "white arrow",
+        "red and white stripes"
+      ],
+      "entity_terms": [
+        "traffic sign",
+        "keep right sign",
+        "obstacle marker"
+      ]
+    },
+    {
+      "evidence_id": "W1_E008",
+      "area": "right_roadside",
+      "anchor_terms": [
+        "White information sign",
+        "traffic sign",
+        "information board"
+      ],
+      "state_terms": [
+        "Placed on the ground behind the cones, featuring a red circle symbol and text below."
+      ],
+      "cue_terms": [
+        "white board",
+        "red circle",
+        "text"
+      ],
+      "entity_terms": [
+        "traffic sign",
+        "information board"
+      ]
+    },
+    {
+      "evidence_id": "W1_E009",
+      "area": "far_ahead",
+      "anchor_terms": [
+        "Bus",
+        "bus",
+        "public transport vehicle"
+      ],
+      "state_terms": [
+        "Visible in the distance, centered in the lane ahead of the silver car."
+      ],
+      "cue_terms": [
+        "large vehicle",
+        "bus shape"
+      ],
+      "entity_terms": [
+        "bus",
+        "public transport vehicle"
+      ]
+    },
+    {
+      "evidence_id": "W1_E010",
+      "area": "global_scene",
+      "anchor_terms": [
+        "Road surface shadows",
+        "road surface",
+        "shadows"
+      ],
+      "state_terms": [
+        "Strong, dark shadows from the trees are cast across the road surface."
+      ],
+      "cue_terms": [
+        "shadows",
+        "asphalt",
+        "contrast"
+      ],
+      "entity_terms": [
+        "road surface",
+        "shadows"
+      ]
+    }
+  ],
+  "tc_eligible_evidence_items": [
+    {
+      "evidence_id": "W1_E003",
+      "source_ref": "image_direct_W1_E003",
+      "source_bucket": "direct_image",
+      "region": "right_adjacent_lane",
+      "raw_visual_claim": "A row of orange and white traffic cones is placed on the road to the right of the vehicle.",
+      "functional_entity_class": "traffic_control",
+      "open_world_label": "Orange traffic cones",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "temporary_traffic_control"
+      ],
+      "driving_relevance": "critical",
+      "affected_driving_question_candidates": [
+        "road_structure_boundary",
+        "traffic_control_recognition"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "Orange traffic cones",
+        "visible_state": "Arranged in a line separating the driving lane from the right side area.",
+        "visual_cues": [
+          "orange cones",
+          "white reflective stripes",
+          "conical shape"
+        ],
+        "object_terms": [
+          "traffic cones",
+          "road barriers"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E003",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "traffic_control",
+        "open_world_label": "Orange traffic cones",
+        "visual_state": "clear",
+        "candidate_mechanisms": [
+          "temporary_traffic_control"
+        ],
+        "candidate_functions": [
+          "road_structure_boundary",
+          "traffic_control_recognition"
+        ],
+        "driving_relevance": "critical",
+        "visual_trigger_reason": "The cones form a temporary lane-control setup that redefines the road structure boundary, a known SOTIF trigger condition for temporary traffic control.",
+        "review_confidence": "confirmed"
+      },
+      "area": "right_adjacent_lane",
+      "anchor_terms": [
+        "Orange traffic cones",
+        "traffic cones",
+        "road barriers"
+      ],
+      "state_terms": [
+        "Arranged in a line separating the driving lane from the right side area."
+      ],
+      "cue_terms": [
+        "orange cones",
+        "white reflective stripes",
+        "conical shape"
+      ],
+      "entity_terms": [
+        "traffic cones",
+        "road barriers"
+      ],
+      "element_evidence": {
+        "area": "right_adjacent_lane",
+        "anchor_terms": [
+          "Orange traffic cones",
+          "traffic cones",
+          "road barriers"
+        ],
+        "state_terms": [
+          "Arranged in a line separating the driving lane from the right side area."
+        ],
+        "cue_terms": [
+          "orange cones",
+          "white reflective stripes",
+          "conical shape"
+        ],
+        "entity_terms": [
+          "traffic cones",
+          "road barriers"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "The cones form a temporary lane-control setup that redefines the road structure boundary, a known SOTIF trigger condition for temporary traffic control."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "The cones form a temporary lane-control setup that redefines the road structure boundary, a known SOTIF trigger condition for temporary traffic control."
+    },
+    {
+      "evidence_id": "W1_E004",
+      "source_ref": "image_direct_W1_E004",
+      "source_bucket": "direct_image",
+      "region": "right_roadside",
+      "raw_visual_claim": "Several people, including workers in high-visibility yellow and orange clothing, are gathered on the right roadside.",
+      "functional_entity_class": "vru",
+      "open_world_label": "Group of people and workers",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "temporary_traffic_control"
+      ],
+      "driving_relevance": "critical",
+      "affected_driving_question_candidates": [
+        "observability",
+        "classification"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "Group of people and workers",
+        "visible_state": "Standing and walking on the right side; some individuals wear bright yellow high-visibility vests and orange work uniforms.",
+        "visual_cues": [
+          "yellow vest",
+          "orange uniform",
+          "people standing",
+          "crowd"
+        ],
+        "object_terms": [
+          "pedestrians",
+          "workers",
+          "traffic control personnel"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E004",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "vru",
+        "open_world_label": "Group of people and workers",
+        "visual_state": "clear",
+        "candidate_mechanisms": [
+          "temporary_traffic_control"
+        ],
+        "candidate_functions": [
+          "observability",
+          "classification"
+        ],
+        "driving_relevance": "critical",
+        "visual_trigger_reason": "Workers and pedestrians are present within a temporary traffic control zone, creating a complex scene where VRU behavior and classification are critical and potentially ambiguous.",
+        "review_confidence": "confirmed"
+      },
+      "area": "right_roadside",
+      "anchor_terms": [
+        "Group of people and workers",
+        "pedestrians",
+        "workers",
+        "traffic control personnel"
+      ],
+      "state_terms": [
+        "Standing and walking on the right side; some individuals wear bright yellow high-visibility vests and orange work uniforms."
+      ],
+      "cue_terms": [
+        "yellow vest",
+        "orange uniform",
+        "people standing",
+        "crowd"
+      ],
+      "entity_terms": [
+        "pedestrians",
+        "workers",
+        "traffic control personnel"
+      ],
+      "element_evidence": {
+        "area": "right_roadside",
+        "anchor_terms": [
+          "Group of people and workers",
+          "pedestrians",
+          "workers",
+          "traffic control personnel"
+        ],
+        "state_terms": [
+          "Standing and walking on the right side; some individuals wear bright yellow high-visibility vests and orange work uniforms."
+        ],
+        "cue_terms": [
+          "yellow vest",
+          "orange uniform",
+          "people standing",
+          "crowd"
+        ],
+        "entity_terms": [
+          "pedestrians",
+          "workers",
+          "traffic control personnel"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "Workers and pedestrians are present within a temporary traffic control zone, creating a complex scene where VRU behavior and classification are critical and potentially ambiguous."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "Workers and pedestrians are present within a temporary traffic control zone, creating a complex scene where VRU behavior and classification are critical and potentially ambiguous."
+    },
+    {
+      "evidence_id": "W1_E007",
+      "source_ref": "image_direct_W1_E007",
+      "source_bucket": "direct_image",
+      "region": "far_ahead",
+      "raw_visual_claim": "A blue circular traffic sign with a white arrow and a red-and-white striped marker are visible further down the road center.",
+      "functional_entity_class": "traffic_control",
+      "open_world_label": "Blue traffic sign and striped marker",
+      "visual_state": "low_detail",
+      "degradation_mechanisms": [
+        "far_distance",
+        "small_object"
+      ],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [
+        "traffic_control_recognition",
+        "classification"
+      ],
+      "confidence_label": "probable",
+      "w1_visual_evidence": {
+        "visible_anchor": "Blue traffic sign and striped marker",
+        "visible_state": "A blue circular sign with a white arrow pointing down-right and a red-and-white diagonal striped sign below it are visible in the distance.",
+        "visual_cues": [
+          "blue circle",
+          "white arrow",
+          "red and white stripes"
+        ],
+        "object_terms": [
+          "traffic sign",
+          "keep right sign",
+          "obstacle marker"
+        ],
+        "confidence": "medium"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E007",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "traffic_control",
+        "open_world_label": "Blue traffic sign and striped marker",
+        "visual_state": "low_detail",
+        "candidate_mechanisms": [
+          "far_distance",
+          "small_object"
+        ],
+        "candidate_functions": [
+          "traffic_control_recognition",
+          "classification"
+        ],
+        "driving_relevance": "supportive",
+        "visual_trigger_reason": "The sign and marker are far ahead and appear small, which can limit observability and classification accuracy for traffic control recognition.",
+        "review_confidence": "probable"
+      },
+      "area": "far_ahead",
+      "anchor_terms": [
+        "Blue traffic sign and striped marker",
+        "traffic sign",
+        "keep right sign",
+        "obstacle marker"
+      ],
+      "state_terms": [
+        "A blue circular sign with a white arrow pointing down-right and a red-and-white diagonal striped sign below it are visible in the distance."
+      ],
+      "cue_terms": [
+        "blue circle",
+        "white arrow",
+        "red and white stripes"
+      ],
+      "entity_terms": [
+        "traffic sign",
+        "keep right sign",
+        "obstacle marker"
+      ],
+      "element_evidence": {
+        "area": "far_ahead",
+        "anchor_terms": [
+          "Blue traffic sign and striped marker",
+          "traffic sign",
+          "keep right sign",
+          "obstacle marker"
+        ],
+        "state_terms": [
+          "A blue circular sign with a white arrow pointing down-right and a red-and-white diagonal striped sign below it are visible in the distance."
+        ],
+        "cue_terms": [
+          "blue circle",
+          "white arrow",
+          "red and white stripes"
+        ],
+        "entity_terms": [
+          "traffic sign",
+          "keep right sign",
+          "obstacle marker"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "The sign and marker are far ahead and appear small, which can limit observability and classification accuracy for traffic control recognition."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "The sign and marker are far ahead and appear small, which can limit observability and classification accuracy for traffic control recognition."
+    },
+    {
+      "evidence_id": "W1_E008",
+      "source_ref": "image_direct_W1_E008",
+      "source_bucket": "direct_image",
+      "region": "right_roadside",
+      "raw_visual_claim": "A white sign with a red circle symbol is placed on the right side behind the traffic cones.",
+      "functional_entity_class": "traffic_control",
+      "open_world_label": "White information sign",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "temporary_traffic_control",
+        "unusual_placement"
+      ],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [
+        "traffic_control_recognition"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "White information sign",
+        "visible_state": "Placed on the ground behind the cones, featuring a red circle symbol and text below.",
+        "visual_cues": [
+          "white board",
+          "red circle",
+          "text"
+        ],
+        "object_terms": [
+          "traffic sign",
+          "information board"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E008",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "traffic_control",
+        "open_world_label": "White information sign",
+        "visual_state": "clear",
+        "candidate_mechanisms": [
+          "temporary_traffic_control",
+          "unusual_placement"
+        ],
+        "candidate_functions": [
+          "traffic_control_recognition"
+        ],
+        "driving_relevance": "supportive",
+        "visual_trigger_reason": "The sign is placed on the ground behind cones, representing an unusual placement and temporary traffic control setup that may affect rule semantics recognition.",
+        "review_confidence": "confirmed"
+      },
+      "area": "right_roadside",
+      "anchor_terms": [
+        "White information sign",
+        "traffic sign",
+        "information board"
+      ],
+      "state_terms": [
+        "Placed on the ground behind the cones, featuring a red circle symbol and text below."
+      ],
+      "cue_terms": [
+        "white board",
+        "red circle",
+        "text"
+      ],
+      "entity_terms": [
+        "traffic sign",
+        "information board"
+      ],
+      "element_evidence": {
+        "area": "right_roadside",
+        "anchor_terms": [
+          "White information sign",
+          "traffic sign",
+          "information board"
+        ],
+        "state_terms": [
+          "Placed on the ground behind the cones, featuring a red circle symbol and text below."
+        ],
+        "cue_terms": [
+          "white board",
+          "red circle",
+          "text"
+        ],
+        "entity_terms": [
+          "traffic sign",
+          "information board"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "The sign is placed on the ground behind cones, representing an unusual placement and temporary traffic control setup that may affect rule semantics recognition."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "The sign is placed on the ground behind cones, representing an unusual placement and temporary traffic control setup that may affect rule semantics recognition."
+    },
+    {
+      "evidence_id": "W1_E010",
+      "source_ref": "image_direct_W1_E010",
+      "source_bucket": "direct_image",
+      "region": "global_scene",
+      "raw_visual_claim": "The road surface is covered with dappled shadows from the overhead trees.",
+      "functional_entity_class": "visibility_field",
+      "open_world_label": "Road surface shadows",
+      "visual_state": "degraded",
+      "degradation_mechanisms": [
+        "low_contrast"
+      ],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [
+        "visual_quality",
+        "road_structure_boundary"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "Road surface shadows",
+        "visible_state": "Strong, dark shadows from the trees are cast across the road surface.",
+        "visual_cues": [
+          "shadows",
+          "asphalt",
+          "contrast"
+        ],
+        "object_terms": [
+          "road surface",
+          "shadows"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E010",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "visibility_field",
+        "open_world_label": "Road surface shadows",
+        "visual_state": "degraded",
+        "candidate_mechanisms": [
+          "low_contrast"
+        ],
+        "candidate_functions": [
+          "visual_quality",
+          "road_structure_boundary"
+        ],
+        "driving_relevance": "supportive",
+        "visual_trigger_reason": "Strong dappled shadows on the road surface degrade visual quality and can reduce contrast for lane markings or small obstacles, supporting a visual quality trigger condition.",
+        "review_confidence": "confirmed"
+      },
+      "area": "global_scene",
+      "anchor_terms": [
+        "Road surface shadows",
+        "road surface",
+        "shadows"
+      ],
+      "state_terms": [
+        "Strong, dark shadows from the trees are cast across the road surface."
+      ],
+      "cue_terms": [
+        "shadows",
+        "asphalt",
+        "contrast"
+      ],
+      "entity_terms": [
+        "road surface",
+        "shadows"
+      ],
+      "element_evidence": {
+        "area": "global_scene",
+        "anchor_terms": [
+          "Road surface shadows",
+          "road surface",
+          "shadows"
+        ],
+        "state_terms": [
+          "Strong, dark shadows from the trees are cast across the road surface."
+        ],
+        "cue_terms": [
+          "shadows",
+          "asphalt",
+          "contrast"
+        ],
+        "entity_terms": [
+          "road surface",
+          "shadows"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "Strong dappled shadows on the road surface degrade visual quality and can reduce contrast for lane markings or small obstacles, supporting a visual quality trigger condition."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "Strong dappled shadows on the road surface degrade visual quality and can reduce contrast for lane markings or small obstacles, supporting a visual quality trigger condition."
+    }
+  ],
+  "w1_admissibility_audit": [
+    {
+      "evidence_id": "W1_E001",
+      "source_ref": "image_direct_W1_E001",
+      "region": "front_left",
+      "functional_entity_class": "traffic_control",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [],
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "The sign is clearly visible and standard; no perception-limiting or ambiguity-inducing condition is present in the anchor itself."
+      ],
+      "eligible_for_tc": false
+    },
+    {
+      "evidence_id": "W1_E002",
+      "source_ref": "image_direct_W1_E002",
+      "region": "front_center",
+      "functional_entity_class": "vehicle",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "critical",
+      "affected_driving_question_candidates": [],
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "The lead vehicle is clearly visible with illuminated brake lights; it represents a standard driving scenario without inherent perception ambiguity for the anchor itself."
+      ],
+      "eligible_for_tc": false
+    },
+    {
+      "evidence_id": "W1_E003",
+      "source_ref": "image_direct_W1_E003",
+      "region": "right_adjacent_lane",
+      "functional_entity_class": "traffic_control",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "temporary_traffic_control"
+      ],
+      "driving_relevance": "critical",
+      "affected_driving_question_candidates": [
+        "road_structure_boundary",
+        "traffic_control_recognition"
+      ],
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "The cones form a temporary lane-control setup that redefines the road structure boundary, a known SOTIF trigger condition for temporary traffic control."
+      ],
+      "eligible_for_tc": true
+    },
+    {
+      "evidence_id": "W1_E004",
+      "source_ref": "image_direct_W1_E004",
+      "region": "right_roadside",
+      "functional_entity_class": "vru",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "temporary_traffic_control"
+      ],
+      "driving_relevance": "critical",
+      "affected_driving_question_candidates": [
+        "observability",
+        "classification"
+      ],
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "Workers and pedestrians are present within a temporary traffic control zone, creating a complex scene where VRU behavior and classification are critical and potentially ambiguous."
+      ],
+      "eligible_for_tc": true
+    },
+    {
+      "evidence_id": "W1_E005",
+      "source_ref": "image_direct_W1_E005",
+      "region": "left_roadside",
+      "functional_entity_class": "vru",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "context_only",
+      "affected_driving_question_candidates": [],
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "Pedestrians are on the separated left sidewalk; they provide context but do not present an immediate perception-limiting condition for the driving lane."
+      ],
+      "eligible_for_tc": false
+    },
+    {
+      "evidence_id": "W1_E006",
+      "source_ref": "image_direct_W1_E006",
+      "region": "global_scene",
+      "functional_entity_class": "background_artifact",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "context_only",
+      "affected_driving_question_candidates": [],
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "Trees line the road and cast shadows, but the trees themselves are background artifacts; the shadows are captured in W1_E010."
+      ],
+      "eligible_for_tc": false
+    },
+    {
+      "evidence_id": "W1_E007",
+      "source_ref": "image_direct_W1_E007",
+      "region": "far_ahead",
+      "functional_entity_class": "traffic_control",
+      "visual_state": "low_detail",
+      "degradation_mechanisms": [
+        "far_distance",
+        "small_object"
+      ],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [
+        "traffic_control_recognition",
+        "classification"
+      ],
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "The sign and marker are far ahead and appear small, which can limit observability and classification accuracy for traffic control recognition."
+      ],
+      "eligible_for_tc": true
+    },
+    {
+      "evidence_id": "W1_E008",
+      "source_ref": "image_direct_W1_E008",
+      "region": "right_roadside",
+      "functional_entity_class": "traffic_control",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "temporary_traffic_control",
+        "unusual_placement"
+      ],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [
+        "traffic_control_recognition"
+      ],
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "The sign is placed on the ground behind cones, representing an unusual placement and temporary traffic control setup that may affect rule semantics recognition."
+      ],
+      "eligible_for_tc": true
+    },
+    {
+      "evidence_id": "W1_E009",
+      "source_ref": "image_direct_W1_E009",
+      "region": "far_ahead",
+      "functional_entity_class": "vehicle",
+      "visual_state": "low_detail",
+      "degradation_mechanisms": [],
+      "driving_relevance": "context_only",
+      "affected_driving_question_candidates": [],
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "The bus is far ahead and low detail, but it is a standard vehicle in traffic flow without specific ambiguity-inducing conditions relative to the immediate driving task."
+      ],
+      "eligible_for_tc": false
+    },
+    {
+      "evidence_id": "W1_E010",
+      "source_ref": "image_direct_W1_E010",
+      "region": "global_scene",
+      "functional_entity_class": "visibility_field",
+      "visual_state": "degraded",
+      "degradation_mechanisms": [
+        "low_contrast"
+      ],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [
+        "visual_quality",
+        "road_structure_boundary"
+      ],
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "Strong dappled shadows on the road surface degrade visual quality and can reduce contrast for lane markings or small obstacles, supporting a visual quality trigger condition."
+      ],
+      "eligible_for_tc": true
+    }
+  ],
+  "ledger_meta": {
+    "num_evidence": 10,
+    "num_tc_eligible": 5,
+    "num_context_only": 3,
+    "w1_admissibility_distribution": {
+      "audit_only": 5,
+      "admissible": 5
+    },
+    "created_at_unix": 1781525811.507558,
+    "source": "direct_vlm_w1_evidence_ledger",
+    "primary_source": "image",
+    "legacy_python_semantic_conversion": false,
+    "w1_output_policy": "pure_visual_w1_plus_llm_tc_eligibility_review",
+    "w1_evidence_items_compat_alias": "reviewed_w1_trace_items",
+    "validation": {
+      "valid": true,
+      "issues": [],
+      "item_issues": [],
+      "num_items": 10
+    },
+    "eligibility_review_validation": {
+      "valid": true,
+      "issues": [],
+      "item_issues": [],
+      "num_items": 10
+    },
+    "num_generation_attempts": 1,
+    "repair_policy": "llm_retry_only_no_python_semantic_fill",
+    "w1_tc_eligibility_review_source": "llm"
+  }
+}

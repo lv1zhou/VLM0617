@@ -1,0 +1,10 @@
+{
+  "schema_version": "student_tc_priority_rank_v13",
+  "ranked_tcs": [],
+  "ranking_notes": "",
+  "ranking_meta": {
+    "source": "llm_student_tc_priority_rank",
+    "num_active_tcs": 1,
+    "num_ranked_tcs": 0
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "schema_version": "tc_pl_mapping_llm_only_v1",
+  "tc_pl_mappings": [
+    {
+      "tc_id": "TC_01",
+      "tc_description": "Blue construction warning signs with white arrows, mounted on yellow-black striped bases, are placed directly on the road surface in the front-center lanes, overlapping the lane markings, with one sign displaying a circular speed limit 40 symbol.",
+      "tc_confidence": "confirmed",
+      "mapped_pls": [
+        {
+          "pl_key": "PL_traffic_control_limitation",
+          "relevance_label": "strong",
+          "reasoning": "The temporary construction signs convey specific traffic rules (speed limit 40, lane shift arrows) that must be recognized and interpreted. Their unusual placement directly impacts traffic control recognition.",
+          "role": "primary"
+        },
+        {
+          "pl_key": "PL_road_structure_limitation",
+          "relevance_label": "strong",
+          "reasoning": "The signs are placed directly on the road surface overlapping lane markings, physically occupying the lane and altering the drivable free space. This creates ambiguity in drivable area and lane boundary perception.",
+          "role": "primary"
+        }
+      ]
+    }
+  ],
+  "tc_pl_links": [
+    {
+      "tc_id": "TC_01",
+      "pl_key": "PL_traffic_control_limitation",
+      "canonical_pl_key": "PL_traffic_control_recognition_limitation",
+      "relevance_label": "strong",
+      "role": "primary",
+      "semantic_reason": "The temporary construction signs convey specific traffic rules (speed limit 40, lane shift arrows) that must be recognized and interpreted. Their unusual placement directly impacts traffic control recognition.",
+      "reasoning": "The temporary construction signs convey specific traffic rules (speed limit 40, lane shift arrows) that must be recognized and interpreted. Their unusual placement directly impacts traffic control recognition.",
+      "evidence_basis": [
+        "W1_E005"
+      ],
+      "precision_check": {
+        "directly_supported_by_tc_text": true,
+        "directly_supported_by_image": true,
+        "uses_primary_affected_function": true,
+        "not_only_secondary_or_downstream": true,
+        "reason": "The TC explicitly names traffic control recognition as a primary affected function due to the signs conveying rules, and the image shows the signs clearly."
+      },
+      "mapping_source": "llm_semantic_mapping"
+    },
+    {
+      "tc_id": "TC_01",
+      "pl_key": "PL_road_structure_limitation",
+      "canonical_pl_key": "PL_road_structure_perception_limitation",
+      "relevance_label": "strong",
+      "role": "primary",
+      "semantic_reason": "The signs are placed directly on the road surface overlapping lane markings, physically occupying the lane and altering the drivable free space. This creates ambiguity in drivable area and lane boundary perception.",
+      "reasoning": "The signs are placed directly on the road surface overlapping lane markings, physically occupying the lane and altering the drivable free space. This creates ambiguity in drivable area and lane boundary perception.",
+      "evidence_basis": [
+        "W1_E005"
+      ],
+      "precision_check": {
+        "directly_supported_by_tc_text": true,
+        "directly_supported_by_image": true,
+        "uses_primary_affected_function": true,
+        "not_only_secondary_or_downstream": true,
+        "reason": "The TC explicitly names free_space_occupancy as a primary affected function because the signs physically occupy the lane and overlap lane markings, which maps to PL_road_structure_limitation per ontology rules."
+      },
+      "mapping_source": "llm_semantic_mapping"
+    }
+  ],
+  "rejected_tc_pl_links": [
+    {
+      "tc_id": "TC_01",
+      "pl_key": "PL_object_classification_limitation",
+      "canonical_pl_key": "PL_object_classification_limitation",
+      "relevance_label": "none",
+      "role": "rejected",
+      "rejection_reason": "The signs are clearly visible and classifiable; the challenge is their unusual placement and rule interpretation, not their classification.",
+      "rejection_type": "secondary_only",
+      "mapping_source": "llm_semantic_mapping"
+    },
+    {
+      "tc_id": "TC_01",
+      "pl_key": "PL_object_detection_limitation",
+      "canonical_pl_key": "PL_object_existence_detection_limitation",
+      "relevance_label": "none",
+      "role": "rejected",
+      "rejection_reason": "The signs are clearly detected; the issue is their placement and meaning, not their existence detection.",
+      "rejection_type": "secondary_only",
+      "mapping_source": "llm_semantic_mapping"
+    },
+    {
+      "tc_id": "TC_01",
+      "pl_key": "PL_visual_quality_limitation",
+      "canonical_pl_key": "PL_scene_visibility_quality_limitation",
+      "relevance_label": "none",
+      "role": "rejected",
+      "rejection_reason": "The image shows clear visibility of the signs and road; there is no global or local visual quality degradation affecting perception.",
+      "rejection_type": "not_image_grounded",
+      "mapping_source": "llm_semantic_mapping"
+    }
+  ],
+  "mapping_meta": {
+    "source": "llm_tc_pl_mapping_v1",
+    "num_links": 2,
+    "num_rejected_links": 3,
+    "validation": {
+      "valid": true,
+      "issues": [],
+      "item_issues": [],
+      "num_links": 2,
+      "num_rejected_links": 3
+    },
+    "pl_precision_required": true,
+    "semantic_fallback": false
+  }
+}

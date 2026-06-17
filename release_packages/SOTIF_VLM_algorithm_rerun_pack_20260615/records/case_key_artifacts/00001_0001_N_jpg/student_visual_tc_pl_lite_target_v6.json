@@ -1,0 +1,39 @@
+{
+  "v": "stc6",
+  "decision": "activate",
+  "ve": [
+    {
+      "id": "E1",
+      "area": "front_center",
+      "obj": "green bus; bus; vehicle",
+      "cue": "green color; rear lights; route number display"
+    }
+  ],
+  "tc": [
+    {
+      "id": "T1",
+      "ve": [
+        "E1"
+      ],
+      "text": "A large green bus occupies the center lane directly ahead, positioned beyond the white crosswalk markings in the foreground, with its large rear body physically occluding the road surface and the view of the lane further forward.",
+      "func": [
+        "observability",
+        "free_space_occupancy"
+      ]
+    }
+  ],
+  "pl": [
+    {
+      "key": "PL_road_structure_limitation",
+      "tc": [
+        "T1"
+      ]
+    },
+    {
+      "key": "PL_vru_observability_limitation",
+      "tc": [
+        "T1"
+      ]
+    }
+  ]
+}

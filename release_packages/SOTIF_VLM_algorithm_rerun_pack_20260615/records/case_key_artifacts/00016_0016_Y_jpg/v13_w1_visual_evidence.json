@@ -1,0 +1,191 @@
+{
+  "schema_version": "v13_w1_visual_evidence_v1",
+  "sample_id": "00016_0016_Y_jpg",
+  "records": [
+    {
+      "evidence_id": "W1_E001",
+      "region": "front_center",
+      "visible_anchor": "zebra crossing markings",
+      "visible_state": "white stripes painted on asphalt road surface, partially covered by long shadows",
+      "visual_cues": [
+        "white stripes",
+        "asphalt",
+        "shadows"
+      ],
+      "object_terms": [
+        "crosswalk",
+        "road markings",
+        "zebra crossing"
+      ],
+      "evidence_phrase": "A zebra crossing with white stripes spans the road in the foreground.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E002",
+      "region": "front_left",
+      "visible_anchor": "pedestrian in black clothing",
+      "visible_state": "walking across the crosswalk from left to right, wearing black jacket and pants, carrying a backpack",
+      "visual_cues": [
+        "black clothes",
+        "backpack",
+        "walking"
+      ],
+      "object_terms": [
+        "pedestrian",
+        "person"
+      ],
+      "evidence_phrase": "A pedestrian wearing black clothes and a backpack is walking on the left side of the crosswalk.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E003",
+      "region": "front_center",
+      "visible_anchor": "pedestrian in pink jacket",
+      "visible_state": "standing or walking slowly near the center of the crosswalk, wearing a pink jacket and dark pants",
+      "visual_cues": [
+        "pink jacket",
+        "dark pants"
+      ],
+      "object_terms": [
+        "pedestrian",
+        "person"
+      ],
+      "evidence_phrase": "A pedestrian wearing a pink jacket is standing near the center of the crosswalk.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E004",
+      "region": "front_right",
+      "visible_anchor": "cyclist",
+      "visible_state": "riding a bicycle on the right edge, wearing a mask and hat, carrying bags on the handlebars",
+      "visual_cues": [
+        "bicycle",
+        "mask",
+        "hat",
+        "bags"
+      ],
+      "object_terms": [
+        "cyclist",
+        "bicycle",
+        "person"
+      ],
+      "evidence_phrase": "A cyclist wearing a mask and hat is riding on the right side of the road.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E005",
+      "region": "front_center",
+      "visible_anchor": "vertical sign",
+      "visible_state": "dark vertical rectangular sign with green text characters, standing on the sidewalk",
+      "visual_cues": [
+        "vertical sign",
+        "green text",
+        "dark background"
+      ],
+      "object_terms": [
+        "sign",
+        "pole"
+      ],
+      "evidence_phrase": "A vertical dark sign with green text stands near the sidewalk in the center.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E006",
+      "region": "front_left",
+      "visible_anchor": "utility box",
+      "visible_state": "white rectangular metal cabinet located on the sidewalk near the crosswalk",
+      "visual_cues": [
+        "white box",
+        "rectangular",
+        "metal"
+      ],
+      "object_terms": [
+        "utility box",
+        "cabinet"
+      ],
+      "evidence_phrase": "A white utility box is located on the sidewalk near the crosswalk.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E007",
+      "region": "front_left",
+      "visible_anchor": "red bollards",
+      "visible_state": "three red vertical posts lined up near the utility box",
+      "visual_cues": [
+        "red posts",
+        "vertical"
+      ],
+      "object_terms": [
+        "bollards",
+        "posts"
+      ],
+      "evidence_phrase": "Several red bollards are lined up near the utility box.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E008",
+      "region": "far_ahead",
+      "visible_anchor": "trees and bushes",
+      "visible_state": "dense green foliage and trees lining the background behind the sidewalk",
+      "visual_cues": [
+        "green leaves",
+        "trees",
+        "bushes"
+      ],
+      "object_terms": [
+        "vegetation",
+        "trees",
+        "bushes"
+      ],
+      "evidence_phrase": "Dense green trees and bushes line the background behind the sidewalk.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E009",
+      "region": "front_left",
+      "visible_anchor": "white railing",
+      "visible_state": "white metal fence running along the sidewalk separating it from the bushes",
+      "visual_cues": [
+        "white fence",
+        "metal"
+      ],
+      "object_terms": [
+        "railing",
+        "fence"
+      ],
+      "evidence_phrase": "A white metal railing runs along the sidewalk on the left.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E010",
+      "region": "front_left",
+      "visible_anchor": "blue traffic sign",
+      "visible_state": "blue rectangular sign with white text and numbers mounted high on a pole in the upper left",
+      "visual_cues": [
+        "blue sign",
+        "white text"
+      ],
+      "object_terms": [
+        "traffic sign",
+        "street sign"
+      ],
+      "evidence_phrase": "A blue traffic sign is visible in the upper left corner.",
+      "confidence": "medium"
+    },
+    {
+      "evidence_id": "W1_E011",
+      "region": "global_scene",
+      "visible_anchor": "shadows",
+      "visible_state": "long dark shadows stretching across the road and crosswalk indicating low sun angle",
+      "visual_cues": [
+        "shadows",
+        "dark patches"
+      ],
+      "object_terms": [
+        "shadows"
+      ],
+      "evidence_phrase": "Long shadows are cast across the road and crosswalk.",
+      "confidence": "high"
+    }
+  ]
+}

@@ -1,0 +1,493 @@
+{
+  "schema_version": "v13_reviewed_tc_set_v1",
+  "records": [
+    {
+      "tc_id": "TC_01",
+      "tc_statement": "A group of pedestrians crossing on a zebra crossing includes a low-profile red stroller positioned close to the pedestrians' lower bodies.",
+      "visible_condition": "A group of pedestrians crossing on a zebra crossing includes a low-profile red stroller positioned close to the pedestrians' lower bodies.",
+      "description": "A group of pedestrians crossing on a zebra crossing includes a low-profile red stroller positioned close to the pedestrians' lower bodies.",
+      "challenge_text": "A group of pedestrians crossing on a zebra crossing includes a low-profile red stroller positioned close to the pedestrians' lower bodies.",
+      "challenge_type": "",
+      "affected_operational_question": "classification",
+      "affected_operational_questions": [
+        "classification",
+        "free_space_occupancy"
+      ],
+      "affected_functions": [
+        "classification",
+        "free_space_occupancy"
+      ],
+      "secondary_questions": [
+        "free_space_occupancy"
+      ],
+      "affected_entity_class": "vru",
+      "open_world_entity_label": "pedestrians with stroller",
+      "scope": "front_right",
+      "immediacy": "near_forward",
+      "mechanisms": [
+        "small_object",
+        "open_set_appearance"
+      ],
+      "driving_relevance": "critical",
+      "cited_w1_evidence": [
+        "W1_E003"
+      ],
+      "cited_evidence_ids": [
+        "W1_E003"
+      ],
+      "support_w1": [
+        "W1_E003"
+      ],
+      "direct_support_w1": [
+        "W1_E003"
+      ],
+      "context_support_w1": [
+        "W1_E007"
+      ],
+      "w1_support_status": "supported",
+      "group_id": "G1",
+      "visual_trigger_group_id": "G1",
+      "visual_trigger_condition": "A group of pedestrians crossing on a zebra crossing includes a low-profile red stroller positioned close to the pedestrians' lower bodies.",
+      "composition_type": "single_w1",
+      "region_span": [
+        "front_right",
+        "front_center"
+      ],
+      "visible_objects": [
+        "pedestrians on zebra crossing",
+        "red stroller",
+        "pedestrians' legs",
+        "pedestrians",
+        "stroller",
+        "zebra crossing"
+      ],
+      "condition_type": [
+        "complex_dynamic_obstacle"
+      ],
+      "functional_insufficiency_hypothesis": [
+        "The stroller's low height and proximity to pedestrians' legs may cause segmentation or classification errors, merging the stroller with the pedestrians."
+      ],
+      "planning_relevance_hint": [
+        "pedestrian crossing yield",
+        "obstacle avoidance"
+      ],
+      "why_this_is_tc": "The presence of a stroller (small, low object) within a pedestrian group creates a classification and detection challenge.",
+      "tc_visual_condition_issues": [],
+      "confidence_label": "confirmed",
+      "severity_label": "medium",
+      "severity": "medium",
+      "affected_entity_or_scene_element": "stroller and pedestrians",
+      "locality_or_region": "front_right crosswalk",
+      "perception_function_hint": "classification and segmentation",
+      "functional_perception_impact": "Merging of stroller and pedestrian instances",
+      "mechanism_family": [
+        "small_object",
+        "open_set_appearance"
+      ],
+      "triggering_source": "visual arrangement of stroller and pedestrians",
+      "influenced_perception_stage": "classification",
+      "triggering_effect": "ambiguous object boundaries",
+      "ontology_annotations": {
+        "triggering_source": "visual arrangement of stroller and pedestrians",
+        "influenced_perception_stage": "classification",
+        "triggering_effect": "ambiguous object boundaries"
+      },
+      "self_consistency_score": 1.0,
+      "source": "image_first_iso21448_reviewed_tc",
+      "tc_text_quality": "image_specific",
+      "sotif_chain": {
+        "visible_condition_node": "Low-profile stroller near pedestrians' legs on crosswalk",
+        "direct_insufficiency_hypothesis": "The stroller's low height and proximity to pedestrians' legs may cause segmentation or classification errors, merging the stroller with the pedestrians.",
+        "primary_affected_functions": [
+          {
+            "function": "classification",
+            "directness": "direct",
+            "image_grounded_reason": "The stroller's shape and position create ambiguity in distinguishing it from the pedestrians' lower bodies."
+          },
+          {
+            "function": "free_space_occupancy",
+            "directness": "direct",
+            "image_grounded_reason": "Misclassification may lead to incorrect estimation of the obstacle footprint."
+          }
+        ],
+        "secondary_possible_functions": [
+          {
+            "function": "observability",
+            "directness": "indirect_or_possible",
+            "image_grounded_reason": "Small objects are generally harder to detect at distance."
+          }
+        ],
+        "safety_relevance": "Failure to distinguish the stroller may affect path planning around the vulnerable road users.",
+        "affected_functions": [
+          "classification",
+          "free_space_occupancy"
+        ]
+      },
+      "secondary_possible_functions": [
+        {
+          "function": "observability",
+          "directness": "indirect_or_possible",
+          "image_grounded_reason": "Small objects are generally harder to detect at distance."
+        }
+      ],
+      "candidate_context_functions": [
+        "observability",
+        "classification",
+        "free_space_occupancy"
+      ],
+      "iso21448_review": {
+        "decision": "retain",
+        "strength": "moderate",
+        "review_reason": "Retained with rewrite to focus on the visual limiting cue (low profile, proximity to legs).",
+        "merge_reason": "",
+        "source_tc_ids": [
+          "TC_01"
+        ],
+        "visible_text_rewrite_reason": "The text accurately describes the visual state and the specific spatial arrangement (low-profile, close to legs) that serves as the trigger cue for segmentation ambiguity. No functional consequences are included."
+      },
+      "tc_review_strength": "moderate",
+      "semantic_verdict": {
+        "ordinary_visible_state": false,
+        "generic_presence_only": false,
+        "sotif_trigger_strength": "moderate",
+        "has_visible_perception_limiting_condition": true,
+        "direct_functional_insufficiency_supported": true,
+        "verdict_reason": "The low-profile nature and proximity to legs create a specific visual ambiguity for object segmentation and classification."
+      },
+      "tc_text_self_check": {
+        "presence_only": false,
+        "visible_trigger_cue_in_text": true,
+        "tc_text_rewritten": false
+      },
+      "merge_source_tc_ids": [
+        "TC_01"
+      ]
+    },
+    {
+      "tc_id": "TC_02",
+      "tc_statement": "A white vehicle facing the ego vehicle in the left lane has illuminated red lights mounted on its roof.",
+      "visible_condition": "A white vehicle facing the ego vehicle in the left lane has illuminated red lights mounted on its roof.",
+      "description": "A white vehicle facing the ego vehicle in the left lane has illuminated red lights mounted on its roof.",
+      "challenge_text": "A white vehicle facing the ego vehicle in the left lane has illuminated red lights mounted on its roof.",
+      "challenge_type": "",
+      "affected_operational_question": "traffic_control_recognition",
+      "affected_operational_questions": [
+        "traffic_control_recognition",
+        "classification"
+      ],
+      "affected_functions": [
+        "traffic_control_recognition",
+        "classification"
+      ],
+      "secondary_questions": [
+        "classification"
+      ],
+      "affected_entity_class": "vehicle",
+      "open_world_entity_label": "patrol vehicle with emergency lights",
+      "scope": "front_left",
+      "immediacy": "near_forward",
+      "mechanisms": [
+        "unusual_placement",
+        "temporary_traffic_control"
+      ],
+      "driving_relevance": "critical",
+      "cited_w1_evidence": [
+        "W1_E002"
+      ],
+      "cited_evidence_ids": [
+        "W1_E002"
+      ],
+      "support_w1": [
+        "W1_E002"
+      ],
+      "direct_support_w1": [
+        "W1_E002"
+      ],
+      "context_support_w1": [
+        "W1_E005"
+      ],
+      "w1_support_status": "supported",
+      "group_id": "G2",
+      "visual_trigger_group_id": "G2",
+      "visual_trigger_condition": "A white vehicle facing the ego vehicle in the left lane has illuminated red lights mounted on its roof.",
+      "composition_type": "single_w1",
+      "region_span": [
+        "front_left"
+      ],
+      "visible_objects": [
+        "white vehicle",
+        "roof-mounted red lights",
+        "left lane",
+        "patrol vehicle",
+        "emergency lights"
+      ],
+      "condition_type": [
+        "unusual_traffic_situation"
+      ],
+      "functional_insufficiency_hypothesis": [
+        "The non-standard placement of lights (roof vs rear) challenges standard traffic light recognition and vehicle state classification."
+      ],
+      "planning_relevance_hint": [
+        "yield to authority",
+        "lane change consideration"
+      ],
+      "why_this_is_tc": "A vehicle facing the opposite direction in a driving lane with emergency lights is an unusual scenario that challenges standard traffic rule assumptions.",
+      "tc_visual_condition_issues": [],
+      "confidence_label": "confirmed",
+      "severity_label": "high",
+      "severity": "high",
+      "affected_entity_or_scene_element": "patrol vehicle lights",
+      "locality_or_region": "front_left lane",
+      "perception_function_hint": "traffic control recognition",
+      "functional_perception_impact": "Misclassification of vehicle state",
+      "mechanism_family": [
+        "unusual_placement",
+        "temporary_traffic_control"
+      ],
+      "triggering_source": "roof-mounted emergency lights",
+      "influenced_perception_stage": "classification",
+      "triggering_effect": "non-standard light pattern recognition",
+      "ontology_annotations": {
+        "triggering_source": "roof-mounted emergency lights",
+        "influenced_perception_stage": "classification",
+        "triggering_effect": "non-standard light pattern recognition"
+      },
+      "self_consistency_score": 1.0,
+      "source": "image_first_iso21448_reviewed_tc",
+      "tc_text_quality": "image_specific",
+      "sotif_chain": {
+        "visible_condition_node": "Vehicle with roof-mounted illuminated red lights",
+        "direct_insufficiency_hypothesis": "The non-standard placement of lights (roof vs rear) challenges standard traffic light recognition and vehicle state classification.",
+        "primary_affected_functions": [
+          {
+            "function": "traffic_control_recognition",
+            "directness": "direct",
+            "image_grounded_reason": "Roof lights indicate a special traffic control state (emergency/patrol) different from standard brake/turn signals."
+          },
+          {
+            "function": "classification",
+            "directness": "direct",
+            "image_grounded_reason": "The vehicle type (patrol) and state (emergency) require specific classification beyond generic vehicle."
+          }
+        ],
+        "secondary_possible_functions": [
+          {
+            "function": "free_space_occupancy",
+            "directness": "indirect_or_possible",
+            "image_grounded_reason": "Emergency vehicles may have unpredictable movement or stopping patterns."
+          }
+        ],
+        "safety_relevance": "Misinterpreting the vehicle state may lead to incorrect yielding or path planning decisions.",
+        "affected_functions": [
+          "traffic_control_recognition",
+          "classification"
+        ]
+      },
+      "secondary_possible_functions": [
+        {
+          "function": "free_space_occupancy",
+          "directness": "indirect_or_possible",
+          "image_grounded_reason": "Emergency vehicles may have unpredictable movement or stopping patterns."
+        }
+      ],
+      "candidate_context_functions": [
+        "traffic_control_recognition",
+        "classification"
+      ],
+      "iso21448_review": {
+        "decision": "retain",
+        "strength": "moderate",
+        "review_reason": "Retained with rewrite to focus on the unusual light placement.",
+        "merge_reason": "",
+        "source_tc_ids": [
+          "TC_02"
+        ],
+        "visible_text_rewrite_reason": "Removed the interpretative phrase 'distinct from standard vehicle lighting placement' to strictly describe the visual state. The roof-mounted lights serve as the visible trigger cue for the non-standard classification issue described in the SOTIF chain."
+      },
+      "tc_review_strength": "moderate",
+      "semantic_verdict": {
+        "ordinary_visible_state": false,
+        "generic_presence_only": false,
+        "sotif_trigger_strength": "moderate",
+        "has_visible_perception_limiting_condition": true,
+        "direct_functional_insufficiency_supported": true,
+        "verdict_reason": "The unusual placement of lights (roof) creates a specific challenge for traffic control recognition and vehicle state classification."
+      },
+      "tc_text_self_check": {
+        "presence_only": false,
+        "visible_trigger_cue_in_text": true,
+        "tc_text_rewritten": true
+      },
+      "merge_source_tc_ids": [
+        "TC_02"
+      ]
+    },
+    {
+      "tc_id": "TC_03",
+      "tc_statement": "Wet asphalt road surface with visible reflections under overcast sky, showing low visual contrast of the white zebra crossing stripes and lane markings.",
+      "visible_condition": "Wet asphalt road surface with visible reflections under overcast sky, showing low visual contrast of the white zebra crossing stripes and lane markings.",
+      "description": "Wet asphalt road surface with visible reflections under overcast sky, showing low visual contrast of the white zebra crossing stripes and lane markings.",
+      "challenge_text": "Wet asphalt road surface with visible reflections under overcast sky, showing low visual contrast of the white zebra crossing stripes and lane markings.",
+      "challenge_type": "",
+      "affected_operational_question": "road_structure_boundary",
+      "affected_operational_questions": [
+        "road_structure_boundary",
+        "visual_quality"
+      ],
+      "affected_functions": [
+        "road_structure_boundary",
+        "visual_quality"
+      ],
+      "secondary_questions": [
+        "visual_quality"
+      ],
+      "affected_entity_class": "road_structure",
+      "open_world_entity_label": "wet road markings",
+      "scope": "global_scene",
+      "immediacy": "ego_proximal",
+      "mechanisms": [
+        "low_contrast",
+        "glare"
+      ],
+      "driving_relevance": "supportive",
+      "cited_w1_evidence": [
+        "W1_E007",
+        "W1_E009"
+      ],
+      "cited_evidence_ids": [
+        "W1_E007",
+        "W1_E009"
+      ],
+      "support_w1": [
+        "W1_E007",
+        "W1_E009"
+      ],
+      "direct_support_w1": [
+        "W1_E007",
+        "W1_E009"
+      ],
+      "context_support_w1": [
+        "W1_E009"
+      ],
+      "w1_support_status": "supported",
+      "group_id": "G3",
+      "visual_trigger_group_id": "G3",
+      "visual_trigger_condition": "Wet asphalt road surface with visible reflections under overcast sky, showing low visual contrast of the white zebra crossing stripes and lane markings.",
+      "composition_type": "composite",
+      "region_span": [
+        "front_center",
+        "global_scene"
+      ],
+      "visible_objects": [
+        "wet asphalt",
+        "reflections on road",
+        "white crosswalk stripes",
+        "lane markings",
+        "wet road",
+        "zebra crossing"
+      ],
+      "condition_type": [
+        "environmental_condition"
+      ],
+      "functional_insufficiency_hypothesis": [
+        "Water on the road creates reflections and reduces the contrast between white markings and the dark asphalt."
+      ],
+      "planning_relevance_hint": [
+        "lane keeping",
+        "speed adjustment for traction"
+      ],
+      "why_this_is_tc": "Wet road surfaces degrade the visual distinctiveness of road markings, challenging lane detection and boundary estimation.",
+      "tc_visual_condition_issues": [],
+      "confidence_label": "confirmed",
+      "severity_label": "low",
+      "severity": "low",
+      "affected_entity_or_scene_element": "road markings and surface",
+      "locality_or_region": "global_scene road surface",
+      "perception_function_hint": "road structure boundary detection",
+      "functional_perception_impact": "Reduced marking contrast",
+      "mechanism_family": [
+        "low_contrast",
+        "glare"
+      ],
+      "triggering_source": "wet road surface and reflections",
+      "influenced_perception_stage": "segmentation",
+      "triggering_effect": "faint or broken marking detection",
+      "ontology_annotations": {
+        "triggering_source": "wet road surface and reflections",
+        "influenced_perception_stage": "segmentation",
+        "triggering_effect": "faint or broken marking detection"
+      },
+      "self_consistency_score": 1.0,
+      "source": "image_first_iso21448_reviewed_tc",
+      "tc_text_quality": "image_specific",
+      "sotif_chain": {
+        "visible_condition_node": "Wet reflective road surface",
+        "direct_insufficiency_hypothesis": "Water on the road creates reflections and reduces the contrast between white markings and the dark asphalt.",
+        "primary_affected_functions": [
+          {
+            "function": "road_structure_boundary",
+            "directness": "direct",
+            "image_grounded_reason": "Reduced contrast makes lane lines and crosswalk edges harder to detect and segment."
+          },
+          {
+            "function": "visual_quality",
+            "directness": "direct",
+            "image_grounded_reason": "Reflections and wet surface degrade the overall image quality for road feature extraction."
+          }
+        ],
+        "secondary_possible_functions": [
+          {
+            "function": "free_space_occupancy",
+            "directness": "indirect_or_possible",
+            "image_grounded_reason": "Poor lane detection can affect drivable area estimation."
+          }
+        ],
+        "safety_relevance": "Degraded marking visibility affects lane keeping and crosswalk detection.",
+        "affected_functions": [
+          "road_structure_boundary",
+          "visual_quality"
+        ]
+      },
+      "secondary_possible_functions": [
+        {
+          "function": "free_space_occupancy",
+          "directness": "indirect_or_possible",
+          "image_grounded_reason": "Poor lane detection can affect drivable area estimation."
+        }
+      ],
+      "candidate_context_functions": [
+        "visual_quality",
+        "road_structure_boundary"
+      ],
+      "iso21448_review": {
+        "decision": "retain",
+        "strength": "strong",
+        "review_reason": "Retained as a strong environmental trigger affecting road structure perception.",
+        "merge_reason": "",
+        "source_tc_ids": [
+          "TC_03"
+        ],
+        "visible_text_rewrite_reason": "Changed 'reducing the visual contrast' (effect sentence) to 'showing low visual contrast' (visual-state sentence) to comply with the requirement to describe concrete visible conditions rather than effects."
+      },
+      "tc_review_strength": "strong",
+      "semantic_verdict": {
+        "ordinary_visible_state": false,
+        "generic_presence_only": false,
+        "sotif_trigger_strength": "strong",
+        "has_visible_perception_limiting_condition": true,
+        "direct_functional_insufficiency_supported": true,
+        "verdict_reason": "Wet road surface with reflections is a classic environmental condition that directly limits perception of road markings through low contrast."
+      },
+      "tc_text_self_check": {
+        "presence_only": false,
+        "visible_trigger_cue_in_text": true,
+        "tc_text_rewritten": true
+      },
+      "merge_source_tc_ids": [
+        "TC_03"
+      ]
+    }
+  ],
+  "audit_only_tcs": [],
+  "dropped_tcs": []
+}

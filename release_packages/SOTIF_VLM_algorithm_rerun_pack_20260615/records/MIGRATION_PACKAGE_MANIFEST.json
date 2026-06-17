@@ -1,0 +1,20 @@
+﻿{
+    "schema_version":  "sotif_vlm_migration_package_v1",
+    "created_at":  "2026-06-15T15:49:28",
+    "source_root":  "C:\\Users\\32401\\PycharmProjects\\PythonProject\\SOTIF_VLM_0427",
+    "package_dir":  "C:\\Users\\32401\\PycharmProjects\\PythonProject\\SOTIF_VLM_0427\\release_packages\\SOTIF_VLM_migration_20260615_20case_qwen37",
+    "intended_model":  "qwen3.7-plus",
+    "run_entrypoints":  [
+                            "run_v13_server_pipeline.sh",
+                            "run_v13_evidence_batch_and_audit.py",
+                            "run_v13_direct_sample.py"
+                        ],
+    "contains_api_key":  false,
+    "excluded":  [
+                     "output_v13*",
+                     ".git",
+                     "__pycache__",
+                     "*.pyc",
+                     "release_packages"
+                 ]
+}

@@ -1,0 +1,130 @@
+{
+  "schema_version": "tc_pl_mapping_llm_only_v1",
+  "tc_pl_mappings": [
+    {
+      "tc_id": "TC_01",
+      "tc_description": "A three-wheeled cargo vehicle with a high stack of cardboard boxes on a blue chassis is driving in the center lane, where the tall cargo load obscures the vehicle's base structure and creates an irregular silhouette.",
+      "tc_confidence": "confirmed",
+      "mapped_pls": [
+        {
+          "pl_key": "PL_object_classification_limitation",
+          "relevance_label": "strong",
+          "reasoning": "The three-wheeled vehicle's irregular silhouette and obscured base structure due to the high cargo load directly challenge standard object classifiers, leading to potential misclassification as a different vehicle type.",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "tc_id": "TC_03",
+      "tc_description": "A row of parked scooters and motorcycles along the right curb partially occludes pedestrians standing nearby, reducing their distinctness against the background clutter.",
+      "tc_confidence": "confirmed",
+      "mapped_pls": [
+        {
+          "pl_key": "PL_vru_observability_limitation",
+          "relevance_label": "strong",
+          "reasoning": "Parked scooters and motorcycles along the right curb partially occlude pedestrians, directly reducing their distinctness and observability as vulnerable road users.",
+          "role": "primary"
+        }
+      ]
+    }
+  ],
+  "tc_pl_links": [
+    {
+      "tc_id": "TC_01",
+      "pl_key": "PL_object_classification_limitation",
+      "canonical_pl_key": "PL_object_classification_limitation",
+      "relevance_label": "strong",
+      "role": "primary",
+      "semantic_reason": "The three-wheeled vehicle's irregular silhouette and obscured base structure due to the high cargo load directly challenge standard object classifiers, leading to potential misclassification as a different vehicle type.",
+      "reasoning": "The three-wheeled vehicle's irregular silhouette and obscured base structure due to the high cargo load directly challenge standard object classifiers, leading to potential misclassification as a different vehicle type.",
+      "evidence_basis": [
+        "W1_E002"
+      ],
+      "precision_check": {
+        "directly_supported_by_tc_text": true,
+        "directly_supported_by_image": true,
+        "uses_primary_affected_function": true,
+        "not_only_secondary_or_downstream": true,
+        "reason": "The TC explicitly identifies classification as a primary affected function due to the open-set appearance of the vehicle, which is directly visible in the image."
+      },
+      "mapping_source": "llm_semantic_mapping"
+    },
+    {
+      "tc_id": "TC_03",
+      "pl_key": "PL_vru_observability_limitation",
+      "canonical_pl_key": "PL_vru_observability_limitation",
+      "relevance_label": "strong",
+      "role": "primary",
+      "semantic_reason": "Parked scooters and motorcycles along the right curb partially occlude pedestrians, directly reducing their distinctness and observability as vulnerable road users.",
+      "reasoning": "Parked scooters and motorcycles along the right curb partially occlude pedestrians, directly reducing their distinctness and observability as vulnerable road users.",
+      "evidence_basis": [
+        "W1_E008",
+        "W1_E009"
+      ],
+      "precision_check": {
+        "directly_supported_by_tc_text": true,
+        "directly_supported_by_image": true,
+        "uses_primary_affected_function": true,
+        "not_only_secondary_or_downstream": true,
+        "reason": "The TC explicitly identifies observability of VRUs as a primary affected function due to partial occlusion, which is directly visible in the image."
+      },
+      "mapping_source": "llm_semantic_mapping"
+    }
+  ],
+  "rejected_tc_pl_links": [
+    {
+      "tc_id": "TC_01",
+      "pl_key": "PL_object_detection_limitation",
+      "canonical_pl_key": "PL_object_existence_detection_limitation",
+      "relevance_label": "none",
+      "role": "rejected",
+      "rejection_reason": "While existence_identity is mentioned, the primary challenge is misclassification due to shape, not a failure to detect the object's existence.",
+      "rejection_type": "secondary_only",
+      "mapping_source": "llm_semantic_mapping"
+    },
+    {
+      "tc_id": "TC_01",
+      "pl_key": "PL_road_structure_limitation",
+      "canonical_pl_key": "PL_road_structure_perception_limitation",
+      "relevance_label": "none",
+      "role": "rejected",
+      "rejection_reason": "Free space occupancy is listed as a secondary possible function, not a primary direct effect.",
+      "rejection_type": "secondary_only",
+      "mapping_source": "llm_semantic_mapping"
+    },
+    {
+      "tc_id": "TC_03",
+      "pl_key": "PL_object_classification_limitation",
+      "canonical_pl_key": "PL_object_classification_limitation",
+      "relevance_label": "none",
+      "role": "rejected",
+      "rejection_reason": "While classification is mentioned, the specific limitation of occluded pedestrians is more precisely captured by PL_vru_observability_limitation.",
+      "rejection_type": "too_broad",
+      "mapping_source": "llm_semantic_mapping"
+    },
+    {
+      "tc_id": "TC_03",
+      "pl_key": "PL_road_structure_limitation",
+      "canonical_pl_key": "PL_road_structure_perception_limitation",
+      "relevance_label": "none",
+      "role": "rejected",
+      "rejection_reason": "Free space occupancy is listed as a secondary possible function, not a primary direct effect.",
+      "rejection_type": "secondary_only",
+      "mapping_source": "llm_semantic_mapping"
+    }
+  ],
+  "mapping_meta": {
+    "source": "llm_tc_pl_mapping_v1",
+    "num_links": 2,
+    "num_rejected_links": 4,
+    "validation": {
+      "valid": true,
+      "issues": [],
+      "item_issues": [],
+      "num_links": 2,
+      "num_rejected_links": 4
+    },
+    "pl_precision_required": true,
+    "semantic_fallback": false
+  }
+}

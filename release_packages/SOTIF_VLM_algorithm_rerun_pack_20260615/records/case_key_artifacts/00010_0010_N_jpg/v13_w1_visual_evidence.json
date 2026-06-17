@@ -1,0 +1,178 @@
+{
+  "schema_version": "v13_w1_visual_evidence_v1",
+  "sample_id": "00010_0010_N_jpg",
+  "records": [
+    {
+      "evidence_id": "W1_E001",
+      "region": "left_roadside",
+      "visible_anchor": "White sedan",
+      "visible_state": "Parked on the left side, rear facing the camera",
+      "visual_cues": [
+        "white car",
+        "parked",
+        "rear view"
+      ],
+      "object_terms": [
+        "car",
+        "vehicle"
+      ],
+      "evidence_phrase": "A white sedan is parked on the left side facing away from the camera.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E002",
+      "region": "left_roadside",
+      "visible_anchor": "Two pedestrians",
+      "visible_state": "Standing on the sidewalk near the curb, one wearing dark clothes, one in a yellow jacket",
+      "visual_cues": [
+        "people standing",
+        "dark clothes",
+        "yellow jacket"
+      ],
+      "object_terms": [
+        "pedestrians",
+        "people"
+      ],
+      "evidence_phrase": "Two pedestrians are standing on the sidewalk near the left curb.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E003",
+      "region": "front_center",
+      "visible_anchor": "White SUV",
+      "visible_state": "Driving away in the lane, rear visible",
+      "visual_cues": [
+        "white SUV",
+        "driving",
+        "rear view"
+      ],
+      "object_terms": [
+        "car",
+        "vehicle",
+        "SUV"
+      ],
+      "evidence_phrase": "A white SUV is driving away in the center lane.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E004",
+      "region": "far_ahead",
+      "visible_anchor": "Traffic light gantry",
+      "visible_state": "Overhead traffic lights showing a red signal",
+      "visual_cues": [
+        "traffic light",
+        "red light",
+        "overhead"
+      ],
+      "object_terms": [
+        "traffic light",
+        "signal"
+      ],
+      "evidence_phrase": "Overhead traffic lights show a red signal in the distance.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E005",
+      "region": "front_center",
+      "visible_anchor": "Black sedan",
+      "visible_state": "Driving further ahead in the same lane, rear visible",
+      "visual_cues": [
+        "black car",
+        "driving",
+        "rear view"
+      ],
+      "object_terms": [
+        "car",
+        "vehicle"
+      ],
+      "evidence_phrase": "A black sedan is driving further ahead in the same lane.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E006",
+      "region": "right_roadside",
+      "visible_anchor": "Green fence",
+      "visible_state": "Continuous barrier along the sidewalk with trees behind it",
+      "visual_cues": [
+        "green fence",
+        "wall",
+        "trees behind"
+      ],
+      "object_terms": [
+        "fence",
+        "barrier",
+        "wall"
+      ],
+      "evidence_phrase": "A green fence runs along the right side of the road separating the sidewalk from the trees.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E007",
+      "region": "front_right",
+      "visible_anchor": "Orange traffic cones",
+      "visible_state": "Placed on the road edge with a wooden barrier lying on the ground",
+      "visual_cues": [
+        "orange cones",
+        "construction barrier",
+        "wooden object"
+      ],
+      "object_terms": [
+        "traffic cone",
+        "barrier"
+      ],
+      "evidence_phrase": "Orange traffic cones and a wooden barrier are placed on the bottom right edge of the road.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E008",
+      "region": "front_center",
+      "visible_anchor": "Yellow dashed line",
+      "visible_state": "Center lane marking on the asphalt road",
+      "visual_cues": [
+        "yellow line",
+        "dashed",
+        "road marking"
+      ],
+      "object_terms": [
+        "road marking",
+        "lane line"
+      ],
+      "evidence_phrase": "Yellow dashed lines mark the center of the road.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E009",
+      "region": "global_scene",
+      "visible_anchor": "High-rise residential buildings",
+      "visible_state": "Visible on both sides and background, tall structures",
+      "visual_cues": [
+        "tall buildings",
+        "apartments",
+        "urban"
+      ],
+      "object_terms": [
+        "buildings",
+        "architecture"
+      ],
+      "evidence_phrase": "Tall residential buildings line both sides of the street in the background.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E010",
+      "region": "left_roadside",
+      "visible_anchor": "Row of parked cars",
+      "visible_state": "Parked in front of the yellow building, including a white van and red car",
+      "visual_cues": [
+        "parked cars",
+        "van",
+        "SUV"
+      ],
+      "object_terms": [
+        "cars",
+        "vehicles"
+      ],
+      "evidence_phrase": "Several vehicles including a white van and red car are parked in front of the yellow building on the left.",
+      "confidence": "high"
+    }
+  ]
+}

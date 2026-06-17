@@ -1,0 +1,330 @@
+{
+  "schema_version": "v13_reviewed_tc_set_v1",
+  "records": [
+    {
+      "tc_id": "TC_01",
+      "tc_statement": "A silver accordion-style retractable metal fence extends along the left roadside, creating a dense repetitive visual pattern that screens the curb area and partially occludes a silver van.",
+      "visible_condition": "A silver accordion-style retractable metal fence extends along the left roadside, creating a dense repetitive visual pattern that screens the curb area and partially occludes a silver van.",
+      "description": "A silver accordion-style retractable metal fence extends along the left roadside, creating a dense repetitive visual pattern that screens the curb area and partially occludes a silver van.",
+      "challenge_text": "A silver accordion-style retractable metal fence extends along the left roadside, creating a dense repetitive visual pattern that screens the curb area and partially occludes a silver van.",
+      "challenge_type": "",
+      "affected_operational_question": "road_structure_boundary",
+      "affected_operational_questions": [
+        "road_structure_boundary",
+        "observability"
+      ],
+      "affected_functions": [
+        "road_structure_boundary",
+        "observability"
+      ],
+      "secondary_questions": [
+        "observability"
+      ],
+      "affected_entity_class": "road_structure",
+      "open_world_entity_label": "retractable metal fence",
+      "scope": "left_roadside",
+      "immediacy": "ego_proximal",
+      "mechanisms": [
+        "roadside_screening",
+        "partial_occlusion"
+      ],
+      "driving_relevance": "critical",
+      "cited_w1_evidence": [
+        "W1_E001"
+      ],
+      "cited_evidence_ids": [
+        "W1_E001"
+      ],
+      "support_w1": [
+        "W1_E001"
+      ],
+      "direct_support_w1": [
+        "W1_E001",
+        "W1_E002"
+      ],
+      "context_support_w1": [
+        "W1_E002"
+      ],
+      "w1_support_status": "supported",
+      "group_id": "G1",
+      "visual_trigger_group_id": "G1",
+      "visual_trigger_condition": "A silver accordion-style retractable metal fence extends along the left roadside, creating a dense repetitive visual pattern that screens the curb area and partially occludes a silver van.",
+      "composition_type": "single_w1",
+      "region_span": [
+        "left_roadside",
+        "front_left"
+      ],
+      "visible_objects": [
+        "retractable metal fence",
+        "silver van",
+        "curb area"
+      ],
+      "condition_type": [
+        "roadside_screening",
+        "partial_occlusion"
+      ],
+      "functional_insufficiency_hypothesis": [
+        "The repetitive structure may cause segmentation errors or moiré patterns, and the screening obscures the precise road edge boundary."
+      ],
+      "planning_relevance_hint": [
+        "roadside free-space ambiguity",
+        "occluded object risk"
+      ],
+      "why_this_is_tc": "The visible fence creates a complex boundary and occlusion scenario that can trigger perception insufficiency for roadside limits and hidden objects.",
+      "tc_visual_condition_issues": [],
+      "confidence_label": "confirmed",
+      "severity_label": "medium",
+      "severity": "medium",
+      "affected_entity_or_scene_element": "retractable metal fence and curb area",
+      "locality_or_region": "left_roadside",
+      "perception_function_hint": "road_structure_boundary",
+      "functional_perception_impact": "Boundary ambiguity due to screening and repetitive texture.",
+      "mechanism_family": [
+        "roadside_screening",
+        "partial_occlusion"
+      ],
+      "triggering_source": "Dense repetitive fence structure",
+      "influenced_perception_stage": "segmentation",
+      "triggering_effect": "Obscured curb and potential segmentation artifacts.",
+      "ontology_annotations": {
+        "triggering_source": "Dense repetitive fence structure",
+        "influenced_perception_stage": "segmentation",
+        "triggering_effect": "Obscured curb and potential segmentation artifacts."
+      },
+      "self_consistency_score": 1.0,
+      "source": "image_first_iso21448_reviewed_tc",
+      "tc_text_quality": "image_specific",
+      "sotif_chain": {
+        "visible_condition_node": "Dense repetitive fence pattern screening curb and occluding van",
+        "direct_insufficiency_hypothesis": "The repetitive structure may cause segmentation errors or moiré patterns, and the screening obscures the precise road edge boundary.",
+        "primary_affected_functions": [
+          {
+            "function": "road_structure_boundary",
+            "directness": "direct",
+            "image_grounded_reason": "The fence physically blocks the view of the curb and road edge, making boundary estimation ambiguous."
+          },
+          {
+            "function": "observability",
+            "directness": "direct",
+            "image_grounded_reason": "The fence partially occludes the silver van, reducing the observable surface area for detection and tracking."
+          }
+        ],
+        "secondary_possible_functions": [
+          {
+            "function": "free_space_occupancy",
+            "directness": "indirect_or_possible",
+            "image_grounded_reason": "Uncertainty about the curb location and occluded objects affects free space definition."
+          }
+        ],
+        "safety_relevance": "Obscured road boundaries and partially hidden vehicles create ambiguity in drivable area definition and obstacle tracking.",
+        "affected_functions": [
+          "road_structure_boundary",
+          "observability"
+        ]
+      },
+      "secondary_possible_functions": [
+        {
+          "function": "free_space_occupancy",
+          "directness": "indirect_or_possible",
+          "image_grounded_reason": "Uncertainty about the curb location and occluded objects affects free space definition."
+        }
+      ],
+      "candidate_context_functions": [
+        "road_structure_boundary",
+        "observability",
+        "free_space_occupancy"
+      ],
+      "iso21448_review": {
+        "decision": "retain",
+        "strength": "strong",
+        "review_reason": "Valid SOTIF trigger due to repetitive pattern and occlusion.",
+        "merge_reason": "",
+        "source_tc_ids": [
+          "TC_01"
+        ],
+        "visible_text_rewrite_reason": "The text accurately describes the visible condition, including the repetitive pattern and occlusion, without stating functional consequences."
+      },
+      "tc_review_strength": "strong",
+      "semantic_verdict": {
+        "ordinary_visible_state": false,
+        "generic_presence_only": false,
+        "sotif_trigger_strength": "strong",
+        "has_visible_perception_limiting_condition": true,
+        "direct_functional_insufficiency_supported": true,
+        "verdict_reason": "The fence creates a specific visual complexity (repetitive pattern) and physical occlusion/screening that directly challenges boundary detection and object observability."
+      },
+      "tc_text_self_check": {
+        "presence_only": false,
+        "visible_trigger_cue_in_text": true,
+        "tc_text_rewritten": false
+      },
+      "merge_source_tc_ids": [
+        "TC_01"
+      ]
+    },
+    {
+      "tc_id": "TC_02",
+      "tc_statement": "Distant high-rise buildings and vehicles far ahead appear faint and low-contrast under atmospheric haze and overcast lighting conditions.",
+      "visible_condition": "Distant high-rise buildings and vehicles far ahead appear faint and low-contrast under atmospheric haze and overcast lighting conditions.",
+      "description": "Distant high-rise buildings and vehicles far ahead appear faint and low-contrast under atmospheric haze and overcast lighting conditions.",
+      "challenge_text": "Distant high-rise buildings and vehicles far ahead appear faint and low-contrast under atmospheric haze and overcast lighting conditions.",
+      "challenge_type": "",
+      "affected_operational_question": "visual_quality",
+      "affected_operational_questions": [
+        "visual_quality",
+        "observability"
+      ],
+      "affected_functions": [
+        "visual_quality",
+        "observability"
+      ],
+      "secondary_questions": [
+        "observability"
+      ],
+      "affected_entity_class": "visibility_field",
+      "open_world_entity_label": "atmospheric haze",
+      "scope": "global_scene",
+      "immediacy": "far_ahead",
+      "mechanisms": [
+        "haze_visibility",
+        "low_contrast"
+      ],
+      "driving_relevance": "supportive",
+      "cited_w1_evidence": [],
+      "cited_evidence_ids": [],
+      "support_w1": [],
+      "direct_support_w1": [
+        "W1_E010"
+      ],
+      "context_support_w1": [
+        "W1_E010"
+      ],
+      "w1_support_status": "supported",
+      "group_id": "G2",
+      "visual_trigger_group_id": "G2",
+      "visual_trigger_condition": "Distant high-rise buildings and vehicles far ahead appear faint and low-contrast under atmospheric haze and overcast lighting conditions.",
+      "composition_type": "single_w1",
+      "region_span": [
+        "far_ahead",
+        "global_scene"
+      ],
+      "visible_objects": [
+        "distant high-rise buildings",
+        "distant vehicles",
+        "overcast sky",
+        "high-rise buildings"
+      ],
+      "condition_type": [
+        "haze_visibility",
+        "low_contrast"
+      ],
+      "functional_insufficiency_hypothesis": [
+        "Reduced contrast at distance lowers detection confidence and effective perception range for far-ahead objects."
+      ],
+      "planning_relevance_hint": [
+        "reduced long-range obstacle detection"
+      ],
+      "why_this_is_tc": "The hazy weather condition degrades visual quality, potentially leading to missed detections of far-ahead hazards.",
+      "tc_visual_condition_issues": [],
+      "confidence_label": "confirmed",
+      "severity_label": "low",
+      "severity": "low",
+      "affected_entity_or_scene_element": "distant scene elements",
+      "locality_or_region": "far_ahead",
+      "perception_function_hint": "visual_quality",
+      "functional_perception_impact": "Reduced contrast and visibility range.",
+      "mechanism_family": [
+        "haze_visibility",
+        "low_contrast"
+      ],
+      "triggering_source": "Atmospheric haze and overcast lighting",
+      "influenced_perception_stage": "detection",
+      "triggering_effect": "Lowered detection confidence for distant objects.",
+      "ontology_annotations": {
+        "triggering_source": "Atmospheric haze and overcast lighting",
+        "influenced_perception_stage": "detection",
+        "triggering_effect": "Lowered detection confidence for distant objects."
+      },
+      "self_consistency_score": 1.0,
+      "source": "image_first_iso21448_reviewed_tc",
+      "tc_text_quality": "image_specific",
+      "sotif_chain": {
+        "visible_condition_node": "Haze and overcast sky reducing long-range contrast",
+        "direct_insufficiency_hypothesis": "Reduced contrast at distance lowers detection confidence and effective perception range for far-ahead objects.",
+        "primary_affected_functions": [
+          {
+            "function": "visual_quality",
+            "directness": "direct",
+            "image_grounded_reason": "Haze directly degrades image contrast and clarity for distant elements."
+          },
+          {
+            "function": "observability",
+            "directness": "direct",
+            "image_grounded_reason": "Low contrast makes distant vehicles and buildings harder to distinguish from the background."
+          }
+        ],
+        "secondary_possible_functions": [
+          {
+            "function": "classification",
+            "directness": "indirect_or_possible",
+            "image_grounded_reason": "Low detail and contrast may reduce classification confidence for distant objects."
+          }
+        ],
+        "safety_relevance": "Degraded long-range visibility limits the system's ability to detect and react to hazards far ahead in time.",
+        "affected_functions": [
+          "visual_quality",
+          "observability"
+        ]
+      },
+      "secondary_possible_functions": [
+        {
+          "function": "classification",
+          "directness": "indirect_or_possible",
+          "image_grounded_reason": "Low detail and contrast may reduce classification confidence for distant objects."
+        }
+      ],
+      "candidate_context_functions": [
+        "visual_quality",
+        "observability"
+      ],
+      "iso21448_review": {
+        "decision": "retain",
+        "strength": "moderate",
+        "review_reason": "Valid environmental trigger affecting visual quality.",
+        "merge_reason": "",
+        "source_tc_ids": [
+          "TC_02"
+        ],
+        "visible_text_rewrite_reason": "Rewritten to focus on the visual appearance (faint, low-contrast) rather than the effect (reduces visibility), adhering to the preference for visual-state sentences."
+      },
+      "tc_review_strength": "moderate",
+      "semantic_verdict": {
+        "ordinary_visible_state": false,
+        "generic_presence_only": false,
+        "sotif_trigger_strength": "moderate",
+        "has_visible_perception_limiting_condition": true,
+        "direct_functional_insufficiency_supported": true,
+        "verdict_reason": "Visible haze and low contrast constitute a environmental condition that limits perception range and quality."
+      },
+      "tc_text_self_check": {
+        "presence_only": false,
+        "visible_trigger_cue_in_text": true,
+        "tc_text_rewritten": true
+      },
+      "merge_source_tc_ids": [
+        "TC_02"
+      ]
+    }
+  ],
+  "audit_only_tcs": [
+    {
+      "source_tc_ids": [
+        "TC_03"
+      ],
+      "decision": "audit_only",
+      "strength": "weak",
+      "reason": "Ordinary presence of a background billboard; while it displays graphics, the image does not show sufficient glare, bloom, or occlusion of critical driving elements to constitute a strong SOTIF trigger beyond generic open-set risk."
+    }
+  ],
+  "dropped_tcs": []
+}

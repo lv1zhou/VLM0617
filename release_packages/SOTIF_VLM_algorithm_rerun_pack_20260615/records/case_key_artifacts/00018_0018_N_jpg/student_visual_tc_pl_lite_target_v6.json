@@ -1,0 +1,62 @@
+{
+  "v": "stc6",
+  "decision": "activate",
+  "ve": [
+    {
+      "id": "E1",
+      "area": "global_scene",
+      "obj": "Large trees; trees; vegetation",
+      "cue": "trees; canopy; shadows"
+    },
+    {
+      "id": "E2",
+      "area": "left_roadside",
+      "obj": "Parked scooter with purple cover; scooter; moped",
+      "cue": "purple cover; blue box; parked"
+    }
+  ],
+  "tc": [
+    {
+      "id": "T1",
+      "ve": [
+        "E1"
+      ],
+      "text": "Dappled shadows from overhanging trees create high-contrast patterns across the road surface and intersect the yellow dashed lane marking.",
+      "func": [
+        "road_structure_boundary",
+        "visual_quality"
+      ]
+    },
+    {
+      "id": "T2",
+      "ve": [
+        "E2"
+      ],
+      "text": "Parked scooters on the left and right sidewalks are covered by large purple and green tarps, obscuring the underlying vehicle shape and details.",
+      "func": [
+        "classification",
+        "existence_identity"
+      ]
+    }
+  ],
+  "pl": [
+    {
+      "key": "PL_object_classification_limitation",
+      "tc": [
+        "T2"
+      ]
+    },
+    {
+      "key": "PL_road_structure_limitation",
+      "tc": [
+        "T1"
+      ]
+    },
+    {
+      "key": "PL_visual_quality_limitation",
+      "tc": [
+        "T1"
+      ]
+    }
+  ]
+}

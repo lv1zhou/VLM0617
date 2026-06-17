@@ -1,0 +1,185 @@
+{
+  "schema_version": "v13_reviewed_tc_set_v1",
+  "records": [
+    {
+      "tc_id": "TC_01",
+      "tc_statement": "A large green bus occupies the center lane directly ahead, positioned beyond the white crosswalk markings in the foreground, with its large rear body physically occluding the road surface and the view of the lane further forward.",
+      "visible_condition": "A large green bus occupies the center lane directly ahead, positioned beyond the white crosswalk markings in the foreground, with its large rear body physically occluding the road surface and the view of the lane further forward.",
+      "description": "A large green bus occupies the center lane directly ahead, positioned beyond the white crosswalk markings in the foreground, with its large rear body physically occluding the road surface and the view of the lane further forward.",
+      "challenge_text": "A large green bus occupies the center lane directly ahead, positioned beyond the white crosswalk markings in the foreground, with its large rear body physically occluding the road surface and the view of the lane further forward.",
+      "challenge_type": "",
+      "affected_operational_question": "observability",
+      "affected_operational_questions": [
+        "observability",
+        "free_space_occupancy"
+      ],
+      "affected_functions": [
+        "observability",
+        "free_space_occupancy"
+      ],
+      "secondary_questions": [
+        "free_space_occupancy"
+      ],
+      "affected_entity_class": "vehicle",
+      "open_world_entity_label": "green bus",
+      "scope": "front_center",
+      "immediacy": "near_forward",
+      "mechanisms": [
+        "partial_occlusion"
+      ],
+      "driving_relevance": "critical",
+      "cited_w1_evidence": [
+        "W1_E001"
+      ],
+      "cited_evidence_ids": [
+        "W1_E001"
+      ],
+      "support_w1": [
+        "W1_E001"
+      ],
+      "direct_support_w1": [
+        "W1_E001",
+        "W1_E003"
+      ],
+      "context_support_w1": [
+        "W1_E003"
+      ],
+      "w1_support_status": "supported",
+      "group_id": "G1",
+      "visual_trigger_group_id": "G1",
+      "visual_trigger_condition": "A large green bus occupies the center lane directly ahead, positioned beyond the white crosswalk markings in the foreground, with its large rear body physically occluding the road surface and the view of the lane further forward.",
+      "composition_type": "single_w1",
+      "region_span": [
+        "front_center"
+      ],
+      "visible_objects": [
+        "green bus",
+        "crosswalk markings"
+      ],
+      "condition_type": [
+        "partial_occlusion"
+      ],
+      "functional_insufficiency_hypothesis": [
+        "The perception system cannot observe the road geometry, traffic signals, or potential pedestrians (VRUs) located beyond or behind the bus."
+      ],
+      "planning_relevance_hint": [
+        "maintain safe following distance",
+        "anticipate hidden hazards"
+      ],
+      "why_this_is_tc": "The large size of the bus creates a significant blind spot for the ego vehicle's perception system regarding the road ahead.",
+      "tc_visual_condition_issues": [],
+      "confidence_label": "confirmed",
+      "severity_label": "high",
+      "severity": "high",
+      "affected_entity_or_scene_element": "green bus",
+      "locality_or_region": "front_center",
+      "perception_function_hint": "observability",
+      "functional_perception_impact": "Occlusion prevents detection of objects and road features ahead.",
+      "mechanism_family": [
+        "partial_occlusion"
+      ],
+      "triggering_source": "Large vehicle body",
+      "influenced_perception_stage": "detection",
+      "triggering_effect": "Blind spot creation",
+      "ontology_annotations": {
+        "triggering_source": "Large vehicle body",
+        "influenced_perception_stage": "detection",
+        "triggering_effect": "Blind spot creation"
+      },
+      "self_consistency_score": 1.0,
+      "source": "image_first_iso21448_reviewed_tc",
+      "tc_text_quality": "image_specific",
+      "sotif_chain": {
+        "visible_condition_node": "Large bus body blocks forward line of sight.",
+        "direct_insufficiency_hypothesis": "The perception system cannot observe the road geometry, traffic signals, or potential pedestrians (VRUs) located beyond or behind the bus.",
+        "primary_affected_functions": [
+          {
+            "function": "observability",
+            "directness": "direct",
+            "image_grounded_reason": "The bus physically blocks the camera's view of the area ahead."
+          },
+          {
+            "function": "free_space_occupancy",
+            "directness": "direct",
+            "image_grounded_reason": "The drivable area beyond the bus is unknown due to occlusion."
+          }
+        ],
+        "secondary_possible_functions": [
+          {
+            "function": "traffic_control_recognition",
+            "directness": "indirect_or_possible",
+            "image_grounded_reason": "Traffic lights or signs further down the road may be hidden by the bus."
+          },
+          {
+            "function": "classification",
+            "directness": "indirect_or_possible",
+            "image_grounded_reason": "Objects beyond the bus cannot be classified."
+          }
+        ],
+        "safety_relevance": "The occlusion creates a blind spot where hazards (stopped vehicles, pedestrians crossing) could exist without being detected.",
+        "affected_functions": [
+          "observability",
+          "free_space_occupancy"
+        ]
+      },
+      "secondary_possible_functions": [
+        {
+          "function": "traffic_control_recognition",
+          "directness": "indirect_or_possible",
+          "image_grounded_reason": "Traffic lights or signs further down the road may be hidden by the bus."
+        },
+        {
+          "function": "classification",
+          "directness": "indirect_or_possible",
+          "image_grounded_reason": "Objects beyond the bus cannot be classified."
+        }
+      ],
+      "candidate_context_functions": [
+        "observability",
+        "free_space_occupancy",
+        "road_structure_boundary",
+        "traffic_control_recognition"
+      ],
+      "iso21448_review": {
+        "decision": "retain_merged",
+        "strength": "strong",
+        "review_reason": "Merged occlusion scenario.",
+        "merge_reason": "Both candidates describe the occlusion caused by the bus in the center lane; TC_02 adds the crosswalk context which is also occluded.",
+        "source_tc_ids": [
+          "TC_01",
+          "TC_02"
+        ],
+        "visible_text_rewrite_reason": "Refined spatial relationship to 'beyond' for visual accuracy (bus is ahead of the immediate crosswalk) and removed functional phrasing ('view of traffic conditions or pedestrians') to focus strictly on the physical occlusion of the road geometry."
+      },
+      "tc_review_strength": "strong",
+      "semantic_verdict": {
+        "ordinary_visible_state": false,
+        "generic_presence_only": false,
+        "sotif_trigger_strength": "strong",
+        "has_visible_perception_limiting_condition": true,
+        "direct_functional_insufficiency_supported": true,
+        "verdict_reason": "The large vehicle creates a significant occlusion, which is a valid SOTIF triggering condition limiting observability."
+      },
+      "tc_text_self_check": {
+        "presence_only": false,
+        "visible_trigger_cue_in_text": true,
+        "tc_text_rewritten": true
+      },
+      "merge_source_tc_ids": [
+        "TC_01",
+        "TC_02"
+      ]
+    }
+  ],
+  "audit_only_tcs": [
+    {
+      "source_tc_ids": [
+        "TC_03"
+      ],
+      "decision": "audit_only",
+      "strength": "weak",
+      "reason": "Ordinary presence of bollards and cyclists. The visible condition describes clear infrastructure and visible VRUs without identifying a specific perception-limiting cue such as occlusion, low contrast, or ambiguity."
+    }
+  ],
+  "dropped_tcs": []
+}

@@ -1,0 +1,3699 @@
+{
+  "schema_version": "w1_evidence_ledger_v3",
+  "w1_visual_evidence_items": [
+    {
+      "evidence_id": "W1_E001",
+      "region": "global_scene",
+      "visible_anchor": "Overhead blue traffic signs",
+      "visible_state": "Hanging from a metal gantry across the road, rectangular blue signs with white arrows and a yellow sub-sign",
+      "visual_cues": [
+        "blue signs",
+        "gantry",
+        "white arrows",
+        "yellow sub-sign"
+      ],
+      "object_terms": [
+        "traffic signs",
+        "gantry"
+      ],
+      "evidence_phrase": "Blue overhead traffic signs with directional arrows and a yellow sub-sign hang from a gantry above the road.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E002",
+      "region": "left_roadside",
+      "visible_anchor": "Concrete overpass structure",
+      "visible_state": "Large elevated concrete roadway running parallel on the left, supported by thick pillars, casting shadows",
+      "visual_cues": [
+        "concrete",
+        "pillars",
+        "shadow",
+        "elevated road"
+      ],
+      "object_terms": [
+        "overpass",
+        "bridge",
+        "pillars"
+      ],
+      "evidence_phrase": "A large concrete overpass runs along the left side supported by pillars, creating a shaded area underneath.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E003",
+      "region": "front_left",
+      "visible_anchor": "Grey sedan",
+      "visible_state": "Driving in the lane under the overpass, rear view visible, standard passenger car shape",
+      "visual_cues": [
+        "grey car",
+        "taillights",
+        "rear bumper"
+      ],
+      "object_terms": [
+        "sedan",
+        "car"
+      ],
+      "evidence_phrase": "A grey sedan is driving in the left lane beneath the overpass.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E004",
+      "region": "front_center",
+      "visible_anchor": "Red cargo truck",
+      "visible_state": "Driving ahead in the lane to the left of center, large red boxy cargo container, rear view",
+      "visual_cues": [
+        "red truck",
+        "cargo box",
+        "taillights"
+      ],
+      "object_terms": [
+        "truck",
+        "cargo vehicle"
+      ],
+      "evidence_phrase": "A red cargo truck is driving ahead in the lane slightly to the left of the center.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E005",
+      "region": "front_center",
+      "visible_anchor": "White van",
+      "visible_state": "Driving further ahead in the center lane, rear view, boxy shape",
+      "visual_cues": [
+        "white van",
+        "rear doors"
+      ],
+      "object_terms": [
+        "van",
+        "vehicle"
+      ],
+      "evidence_phrase": "A white van is driving further ahead in the center lane.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E006",
+      "region": "front_center",
+      "visible_anchor": "White sedan",
+      "visible_state": "Driving ahead in the lane to the right of center, rear view, red taillights visible",
+      "visual_cues": [
+        "white car",
+        "taillights"
+      ],
+      "object_terms": [
+        "sedan",
+        "car"
+      ],
+      "evidence_phrase": "A white sedan is driving ahead in the lane to the right of the center.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E007",
+      "region": "right_adjacent_lane",
+      "visible_anchor": "Silver van",
+      "visible_state": "Positioned very close on the right side, side and front wheel visible, partially cut off by frame edge",
+      "visual_cues": [
+        "silver van",
+        "side window",
+        "wheel",
+        "side mirror"
+      ],
+      "object_terms": [
+        "van",
+        "vehicle"
+      ],
+      "evidence_phrase": "A silver van is positioned closely in the right adjacent lane, partially visible at the edge of the frame.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E008",
+      "region": "left_adjacent_lane",
+      "visible_anchor": "Red truck cab",
+      "visible_state": "Partially visible on the far left edge of the image, showing the cab and side mirror",
+      "visual_cues": [
+        "red truck",
+        "cab",
+        "mirror"
+      ],
+      "object_terms": [
+        "truck"
+      ],
+      "evidence_phrase": "The cab of a red truck is partially visible on the far left edge of the frame.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E009",
+      "region": "far_ahead",
+      "visible_anchor": "Traffic signal gantry",
+      "visible_state": "Horizontal bar across the road in the distance with red lights illuminated",
+      "visual_cues": [
+        "red lights",
+        "gantry",
+        "signal bar"
+      ],
+      "object_terms": [
+        "traffic lights",
+        "signal"
+      ],
+      "evidence_phrase": "Distant traffic lights show red signals on a gantry across the road.",
+      "confidence": "medium"
+    },
+    {
+      "evidence_id": "W1_E010",
+      "region": "front_center",
+      "visible_anchor": "Lane markings",
+      "visible_state": "White dashed lines separating the lanes, solid white line marking the right edge of the road",
+      "visual_cues": [
+        "white lines",
+        "dashed",
+        "solid line"
+      ],
+      "object_terms": [
+        "road markings",
+        "lane lines"
+      ],
+      "evidence_phrase": "White dashed lane markings separate the driving lanes, with a solid line on the right edge.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E011",
+      "region": "far_ahead",
+      "visible_anchor": "High voltage transmission towers",
+      "visible_state": "Tall metal lattice structures with power lines stretching across the sky",
+      "visual_cues": [
+        "metal towers",
+        "wires",
+        "sky"
+      ],
+      "object_terms": [
+        "power lines",
+        "transmission towers"
+      ],
+      "evidence_phrase": "Tall high-voltage transmission towers and power lines are visible against the sky in the distance.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E012",
+      "region": "right_roadside",
+      "visible_anchor": "Street light poles",
+      "visible_state": "Curved metal poles lining the right side of the road",
+      "visual_cues": [
+        "metal poles",
+        "lamps",
+        "curved"
+      ],
+      "object_terms": [
+        "street lights",
+        "lamp posts"
+      ],
+      "evidence_phrase": "Curved street light poles line the right side of the road along the grass verge.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E013",
+      "region": "far_ahead",
+      "visible_anchor": "High-rise buildings",
+      "visible_state": "Greyish building structures visible in the hazy background on the right side",
+      "visual_cues": [
+        "buildings",
+        "skyline",
+        "haze"
+      ],
+      "object_terms": [
+        "buildings",
+        "skyscrapers"
+      ],
+      "evidence_phrase": "High-rise buildings are visible in the hazy background on the right.",
+      "confidence": "medium"
+    }
+  ],
+  "w1_tc_eligibility_review": [
+    {
+      "evidence_id": "W1_E001",
+      "tc_eligibility": "audit_only",
+      "functional_entity_class": "traffic_control",
+      "open_world_label": "Overhead blue traffic signs",
+      "visual_state": "clear",
+      "candidate_mechanisms": [],
+      "candidate_functions": [
+        "traffic_control_recognition"
+      ],
+      "driving_relevance": "supportive",
+      "visual_trigger_reason": "Standard overhead traffic signs are clearly visible and provide lane guidance, but do not present a specific perception-limiting condition for TC generation.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E002",
+      "tc_eligibility": "audit_only",
+      "functional_entity_class": "road_structure",
+      "open_world_label": "Concrete overpass structure",
+      "visual_state": "clear",
+      "candidate_mechanisms": [],
+      "candidate_functions": [
+        "road_structure_boundary"
+      ],
+      "driving_relevance": "supportive",
+      "visual_trigger_reason": "The overpass structure defines the left road boundary and creates shadowed areas, which is supportive context but not a direct TC trigger itself.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E003",
+      "tc_eligibility": "audit_only",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "Grey sedan",
+      "visual_state": "clear",
+      "candidate_mechanisms": [],
+      "candidate_functions": [
+        "existence_identity",
+        "classification"
+      ],
+      "driving_relevance": "supportive",
+      "visual_trigger_reason": "Clearly visible vehicle in the adjacent lane, standard appearance, no perception-limiting conditions.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E004",
+      "tc_eligibility": "audit_only",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "Red cargo truck",
+      "visual_state": "clear",
+      "candidate_mechanisms": [],
+      "candidate_functions": [
+        "existence_identity",
+        "classification"
+      ],
+      "driving_relevance": "supportive",
+      "visual_trigger_reason": "Clearly visible cargo truck ahead, standard appearance.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E005",
+      "tc_eligibility": "audit_only",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "White van",
+      "visual_state": "clear",
+      "candidate_mechanisms": [],
+      "candidate_functions": [
+        "existence_identity",
+        "classification"
+      ],
+      "driving_relevance": "supportive",
+      "visual_trigger_reason": "Clearly visible van ahead.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E006",
+      "tc_eligibility": "audit_only",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "White sedan",
+      "visual_state": "clear",
+      "candidate_mechanisms": [],
+      "candidate_functions": [
+        "existence_identity",
+        "classification"
+      ],
+      "driving_relevance": "supportive",
+      "visual_trigger_reason": "Clearly visible sedan ahead.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E007",
+      "tc_eligibility": "eligible",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "Silver van",
+      "visual_state": "occluded",
+      "candidate_mechanisms": [
+        "partial_occlusion"
+      ],
+      "candidate_functions": [
+        "observability",
+        "free_space_occupancy"
+      ],
+      "driving_relevance": "critical",
+      "visual_trigger_reason": "The van is very close and partially cut off by the frame edge, creating a partial occlusion that limits observability of the right adjacent space and potential free space.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E008",
+      "tc_eligibility": "eligible",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "Red truck cab",
+      "visual_state": "occluded",
+      "candidate_mechanisms": [
+        "partial_occlusion"
+      ],
+      "candidate_functions": [
+        "observability",
+        "free_space_occupancy"
+      ],
+      "driving_relevance": "critical",
+      "visual_trigger_reason": "The truck cab is partially visible at the far left edge, creating a partial occlusion that limits observability of the left adjacent space.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E009",
+      "tc_eligibility": "eligible",
+      "functional_entity_class": "traffic_control",
+      "open_world_label": "Traffic signal gantry",
+      "visual_state": "degraded",
+      "candidate_mechanisms": [
+        "far_distance",
+        "small_object"
+      ],
+      "candidate_functions": [
+        "traffic_control_recognition"
+      ],
+      "driving_relevance": "critical",
+      "visual_trigger_reason": "The traffic signals are at a far distance and appear small, which can degrade recognition reliability and act as a trigger for traffic control recognition under far-distance conditions.",
+      "review_confidence": "probable"
+    },
+    {
+      "evidence_id": "W1_E010",
+      "tc_eligibility": "audit_only",
+      "functional_entity_class": "road_structure",
+      "open_world_label": "Lane markings",
+      "visual_state": "clear",
+      "candidate_mechanisms": [],
+      "candidate_functions": [
+        "road_structure_boundary"
+      ],
+      "driving_relevance": "supportive",
+      "visual_trigger_reason": "Lane markings are clearly visible and provide standard lane guidance.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E011",
+      "tc_eligibility": "reject",
+      "functional_entity_class": "background_artifact",
+      "open_world_label": "High voltage transmission towers",
+      "visual_state": "clear",
+      "candidate_mechanisms": [],
+      "candidate_functions": [],
+      "driving_relevance": "context_only",
+      "visual_trigger_reason": "Transmission towers are background artifacts with no direct impact on driving decisions or perception limits.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E012",
+      "tc_eligibility": "audit_only",
+      "functional_entity_class": "road_structure",
+      "open_world_label": "Street light poles",
+      "visual_state": "clear",
+      "candidate_mechanisms": [],
+      "candidate_functions": [
+        "road_structure_boundary"
+      ],
+      "driving_relevance": "context_only",
+      "visual_trigger_reason": "Street light poles line the roadside but do not present a perception-limiting condition.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E013",
+      "tc_eligibility": "eligible",
+      "functional_entity_class": "visibility_field",
+      "open_world_label": "High-rise buildings",
+      "visual_state": "degraded",
+      "candidate_mechanisms": [
+        "haze_visibility"
+      ],
+      "candidate_functions": [
+        "visual_quality",
+        "observability"
+      ],
+      "driving_relevance": "supportive",
+      "visual_trigger_reason": "The high-rise buildings in the background are affected by haze, indicating a degraded visibility field that could impact long-range observability.",
+      "review_confidence": "probable"
+    }
+  ],
+  "reviewed_w1_trace_items": [
+    {
+      "evidence_id": "W1_E001",
+      "source_ref": "image_direct_W1_E001",
+      "source_bucket": "direct_image",
+      "region": "global_scene",
+      "raw_visual_claim": "Blue overhead traffic signs with directional arrows and a yellow sub-sign hang from a gantry above the road.",
+      "functional_entity_class": "traffic_control",
+      "open_world_label": "Overhead blue traffic signs",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [
+        "traffic_control_recognition"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "Overhead blue traffic signs",
+        "visible_state": "Hanging from a metal gantry across the road, rectangular blue signs with white arrows and a yellow sub-sign",
+        "visual_cues": [
+          "blue signs",
+          "gantry",
+          "white arrows",
+          "yellow sub-sign"
+        ],
+        "object_terms": [
+          "traffic signs",
+          "gantry"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E001",
+        "tc_eligibility": "audit_only",
+        "functional_entity_class": "traffic_control",
+        "open_world_label": "Overhead blue traffic signs",
+        "visual_state": "clear",
+        "candidate_mechanisms": [],
+        "candidate_functions": [
+          "traffic_control_recognition"
+        ],
+        "driving_relevance": "supportive",
+        "visual_trigger_reason": "Standard overhead traffic signs are clearly visible and provide lane guidance, but do not present a specific perception-limiting condition for TC generation.",
+        "review_confidence": "confirmed"
+      },
+      "area": "global_scene",
+      "anchor_terms": [
+        "Overhead blue traffic signs",
+        "traffic signs",
+        "gantry"
+      ],
+      "state_terms": [
+        "Hanging from a metal gantry across the road, rectangular blue signs with white arrows and a yellow sub-sign"
+      ],
+      "cue_terms": [
+        "blue signs",
+        "gantry",
+        "white arrows",
+        "yellow sub-sign"
+      ],
+      "entity_terms": [
+        "traffic signs",
+        "gantry"
+      ],
+      "element_evidence": {
+        "area": "global_scene",
+        "anchor_terms": [
+          "Overhead blue traffic signs",
+          "traffic signs",
+          "gantry"
+        ],
+        "state_terms": [
+          "Hanging from a metal gantry across the road, rectangular blue signs with white arrows and a yellow sub-sign"
+        ],
+        "cue_terms": [
+          "blue signs",
+          "gantry",
+          "white arrows",
+          "yellow sub-sign"
+        ],
+        "entity_terms": [
+          "traffic signs",
+          "gantry"
+        ]
+      },
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "Standard overhead traffic signs are clearly visible and provide lane guidance, but do not present a specific perception-limiting condition for TC generation."
+      ],
+      "eligible_for_tc": false,
+      "eligibility_reason": "Standard overhead traffic signs are clearly visible and provide lane guidance, but do not present a specific perception-limiting condition for TC generation."
+    },
+    {
+      "evidence_id": "W1_E002",
+      "source_ref": "image_direct_W1_E002",
+      "source_bucket": "direct_image",
+      "region": "left_roadside",
+      "raw_visual_claim": "A large concrete overpass runs along the left side supported by pillars, creating a shaded area underneath.",
+      "functional_entity_class": "road_structure",
+      "open_world_label": "Concrete overpass structure",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [
+        "road_structure_boundary"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "Concrete overpass structure",
+        "visible_state": "Large elevated concrete roadway running parallel on the left, supported by thick pillars, casting shadows",
+        "visual_cues": [
+          "concrete",
+          "pillars",
+          "shadow",
+          "elevated road"
+        ],
+        "object_terms": [
+          "overpass",
+          "bridge",
+          "pillars"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E002",
+        "tc_eligibility": "audit_only",
+        "functional_entity_class": "road_structure",
+        "open_world_label": "Concrete overpass structure",
+        "visual_state": "clear",
+        "candidate_mechanisms": [],
+        "candidate_functions": [
+          "road_structure_boundary"
+        ],
+        "driving_relevance": "supportive",
+        "visual_trigger_reason": "The overpass structure defines the left road boundary and creates shadowed areas, which is supportive context but not a direct TC trigger itself.",
+        "review_confidence": "confirmed"
+      },
+      "area": "left_roadside",
+      "anchor_terms": [
+        "Concrete overpass structure",
+        "overpass",
+        "bridge",
+        "pillars"
+      ],
+      "state_terms": [
+        "Large elevated concrete roadway running parallel on the left, supported by thick pillars, casting shadows"
+      ],
+      "cue_terms": [
+        "concrete",
+        "pillars",
+        "shadow",
+        "elevated road"
+      ],
+      "entity_terms": [
+        "overpass",
+        "bridge",
+        "pillars"
+      ],
+      "element_evidence": {
+        "area": "left_roadside",
+        "anchor_terms": [
+          "Concrete overpass structure",
+          "overpass",
+          "bridge",
+          "pillars"
+        ],
+        "state_terms": [
+          "Large elevated concrete roadway running parallel on the left, supported by thick pillars, casting shadows"
+        ],
+        "cue_terms": [
+          "concrete",
+          "pillars",
+          "shadow",
+          "elevated road"
+        ],
+        "entity_terms": [
+          "overpass",
+          "bridge",
+          "pillars"
+        ]
+      },
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "The overpass structure defines the left road boundary and creates shadowed areas, which is supportive context but not a direct TC trigger itself."
+      ],
+      "eligible_for_tc": false,
+      "eligibility_reason": "The overpass structure defines the left road boundary and creates shadowed areas, which is supportive context but not a direct TC trigger itself."
+    },
+    {
+      "evidence_id": "W1_E003",
+      "source_ref": "image_direct_W1_E003",
+      "source_bucket": "direct_image",
+      "region": "front_left",
+      "raw_visual_claim": "A grey sedan is driving in the left lane beneath the overpass.",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "Grey sedan",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [
+        "existence_identity",
+        "classification"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "Grey sedan",
+        "visible_state": "Driving in the lane under the overpass, rear view visible, standard passenger car shape",
+        "visual_cues": [
+          "grey car",
+          "taillights",
+          "rear bumper"
+        ],
+        "object_terms": [
+          "sedan",
+          "car"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E003",
+        "tc_eligibility": "audit_only",
+        "functional_entity_class": "vehicle",
+        "open_world_label": "Grey sedan",
+        "visual_state": "clear",
+        "candidate_mechanisms": [],
+        "candidate_functions": [
+          "existence_identity",
+          "classification"
+        ],
+        "driving_relevance": "supportive",
+        "visual_trigger_reason": "Clearly visible vehicle in the adjacent lane, standard appearance, no perception-limiting conditions.",
+        "review_confidence": "confirmed"
+      },
+      "area": "front_left",
+      "anchor_terms": [
+        "Grey sedan",
+        "sedan",
+        "car"
+      ],
+      "state_terms": [
+        "Driving in the lane under the overpass, rear view visible, standard passenger car shape"
+      ],
+      "cue_terms": [
+        "grey car",
+        "taillights",
+        "rear bumper"
+      ],
+      "entity_terms": [
+        "sedan",
+        "car"
+      ],
+      "element_evidence": {
+        "area": "front_left",
+        "anchor_terms": [
+          "Grey sedan",
+          "sedan",
+          "car"
+        ],
+        "state_terms": [
+          "Driving in the lane under the overpass, rear view visible, standard passenger car shape"
+        ],
+        "cue_terms": [
+          "grey car",
+          "taillights",
+          "rear bumper"
+        ],
+        "entity_terms": [
+          "sedan",
+          "car"
+        ]
+      },
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "Clearly visible vehicle in the adjacent lane, standard appearance, no perception-limiting conditions."
+      ],
+      "eligible_for_tc": false,
+      "eligibility_reason": "Clearly visible vehicle in the adjacent lane, standard appearance, no perception-limiting conditions."
+    },
+    {
+      "evidence_id": "W1_E004",
+      "source_ref": "image_direct_W1_E004",
+      "source_bucket": "direct_image",
+      "region": "front_center",
+      "raw_visual_claim": "A red cargo truck is driving ahead in the lane slightly to the left of the center.",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "Red cargo truck",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [
+        "existence_identity",
+        "classification"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "Red cargo truck",
+        "visible_state": "Driving ahead in the lane to the left of center, large red boxy cargo container, rear view",
+        "visual_cues": [
+          "red truck",
+          "cargo box",
+          "taillights"
+        ],
+        "object_terms": [
+          "truck",
+          "cargo vehicle"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E004",
+        "tc_eligibility": "audit_only",
+        "functional_entity_class": "vehicle",
+        "open_world_label": "Red cargo truck",
+        "visual_state": "clear",
+        "candidate_mechanisms": [],
+        "candidate_functions": [
+          "existence_identity",
+          "classification"
+        ],
+        "driving_relevance": "supportive",
+        "visual_trigger_reason": "Clearly visible cargo truck ahead, standard appearance.",
+        "review_confidence": "confirmed"
+      },
+      "area": "front_center",
+      "anchor_terms": [
+        "Red cargo truck",
+        "truck",
+        "cargo vehicle"
+      ],
+      "state_terms": [
+        "Driving ahead in the lane to the left of center, large red boxy cargo container, rear view"
+      ],
+      "cue_terms": [
+        "red truck",
+        "cargo box",
+        "taillights"
+      ],
+      "entity_terms": [
+        "truck",
+        "cargo vehicle"
+      ],
+      "element_evidence": {
+        "area": "front_center",
+        "anchor_terms": [
+          "Red cargo truck",
+          "truck",
+          "cargo vehicle"
+        ],
+        "state_terms": [
+          "Driving ahead in the lane to the left of center, large red boxy cargo container, rear view"
+        ],
+        "cue_terms": [
+          "red truck",
+          "cargo box",
+          "taillights"
+        ],
+        "entity_terms": [
+          "truck",
+          "cargo vehicle"
+        ]
+      },
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "Clearly visible cargo truck ahead, standard appearance."
+      ],
+      "eligible_for_tc": false,
+      "eligibility_reason": "Clearly visible cargo truck ahead, standard appearance."
+    },
+    {
+      "evidence_id": "W1_E005",
+      "source_ref": "image_direct_W1_E005",
+      "source_bucket": "direct_image",
+      "region": "front_center",
+      "raw_visual_claim": "A white van is driving further ahead in the center lane.",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "White van",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [
+        "existence_identity",
+        "classification"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "White van",
+        "visible_state": "Driving further ahead in the center lane, rear view, boxy shape",
+        "visual_cues": [
+          "white van",
+          "rear doors"
+        ],
+        "object_terms": [
+          "van",
+          "vehicle"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E005",
+        "tc_eligibility": "audit_only",
+        "functional_entity_class": "vehicle",
+        "open_world_label": "White van",
+        "visual_state": "clear",
+        "candidate_mechanisms": [],
+        "candidate_functions": [
+          "existence_identity",
+          "classification"
+        ],
+        "driving_relevance": "supportive",
+        "visual_trigger_reason": "Clearly visible van ahead.",
+        "review_confidence": "confirmed"
+      },
+      "area": "front_center",
+      "anchor_terms": [
+        "White van",
+        "van",
+        "vehicle"
+      ],
+      "state_terms": [
+        "Driving further ahead in the center lane, rear view, boxy shape"
+      ],
+      "cue_terms": [
+        "white van",
+        "rear doors"
+      ],
+      "entity_terms": [
+        "van",
+        "vehicle"
+      ],
+      "element_evidence": {
+        "area": "front_center",
+        "anchor_terms": [
+          "White van",
+          "van",
+          "vehicle"
+        ],
+        "state_terms": [
+          "Driving further ahead in the center lane, rear view, boxy shape"
+        ],
+        "cue_terms": [
+          "white van",
+          "rear doors"
+        ],
+        "entity_terms": [
+          "van",
+          "vehicle"
+        ]
+      },
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "Clearly visible van ahead."
+      ],
+      "eligible_for_tc": false,
+      "eligibility_reason": "Clearly visible van ahead."
+    },
+    {
+      "evidence_id": "W1_E006",
+      "source_ref": "image_direct_W1_E006",
+      "source_bucket": "direct_image",
+      "region": "front_center",
+      "raw_visual_claim": "A white sedan is driving ahead in the lane to the right of the center.",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "White sedan",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [
+        "existence_identity",
+        "classification"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "White sedan",
+        "visible_state": "Driving ahead in the lane to the right of center, rear view, red taillights visible",
+        "visual_cues": [
+          "white car",
+          "taillights"
+        ],
+        "object_terms": [
+          "sedan",
+          "car"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E006",
+        "tc_eligibility": "audit_only",
+        "functional_entity_class": "vehicle",
+        "open_world_label": "White sedan",
+        "visual_state": "clear",
+        "candidate_mechanisms": [],
+        "candidate_functions": [
+          "existence_identity",
+          "classification"
+        ],
+        "driving_relevance": "supportive",
+        "visual_trigger_reason": "Clearly visible sedan ahead.",
+        "review_confidence": "confirmed"
+      },
+      "area": "front_center",
+      "anchor_terms": [
+        "White sedan",
+        "sedan",
+        "car"
+      ],
+      "state_terms": [
+        "Driving ahead in the lane to the right of center, rear view, red taillights visible"
+      ],
+      "cue_terms": [
+        "white car",
+        "taillights"
+      ],
+      "entity_terms": [
+        "sedan",
+        "car"
+      ],
+      "element_evidence": {
+        "area": "front_center",
+        "anchor_terms": [
+          "White sedan",
+          "sedan",
+          "car"
+        ],
+        "state_terms": [
+          "Driving ahead in the lane to the right of center, rear view, red taillights visible"
+        ],
+        "cue_terms": [
+          "white car",
+          "taillights"
+        ],
+        "entity_terms": [
+          "sedan",
+          "car"
+        ]
+      },
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "Clearly visible sedan ahead."
+      ],
+      "eligible_for_tc": false,
+      "eligibility_reason": "Clearly visible sedan ahead."
+    },
+    {
+      "evidence_id": "W1_E007",
+      "source_ref": "image_direct_W1_E007",
+      "source_bucket": "direct_image",
+      "region": "right_adjacent_lane",
+      "raw_visual_claim": "A silver van is positioned closely in the right adjacent lane, partially visible at the edge of the frame.",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "Silver van",
+      "visual_state": "occluded",
+      "degradation_mechanisms": [
+        "partial_occlusion"
+      ],
+      "driving_relevance": "critical",
+      "affected_driving_question_candidates": [
+        "observability",
+        "free_space_occupancy"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "Silver van",
+        "visible_state": "Positioned very close on the right side, side and front wheel visible, partially cut off by frame edge",
+        "visual_cues": [
+          "silver van",
+          "side window",
+          "wheel",
+          "side mirror"
+        ],
+        "object_terms": [
+          "van",
+          "vehicle"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E007",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "vehicle",
+        "open_world_label": "Silver van",
+        "visual_state": "occluded",
+        "candidate_mechanisms": [
+          "partial_occlusion"
+        ],
+        "candidate_functions": [
+          "observability",
+          "free_space_occupancy"
+        ],
+        "driving_relevance": "critical",
+        "visual_trigger_reason": "The van is very close and partially cut off by the frame edge, creating a partial occlusion that limits observability of the right adjacent space and potential free space.",
+        "review_confidence": "confirmed"
+      },
+      "area": "right_adjacent_lane",
+      "anchor_terms": [
+        "Silver van",
+        "van",
+        "vehicle"
+      ],
+      "state_terms": [
+        "Positioned very close on the right side, side and front wheel visible, partially cut off by frame edge"
+      ],
+      "cue_terms": [
+        "silver van",
+        "side window",
+        "wheel",
+        "side mirror"
+      ],
+      "entity_terms": [
+        "van",
+        "vehicle"
+      ],
+      "element_evidence": {
+        "area": "right_adjacent_lane",
+        "anchor_terms": [
+          "Silver van",
+          "van",
+          "vehicle"
+        ],
+        "state_terms": [
+          "Positioned very close on the right side, side and front wheel visible, partially cut off by frame edge"
+        ],
+        "cue_terms": [
+          "silver van",
+          "side window",
+          "wheel",
+          "side mirror"
+        ],
+        "entity_terms": [
+          "van",
+          "vehicle"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "The van is very close and partially cut off by the frame edge, creating a partial occlusion that limits observability of the right adjacent space and potential free space."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "The van is very close and partially cut off by the frame edge, creating a partial occlusion that limits observability of the right adjacent space and potential free space."
+    },
+    {
+      "evidence_id": "W1_E008",
+      "source_ref": "image_direct_W1_E008",
+      "source_bucket": "direct_image",
+      "region": "left_adjacent_lane",
+      "raw_visual_claim": "The cab of a red truck is partially visible on the far left edge of the frame.",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "Red truck cab",
+      "visual_state": "occluded",
+      "degradation_mechanisms": [
+        "partial_occlusion"
+      ],
+      "driving_relevance": "critical",
+      "affected_driving_question_candidates": [
+        "observability",
+        "free_space_occupancy"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "Red truck cab",
+        "visible_state": "Partially visible on the far left edge of the image, showing the cab and side mirror",
+        "visual_cues": [
+          "red truck",
+          "cab",
+          "mirror"
+        ],
+        "object_terms": [
+          "truck"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E008",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "vehicle",
+        "open_world_label": "Red truck cab",
+        "visual_state": "occluded",
+        "candidate_mechanisms": [
+          "partial_occlusion"
+        ],
+        "candidate_functions": [
+          "observability",
+          "free_space_occupancy"
+        ],
+        "driving_relevance": "critical",
+        "visual_trigger_reason": "The truck cab is partially visible at the far left edge, creating a partial occlusion that limits observability of the left adjacent space.",
+        "review_confidence": "confirmed"
+      },
+      "area": "left_adjacent_lane",
+      "anchor_terms": [
+        "Red truck cab",
+        "truck"
+      ],
+      "state_terms": [
+        "Partially visible on the far left edge of the image, showing the cab and side mirror"
+      ],
+      "cue_terms": [
+        "red truck",
+        "cab",
+        "mirror"
+      ],
+      "entity_terms": [
+        "truck"
+      ],
+      "element_evidence": {
+        "area": "left_adjacent_lane",
+        "anchor_terms": [
+          "Red truck cab",
+          "truck"
+        ],
+        "state_terms": [
+          "Partially visible on the far left edge of the image, showing the cab and side mirror"
+        ],
+        "cue_terms": [
+          "red truck",
+          "cab",
+          "mirror"
+        ],
+        "entity_terms": [
+          "truck"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "The truck cab is partially visible at the far left edge, creating a partial occlusion that limits observability of the left adjacent space."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "The truck cab is partially visible at the far left edge, creating a partial occlusion that limits observability of the left adjacent space."
+    },
+    {
+      "evidence_id": "W1_E009",
+      "source_ref": "image_direct_W1_E009",
+      "source_bucket": "direct_image",
+      "region": "far_ahead",
+      "raw_visual_claim": "Distant traffic lights show red signals on a gantry across the road.",
+      "functional_entity_class": "traffic_control",
+      "open_world_label": "Traffic signal gantry",
+      "visual_state": "degraded",
+      "degradation_mechanisms": [
+        "far_distance",
+        "small_object"
+      ],
+      "driving_relevance": "critical",
+      "affected_driving_question_candidates": [
+        "traffic_control_recognition"
+      ],
+      "confidence_label": "probable",
+      "w1_visual_evidence": {
+        "visible_anchor": "Traffic signal gantry",
+        "visible_state": "Horizontal bar across the road in the distance with red lights illuminated",
+        "visual_cues": [
+          "red lights",
+          "gantry",
+          "signal bar"
+        ],
+        "object_terms": [
+          "traffic lights",
+          "signal"
+        ],
+        "confidence": "medium"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E009",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "traffic_control",
+        "open_world_label": "Traffic signal gantry",
+        "visual_state": "degraded",
+        "candidate_mechanisms": [
+          "far_distance",
+          "small_object"
+        ],
+        "candidate_functions": [
+          "traffic_control_recognition"
+        ],
+        "driving_relevance": "critical",
+        "visual_trigger_reason": "The traffic signals are at a far distance and appear small, which can degrade recognition reliability and act as a trigger for traffic control recognition under far-distance conditions.",
+        "review_confidence": "probable"
+      },
+      "area": "far_ahead",
+      "anchor_terms": [
+        "Traffic signal gantry",
+        "traffic lights",
+        "signal"
+      ],
+      "state_terms": [
+        "Horizontal bar across the road in the distance with red lights illuminated"
+      ],
+      "cue_terms": [
+        "red lights",
+        "gantry",
+        "signal bar"
+      ],
+      "entity_terms": [
+        "traffic lights",
+        "signal"
+      ],
+      "element_evidence": {
+        "area": "far_ahead",
+        "anchor_terms": [
+          "Traffic signal gantry",
+          "traffic lights",
+          "signal"
+        ],
+        "state_terms": [
+          "Horizontal bar across the road in the distance with red lights illuminated"
+        ],
+        "cue_terms": [
+          "red lights",
+          "gantry",
+          "signal bar"
+        ],
+        "entity_terms": [
+          "traffic lights",
+          "signal"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "The traffic signals are at a far distance and appear small, which can degrade recognition reliability and act as a trigger for traffic control recognition under far-distance conditions."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "The traffic signals are at a far distance and appear small, which can degrade recognition reliability and act as a trigger for traffic control recognition under far-distance conditions."
+    },
+    {
+      "evidence_id": "W1_E010",
+      "source_ref": "image_direct_W1_E010",
+      "source_bucket": "direct_image",
+      "region": "front_center",
+      "raw_visual_claim": "White dashed lane markings separate the driving lanes, with a solid line on the right edge.",
+      "functional_entity_class": "road_structure",
+      "open_world_label": "Lane markings",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [
+        "road_structure_boundary"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "Lane markings",
+        "visible_state": "White dashed lines separating the lanes, solid white line marking the right edge of the road",
+        "visual_cues": [
+          "white lines",
+          "dashed",
+          "solid line"
+        ],
+        "object_terms": [
+          "road markings",
+          "lane lines"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E010",
+        "tc_eligibility": "audit_only",
+        "functional_entity_class": "road_structure",
+        "open_world_label": "Lane markings",
+        "visual_state": "clear",
+        "candidate_mechanisms": [],
+        "candidate_functions": [
+          "road_structure_boundary"
+        ],
+        "driving_relevance": "supportive",
+        "visual_trigger_reason": "Lane markings are clearly visible and provide standard lane guidance.",
+        "review_confidence": "confirmed"
+      },
+      "area": "front_center",
+      "anchor_terms": [
+        "Lane markings",
+        "road markings",
+        "lane lines"
+      ],
+      "state_terms": [
+        "White dashed lines separating the lanes, solid white line marking the right edge of the road"
+      ],
+      "cue_terms": [
+        "white lines",
+        "dashed",
+        "solid line"
+      ],
+      "entity_terms": [
+        "road markings",
+        "lane lines"
+      ],
+      "element_evidence": {
+        "area": "front_center",
+        "anchor_terms": [
+          "Lane markings",
+          "road markings",
+          "lane lines"
+        ],
+        "state_terms": [
+          "White dashed lines separating the lanes, solid white line marking the right edge of the road"
+        ],
+        "cue_terms": [
+          "white lines",
+          "dashed",
+          "solid line"
+        ],
+        "entity_terms": [
+          "road markings",
+          "lane lines"
+        ]
+      },
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "Lane markings are clearly visible and provide standard lane guidance."
+      ],
+      "eligible_for_tc": false,
+      "eligibility_reason": "Lane markings are clearly visible and provide standard lane guidance."
+    },
+    {
+      "evidence_id": "W1_E011",
+      "source_ref": "image_direct_W1_E011",
+      "source_bucket": "direct_image",
+      "region": "far_ahead",
+      "raw_visual_claim": "Tall high-voltage transmission towers and power lines are visible against the sky in the distance.",
+      "functional_entity_class": "background_artifact",
+      "open_world_label": "High voltage transmission towers",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "context_only",
+      "affected_driving_question_candidates": [],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "High voltage transmission towers",
+        "visible_state": "Tall metal lattice structures with power lines stretching across the sky",
+        "visual_cues": [
+          "metal towers",
+          "wires",
+          "sky"
+        ],
+        "object_terms": [
+          "power lines",
+          "transmission towers"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E011",
+        "tc_eligibility": "reject",
+        "functional_entity_class": "background_artifact",
+        "open_world_label": "High voltage transmission towers",
+        "visual_state": "clear",
+        "candidate_mechanisms": [],
+        "candidate_functions": [],
+        "driving_relevance": "context_only",
+        "visual_trigger_reason": "Transmission towers are background artifacts with no direct impact on driving decisions or perception limits.",
+        "review_confidence": "confirmed"
+      },
+      "area": "far_ahead",
+      "anchor_terms": [
+        "High voltage transmission towers",
+        "power lines",
+        "transmission towers"
+      ],
+      "state_terms": [
+        "Tall metal lattice structures with power lines stretching across the sky"
+      ],
+      "cue_terms": [
+        "metal towers",
+        "wires",
+        "sky"
+      ],
+      "entity_terms": [
+        "power lines",
+        "transmission towers"
+      ],
+      "element_evidence": {
+        "area": "far_ahead",
+        "anchor_terms": [
+          "High voltage transmission towers",
+          "power lines",
+          "transmission towers"
+        ],
+        "state_terms": [
+          "Tall metal lattice structures with power lines stretching across the sky"
+        ],
+        "cue_terms": [
+          "metal towers",
+          "wires",
+          "sky"
+        ],
+        "entity_terms": [
+          "power lines",
+          "transmission towers"
+        ]
+      },
+      "w1_admissibility": "rejected",
+      "w1_admissibility_reasons": [
+        "Transmission towers are background artifacts with no direct impact on driving decisions or perception limits."
+      ],
+      "eligible_for_tc": false,
+      "eligibility_reason": "Transmission towers are background artifacts with no direct impact on driving decisions or perception limits."
+    },
+    {
+      "evidence_id": "W1_E012",
+      "source_ref": "image_direct_W1_E012",
+      "source_bucket": "direct_image",
+      "region": "right_roadside",
+      "raw_visual_claim": "Curved street light poles line the right side of the road along the grass verge.",
+      "functional_entity_class": "road_structure",
+      "open_world_label": "Street light poles",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "context_only",
+      "affected_driving_question_candidates": [
+        "road_structure_boundary"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "Street light poles",
+        "visible_state": "Curved metal poles lining the right side of the road",
+        "visual_cues": [
+          "metal poles",
+          "lamps",
+          "curved"
+        ],
+        "object_terms": [
+          "street lights",
+          "lamp posts"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E012",
+        "tc_eligibility": "audit_only",
+        "functional_entity_class": "road_structure",
+        "open_world_label": "Street light poles",
+        "visual_state": "clear",
+        "candidate_mechanisms": [],
+        "candidate_functions": [
+          "road_structure_boundary"
+        ],
+        "driving_relevance": "context_only",
+        "visual_trigger_reason": "Street light poles line the roadside but do not present a perception-limiting condition.",
+        "review_confidence": "confirmed"
+      },
+      "area": "right_roadside",
+      "anchor_terms": [
+        "Street light poles",
+        "street lights",
+        "lamp posts"
+      ],
+      "state_terms": [
+        "Curved metal poles lining the right side of the road"
+      ],
+      "cue_terms": [
+        "metal poles",
+        "lamps",
+        "curved"
+      ],
+      "entity_terms": [
+        "street lights",
+        "lamp posts"
+      ],
+      "element_evidence": {
+        "area": "right_roadside",
+        "anchor_terms": [
+          "Street light poles",
+          "street lights",
+          "lamp posts"
+        ],
+        "state_terms": [
+          "Curved metal poles lining the right side of the road"
+        ],
+        "cue_terms": [
+          "metal poles",
+          "lamps",
+          "curved"
+        ],
+        "entity_terms": [
+          "street lights",
+          "lamp posts"
+        ]
+      },
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "Street light poles line the roadside but do not present a perception-limiting condition."
+      ],
+      "eligible_for_tc": false,
+      "eligibility_reason": "Street light poles line the roadside but do not present a perception-limiting condition."
+    },
+    {
+      "evidence_id": "W1_E013",
+      "source_ref": "image_direct_W1_E013",
+      "source_bucket": "direct_image",
+      "region": "far_ahead",
+      "raw_visual_claim": "High-rise buildings are visible in the hazy background on the right.",
+      "functional_entity_class": "visibility_field",
+      "open_world_label": "High-rise buildings",
+      "visual_state": "degraded",
+      "degradation_mechanisms": [
+        "haze_visibility"
+      ],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [
+        "visual_quality",
+        "observability"
+      ],
+      "confidence_label": "probable",
+      "w1_visual_evidence": {
+        "visible_anchor": "High-rise buildings",
+        "visible_state": "Greyish building structures visible in the hazy background on the right side",
+        "visual_cues": [
+          "buildings",
+          "skyline",
+          "haze"
+        ],
+        "object_terms": [
+          "buildings",
+          "skyscrapers"
+        ],
+        "confidence": "medium"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E013",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "visibility_field",
+        "open_world_label": "High-rise buildings",
+        "visual_state": "degraded",
+        "candidate_mechanisms": [
+          "haze_visibility"
+        ],
+        "candidate_functions": [
+          "visual_quality",
+          "observability"
+        ],
+        "driving_relevance": "supportive",
+        "visual_trigger_reason": "The high-rise buildings in the background are affected by haze, indicating a degraded visibility field that could impact long-range observability.",
+        "review_confidence": "probable"
+      },
+      "area": "far_ahead",
+      "anchor_terms": [
+        "High-rise buildings",
+        "buildings",
+        "skyscrapers"
+      ],
+      "state_terms": [
+        "Greyish building structures visible in the hazy background on the right side"
+      ],
+      "cue_terms": [
+        "buildings",
+        "skyline",
+        "haze"
+      ],
+      "entity_terms": [
+        "buildings",
+        "skyscrapers"
+      ],
+      "element_evidence": {
+        "area": "far_ahead",
+        "anchor_terms": [
+          "High-rise buildings",
+          "buildings",
+          "skyscrapers"
+        ],
+        "state_terms": [
+          "Greyish building structures visible in the hazy background on the right side"
+        ],
+        "cue_terms": [
+          "buildings",
+          "skyline",
+          "haze"
+        ],
+        "entity_terms": [
+          "buildings",
+          "skyscrapers"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "The high-rise buildings in the background are affected by haze, indicating a degraded visibility field that could impact long-range observability."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "The high-rise buildings in the background are affected by haze, indicating a degraded visibility field that could impact long-range observability."
+    }
+  ],
+  "w1_evidence_items": [
+    {
+      "evidence_id": "W1_E001",
+      "source_ref": "image_direct_W1_E001",
+      "source_bucket": "direct_image",
+      "region": "global_scene",
+      "raw_visual_claim": "Blue overhead traffic signs with directional arrows and a yellow sub-sign hang from a gantry above the road.",
+      "functional_entity_class": "traffic_control",
+      "open_world_label": "Overhead blue traffic signs",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [
+        "traffic_control_recognition"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "Overhead blue traffic signs",
+        "visible_state": "Hanging from a metal gantry across the road, rectangular blue signs with white arrows and a yellow sub-sign",
+        "visual_cues": [
+          "blue signs",
+          "gantry",
+          "white arrows",
+          "yellow sub-sign"
+        ],
+        "object_terms": [
+          "traffic signs",
+          "gantry"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E001",
+        "tc_eligibility": "audit_only",
+        "functional_entity_class": "traffic_control",
+        "open_world_label": "Overhead blue traffic signs",
+        "visual_state": "clear",
+        "candidate_mechanisms": [],
+        "candidate_functions": [
+          "traffic_control_recognition"
+        ],
+        "driving_relevance": "supportive",
+        "visual_trigger_reason": "Standard overhead traffic signs are clearly visible and provide lane guidance, but do not present a specific perception-limiting condition for TC generation.",
+        "review_confidence": "confirmed"
+      },
+      "area": "global_scene",
+      "anchor_terms": [
+        "Overhead blue traffic signs",
+        "traffic signs",
+        "gantry"
+      ],
+      "state_terms": [
+        "Hanging from a metal gantry across the road, rectangular blue signs with white arrows and a yellow sub-sign"
+      ],
+      "cue_terms": [
+        "blue signs",
+        "gantry",
+        "white arrows",
+        "yellow sub-sign"
+      ],
+      "entity_terms": [
+        "traffic signs",
+        "gantry"
+      ],
+      "element_evidence": {
+        "area": "global_scene",
+        "anchor_terms": [
+          "Overhead blue traffic signs",
+          "traffic signs",
+          "gantry"
+        ],
+        "state_terms": [
+          "Hanging from a metal gantry across the road, rectangular blue signs with white arrows and a yellow sub-sign"
+        ],
+        "cue_terms": [
+          "blue signs",
+          "gantry",
+          "white arrows",
+          "yellow sub-sign"
+        ],
+        "entity_terms": [
+          "traffic signs",
+          "gantry"
+        ]
+      },
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "Standard overhead traffic signs are clearly visible and provide lane guidance, but do not present a specific perception-limiting condition for TC generation."
+      ],
+      "eligible_for_tc": false,
+      "eligibility_reason": "Standard overhead traffic signs are clearly visible and provide lane guidance, but do not present a specific perception-limiting condition for TC generation."
+    },
+    {
+      "evidence_id": "W1_E002",
+      "source_ref": "image_direct_W1_E002",
+      "source_bucket": "direct_image",
+      "region": "left_roadside",
+      "raw_visual_claim": "A large concrete overpass runs along the left side supported by pillars, creating a shaded area underneath.",
+      "functional_entity_class": "road_structure",
+      "open_world_label": "Concrete overpass structure",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [
+        "road_structure_boundary"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "Concrete overpass structure",
+        "visible_state": "Large elevated concrete roadway running parallel on the left, supported by thick pillars, casting shadows",
+        "visual_cues": [
+          "concrete",
+          "pillars",
+          "shadow",
+          "elevated road"
+        ],
+        "object_terms": [
+          "overpass",
+          "bridge",
+          "pillars"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E002",
+        "tc_eligibility": "audit_only",
+        "functional_entity_class": "road_structure",
+        "open_world_label": "Concrete overpass structure",
+        "visual_state": "clear",
+        "candidate_mechanisms": [],
+        "candidate_functions": [
+          "road_structure_boundary"
+        ],
+        "driving_relevance": "supportive",
+        "visual_trigger_reason": "The overpass structure defines the left road boundary and creates shadowed areas, which is supportive context but not a direct TC trigger itself.",
+        "review_confidence": "confirmed"
+      },
+      "area": "left_roadside",
+      "anchor_terms": [
+        "Concrete overpass structure",
+        "overpass",
+        "bridge",
+        "pillars"
+      ],
+      "state_terms": [
+        "Large elevated concrete roadway running parallel on the left, supported by thick pillars, casting shadows"
+      ],
+      "cue_terms": [
+        "concrete",
+        "pillars",
+        "shadow",
+        "elevated road"
+      ],
+      "entity_terms": [
+        "overpass",
+        "bridge",
+        "pillars"
+      ],
+      "element_evidence": {
+        "area": "left_roadside",
+        "anchor_terms": [
+          "Concrete overpass structure",
+          "overpass",
+          "bridge",
+          "pillars"
+        ],
+        "state_terms": [
+          "Large elevated concrete roadway running parallel on the left, supported by thick pillars, casting shadows"
+        ],
+        "cue_terms": [
+          "concrete",
+          "pillars",
+          "shadow",
+          "elevated road"
+        ],
+        "entity_terms": [
+          "overpass",
+          "bridge",
+          "pillars"
+        ]
+      },
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "The overpass structure defines the left road boundary and creates shadowed areas, which is supportive context but not a direct TC trigger itself."
+      ],
+      "eligible_for_tc": false,
+      "eligibility_reason": "The overpass structure defines the left road boundary and creates shadowed areas, which is supportive context but not a direct TC trigger itself."
+    },
+    {
+      "evidence_id": "W1_E003",
+      "source_ref": "image_direct_W1_E003",
+      "source_bucket": "direct_image",
+      "region": "front_left",
+      "raw_visual_claim": "A grey sedan is driving in the left lane beneath the overpass.",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "Grey sedan",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [
+        "existence_identity",
+        "classification"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "Grey sedan",
+        "visible_state": "Driving in the lane under the overpass, rear view visible, standard passenger car shape",
+        "visual_cues": [
+          "grey car",
+          "taillights",
+          "rear bumper"
+        ],
+        "object_terms": [
+          "sedan",
+          "car"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E003",
+        "tc_eligibility": "audit_only",
+        "functional_entity_class": "vehicle",
+        "open_world_label": "Grey sedan",
+        "visual_state": "clear",
+        "candidate_mechanisms": [],
+        "candidate_functions": [
+          "existence_identity",
+          "classification"
+        ],
+        "driving_relevance": "supportive",
+        "visual_trigger_reason": "Clearly visible vehicle in the adjacent lane, standard appearance, no perception-limiting conditions.",
+        "review_confidence": "confirmed"
+      },
+      "area": "front_left",
+      "anchor_terms": [
+        "Grey sedan",
+        "sedan",
+        "car"
+      ],
+      "state_terms": [
+        "Driving in the lane under the overpass, rear view visible, standard passenger car shape"
+      ],
+      "cue_terms": [
+        "grey car",
+        "taillights",
+        "rear bumper"
+      ],
+      "entity_terms": [
+        "sedan",
+        "car"
+      ],
+      "element_evidence": {
+        "area": "front_left",
+        "anchor_terms": [
+          "Grey sedan",
+          "sedan",
+          "car"
+        ],
+        "state_terms": [
+          "Driving in the lane under the overpass, rear view visible, standard passenger car shape"
+        ],
+        "cue_terms": [
+          "grey car",
+          "taillights",
+          "rear bumper"
+        ],
+        "entity_terms": [
+          "sedan",
+          "car"
+        ]
+      },
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "Clearly visible vehicle in the adjacent lane, standard appearance, no perception-limiting conditions."
+      ],
+      "eligible_for_tc": false,
+      "eligibility_reason": "Clearly visible vehicle in the adjacent lane, standard appearance, no perception-limiting conditions."
+    },
+    {
+      "evidence_id": "W1_E004",
+      "source_ref": "image_direct_W1_E004",
+      "source_bucket": "direct_image",
+      "region": "front_center",
+      "raw_visual_claim": "A red cargo truck is driving ahead in the lane slightly to the left of the center.",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "Red cargo truck",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [
+        "existence_identity",
+        "classification"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "Red cargo truck",
+        "visible_state": "Driving ahead in the lane to the left of center, large red boxy cargo container, rear view",
+        "visual_cues": [
+          "red truck",
+          "cargo box",
+          "taillights"
+        ],
+        "object_terms": [
+          "truck",
+          "cargo vehicle"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E004",
+        "tc_eligibility": "audit_only",
+        "functional_entity_class": "vehicle",
+        "open_world_label": "Red cargo truck",
+        "visual_state": "clear",
+        "candidate_mechanisms": [],
+        "candidate_functions": [
+          "existence_identity",
+          "classification"
+        ],
+        "driving_relevance": "supportive",
+        "visual_trigger_reason": "Clearly visible cargo truck ahead, standard appearance.",
+        "review_confidence": "confirmed"
+      },
+      "area": "front_center",
+      "anchor_terms": [
+        "Red cargo truck",
+        "truck",
+        "cargo vehicle"
+      ],
+      "state_terms": [
+        "Driving ahead in the lane to the left of center, large red boxy cargo container, rear view"
+      ],
+      "cue_terms": [
+        "red truck",
+        "cargo box",
+        "taillights"
+      ],
+      "entity_terms": [
+        "truck",
+        "cargo vehicle"
+      ],
+      "element_evidence": {
+        "area": "front_center",
+        "anchor_terms": [
+          "Red cargo truck",
+          "truck",
+          "cargo vehicle"
+        ],
+        "state_terms": [
+          "Driving ahead in the lane to the left of center, large red boxy cargo container, rear view"
+        ],
+        "cue_terms": [
+          "red truck",
+          "cargo box",
+          "taillights"
+        ],
+        "entity_terms": [
+          "truck",
+          "cargo vehicle"
+        ]
+      },
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "Clearly visible cargo truck ahead, standard appearance."
+      ],
+      "eligible_for_tc": false,
+      "eligibility_reason": "Clearly visible cargo truck ahead, standard appearance."
+    },
+    {
+      "evidence_id": "W1_E005",
+      "source_ref": "image_direct_W1_E005",
+      "source_bucket": "direct_image",
+      "region": "front_center",
+      "raw_visual_claim": "A white van is driving further ahead in the center lane.",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "White van",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [
+        "existence_identity",
+        "classification"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "White van",
+        "visible_state": "Driving further ahead in the center lane, rear view, boxy shape",
+        "visual_cues": [
+          "white van",
+          "rear doors"
+        ],
+        "object_terms": [
+          "van",
+          "vehicle"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E005",
+        "tc_eligibility": "audit_only",
+        "functional_entity_class": "vehicle",
+        "open_world_label": "White van",
+        "visual_state": "clear",
+        "candidate_mechanisms": [],
+        "candidate_functions": [
+          "existence_identity",
+          "classification"
+        ],
+        "driving_relevance": "supportive",
+        "visual_trigger_reason": "Clearly visible van ahead.",
+        "review_confidence": "confirmed"
+      },
+      "area": "front_center",
+      "anchor_terms": [
+        "White van",
+        "van",
+        "vehicle"
+      ],
+      "state_terms": [
+        "Driving further ahead in the center lane, rear view, boxy shape"
+      ],
+      "cue_terms": [
+        "white van",
+        "rear doors"
+      ],
+      "entity_terms": [
+        "van",
+        "vehicle"
+      ],
+      "element_evidence": {
+        "area": "front_center",
+        "anchor_terms": [
+          "White van",
+          "van",
+          "vehicle"
+        ],
+        "state_terms": [
+          "Driving further ahead in the center lane, rear view, boxy shape"
+        ],
+        "cue_terms": [
+          "white van",
+          "rear doors"
+        ],
+        "entity_terms": [
+          "van",
+          "vehicle"
+        ]
+      },
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "Clearly visible van ahead."
+      ],
+      "eligible_for_tc": false,
+      "eligibility_reason": "Clearly visible van ahead."
+    },
+    {
+      "evidence_id": "W1_E006",
+      "source_ref": "image_direct_W1_E006",
+      "source_bucket": "direct_image",
+      "region": "front_center",
+      "raw_visual_claim": "A white sedan is driving ahead in the lane to the right of the center.",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "White sedan",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [
+        "existence_identity",
+        "classification"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "White sedan",
+        "visible_state": "Driving ahead in the lane to the right of center, rear view, red taillights visible",
+        "visual_cues": [
+          "white car",
+          "taillights"
+        ],
+        "object_terms": [
+          "sedan",
+          "car"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E006",
+        "tc_eligibility": "audit_only",
+        "functional_entity_class": "vehicle",
+        "open_world_label": "White sedan",
+        "visual_state": "clear",
+        "candidate_mechanisms": [],
+        "candidate_functions": [
+          "existence_identity",
+          "classification"
+        ],
+        "driving_relevance": "supportive",
+        "visual_trigger_reason": "Clearly visible sedan ahead.",
+        "review_confidence": "confirmed"
+      },
+      "area": "front_center",
+      "anchor_terms": [
+        "White sedan",
+        "sedan",
+        "car"
+      ],
+      "state_terms": [
+        "Driving ahead in the lane to the right of center, rear view, red taillights visible"
+      ],
+      "cue_terms": [
+        "white car",
+        "taillights"
+      ],
+      "entity_terms": [
+        "sedan",
+        "car"
+      ],
+      "element_evidence": {
+        "area": "front_center",
+        "anchor_terms": [
+          "White sedan",
+          "sedan",
+          "car"
+        ],
+        "state_terms": [
+          "Driving ahead in the lane to the right of center, rear view, red taillights visible"
+        ],
+        "cue_terms": [
+          "white car",
+          "taillights"
+        ],
+        "entity_terms": [
+          "sedan",
+          "car"
+        ]
+      },
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "Clearly visible sedan ahead."
+      ],
+      "eligible_for_tc": false,
+      "eligibility_reason": "Clearly visible sedan ahead."
+    },
+    {
+      "evidence_id": "W1_E007",
+      "source_ref": "image_direct_W1_E007",
+      "source_bucket": "direct_image",
+      "region": "right_adjacent_lane",
+      "raw_visual_claim": "A silver van is positioned closely in the right adjacent lane, partially visible at the edge of the frame.",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "Silver van",
+      "visual_state": "occluded",
+      "degradation_mechanisms": [
+        "partial_occlusion"
+      ],
+      "driving_relevance": "critical",
+      "affected_driving_question_candidates": [
+        "observability",
+        "free_space_occupancy"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "Silver van",
+        "visible_state": "Positioned very close on the right side, side and front wheel visible, partially cut off by frame edge",
+        "visual_cues": [
+          "silver van",
+          "side window",
+          "wheel",
+          "side mirror"
+        ],
+        "object_terms": [
+          "van",
+          "vehicle"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E007",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "vehicle",
+        "open_world_label": "Silver van",
+        "visual_state": "occluded",
+        "candidate_mechanisms": [
+          "partial_occlusion"
+        ],
+        "candidate_functions": [
+          "observability",
+          "free_space_occupancy"
+        ],
+        "driving_relevance": "critical",
+        "visual_trigger_reason": "The van is very close and partially cut off by the frame edge, creating a partial occlusion that limits observability of the right adjacent space and potential free space.",
+        "review_confidence": "confirmed"
+      },
+      "area": "right_adjacent_lane",
+      "anchor_terms": [
+        "Silver van",
+        "van",
+        "vehicle"
+      ],
+      "state_terms": [
+        "Positioned very close on the right side, side and front wheel visible, partially cut off by frame edge"
+      ],
+      "cue_terms": [
+        "silver van",
+        "side window",
+        "wheel",
+        "side mirror"
+      ],
+      "entity_terms": [
+        "van",
+        "vehicle"
+      ],
+      "element_evidence": {
+        "area": "right_adjacent_lane",
+        "anchor_terms": [
+          "Silver van",
+          "van",
+          "vehicle"
+        ],
+        "state_terms": [
+          "Positioned very close on the right side, side and front wheel visible, partially cut off by frame edge"
+        ],
+        "cue_terms": [
+          "silver van",
+          "side window",
+          "wheel",
+          "side mirror"
+        ],
+        "entity_terms": [
+          "van",
+          "vehicle"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "The van is very close and partially cut off by the frame edge, creating a partial occlusion that limits observability of the right adjacent space and potential free space."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "The van is very close and partially cut off by the frame edge, creating a partial occlusion that limits observability of the right adjacent space and potential free space."
+    },
+    {
+      "evidence_id": "W1_E008",
+      "source_ref": "image_direct_W1_E008",
+      "source_bucket": "direct_image",
+      "region": "left_adjacent_lane",
+      "raw_visual_claim": "The cab of a red truck is partially visible on the far left edge of the frame.",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "Red truck cab",
+      "visual_state": "occluded",
+      "degradation_mechanisms": [
+        "partial_occlusion"
+      ],
+      "driving_relevance": "critical",
+      "affected_driving_question_candidates": [
+        "observability",
+        "free_space_occupancy"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "Red truck cab",
+        "visible_state": "Partially visible on the far left edge of the image, showing the cab and side mirror",
+        "visual_cues": [
+          "red truck",
+          "cab",
+          "mirror"
+        ],
+        "object_terms": [
+          "truck"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E008",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "vehicle",
+        "open_world_label": "Red truck cab",
+        "visual_state": "occluded",
+        "candidate_mechanisms": [
+          "partial_occlusion"
+        ],
+        "candidate_functions": [
+          "observability",
+          "free_space_occupancy"
+        ],
+        "driving_relevance": "critical",
+        "visual_trigger_reason": "The truck cab is partially visible at the far left edge, creating a partial occlusion that limits observability of the left adjacent space.",
+        "review_confidence": "confirmed"
+      },
+      "area": "left_adjacent_lane",
+      "anchor_terms": [
+        "Red truck cab",
+        "truck"
+      ],
+      "state_terms": [
+        "Partially visible on the far left edge of the image, showing the cab and side mirror"
+      ],
+      "cue_terms": [
+        "red truck",
+        "cab",
+        "mirror"
+      ],
+      "entity_terms": [
+        "truck"
+      ],
+      "element_evidence": {
+        "area": "left_adjacent_lane",
+        "anchor_terms": [
+          "Red truck cab",
+          "truck"
+        ],
+        "state_terms": [
+          "Partially visible on the far left edge of the image, showing the cab and side mirror"
+        ],
+        "cue_terms": [
+          "red truck",
+          "cab",
+          "mirror"
+        ],
+        "entity_terms": [
+          "truck"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "The truck cab is partially visible at the far left edge, creating a partial occlusion that limits observability of the left adjacent space."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "The truck cab is partially visible at the far left edge, creating a partial occlusion that limits observability of the left adjacent space."
+    },
+    {
+      "evidence_id": "W1_E009",
+      "source_ref": "image_direct_W1_E009",
+      "source_bucket": "direct_image",
+      "region": "far_ahead",
+      "raw_visual_claim": "Distant traffic lights show red signals on a gantry across the road.",
+      "functional_entity_class": "traffic_control",
+      "open_world_label": "Traffic signal gantry",
+      "visual_state": "degraded",
+      "degradation_mechanisms": [
+        "far_distance",
+        "small_object"
+      ],
+      "driving_relevance": "critical",
+      "affected_driving_question_candidates": [
+        "traffic_control_recognition"
+      ],
+      "confidence_label": "probable",
+      "w1_visual_evidence": {
+        "visible_anchor": "Traffic signal gantry",
+        "visible_state": "Horizontal bar across the road in the distance with red lights illuminated",
+        "visual_cues": [
+          "red lights",
+          "gantry",
+          "signal bar"
+        ],
+        "object_terms": [
+          "traffic lights",
+          "signal"
+        ],
+        "confidence": "medium"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E009",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "traffic_control",
+        "open_world_label": "Traffic signal gantry",
+        "visual_state": "degraded",
+        "candidate_mechanisms": [
+          "far_distance",
+          "small_object"
+        ],
+        "candidate_functions": [
+          "traffic_control_recognition"
+        ],
+        "driving_relevance": "critical",
+        "visual_trigger_reason": "The traffic signals are at a far distance and appear small, which can degrade recognition reliability and act as a trigger for traffic control recognition under far-distance conditions.",
+        "review_confidence": "probable"
+      },
+      "area": "far_ahead",
+      "anchor_terms": [
+        "Traffic signal gantry",
+        "traffic lights",
+        "signal"
+      ],
+      "state_terms": [
+        "Horizontal bar across the road in the distance with red lights illuminated"
+      ],
+      "cue_terms": [
+        "red lights",
+        "gantry",
+        "signal bar"
+      ],
+      "entity_terms": [
+        "traffic lights",
+        "signal"
+      ],
+      "element_evidence": {
+        "area": "far_ahead",
+        "anchor_terms": [
+          "Traffic signal gantry",
+          "traffic lights",
+          "signal"
+        ],
+        "state_terms": [
+          "Horizontal bar across the road in the distance with red lights illuminated"
+        ],
+        "cue_terms": [
+          "red lights",
+          "gantry",
+          "signal bar"
+        ],
+        "entity_terms": [
+          "traffic lights",
+          "signal"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "The traffic signals are at a far distance and appear small, which can degrade recognition reliability and act as a trigger for traffic control recognition under far-distance conditions."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "The traffic signals are at a far distance and appear small, which can degrade recognition reliability and act as a trigger for traffic control recognition under far-distance conditions."
+    },
+    {
+      "evidence_id": "W1_E010",
+      "source_ref": "image_direct_W1_E010",
+      "source_bucket": "direct_image",
+      "region": "front_center",
+      "raw_visual_claim": "White dashed lane markings separate the driving lanes, with a solid line on the right edge.",
+      "functional_entity_class": "road_structure",
+      "open_world_label": "Lane markings",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [
+        "road_structure_boundary"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "Lane markings",
+        "visible_state": "White dashed lines separating the lanes, solid white line marking the right edge of the road",
+        "visual_cues": [
+          "white lines",
+          "dashed",
+          "solid line"
+        ],
+        "object_terms": [
+          "road markings",
+          "lane lines"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E010",
+        "tc_eligibility": "audit_only",
+        "functional_entity_class": "road_structure",
+        "open_world_label": "Lane markings",
+        "visual_state": "clear",
+        "candidate_mechanisms": [],
+        "candidate_functions": [
+          "road_structure_boundary"
+        ],
+        "driving_relevance": "supportive",
+        "visual_trigger_reason": "Lane markings are clearly visible and provide standard lane guidance.",
+        "review_confidence": "confirmed"
+      },
+      "area": "front_center",
+      "anchor_terms": [
+        "Lane markings",
+        "road markings",
+        "lane lines"
+      ],
+      "state_terms": [
+        "White dashed lines separating the lanes, solid white line marking the right edge of the road"
+      ],
+      "cue_terms": [
+        "white lines",
+        "dashed",
+        "solid line"
+      ],
+      "entity_terms": [
+        "road markings",
+        "lane lines"
+      ],
+      "element_evidence": {
+        "area": "front_center",
+        "anchor_terms": [
+          "Lane markings",
+          "road markings",
+          "lane lines"
+        ],
+        "state_terms": [
+          "White dashed lines separating the lanes, solid white line marking the right edge of the road"
+        ],
+        "cue_terms": [
+          "white lines",
+          "dashed",
+          "solid line"
+        ],
+        "entity_terms": [
+          "road markings",
+          "lane lines"
+        ]
+      },
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "Lane markings are clearly visible and provide standard lane guidance."
+      ],
+      "eligible_for_tc": false,
+      "eligibility_reason": "Lane markings are clearly visible and provide standard lane guidance."
+    },
+    {
+      "evidence_id": "W1_E011",
+      "source_ref": "image_direct_W1_E011",
+      "source_bucket": "direct_image",
+      "region": "far_ahead",
+      "raw_visual_claim": "Tall high-voltage transmission towers and power lines are visible against the sky in the distance.",
+      "functional_entity_class": "background_artifact",
+      "open_world_label": "High voltage transmission towers",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "context_only",
+      "affected_driving_question_candidates": [],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "High voltage transmission towers",
+        "visible_state": "Tall metal lattice structures with power lines stretching across the sky",
+        "visual_cues": [
+          "metal towers",
+          "wires",
+          "sky"
+        ],
+        "object_terms": [
+          "power lines",
+          "transmission towers"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E011",
+        "tc_eligibility": "reject",
+        "functional_entity_class": "background_artifact",
+        "open_world_label": "High voltage transmission towers",
+        "visual_state": "clear",
+        "candidate_mechanisms": [],
+        "candidate_functions": [],
+        "driving_relevance": "context_only",
+        "visual_trigger_reason": "Transmission towers are background artifacts with no direct impact on driving decisions or perception limits.",
+        "review_confidence": "confirmed"
+      },
+      "area": "far_ahead",
+      "anchor_terms": [
+        "High voltage transmission towers",
+        "power lines",
+        "transmission towers"
+      ],
+      "state_terms": [
+        "Tall metal lattice structures with power lines stretching across the sky"
+      ],
+      "cue_terms": [
+        "metal towers",
+        "wires",
+        "sky"
+      ],
+      "entity_terms": [
+        "power lines",
+        "transmission towers"
+      ],
+      "element_evidence": {
+        "area": "far_ahead",
+        "anchor_terms": [
+          "High voltage transmission towers",
+          "power lines",
+          "transmission towers"
+        ],
+        "state_terms": [
+          "Tall metal lattice structures with power lines stretching across the sky"
+        ],
+        "cue_terms": [
+          "metal towers",
+          "wires",
+          "sky"
+        ],
+        "entity_terms": [
+          "power lines",
+          "transmission towers"
+        ]
+      },
+      "w1_admissibility": "rejected",
+      "w1_admissibility_reasons": [
+        "Transmission towers are background artifacts with no direct impact on driving decisions or perception limits."
+      ],
+      "eligible_for_tc": false,
+      "eligibility_reason": "Transmission towers are background artifacts with no direct impact on driving decisions or perception limits."
+    },
+    {
+      "evidence_id": "W1_E012",
+      "source_ref": "image_direct_W1_E012",
+      "source_bucket": "direct_image",
+      "region": "right_roadside",
+      "raw_visual_claim": "Curved street light poles line the right side of the road along the grass verge.",
+      "functional_entity_class": "road_structure",
+      "open_world_label": "Street light poles",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "context_only",
+      "affected_driving_question_candidates": [
+        "road_structure_boundary"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "Street light poles",
+        "visible_state": "Curved metal poles lining the right side of the road",
+        "visual_cues": [
+          "metal poles",
+          "lamps",
+          "curved"
+        ],
+        "object_terms": [
+          "street lights",
+          "lamp posts"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E012",
+        "tc_eligibility": "audit_only",
+        "functional_entity_class": "road_structure",
+        "open_world_label": "Street light poles",
+        "visual_state": "clear",
+        "candidate_mechanisms": [],
+        "candidate_functions": [
+          "road_structure_boundary"
+        ],
+        "driving_relevance": "context_only",
+        "visual_trigger_reason": "Street light poles line the roadside but do not present a perception-limiting condition.",
+        "review_confidence": "confirmed"
+      },
+      "area": "right_roadside",
+      "anchor_terms": [
+        "Street light poles",
+        "street lights",
+        "lamp posts"
+      ],
+      "state_terms": [
+        "Curved metal poles lining the right side of the road"
+      ],
+      "cue_terms": [
+        "metal poles",
+        "lamps",
+        "curved"
+      ],
+      "entity_terms": [
+        "street lights",
+        "lamp posts"
+      ],
+      "element_evidence": {
+        "area": "right_roadside",
+        "anchor_terms": [
+          "Street light poles",
+          "street lights",
+          "lamp posts"
+        ],
+        "state_terms": [
+          "Curved metal poles lining the right side of the road"
+        ],
+        "cue_terms": [
+          "metal poles",
+          "lamps",
+          "curved"
+        ],
+        "entity_terms": [
+          "street lights",
+          "lamp posts"
+        ]
+      },
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "Street light poles line the roadside but do not present a perception-limiting condition."
+      ],
+      "eligible_for_tc": false,
+      "eligibility_reason": "Street light poles line the roadside but do not present a perception-limiting condition."
+    },
+    {
+      "evidence_id": "W1_E013",
+      "source_ref": "image_direct_W1_E013",
+      "source_bucket": "direct_image",
+      "region": "far_ahead",
+      "raw_visual_claim": "High-rise buildings are visible in the hazy background on the right.",
+      "functional_entity_class": "visibility_field",
+      "open_world_label": "High-rise buildings",
+      "visual_state": "degraded",
+      "degradation_mechanisms": [
+        "haze_visibility"
+      ],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [
+        "visual_quality",
+        "observability"
+      ],
+      "confidence_label": "probable",
+      "w1_visual_evidence": {
+        "visible_anchor": "High-rise buildings",
+        "visible_state": "Greyish building structures visible in the hazy background on the right side",
+        "visual_cues": [
+          "buildings",
+          "skyline",
+          "haze"
+        ],
+        "object_terms": [
+          "buildings",
+          "skyscrapers"
+        ],
+        "confidence": "medium"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E013",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "visibility_field",
+        "open_world_label": "High-rise buildings",
+        "visual_state": "degraded",
+        "candidate_mechanisms": [
+          "haze_visibility"
+        ],
+        "candidate_functions": [
+          "visual_quality",
+          "observability"
+        ],
+        "driving_relevance": "supportive",
+        "visual_trigger_reason": "The high-rise buildings in the background are affected by haze, indicating a degraded visibility field that could impact long-range observability.",
+        "review_confidence": "probable"
+      },
+      "area": "far_ahead",
+      "anchor_terms": [
+        "High-rise buildings",
+        "buildings",
+        "skyscrapers"
+      ],
+      "state_terms": [
+        "Greyish building structures visible in the hazy background on the right side"
+      ],
+      "cue_terms": [
+        "buildings",
+        "skyline",
+        "haze"
+      ],
+      "entity_terms": [
+        "buildings",
+        "skyscrapers"
+      ],
+      "element_evidence": {
+        "area": "far_ahead",
+        "anchor_terms": [
+          "High-rise buildings",
+          "buildings",
+          "skyscrapers"
+        ],
+        "state_terms": [
+          "Greyish building structures visible in the hazy background on the right side"
+        ],
+        "cue_terms": [
+          "buildings",
+          "skyline",
+          "haze"
+        ],
+        "entity_terms": [
+          "buildings",
+          "skyscrapers"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "The high-rise buildings in the background are affected by haze, indicating a degraded visibility field that could impact long-range observability."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "The high-rise buildings in the background are affected by haze, indicating a degraded visibility field that could impact long-range observability."
+    }
+  ],
+  "w1_element_evidence_items": [
+    {
+      "evidence_id": "W1_E001",
+      "area": "global_scene",
+      "anchor_terms": [
+        "Overhead blue traffic signs",
+        "traffic signs",
+        "gantry"
+      ],
+      "state_terms": [
+        "Hanging from a metal gantry across the road, rectangular blue signs with white arrows and a yellow sub-sign"
+      ],
+      "cue_terms": [
+        "blue signs",
+        "gantry",
+        "white arrows",
+        "yellow sub-sign"
+      ],
+      "entity_terms": [
+        "traffic signs",
+        "gantry"
+      ]
+    },
+    {
+      "evidence_id": "W1_E002",
+      "area": "left_roadside",
+      "anchor_terms": [
+        "Concrete overpass structure",
+        "overpass",
+        "bridge",
+        "pillars"
+      ],
+      "state_terms": [
+        "Large elevated concrete roadway running parallel on the left, supported by thick pillars, casting shadows"
+      ],
+      "cue_terms": [
+        "concrete",
+        "pillars",
+        "shadow",
+        "elevated road"
+      ],
+      "entity_terms": [
+        "overpass",
+        "bridge",
+        "pillars"
+      ]
+    },
+    {
+      "evidence_id": "W1_E003",
+      "area": "front_left",
+      "anchor_terms": [
+        "Grey sedan",
+        "sedan",
+        "car"
+      ],
+      "state_terms": [
+        "Driving in the lane under the overpass, rear view visible, standard passenger car shape"
+      ],
+      "cue_terms": [
+        "grey car",
+        "taillights",
+        "rear bumper"
+      ],
+      "entity_terms": [
+        "sedan",
+        "car"
+      ]
+    },
+    {
+      "evidence_id": "W1_E004",
+      "area": "front_center",
+      "anchor_terms": [
+        "Red cargo truck",
+        "truck",
+        "cargo vehicle"
+      ],
+      "state_terms": [
+        "Driving ahead in the lane to the left of center, large red boxy cargo container, rear view"
+      ],
+      "cue_terms": [
+        "red truck",
+        "cargo box",
+        "taillights"
+      ],
+      "entity_terms": [
+        "truck",
+        "cargo vehicle"
+      ]
+    },
+    {
+      "evidence_id": "W1_E005",
+      "area": "front_center",
+      "anchor_terms": [
+        "White van",
+        "van",
+        "vehicle"
+      ],
+      "state_terms": [
+        "Driving further ahead in the center lane, rear view, boxy shape"
+      ],
+      "cue_terms": [
+        "white van",
+        "rear doors"
+      ],
+      "entity_terms": [
+        "van",
+        "vehicle"
+      ]
+    },
+    {
+      "evidence_id": "W1_E006",
+      "area": "front_center",
+      "anchor_terms": [
+        "White sedan",
+        "sedan",
+        "car"
+      ],
+      "state_terms": [
+        "Driving ahead in the lane to the right of center, rear view, red taillights visible"
+      ],
+      "cue_terms": [
+        "white car",
+        "taillights"
+      ],
+      "entity_terms": [
+        "sedan",
+        "car"
+      ]
+    },
+    {
+      "evidence_id": "W1_E007",
+      "area": "right_adjacent_lane",
+      "anchor_terms": [
+        "Silver van",
+        "van",
+        "vehicle"
+      ],
+      "state_terms": [
+        "Positioned very close on the right side, side and front wheel visible, partially cut off by frame edge"
+      ],
+      "cue_terms": [
+        "silver van",
+        "side window",
+        "wheel",
+        "side mirror"
+      ],
+      "entity_terms": [
+        "van",
+        "vehicle"
+      ]
+    },
+    {
+      "evidence_id": "W1_E008",
+      "area": "left_adjacent_lane",
+      "anchor_terms": [
+        "Red truck cab",
+        "truck"
+      ],
+      "state_terms": [
+        "Partially visible on the far left edge of the image, showing the cab and side mirror"
+      ],
+      "cue_terms": [
+        "red truck",
+        "cab",
+        "mirror"
+      ],
+      "entity_terms": [
+        "truck"
+      ]
+    },
+    {
+      "evidence_id": "W1_E009",
+      "area": "far_ahead",
+      "anchor_terms": [
+        "Traffic signal gantry",
+        "traffic lights",
+        "signal"
+      ],
+      "state_terms": [
+        "Horizontal bar across the road in the distance with red lights illuminated"
+      ],
+      "cue_terms": [
+        "red lights",
+        "gantry",
+        "signal bar"
+      ],
+      "entity_terms": [
+        "traffic lights",
+        "signal"
+      ]
+    },
+    {
+      "evidence_id": "W1_E010",
+      "area": "front_center",
+      "anchor_terms": [
+        "Lane markings",
+        "road markings",
+        "lane lines"
+      ],
+      "state_terms": [
+        "White dashed lines separating the lanes, solid white line marking the right edge of the road"
+      ],
+      "cue_terms": [
+        "white lines",
+        "dashed",
+        "solid line"
+      ],
+      "entity_terms": [
+        "road markings",
+        "lane lines"
+      ]
+    },
+    {
+      "evidence_id": "W1_E011",
+      "area": "far_ahead",
+      "anchor_terms": [
+        "High voltage transmission towers",
+        "power lines",
+        "transmission towers"
+      ],
+      "state_terms": [
+        "Tall metal lattice structures with power lines stretching across the sky"
+      ],
+      "cue_terms": [
+        "metal towers",
+        "wires",
+        "sky"
+      ],
+      "entity_terms": [
+        "power lines",
+        "transmission towers"
+      ]
+    },
+    {
+      "evidence_id": "W1_E012",
+      "area": "right_roadside",
+      "anchor_terms": [
+        "Street light poles",
+        "street lights",
+        "lamp posts"
+      ],
+      "state_terms": [
+        "Curved metal poles lining the right side of the road"
+      ],
+      "cue_terms": [
+        "metal poles",
+        "lamps",
+        "curved"
+      ],
+      "entity_terms": [
+        "street lights",
+        "lamp posts"
+      ]
+    },
+    {
+      "evidence_id": "W1_E013",
+      "area": "far_ahead",
+      "anchor_terms": [
+        "High-rise buildings",
+        "buildings",
+        "skyscrapers"
+      ],
+      "state_terms": [
+        "Greyish building structures visible in the hazy background on the right side"
+      ],
+      "cue_terms": [
+        "buildings",
+        "skyline",
+        "haze"
+      ],
+      "entity_terms": [
+        "buildings",
+        "skyscrapers"
+      ]
+    }
+  ],
+  "tc_eligible_evidence_items": [
+    {
+      "evidence_id": "W1_E007",
+      "source_ref": "image_direct_W1_E007",
+      "source_bucket": "direct_image",
+      "region": "right_adjacent_lane",
+      "raw_visual_claim": "A silver van is positioned closely in the right adjacent lane, partially visible at the edge of the frame.",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "Silver van",
+      "visual_state": "occluded",
+      "degradation_mechanisms": [
+        "partial_occlusion"
+      ],
+      "driving_relevance": "critical",
+      "affected_driving_question_candidates": [
+        "observability",
+        "free_space_occupancy"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "Silver van",
+        "visible_state": "Positioned very close on the right side, side and front wheel visible, partially cut off by frame edge",
+        "visual_cues": [
+          "silver van",
+          "side window",
+          "wheel",
+          "side mirror"
+        ],
+        "object_terms": [
+          "van",
+          "vehicle"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E007",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "vehicle",
+        "open_world_label": "Silver van",
+        "visual_state": "occluded",
+        "candidate_mechanisms": [
+          "partial_occlusion"
+        ],
+        "candidate_functions": [
+          "observability",
+          "free_space_occupancy"
+        ],
+        "driving_relevance": "critical",
+        "visual_trigger_reason": "The van is very close and partially cut off by the frame edge, creating a partial occlusion that limits observability of the right adjacent space and potential free space.",
+        "review_confidence": "confirmed"
+      },
+      "area": "right_adjacent_lane",
+      "anchor_terms": [
+        "Silver van",
+        "van",
+        "vehicle"
+      ],
+      "state_terms": [
+        "Positioned very close on the right side, side and front wheel visible, partially cut off by frame edge"
+      ],
+      "cue_terms": [
+        "silver van",
+        "side window",
+        "wheel",
+        "side mirror"
+      ],
+      "entity_terms": [
+        "van",
+        "vehicle"
+      ],
+      "element_evidence": {
+        "area": "right_adjacent_lane",
+        "anchor_terms": [
+          "Silver van",
+          "van",
+          "vehicle"
+        ],
+        "state_terms": [
+          "Positioned very close on the right side, side and front wheel visible, partially cut off by frame edge"
+        ],
+        "cue_terms": [
+          "silver van",
+          "side window",
+          "wheel",
+          "side mirror"
+        ],
+        "entity_terms": [
+          "van",
+          "vehicle"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "The van is very close and partially cut off by the frame edge, creating a partial occlusion that limits observability of the right adjacent space and potential free space."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "The van is very close and partially cut off by the frame edge, creating a partial occlusion that limits observability of the right adjacent space and potential free space."
+    },
+    {
+      "evidence_id": "W1_E008",
+      "source_ref": "image_direct_W1_E008",
+      "source_bucket": "direct_image",
+      "region": "left_adjacent_lane",
+      "raw_visual_claim": "The cab of a red truck is partially visible on the far left edge of the frame.",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "Red truck cab",
+      "visual_state": "occluded",
+      "degradation_mechanisms": [
+        "partial_occlusion"
+      ],
+      "driving_relevance": "critical",
+      "affected_driving_question_candidates": [
+        "observability",
+        "free_space_occupancy"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "Red truck cab",
+        "visible_state": "Partially visible on the far left edge of the image, showing the cab and side mirror",
+        "visual_cues": [
+          "red truck",
+          "cab",
+          "mirror"
+        ],
+        "object_terms": [
+          "truck"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E008",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "vehicle",
+        "open_world_label": "Red truck cab",
+        "visual_state": "occluded",
+        "candidate_mechanisms": [
+          "partial_occlusion"
+        ],
+        "candidate_functions": [
+          "observability",
+          "free_space_occupancy"
+        ],
+        "driving_relevance": "critical",
+        "visual_trigger_reason": "The truck cab is partially visible at the far left edge, creating a partial occlusion that limits observability of the left adjacent space.",
+        "review_confidence": "confirmed"
+      },
+      "area": "left_adjacent_lane",
+      "anchor_terms": [
+        "Red truck cab",
+        "truck"
+      ],
+      "state_terms": [
+        "Partially visible on the far left edge of the image, showing the cab and side mirror"
+      ],
+      "cue_terms": [
+        "red truck",
+        "cab",
+        "mirror"
+      ],
+      "entity_terms": [
+        "truck"
+      ],
+      "element_evidence": {
+        "area": "left_adjacent_lane",
+        "anchor_terms": [
+          "Red truck cab",
+          "truck"
+        ],
+        "state_terms": [
+          "Partially visible on the far left edge of the image, showing the cab and side mirror"
+        ],
+        "cue_terms": [
+          "red truck",
+          "cab",
+          "mirror"
+        ],
+        "entity_terms": [
+          "truck"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "The truck cab is partially visible at the far left edge, creating a partial occlusion that limits observability of the left adjacent space."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "The truck cab is partially visible at the far left edge, creating a partial occlusion that limits observability of the left adjacent space."
+    },
+    {
+      "evidence_id": "W1_E009",
+      "source_ref": "image_direct_W1_E009",
+      "source_bucket": "direct_image",
+      "region": "far_ahead",
+      "raw_visual_claim": "Distant traffic lights show red signals on a gantry across the road.",
+      "functional_entity_class": "traffic_control",
+      "open_world_label": "Traffic signal gantry",
+      "visual_state": "degraded",
+      "degradation_mechanisms": [
+        "far_distance",
+        "small_object"
+      ],
+      "driving_relevance": "critical",
+      "affected_driving_question_candidates": [
+        "traffic_control_recognition"
+      ],
+      "confidence_label": "probable",
+      "w1_visual_evidence": {
+        "visible_anchor": "Traffic signal gantry",
+        "visible_state": "Horizontal bar across the road in the distance with red lights illuminated",
+        "visual_cues": [
+          "red lights",
+          "gantry",
+          "signal bar"
+        ],
+        "object_terms": [
+          "traffic lights",
+          "signal"
+        ],
+        "confidence": "medium"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E009",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "traffic_control",
+        "open_world_label": "Traffic signal gantry",
+        "visual_state": "degraded",
+        "candidate_mechanisms": [
+          "far_distance",
+          "small_object"
+        ],
+        "candidate_functions": [
+          "traffic_control_recognition"
+        ],
+        "driving_relevance": "critical",
+        "visual_trigger_reason": "The traffic signals are at a far distance and appear small, which can degrade recognition reliability and act as a trigger for traffic control recognition under far-distance conditions.",
+        "review_confidence": "probable"
+      },
+      "area": "far_ahead",
+      "anchor_terms": [
+        "Traffic signal gantry",
+        "traffic lights",
+        "signal"
+      ],
+      "state_terms": [
+        "Horizontal bar across the road in the distance with red lights illuminated"
+      ],
+      "cue_terms": [
+        "red lights",
+        "gantry",
+        "signal bar"
+      ],
+      "entity_terms": [
+        "traffic lights",
+        "signal"
+      ],
+      "element_evidence": {
+        "area": "far_ahead",
+        "anchor_terms": [
+          "Traffic signal gantry",
+          "traffic lights",
+          "signal"
+        ],
+        "state_terms": [
+          "Horizontal bar across the road in the distance with red lights illuminated"
+        ],
+        "cue_terms": [
+          "red lights",
+          "gantry",
+          "signal bar"
+        ],
+        "entity_terms": [
+          "traffic lights",
+          "signal"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "The traffic signals are at a far distance and appear small, which can degrade recognition reliability and act as a trigger for traffic control recognition under far-distance conditions."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "The traffic signals are at a far distance and appear small, which can degrade recognition reliability and act as a trigger for traffic control recognition under far-distance conditions."
+    },
+    {
+      "evidence_id": "W1_E013",
+      "source_ref": "image_direct_W1_E013",
+      "source_bucket": "direct_image",
+      "region": "far_ahead",
+      "raw_visual_claim": "High-rise buildings are visible in the hazy background on the right.",
+      "functional_entity_class": "visibility_field",
+      "open_world_label": "High-rise buildings",
+      "visual_state": "degraded",
+      "degradation_mechanisms": [
+        "haze_visibility"
+      ],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [
+        "visual_quality",
+        "observability"
+      ],
+      "confidence_label": "probable",
+      "w1_visual_evidence": {
+        "visible_anchor": "High-rise buildings",
+        "visible_state": "Greyish building structures visible in the hazy background on the right side",
+        "visual_cues": [
+          "buildings",
+          "skyline",
+          "haze"
+        ],
+        "object_terms": [
+          "buildings",
+          "skyscrapers"
+        ],
+        "confidence": "medium"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E013",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "visibility_field",
+        "open_world_label": "High-rise buildings",
+        "visual_state": "degraded",
+        "candidate_mechanisms": [
+          "haze_visibility"
+        ],
+        "candidate_functions": [
+          "visual_quality",
+          "observability"
+        ],
+        "driving_relevance": "supportive",
+        "visual_trigger_reason": "The high-rise buildings in the background are affected by haze, indicating a degraded visibility field that could impact long-range observability.",
+        "review_confidence": "probable"
+      },
+      "area": "far_ahead",
+      "anchor_terms": [
+        "High-rise buildings",
+        "buildings",
+        "skyscrapers"
+      ],
+      "state_terms": [
+        "Greyish building structures visible in the hazy background on the right side"
+      ],
+      "cue_terms": [
+        "buildings",
+        "skyline",
+        "haze"
+      ],
+      "entity_terms": [
+        "buildings",
+        "skyscrapers"
+      ],
+      "element_evidence": {
+        "area": "far_ahead",
+        "anchor_terms": [
+          "High-rise buildings",
+          "buildings",
+          "skyscrapers"
+        ],
+        "state_terms": [
+          "Greyish building structures visible in the hazy background on the right side"
+        ],
+        "cue_terms": [
+          "buildings",
+          "skyline",
+          "haze"
+        ],
+        "entity_terms": [
+          "buildings",
+          "skyscrapers"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "The high-rise buildings in the background are affected by haze, indicating a degraded visibility field that could impact long-range observability."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "The high-rise buildings in the background are affected by haze, indicating a degraded visibility field that could impact long-range observability."
+    }
+  ],
+  "w1_admissibility_audit": [
+    {
+      "evidence_id": "W1_E001",
+      "source_ref": "image_direct_W1_E001",
+      "region": "global_scene",
+      "functional_entity_class": "traffic_control",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [
+        "traffic_control_recognition"
+      ],
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "Standard overhead traffic signs are clearly visible and provide lane guidance, but do not present a specific perception-limiting condition for TC generation."
+      ],
+      "eligible_for_tc": false
+    },
+    {
+      "evidence_id": "W1_E002",
+      "source_ref": "image_direct_W1_E002",
+      "region": "left_roadside",
+      "functional_entity_class": "road_structure",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [
+        "road_structure_boundary"
+      ],
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "The overpass structure defines the left road boundary and creates shadowed areas, which is supportive context but not a direct TC trigger itself."
+      ],
+      "eligible_for_tc": false
+    },
+    {
+      "evidence_id": "W1_E003",
+      "source_ref": "image_direct_W1_E003",
+      "region": "front_left",
+      "functional_entity_class": "vehicle",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [
+        "existence_identity",
+        "classification"
+      ],
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "Clearly visible vehicle in the adjacent lane, standard appearance, no perception-limiting conditions."
+      ],
+      "eligible_for_tc": false
+    },
+    {
+      "evidence_id": "W1_E004",
+      "source_ref": "image_direct_W1_E004",
+      "region": "front_center",
+      "functional_entity_class": "vehicle",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [
+        "existence_identity",
+        "classification"
+      ],
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "Clearly visible cargo truck ahead, standard appearance."
+      ],
+      "eligible_for_tc": false
+    },
+    {
+      "evidence_id": "W1_E005",
+      "source_ref": "image_direct_W1_E005",
+      "region": "front_center",
+      "functional_entity_class": "vehicle",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [
+        "existence_identity",
+        "classification"
+      ],
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "Clearly visible van ahead."
+      ],
+      "eligible_for_tc": false
+    },
+    {
+      "evidence_id": "W1_E006",
+      "source_ref": "image_direct_W1_E006",
+      "region": "front_center",
+      "functional_entity_class": "vehicle",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [
+        "existence_identity",
+        "classification"
+      ],
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "Clearly visible sedan ahead."
+      ],
+      "eligible_for_tc": false
+    },
+    {
+      "evidence_id": "W1_E007",
+      "source_ref": "image_direct_W1_E007",
+      "region": "right_adjacent_lane",
+      "functional_entity_class": "vehicle",
+      "visual_state": "occluded",
+      "degradation_mechanisms": [
+        "partial_occlusion"
+      ],
+      "driving_relevance": "critical",
+      "affected_driving_question_candidates": [
+        "observability",
+        "free_space_occupancy"
+      ],
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "The van is very close and partially cut off by the frame edge, creating a partial occlusion that limits observability of the right adjacent space and potential free space."
+      ],
+      "eligible_for_tc": true
+    },
+    {
+      "evidence_id": "W1_E008",
+      "source_ref": "image_direct_W1_E008",
+      "region": "left_adjacent_lane",
+      "functional_entity_class": "vehicle",
+      "visual_state": "occluded",
+      "degradation_mechanisms": [
+        "partial_occlusion"
+      ],
+      "driving_relevance": "critical",
+      "affected_driving_question_candidates": [
+        "observability",
+        "free_space_occupancy"
+      ],
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "The truck cab is partially visible at the far left edge, creating a partial occlusion that limits observability of the left adjacent space."
+      ],
+      "eligible_for_tc": true
+    },
+    {
+      "evidence_id": "W1_E009",
+      "source_ref": "image_direct_W1_E009",
+      "region": "far_ahead",
+      "functional_entity_class": "traffic_control",
+      "visual_state": "degraded",
+      "degradation_mechanisms": [
+        "far_distance",
+        "small_object"
+      ],
+      "driving_relevance": "critical",
+      "affected_driving_question_candidates": [
+        "traffic_control_recognition"
+      ],
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "The traffic signals are at a far distance and appear small, which can degrade recognition reliability and act as a trigger for traffic control recognition under far-distance conditions."
+      ],
+      "eligible_for_tc": true
+    },
+    {
+      "evidence_id": "W1_E010",
+      "source_ref": "image_direct_W1_E010",
+      "region": "front_center",
+      "functional_entity_class": "road_structure",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [
+        "road_structure_boundary"
+      ],
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "Lane markings are clearly visible and provide standard lane guidance."
+      ],
+      "eligible_for_tc": false
+    },
+    {
+      "evidence_id": "W1_E011",
+      "source_ref": "image_direct_W1_E011",
+      "region": "far_ahead",
+      "functional_entity_class": "background_artifact",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "context_only",
+      "affected_driving_question_candidates": [],
+      "w1_admissibility": "rejected",
+      "w1_admissibility_reasons": [
+        "Transmission towers are background artifacts with no direct impact on driving decisions or perception limits."
+      ],
+      "eligible_for_tc": false
+    },
+    {
+      "evidence_id": "W1_E012",
+      "source_ref": "image_direct_W1_E012",
+      "region": "right_roadside",
+      "functional_entity_class": "road_structure",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "context_only",
+      "affected_driving_question_candidates": [
+        "road_structure_boundary"
+      ],
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "Street light poles line the roadside but do not present a perception-limiting condition."
+      ],
+      "eligible_for_tc": false
+    },
+    {
+      "evidence_id": "W1_E013",
+      "source_ref": "image_direct_W1_E013",
+      "region": "far_ahead",
+      "functional_entity_class": "visibility_field",
+      "visual_state": "degraded",
+      "degradation_mechanisms": [
+        "haze_visibility"
+      ],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [
+        "visual_quality",
+        "observability"
+      ],
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "The high-rise buildings in the background are affected by haze, indicating a degraded visibility field that could impact long-range observability."
+      ],
+      "eligible_for_tc": true
+    }
+  ],
+  "ledger_meta": {
+    "num_evidence": 13,
+    "num_tc_eligible": 4,
+    "num_context_only": 2,
+    "w1_admissibility_distribution": {
+      "audit_only": 8,
+      "admissible": 4,
+      "rejected": 1
+    },
+    "created_at_unix": 1781513330.7164662,
+    "source": "direct_vlm_w1_evidence_ledger",
+    "primary_source": "image",
+    "legacy_python_semantic_conversion": false,
+    "w1_output_policy": "pure_visual_w1_plus_llm_tc_eligibility_review",
+    "w1_evidence_items_compat_alias": "reviewed_w1_trace_items",
+    "validation": {
+      "valid": true,
+      "issues": [],
+      "item_issues": [],
+      "num_items": 13
+    },
+    "eligibility_review_validation": {
+      "valid": true,
+      "issues": [],
+      "item_issues": [],
+      "num_items": 13
+    },
+    "num_generation_attempts": 1,
+    "repair_policy": "llm_retry_only_no_python_semantic_fill",
+    "w1_tc_eligibility_review_source": "llm"
+  }
+}

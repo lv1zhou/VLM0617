@@ -1,0 +1,192 @@
+{
+  "schema_version": "v13_w1_tc_eligibility_review_v1",
+  "sample_id": "00015_0015_N_jpg",
+  "records": [
+    {
+      "evidence_id": "W1_E001",
+      "tc_eligibility": "eligible",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "Three-wheeled delivery vehicle",
+      "visual_state": "clear",
+      "candidate_mechanisms": [
+        "open_set_appearance"
+      ],
+      "candidate_functions": [
+        "classification",
+        "existence_identity"
+      ],
+      "driving_relevance": "critical",
+      "visual_trigger_reason": "Three-wheeled delivery vehicles have non-standard vehicle geometry compared to typical cars, which can induce classification ambiguity or open-set appearance challenges for perception systems.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E002",
+      "tc_eligibility": "eligible",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "Three-wheeled cargo vehicle",
+      "visual_state": "clear",
+      "candidate_mechanisms": [
+        "open_set_appearance",
+        "partial_occlusion"
+      ],
+      "candidate_functions": [
+        "classification",
+        "free_space_occupancy"
+      ],
+      "driving_relevance": "critical",
+      "visual_trigger_reason": "The vehicle is heavily loaded with stacked boxes that alter its standard silhouette and height, potentially causing free-space occupancy estimation errors or classification ambiguity.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E003",
+      "tc_eligibility": "eligible",
+      "functional_entity_class": "traffic_control",
+      "open_world_label": "Blue overhead lane direction sign",
+      "visual_state": "low_detail",
+      "candidate_mechanisms": [
+        "far_distance"
+      ],
+      "candidate_functions": [
+        "traffic_control_recognition"
+      ],
+      "driving_relevance": "critical",
+      "visual_trigger_reason": "The overhead sign is located far ahead, reducing visual detail and potentially challenging accurate lane-direction rule recognition at a distance.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E004",
+      "tc_eligibility": "eligible",
+      "functional_entity_class": "traffic_control",
+      "open_world_label": "Circular traffic sign 40t",
+      "visual_state": "clear",
+      "candidate_mechanisms": [
+        "rule_semantics_ambiguity"
+      ],
+      "candidate_functions": [
+        "traffic_control_recognition"
+      ],
+      "driving_relevance": "supportive",
+      "visual_trigger_reason": "The '40t' weight limit sign visually resembles a speed limit sign (40 km/h), which can induce rule semantics ambiguity for traffic control recognition systems.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E005",
+      "tc_eligibility": "audit_only",
+      "functional_entity_class": "background_artifact",
+      "open_world_label": "High-rise buildings under construction",
+      "visual_state": "clear",
+      "candidate_mechanisms": [],
+      "candidate_functions": [],
+      "driving_relevance": "context_only",
+      "visual_trigger_reason": "Background construction buildings provide scene context but do not directly induce a perception-limiting condition for immediate driving tasks.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E006",
+      "tc_eligibility": "audit_only",
+      "functional_entity_class": "road_structure",
+      "open_world_label": "Green construction barrier",
+      "visual_state": "clear",
+      "candidate_mechanisms": [],
+      "candidate_functions": [],
+      "driving_relevance": "context_only",
+      "visual_trigger_reason": "The barrier is far ahead and clearly separates the construction site; it acts as context without presenting an immediate ambiguity or occlusion risk to the driving path.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E007",
+      "tc_eligibility": "eligible",
+      "functional_entity_class": "road_structure",
+      "open_world_label": "Row of trees",
+      "visual_state": "clear",
+      "candidate_mechanisms": [
+        "roadside_screening"
+      ],
+      "candidate_functions": [
+        "observability"
+      ],
+      "driving_relevance": "supportive",
+      "visual_trigger_reason": "The dense row of trees and their cast shadows screen the sidewalk and roadside area, potentially limiting the observability of pedestrians or obstacles emerging from the right.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E008",
+      "tc_eligibility": "eligible",
+      "functional_entity_class": "obstruction",
+      "open_world_label": "Parked scooters and motorcycles",
+      "visual_state": "clear",
+      "candidate_mechanisms": [
+        "roadside_screening",
+        "partial_occlusion"
+      ],
+      "candidate_functions": [
+        "observability",
+        "free_space_occupancy"
+      ],
+      "driving_relevance": "supportive",
+      "visual_trigger_reason": "The row of parked scooters and motorcycles along the curb can partially occlude pedestrians on the sidewalk and complicate free-space boundary estimation near the roadside.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E009",
+      "tc_eligibility": "eligible",
+      "functional_entity_class": "vru",
+      "open_world_label": "Pedestrians",
+      "visual_state": "clear",
+      "candidate_mechanisms": [
+        "partial_occlusion"
+      ],
+      "candidate_functions": [
+        "observability",
+        "classification"
+      ],
+      "driving_relevance": "supportive",
+      "visual_trigger_reason": "Pedestrians on the right sidewalk are partially occluded by parked vehicles and trees, creating a potential observability challenge for VRU detection.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E010",
+      "tc_eligibility": "eligible",
+      "functional_entity_class": "vru",
+      "open_world_label": "Pedestrians",
+      "visual_state": "low_detail",
+      "candidate_mechanisms": [
+        "far_distance",
+        "small_object"
+      ],
+      "candidate_functions": [
+        "observability",
+        "classification"
+      ],
+      "driving_relevance": "supportive",
+      "visual_trigger_reason": "Pedestrians on the far left sidewalk are at a significant distance and appear as small objects, reducing visual detail and challenging reliable detection and classification.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E011",
+      "tc_eligibility": "audit_only",
+      "functional_entity_class": "road_structure",
+      "open_world_label": "Lane markings",
+      "visual_state": "clear",
+      "candidate_mechanisms": [],
+      "candidate_functions": [
+        "road_structure_boundary"
+      ],
+      "driving_relevance": "critical",
+      "visual_trigger_reason": "Lane markings are clearly visible and standard; while critical for boundary definition, they do not currently exhibit degradation or ambiguity-inducing conditions in this view.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E012",
+      "tc_eligibility": "audit_only",
+      "functional_entity_class": "road_structure",
+      "open_world_label": "Street light pole",
+      "visual_state": "clear",
+      "candidate_mechanisms": [],
+      "candidate_functions": [],
+      "driving_relevance": "context_only",
+      "visual_trigger_reason": "The street light pole is a static roadside object that provides context but does not induce a perception-limiting condition for driving.",
+      "review_confidence": "confirmed"
+    }
+  ]
+}

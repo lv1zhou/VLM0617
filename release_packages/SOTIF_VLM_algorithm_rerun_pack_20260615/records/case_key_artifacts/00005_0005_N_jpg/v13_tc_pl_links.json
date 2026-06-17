@@ -1,0 +1,123 @@
+{
+  "schema_version": "tc_pl_mapping_llm_only_v1",
+  "tc_pl_mappings": [
+    {
+      "tc_id": "TC_01",
+      "tc_description": "A silver accordion-style retractable metal fence extends along the left roadside, creating a dense repetitive visual pattern that screens the curb area and partially occludes a silver van.",
+      "tc_confidence": "confirmed",
+      "mapped_pls": [
+        {
+          "pl_key": "PL_road_structure_limitation",
+          "relevance_label": "strong",
+          "reasoning": "The retractable metal fence screens the curb area and creates a dense repetitive pattern that obscures the precise road edge boundary, directly limiting the perception of the road structure boundary as stated in the primary affected functions.",
+          "role": "primary"
+        },
+        {
+          "pl_key": "PL_object_detection_limitation",
+          "relevance_label": "strong",
+          "reasoning": "The fence partially occludes the silver van, reducing the observable surface area and creating a direct limitation in detecting the vehicle's full extent, aligning with the primary affected function of observability for detection.",
+          "role": "primary"
+        }
+      ]
+    }
+  ],
+  "tc_pl_links": [
+    {
+      "tc_id": "TC_01",
+      "pl_key": "PL_road_structure_limitation",
+      "canonical_pl_key": "PL_road_structure_perception_limitation",
+      "relevance_label": "strong",
+      "role": "primary",
+      "semantic_reason": "The retractable metal fence screens the curb area and creates a dense repetitive pattern that obscures the precise road edge boundary, directly limiting the perception of the road structure boundary as stated in the primary affected functions.",
+      "reasoning": "The retractable metal fence screens the curb area and creates a dense repetitive pattern that obscures the precise road edge boundary, directly limiting the perception of the road structure boundary as stated in the primary affected functions.",
+      "evidence_basis": [
+        "W1_E001"
+      ],
+      "precision_check": {
+        "directly_supported_by_tc_text": true,
+        "directly_supported_by_image": true,
+        "uses_primary_affected_function": true,
+        "not_only_secondary_or_downstream": true,
+        "reason": "The TC explicitly states the fence screens the curb area and the SOTIF chain identifies road_structure_boundary as a primary affected function due to obscured road edge."
+      },
+      "mapping_source": "llm_semantic_mapping"
+    },
+    {
+      "tc_id": "TC_01",
+      "pl_key": "PL_object_detection_limitation",
+      "canonical_pl_key": "PL_object_existence_detection_limitation",
+      "relevance_label": "strong",
+      "role": "primary",
+      "semantic_reason": "The fence partially occludes the silver van, reducing the observable surface area and creating a direct limitation in detecting the vehicle's full extent, aligning with the primary affected function of observability for detection.",
+      "reasoning": "The fence partially occludes the silver van, reducing the observable surface area and creating a direct limitation in detecting the vehicle's full extent, aligning with the primary affected function of observability for detection.",
+      "evidence_basis": [
+        "W1_E001",
+        "W1_E002"
+      ],
+      "precision_check": {
+        "directly_supported_by_tc_text": true,
+        "directly_supported_by_image": true,
+        "uses_primary_affected_function": true,
+        "not_only_secondary_or_downstream": true,
+        "reason": "The TC explicitly mentions partial occlusion of the van and the SOTIF chain lists observability (specifically for detection and tracking) as a primary affected function."
+      },
+      "mapping_source": "llm_semantic_mapping"
+    }
+  ],
+  "rejected_tc_pl_links": [
+    {
+      "tc_id": "TC_01",
+      "pl_key": "PL_object_classification_limitation",
+      "canonical_pl_key": "PL_object_classification_limitation",
+      "relevance_label": "none",
+      "role": "rejected",
+      "rejection_reason": "While occlusion can affect classification, the TC and SOTIF chain primarily emphasize observability and detection/tracking limitations. Classification is a secondary potential effect.",
+      "rejection_type": "secondary_only",
+      "mapping_source": "llm_semantic_mapping"
+    },
+    {
+      "tc_id": "TC_01",
+      "pl_key": "PL_visual_quality_limitation",
+      "canonical_pl_key": "PL_scene_visibility_quality_limitation",
+      "relevance_label": "none",
+      "role": "rejected",
+      "rejection_reason": "The dense repetitive visual pattern is a mechanism causing the road structure limitation (segmentation errors), rather than a standalone global visual quality limitation. The primary affected function is road_structure_boundary.",
+      "rejection_type": "secondary_only",
+      "mapping_source": "llm_semantic_mapping"
+    },
+    {
+      "tc_id": "TC_01",
+      "pl_key": "PL_vru_observability_limitation",
+      "canonical_pl_key": "PL_vru_observability_limitation",
+      "relevance_label": "none",
+      "role": "rejected",
+      "rejection_reason": "The occluded object is a silver van (vehicle), not a vulnerable road user (VRU).",
+      "rejection_type": "wrong_pl_ontology",
+      "mapping_source": "llm_semantic_mapping"
+    },
+    {
+      "tc_id": "TC_01",
+      "pl_key": "PL_traffic_control_limitation",
+      "canonical_pl_key": "PL_traffic_control_recognition_limitation",
+      "relevance_label": "none",
+      "role": "rejected",
+      "rejection_reason": "The TC does not mention traffic lights, signs, or markings being obscured or ambiguous.",
+      "rejection_type": "not_in_tc_text",
+      "mapping_source": "llm_semantic_mapping"
+    }
+  ],
+  "mapping_meta": {
+    "source": "llm_tc_pl_mapping_v1",
+    "num_links": 2,
+    "num_rejected_links": 4,
+    "validation": {
+      "valid": true,
+      "issues": [],
+      "item_issues": [],
+      "num_links": 2,
+      "num_rejected_links": 4
+    },
+    "pl_precision_required": true,
+    "semantic_fallback": false
+  }
+}

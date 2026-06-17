@@ -78,6 +78,7 @@ def main() -> int:
     parser.add_argument("--timeout", type=int, default=60)
     parser.add_argument("--retries", type=int, default=3)
     parser.add_argument("--sleep", type=float, default=1.0)
+    parser.add_argument("--limit", type=int, default=0, help="Download only the first N rows when N > 0")
     parser.add_argument("--fail-on-error", action="store_true")
     args = parser.parse_args()
 
@@ -90,6 +91,8 @@ def main() -> int:
         rows = list(csv.DictReader(f))
     if not rows:
         raise ValueError(f"CSV is empty: {csv_path}")
+    if args.limit > 0:
+        rows = rows[: args.limit]
     url_column = args.url_column or ("url" if "url" in rows[0] else "image_url" if "image_url" in rows[0] else "")
     if not url_column:
         raise ValueError("CSV must contain url or image_url, or pass --url-column")

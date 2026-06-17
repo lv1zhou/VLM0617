@@ -1,0 +1,55 @@
+{
+  "v": "stc6",
+  "decision": "activate",
+  "ve": [
+    {
+      "id": "E1",
+      "area": "left_roadside",
+      "obj": "Yellow temporary barriers; barrier; fence",
+      "cue": "yellow color; metal rails"
+    },
+    {
+      "id": "E2",
+      "area": "far_ahead",
+      "obj": "Traffic signal gantry; traffic light; signal",
+      "cue": "red light; green light; overhead structure"
+    }
+  ],
+  "tc": [
+    {
+      "id": "T1",
+      "ve": [
+        "E1"
+      ],
+      "text": "Yellow temporary barriers form a continuous fence-like structure along the left side of the driving lanes, obscuring the standard road edge.",
+      "func": [
+        "road_structure_boundary",
+        "free_space_occupancy"
+      ]
+    },
+    {
+      "id": "T2",
+      "ve": [
+        "E2"
+      ],
+      "text": "Distant overhead traffic signals appear small against the grey sky, displaying a red light on the left and a green light on the right.",
+      "func": [
+        "traffic_control_recognition"
+      ]
+    }
+  ],
+  "pl": [
+    {
+      "key": "PL_road_structure_limitation",
+      "tc": [
+        "T1"
+      ]
+    },
+    {
+      "key": "PL_traffic_control_limitation",
+      "tc": [
+        "T2"
+      ]
+    }
+  ]
+}

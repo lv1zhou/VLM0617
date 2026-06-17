@@ -1,0 +1,37 @@
+{
+  "schema_version": "student_tc_priority_rank_v13",
+  "ranked_tcs": [
+    {
+      "tc_id": "TC_03",
+      "student_priority_rank": 1,
+      "student_keep": true,
+      "priority_reason": "Primary retention tier; haze condition uniquely covers visual quality and traffic control limitations affecting distant signals and buildings.",
+      "unique_pl_coverage": [
+        "PL_visual_quality_limitation",
+        "PL_traffic_control_limitation"
+      ]
+    },
+    {
+      "tc_id": "TC_01",
+      "student_priority_rank": 2,
+      "student_keep": true,
+      "priority_reason": "Strong TC; right-side frame cutoff of silver van creates direct observability and free-space ambiguity.",
+      "unique_pl_coverage": [
+        "PL_object_detection_limitation"
+      ]
+    },
+    {
+      "tc_id": "TC_02",
+      "student_priority_rank": 3,
+      "student_keep": true,
+      "priority_reason": "Strong TC; distinct left-side anchor for frame cutoff (red truck), reinforcing object detection limitation coverage with spatial diversity.",
+      "unique_pl_coverage": []
+    }
+  ],
+  "ranking_notes": "TC_03 is ranked first as a primary retention TC essential for covering unique visual quality and traffic control PLs (haze affecting distant signals). TC_01 and TC_02 are strong secondary TCs covering object detection limitations via frame cutoff; TC_01 is ranked higher as the primary anchor for the right side, while TC_02 is kept for distinct left-side anchor coverage per Policy 15.",
+  "ranking_meta": {
+    "source": "llm_student_tc_priority_rank",
+    "num_active_tcs": 3,
+    "num_ranked_tcs": 3
+  }
+}

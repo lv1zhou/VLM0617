@@ -1,0 +1,39 @@
+{
+  "v": "stc6",
+  "decision": "activate",
+  "ve": [
+    {
+      "id": "E1",
+      "area": "right_adjacent_lane",
+      "obj": "Orange traffic cones; traffic cones; road barriers",
+      "cue": "orange cones; white reflective stripes; conical shape"
+    }
+  ],
+  "tc": [
+    {
+      "id": "T1",
+      "ve": [
+        "E1"
+      ],
+      "text": "Orange traffic cones are arranged in a line on the asphalt, forming a visual barrier between the driving lane and the right side area.",
+      "func": [
+        "free_space_occupancy",
+        "traffic_control_recognition"
+      ]
+    }
+  ],
+  "pl": [
+    {
+      "key": "PL_road_structure_limitation",
+      "tc": [
+        "T1"
+      ]
+    },
+    {
+      "key": "PL_traffic_control_limitation",
+      "tc": [
+        "T1"
+      ]
+    }
+  ]
+}

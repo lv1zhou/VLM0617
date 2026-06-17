@@ -1,0 +1,117 @@
+{
+  "schema_version": "tc_pl_mapping_llm_only_v1",
+  "tc_pl_mappings": [
+    {
+      "tc_id": "TC_01",
+      "tc_description": "Distant city skyline silhouettes and overhead gantry signs appear faint and low-contrast against a grey hazy sky.",
+      "tc_confidence": "confirmed",
+      "mapped_pls": [
+        {
+          "pl_key": "PL_visual_quality_limitation",
+          "relevance_label": "strong",
+          "reasoning": "The hazy atmosphere and low contrast directly degrade the overall visual quality of the scene, making distant objects faint and reducing clarity.",
+          "role": "primary"
+        },
+        {
+          "pl_key": "PL_traffic_control_limitation",
+          "relevance_label": "strong",
+          "reasoning": "The overhead gantry signs are traffic control devices that appear faint and small due to haze and distance, directly limiting their recognition and legibility.",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "tc_id": "TC_02",
+      "tc_description": "A continuous row of vertical green panels along the left roadside forms a solid barrier, occluding the curb and the area behind it.",
+      "tc_confidence": "confirmed",
+      "mapped_pls": [
+        {
+          "pl_key": "PL_road_structure_limitation",
+          "relevance_label": "strong",
+          "reasoning": "The continuous row of green barriers occludes the left roadside curb and area behind it, creating ambiguity in the road structure boundary and drivable area definition.",
+          "role": "primary"
+        }
+      ]
+    }
+  ],
+  "tc_pl_links": [
+    {
+      "tc_id": "TC_01",
+      "pl_key": "PL_visual_quality_limitation",
+      "canonical_pl_key": "PL_scene_visibility_quality_limitation",
+      "relevance_label": "strong",
+      "role": "primary",
+      "semantic_reason": "The hazy atmosphere and low contrast directly degrade the overall visual quality of the scene, making distant objects faint and reducing clarity.",
+      "reasoning": "The hazy atmosphere and low contrast directly degrade the overall visual quality of the scene, making distant objects faint and reducing clarity.",
+      "evidence_basis": [
+        "W1_E013",
+        "W1_E008"
+      ],
+      "precision_check": {
+        "directly_supported_by_tc_text": true,
+        "directly_supported_by_image": true,
+        "uses_primary_affected_function": true,
+        "not_only_secondary_or_downstream": true,
+        "reason": "Haze and low contrast are explicitly described in the TC and visible in the image as degrading the global visual quality."
+      },
+      "mapping_source": "llm_semantic_mapping"
+    },
+    {
+      "tc_id": "TC_01",
+      "pl_key": "PL_traffic_control_limitation",
+      "canonical_pl_key": "PL_traffic_control_recognition_limitation",
+      "relevance_label": "strong",
+      "role": "primary",
+      "semantic_reason": "The overhead gantry signs are traffic control devices that appear faint and small due to haze and distance, directly limiting their recognition and legibility.",
+      "reasoning": "The overhead gantry signs are traffic control devices that appear faint and small due to haze and distance, directly limiting their recognition and legibility.",
+      "evidence_basis": [
+        "W1_E009",
+        "W1_E013"
+      ],
+      "precision_check": {
+        "directly_supported_by_tc_text": true,
+        "directly_supported_by_image": true,
+        "uses_primary_affected_function": true,
+        "not_only_secondary_or_downstream": true,
+        "reason": "The TC explicitly names overhead gantry signs as being affected by low contrast and haze, which is a direct limitation on traffic control recognition."
+      },
+      "mapping_source": "llm_semantic_mapping"
+    },
+    {
+      "tc_id": "TC_02",
+      "pl_key": "PL_road_structure_limitation",
+      "canonical_pl_key": "PL_road_structure_perception_limitation",
+      "relevance_label": "strong",
+      "role": "primary",
+      "semantic_reason": "The continuous row of green barriers occludes the left roadside curb and area behind it, creating ambiguity in the road structure boundary and drivable area definition.",
+      "reasoning": "The continuous row of green barriers occludes the left roadside curb and area behind it, creating ambiguity in the road structure boundary and drivable area definition.",
+      "evidence_basis": [
+        "W1_E001",
+        "W1_E002"
+      ],
+      "precision_check": {
+        "directly_supported_by_tc_text": true,
+        "directly_supported_by_image": true,
+        "uses_primary_affected_function": true,
+        "not_only_secondary_or_downstream": true,
+        "reason": "The barrier physically blocks the line of sight to the curb and road edge, directly affecting road structure boundary perception as per Rule 10."
+      },
+      "mapping_source": "llm_semantic_mapping"
+    }
+  ],
+  "rejected_tc_pl_links": [],
+  "mapping_meta": {
+    "source": "llm_tc_pl_mapping_v1",
+    "num_links": 3,
+    "num_rejected_links": 0,
+    "validation": {
+      "valid": true,
+      "issues": [],
+      "item_issues": [],
+      "num_links": 3,
+      "num_rejected_links": 0
+    },
+    "pl_precision_required": true,
+    "semantic_fallback": false
+  }
+}

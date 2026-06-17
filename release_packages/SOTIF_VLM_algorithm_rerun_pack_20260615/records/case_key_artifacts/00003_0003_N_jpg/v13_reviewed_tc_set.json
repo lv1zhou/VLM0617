@@ -1,0 +1,478 @@
+{
+  "schema_version": "v13_reviewed_tc_set_v1",
+  "records": [
+    {
+      "tc_id": "TC_01",
+      "tc_statement": "A continuous green construction barrier with white text runs along the left roadside, creating a hard occlusion boundary that hides the curb and the area under the overpass pillars.",
+      "visible_condition": "A continuous green construction barrier with white text runs along the left roadside, creating a hard occlusion boundary that hides the curb and the area under the overpass pillars.",
+      "description": "A continuous green construction barrier with white text runs along the left roadside, creating a hard occlusion boundary that hides the curb and the area under the overpass pillars.",
+      "challenge_text": "A continuous green construction barrier with white text runs along the left roadside, creating a hard occlusion boundary that hides the curb and the area under the overpass pillars.",
+      "challenge_type": "",
+      "affected_operational_question": "road_structure_boundary",
+      "affected_operational_questions": [
+        "road_structure_boundary",
+        "observability"
+      ],
+      "affected_functions": [
+        "road_structure_boundary",
+        "observability"
+      ],
+      "secondary_questions": [
+        "observability"
+      ],
+      "affected_entity_class": "road_structure",
+      "open_world_entity_label": "green construction barrier",
+      "scope": "left_roadside",
+      "immediacy": "roadside_near",
+      "mechanisms": [
+        "roadside_screening",
+        "partial_occlusion"
+      ],
+      "driving_relevance": "critical",
+      "cited_w1_evidence": [
+        "W1_E002",
+        "W1_E009",
+        "W1_E004"
+      ],
+      "cited_evidence_ids": [
+        "W1_E002",
+        "W1_E009",
+        "W1_E004"
+      ],
+      "support_w1": [
+        "W1_E002",
+        "W1_E009",
+        "W1_E004"
+      ],
+      "direct_support_w1": [
+        "W1_E002",
+        "W1_E009",
+        "W1_E004"
+      ],
+      "context_support_w1": [
+        "W1_E009",
+        "W1_E004"
+      ],
+      "w1_support_status": "supported",
+      "group_id": "G1",
+      "visual_trigger_group_id": "G1",
+      "visual_trigger_condition": "A continuous green construction barrier with white text runs along the left roadside, creating a hard occlusion boundary that hides the curb and the area under the overpass pillars.",
+      "composition_type": "composite",
+      "region_span": [
+        "left_roadside",
+        "front_left"
+      ],
+      "visible_objects": [
+        "green construction barrier",
+        "overpass pillars",
+        "red and white bollards",
+        "curb area"
+      ],
+      "condition_type": [
+        "partial_occlusion"
+      ],
+      "functional_insufficiency_hypothesis": [
+        "The barrier screens the left roadside, preventing detection of the true road edge, curb, or potential hazards (VRUs/debris) behind it."
+      ],
+      "planning_relevance_hint": [
+        "roadside free-space ambiguity",
+        "lane boundary uncertainty"
+      ],
+      "why_this_is_tc": "The barrier creates a hard occlusion boundary that limits observability of the left side, a classic SOTIF trigger for roadside perception.",
+      "tc_visual_condition_issues": [],
+      "confidence_label": "confirmed",
+      "severity_label": "medium",
+      "severity": "medium",
+      "affected_entity_or_scene_element": "green construction barrier",
+      "locality_or_region": "left_roadside",
+      "perception_function_hint": "road_structure_boundary",
+      "functional_perception_impact": "Occlusion of curb and roadside area prevents boundary estimation.",
+      "mechanism_family": [
+        "roadside_screening",
+        "partial_occlusion"
+      ],
+      "triggering_source": "Construction barrier infrastructure",
+      "influenced_perception_stage": "segmentation",
+      "triggering_effect": "Loss of visibility for road edge and roadside objects.",
+      "ontology_annotations": {
+        "triggering_source": "Construction barrier infrastructure",
+        "influenced_perception_stage": "segmentation",
+        "triggering_effect": "Loss of visibility for road edge and roadside objects."
+      },
+      "self_consistency_score": 1.0,
+      "source": "image_first_iso21448_reviewed_tc",
+      "tc_text_quality": "image_specific",
+      "sotif_chain": {
+        "visible_condition_node": "Green barrier creates a hard occlusion boundary on the left.",
+        "direct_insufficiency_hypothesis": "The barrier screens the left roadside, preventing detection of the true road edge, curb, or potential hazards (VRUs/debris) behind it.",
+        "primary_affected_functions": [
+          {
+            "function": "road_structure_boundary",
+            "directness": "direct",
+            "image_grounded_reason": "The barrier physically obscures the curb and road edge, making the drivable boundary ambiguous."
+          },
+          {
+            "function": "observability",
+            "directness": "direct",
+            "image_grounded_reason": "The area under the overpass pillars is completely hidden from the camera view."
+          }
+        ],
+        "secondary_possible_functions": [
+          {
+            "function": "free_space_occupancy",
+            "directness": "indirect_or_possible",
+            "image_grounded_reason": "Inability to see behind the barrier creates uncertainty about free space in the left roadside area."
+          }
+        ],
+        "safety_relevance": "The hard occlusion boundary limits observability of the left side, a classic SOTIF trigger for roadside perception and path planning near construction zones.",
+        "affected_functions": [
+          "road_structure_boundary",
+          "observability"
+        ]
+      },
+      "secondary_possible_functions": [
+        {
+          "function": "free_space_occupancy",
+          "directness": "indirect_or_possible",
+          "image_grounded_reason": "Inability to see behind the barrier creates uncertainty about free space in the left roadside area."
+        }
+      ],
+      "candidate_context_functions": [
+        "road_structure_boundary",
+        "free_space_occupancy",
+        "observability"
+      ],
+      "iso21448_review": {
+        "decision": "retain",
+        "strength": "strong",
+        "review_reason": "Strong SOTIF trigger due to significant occlusion of the road boundary and roadside area.",
+        "merge_reason": "",
+        "source_tc_ids": [
+          "TC_01"
+        ],
+        "visible_text_rewrite_reason": "Rewritten to emphasize the occlusion state as a visual trigger cue, removing functional implications while keeping the concrete description."
+      },
+      "tc_review_strength": "strong",
+      "semantic_verdict": {
+        "ordinary_visible_state": false,
+        "generic_presence_only": false,
+        "sotif_trigger_strength": "strong",
+        "has_visible_perception_limiting_condition": true,
+        "direct_functional_insufficiency_supported": true,
+        "verdict_reason": "The barrier creates a significant visual occlusion (roadside screening) that directly limits the perception of the road boundary and roadside environment."
+      },
+      "tc_text_self_check": {
+        "presence_only": false,
+        "visible_trigger_cue_in_text": true,
+        "tc_text_rewritten": true
+      },
+      "merge_source_tc_ids": [
+        "TC_01"
+      ]
+    },
+    {
+      "tc_id": "TC_02",
+      "tc_statement": "A thin yellow construction lift arm extends vertically from the roadside towards the underside of the concrete overpass structure, presenting a narrow, low-width profile against the background.",
+      "visible_condition": "A thin yellow construction lift arm extends vertically from the roadside towards the underside of the concrete overpass structure, presenting a narrow, low-width profile against the background.",
+      "description": "A thin yellow construction lift arm extends vertically from the roadside towards the underside of the concrete overpass structure, presenting a narrow, low-width profile against the background.",
+      "challenge_text": "A thin yellow construction lift arm extends vertically from the roadside towards the underside of the concrete overpass structure, presenting a narrow, low-width profile against the background.",
+      "challenge_type": "",
+      "affected_operational_question": "classification",
+      "affected_operational_questions": [
+        "classification",
+        "existence_identity"
+      ],
+      "affected_functions": [
+        "classification",
+        "existence_identity"
+      ],
+      "secondary_questions": [
+        "existence_identity"
+      ],
+      "affected_entity_class": "obstruction",
+      "open_world_entity_label": "yellow construction lift arm",
+      "scope": "front_center",
+      "immediacy": "near_forward",
+      "mechanisms": [
+        "unusual_placement",
+        "open_set_appearance"
+      ],
+      "driving_relevance": "supportive",
+      "cited_w1_evidence": [
+        "W1_E005",
+        "W1_E001"
+      ],
+      "cited_evidence_ids": [
+        "W1_E005",
+        "W1_E001"
+      ],
+      "support_w1": [
+        "W1_E005",
+        "W1_E001"
+      ],
+      "direct_support_w1": [
+        "W1_E005",
+        "W1_E001"
+      ],
+      "context_support_w1": [
+        "W1_E001"
+      ],
+      "w1_support_status": "supported",
+      "group_id": "G2",
+      "visual_trigger_group_id": "G2",
+      "visual_trigger_condition": "A thin yellow construction lift arm extends vertically from the roadside towards the underside of the concrete overpass structure, presenting a narrow, low-width profile against the background.",
+      "composition_type": "composite",
+      "region_span": [
+        "front_center",
+        "front_left"
+      ],
+      "visible_objects": [
+        "yellow construction lift arm",
+        "concrete overpass structure"
+      ],
+      "condition_type": [
+        "unusual_placement"
+      ],
+      "functional_insufficiency_hypothesis": [
+        "The thin, unusual geometry of the lift arm may be difficult to detect or classify correctly as a static obstacle compared to standard vehicles."
+      ],
+      "planning_relevance_hint": [
+        "obstacle avoidance",
+        "vertical clearance check"
+      ],
+      "why_this_is_tc": "Construction equipment like lift arms are thin and unusual objects, posing a risk for perception systems trained on standard road objects (open-set appearance).",
+      "tc_visual_condition_issues": [],
+      "confidence_label": "confirmed",
+      "severity_label": "medium",
+      "severity": "medium",
+      "affected_entity_or_scene_element": "yellow construction lift arm",
+      "locality_or_region": "front_center",
+      "perception_function_hint": "classification",
+      "functional_perception_impact": "Thin geometry challenges detection and classification of non-standard obstacles.",
+      "mechanism_family": [
+        "unusual_placement",
+        "open_set_appearance"
+      ],
+      "triggering_source": "Construction equipment",
+      "influenced_perception_stage": "detection",
+      "triggering_effect": "Potential missed detection or misclassification of thin vertical structure.",
+      "ontology_annotations": {
+        "triggering_source": "Construction equipment",
+        "influenced_perception_stage": "detection",
+        "triggering_effect": "Potential missed detection or misclassification of thin vertical structure."
+      },
+      "self_consistency_score": 1.0,
+      "source": "image_first_iso21448_reviewed_tc",
+      "tc_text_quality": "image_specific",
+      "sotif_chain": {
+        "visible_condition_node": "Thin vertical lift arm extending under the overpass.",
+        "direct_insufficiency_hypothesis": "The thin, unusual geometry of the lift arm may be difficult to detect or classify correctly as a static obstacle compared to standard vehicles.",
+        "primary_affected_functions": [
+          {
+            "function": "classification",
+            "directness": "direct",
+            "image_grounded_reason": "The object is a piece of construction equipment with a non-standard shape (thin arm), challenging standard object classifiers."
+          },
+          {
+            "function": "existence_identity",
+            "directness": "direct",
+            "image_grounded_reason": "The thin vertical structure might be missed or misidentified due to its low width-to-height ratio."
+          }
+        ],
+        "secondary_possible_functions": [
+          {
+            "function": "free_space_occupancy",
+            "directness": "indirect_or_possible",
+            "image_grounded_reason": "If the arm is not detected, the vertical clearance or lateral space might be misjudged."
+          }
+        ],
+        "safety_relevance": "Construction equipment like lift arms are thin and unusual objects, posing a risk for perception systems trained on standard road objects (open-set appearance).",
+        "affected_functions": [
+          "classification",
+          "existence_identity"
+        ]
+      },
+      "secondary_possible_functions": [
+        {
+          "function": "free_space_occupancy",
+          "directness": "indirect_or_possible",
+          "image_grounded_reason": "If the arm is not detected, the vertical clearance or lateral space might be misjudged."
+        }
+      ],
+      "candidate_context_functions": [
+        "classification",
+        "free_space_occupancy"
+      ],
+      "iso21448_review": {
+        "decision": "retain",
+        "strength": "moderate",
+        "review_reason": "Moderate SOTIF trigger due to unusual object geometry and placement.",
+        "merge_reason": "",
+        "source_tc_ids": [
+          "TC_02"
+        ],
+        "visible_text_rewrite_reason": "Refined to highlight the thin/narrow visual geometry as the SOTIF-relevant trigger cue for classification difficulty."
+      },
+      "tc_review_strength": "moderate",
+      "semantic_verdict": {
+        "ordinary_visible_state": false,
+        "generic_presence_only": false,
+        "sotif_trigger_strength": "moderate",
+        "has_visible_perception_limiting_condition": true,
+        "direct_functional_insufficiency_supported": true,
+        "verdict_reason": "The thin, unusual geometry of the lift arm presents an open-set appearance challenge for detection and classification."
+      },
+      "tc_text_self_check": {
+        "presence_only": false,
+        "visible_trigger_cue_in_text": true,
+        "tc_text_rewritten": true
+      },
+      "merge_source_tc_ids": [
+        "TC_02"
+      ]
+    },
+    {
+      "tc_id": "TC_03",
+      "tc_statement": "Traffic lights at the distant intersection appear as small, low-resolution colored points, limiting distinct feature visibility.",
+      "visible_condition": "Traffic lights at the distant intersection appear as small, low-resolution colored points, limiting distinct feature visibility.",
+      "description": "Traffic lights at the distant intersection appear as small, low-resolution colored points, limiting distinct feature visibility.",
+      "challenge_text": "Traffic lights at the distant intersection appear as small, low-resolution colored points, limiting distinct feature visibility.",
+      "challenge_type": "",
+      "affected_operational_question": "traffic_control_recognition",
+      "affected_operational_questions": [
+        "traffic_control_recognition"
+      ],
+      "affected_functions": [
+        "traffic_control_recognition"
+      ],
+      "secondary_questions": [],
+      "affected_entity_class": "traffic_control",
+      "open_world_entity_label": "traffic lights",
+      "scope": "far_ahead",
+      "immediacy": "far_ahead",
+      "mechanisms": [
+        "far_distance",
+        "small_object"
+      ],
+      "driving_relevance": "supportive",
+      "cited_w1_evidence": [
+        "W1_E006"
+      ],
+      "cited_evidence_ids": [
+        "W1_E006"
+      ],
+      "support_w1": [
+        "W1_E006"
+      ],
+      "direct_support_w1": [
+        "W1_E006"
+      ],
+      "context_support_w1": [],
+      "w1_support_status": "supported",
+      "group_id": "G3",
+      "visual_trigger_group_id": "G3",
+      "visual_trigger_condition": "Traffic lights at the distant intersection appear as small, low-resolution colored points, limiting distinct feature visibility.",
+      "composition_type": "single_w1",
+      "region_span": [
+        "far_ahead"
+      ],
+      "visible_objects": [
+        "traffic lights"
+      ],
+      "condition_type": [
+        "far_distance"
+      ],
+      "functional_insufficiency_hypothesis": [
+        "The small size of the lights due to distance may lead to delayed detection or misclassification of the signal state."
+      ],
+      "planning_relevance_hint": [
+        "intersection approach planning"
+      ],
+      "why_this_is_tc": "Distance reduces pixel count for traffic lights, a known SOTIF trigger for recognition reliability.",
+      "tc_visual_condition_issues": [],
+      "confidence_label": "probable",
+      "severity_label": "low",
+      "severity": "low",
+      "affected_entity_or_scene_element": "traffic lights",
+      "locality_or_region": "far_ahead",
+      "perception_function_hint": "traffic_control_recognition",
+      "functional_perception_impact": "Low pixel count due to distance challenges signal state recognition.",
+      "mechanism_family": [
+        "far_distance",
+        "small_object"
+      ],
+      "triggering_source": "Distant intersection infrastructure",
+      "influenced_perception_stage": "classification",
+      "triggering_effect": "Reduced reliability of traffic light state identification.",
+      "ontology_annotations": {
+        "triggering_source": "Distant intersection infrastructure",
+        "influenced_perception_stage": "classification",
+        "triggering_effect": "Reduced reliability of traffic light state identification."
+      },
+      "self_consistency_score": 1.0,
+      "source": "image_first_iso21448_reviewed_tc",
+      "tc_text_quality": "image_specific",
+      "sotif_chain": {
+        "visible_condition_node": "Distant traffic lights with low pixel resolution.",
+        "direct_insufficiency_hypothesis": "The small size of the lights due to distance may lead to delayed detection or misclassification of the signal state.",
+        "primary_affected_functions": [
+          {
+            "function": "traffic_control_recognition",
+            "directness": "direct",
+            "image_grounded_reason": "Distance reduces the pixel count of the traffic lights, challenging the reliability of state recognition (red/green)."
+          }
+        ],
+        "secondary_possible_functions": [
+          {
+            "function": "visual_quality",
+            "directness": "indirect_or_possible",
+            "image_grounded_reason": "Low resolution of distant objects affects overall scene understanding quality."
+          }
+        ],
+        "safety_relevance": "Distance reduces pixel count for traffic lights, a known SOTIF trigger for recognition reliability, potentially affecting intersection approach planning.",
+        "affected_functions": [
+          "traffic_control_recognition"
+        ]
+      },
+      "secondary_possible_functions": [
+        {
+          "function": "visual_quality",
+          "directness": "indirect_or_possible",
+          "image_grounded_reason": "Low resolution of distant objects affects overall scene understanding quality."
+        }
+      ],
+      "candidate_context_functions": [
+        "traffic_control_recognition"
+      ],
+      "iso21448_review": {
+        "decision": "retain",
+        "strength": "moderate",
+        "review_reason": "Moderate SOTIF trigger due to distance affecting object resolution.",
+        "merge_reason": "",
+        "source_tc_ids": [
+          "TC_03"
+        ],
+        "visible_text_rewrite_reason": "Changed 'due to distance' (causal) to 'low-resolution colored points' (visual state) to strictly describe the visible condition."
+      },
+      "tc_review_strength": "moderate",
+      "semantic_verdict": {
+        "ordinary_visible_state": false,
+        "generic_presence_only": false,
+        "sotif_trigger_strength": "moderate",
+        "has_visible_perception_limiting_condition": true,
+        "direct_functional_insufficiency_supported": true,
+        "verdict_reason": "The 'far_distance' and 'small_object' mechanisms are valid SOTIF triggers for traffic control recognition, although the lights are currently distinguishable."
+      },
+      "tc_text_self_check": {
+        "presence_only": false,
+        "visible_trigger_cue_in_text": true,
+        "tc_text_rewritten": true
+      },
+      "merge_source_tc_ids": [
+        "TC_03"
+      ]
+    }
+  ],
+  "audit_only_tcs": [],
+  "dropped_tcs": []
+}

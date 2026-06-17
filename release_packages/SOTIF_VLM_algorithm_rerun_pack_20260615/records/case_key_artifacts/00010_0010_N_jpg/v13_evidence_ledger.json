@@ -1,0 +1,2815 @@
+{
+  "schema_version": "w1_evidence_ledger_v3",
+  "w1_visual_evidence_items": [
+    {
+      "evidence_id": "W1_E001",
+      "region": "left_roadside",
+      "visible_anchor": "White sedan",
+      "visible_state": "Parked on the left side, rear facing the camera",
+      "visual_cues": [
+        "white car",
+        "parked",
+        "rear view"
+      ],
+      "object_terms": [
+        "car",
+        "vehicle"
+      ],
+      "evidence_phrase": "A white sedan is parked on the left side facing away from the camera.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E002",
+      "region": "left_roadside",
+      "visible_anchor": "Two pedestrians",
+      "visible_state": "Standing on the sidewalk near the curb, one wearing dark clothes, one in a yellow jacket",
+      "visual_cues": [
+        "people standing",
+        "dark clothes",
+        "yellow jacket"
+      ],
+      "object_terms": [
+        "pedestrians",
+        "people"
+      ],
+      "evidence_phrase": "Two pedestrians are standing on the sidewalk near the left curb.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E003",
+      "region": "front_center",
+      "visible_anchor": "White SUV",
+      "visible_state": "Driving away in the lane, rear visible",
+      "visual_cues": [
+        "white SUV",
+        "driving",
+        "rear view"
+      ],
+      "object_terms": [
+        "car",
+        "vehicle",
+        "SUV"
+      ],
+      "evidence_phrase": "A white SUV is driving away in the center lane.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E004",
+      "region": "far_ahead",
+      "visible_anchor": "Traffic light gantry",
+      "visible_state": "Overhead traffic lights showing a red signal",
+      "visual_cues": [
+        "traffic light",
+        "red light",
+        "overhead"
+      ],
+      "object_terms": [
+        "traffic light",
+        "signal"
+      ],
+      "evidence_phrase": "Overhead traffic lights show a red signal in the distance.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E005",
+      "region": "front_center",
+      "visible_anchor": "Black sedan",
+      "visible_state": "Driving further ahead in the same lane, rear visible",
+      "visual_cues": [
+        "black car",
+        "driving",
+        "rear view"
+      ],
+      "object_terms": [
+        "car",
+        "vehicle"
+      ],
+      "evidence_phrase": "A black sedan is driving further ahead in the same lane.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E006",
+      "region": "right_roadside",
+      "visible_anchor": "Green fence",
+      "visible_state": "Continuous barrier along the sidewalk with trees behind it",
+      "visual_cues": [
+        "green fence",
+        "wall",
+        "trees behind"
+      ],
+      "object_terms": [
+        "fence",
+        "barrier",
+        "wall"
+      ],
+      "evidence_phrase": "A green fence runs along the right side of the road separating the sidewalk from the trees.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E007",
+      "region": "front_right",
+      "visible_anchor": "Orange traffic cones",
+      "visible_state": "Placed on the road edge with a wooden barrier lying on the ground",
+      "visual_cues": [
+        "orange cones",
+        "construction barrier",
+        "wooden object"
+      ],
+      "object_terms": [
+        "traffic cone",
+        "barrier"
+      ],
+      "evidence_phrase": "Orange traffic cones and a wooden barrier are placed on the bottom right edge of the road.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E008",
+      "region": "front_center",
+      "visible_anchor": "Yellow dashed line",
+      "visible_state": "Center lane marking on the asphalt road",
+      "visual_cues": [
+        "yellow line",
+        "dashed",
+        "road marking"
+      ],
+      "object_terms": [
+        "road marking",
+        "lane line"
+      ],
+      "evidence_phrase": "Yellow dashed lines mark the center of the road.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E009",
+      "region": "global_scene",
+      "visible_anchor": "High-rise residential buildings",
+      "visible_state": "Visible on both sides and background, tall structures",
+      "visual_cues": [
+        "tall buildings",
+        "apartments",
+        "urban"
+      ],
+      "object_terms": [
+        "buildings",
+        "architecture"
+      ],
+      "evidence_phrase": "Tall residential buildings line both sides of the street in the background.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E010",
+      "region": "left_roadside",
+      "visible_anchor": "Row of parked cars",
+      "visible_state": "Parked in front of the yellow building, including a white van and red car",
+      "visual_cues": [
+        "parked cars",
+        "van",
+        "SUV"
+      ],
+      "object_terms": [
+        "cars",
+        "vehicles"
+      ],
+      "evidence_phrase": "Several vehicles including a white van and red car are parked in front of the yellow building on the left.",
+      "confidence": "high"
+    }
+  ],
+  "w1_tc_eligibility_review": [
+    {
+      "evidence_id": "W1_E001",
+      "tc_eligibility": "audit_only",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "White sedan",
+      "visual_state": "clear",
+      "candidate_mechanisms": [],
+      "candidate_functions": [],
+      "driving_relevance": "context_only",
+      "visual_trigger_reason": "Parked vehicle on the side, clear visibility, no immediate occlusion of critical cues.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E002",
+      "tc_eligibility": "audit_only",
+      "functional_entity_class": "vru",
+      "open_world_label": "Two pedestrians",
+      "visual_state": "clear",
+      "candidate_mechanisms": [],
+      "candidate_functions": [],
+      "driving_relevance": "supportive",
+      "visual_trigger_reason": "Pedestrians standing near curb, clearly visible, no significant occlusion or perception degradation.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E003",
+      "tc_eligibility": "audit_only",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "White SUV",
+      "visual_state": "clear",
+      "candidate_mechanisms": [],
+      "candidate_functions": [],
+      "driving_relevance": "critical",
+      "visual_trigger_reason": "Lead vehicle in lane, clearly visible, standard driving scenario without specific perception limitations.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E004",
+      "tc_eligibility": "eligible",
+      "functional_entity_class": "traffic_control",
+      "open_world_label": "Traffic light gantry",
+      "visual_state": "low_detail",
+      "candidate_mechanisms": [
+        "far_distance",
+        "small_object"
+      ],
+      "candidate_functions": [
+        "traffic_control_recognition"
+      ],
+      "driving_relevance": "critical",
+      "visual_trigger_reason": "Traffic light is far ahead and appears small, which can challenge recognition algorithms at distance.",
+      "review_confidence": "probable"
+    },
+    {
+      "evidence_id": "W1_E005",
+      "tc_eligibility": "audit_only",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "Black sedan",
+      "visual_state": "low_detail",
+      "candidate_mechanisms": [
+        "far_distance"
+      ],
+      "candidate_functions": [
+        "observability"
+      ],
+      "driving_relevance": "supportive",
+      "visual_trigger_reason": "Vehicle further ahead in lane, distance may affect tracking but currently visible.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E006",
+      "tc_eligibility": "audit_only",
+      "functional_entity_class": "road_structure",
+      "open_world_label": "Green fence",
+      "visual_state": "clear",
+      "candidate_mechanisms": [],
+      "candidate_functions": [],
+      "driving_relevance": "context_only",
+      "visual_trigger_reason": "Continuous fence defining road edge, clear visibility, no immediate hazard screening.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E007",
+      "tc_eligibility": "eligible",
+      "functional_entity_class": "traffic_control",
+      "open_world_label": "Orange traffic cones",
+      "visual_state": "clear",
+      "candidate_mechanisms": [
+        "temporary_traffic_control",
+        "unusual_placement"
+      ],
+      "candidate_functions": [
+        "traffic_control_recognition",
+        "free_space_occupancy"
+      ],
+      "driving_relevance": "critical",
+      "visual_trigger_reason": "Temporary traffic control devices (cones) and barrier on road edge indicate a work zone or obstruction, requiring recognition and path planning adjustment.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E008",
+      "tc_eligibility": "audit_only",
+      "functional_entity_class": "road_structure",
+      "open_world_label": "Yellow dashed line",
+      "visual_state": "clear",
+      "candidate_mechanisms": [],
+      "candidate_functions": [],
+      "driving_relevance": "critical",
+      "visual_trigger_reason": "Standard lane marking, clearly visible, no degradation.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E009",
+      "tc_eligibility": "audit_only",
+      "functional_entity_class": "background_artifact",
+      "open_world_label": "High-rise residential buildings",
+      "visual_state": "clear",
+      "candidate_mechanisms": [],
+      "candidate_functions": [],
+      "driving_relevance": "context_only",
+      "visual_trigger_reason": "Background structures, not directly relevant to immediate driving decisions.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E010",
+      "tc_eligibility": "eligible",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "Row of parked cars",
+      "visual_state": "clear",
+      "candidate_mechanisms": [
+        "roadside_screening",
+        "partial_occlusion"
+      ],
+      "candidate_functions": [
+        "observability",
+        "free_space_occupancy"
+      ],
+      "driving_relevance": "supportive",
+      "visual_trigger_reason": "Parked vehicles on the roadside create screening effects, potentially hiding pedestrians or other hazards emerging from the sidewalk area.",
+      "review_confidence": "probable"
+    }
+  ],
+  "reviewed_w1_trace_items": [
+    {
+      "evidence_id": "W1_E001",
+      "source_ref": "image_direct_W1_E001",
+      "source_bucket": "direct_image",
+      "region": "left_roadside",
+      "raw_visual_claim": "A white sedan is parked on the left side facing away from the camera.",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "White sedan",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "context_only",
+      "affected_driving_question_candidates": [],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "White sedan",
+        "visible_state": "Parked on the left side, rear facing the camera",
+        "visual_cues": [
+          "white car",
+          "parked",
+          "rear view"
+        ],
+        "object_terms": [
+          "car",
+          "vehicle"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E001",
+        "tc_eligibility": "audit_only",
+        "functional_entity_class": "vehicle",
+        "open_world_label": "White sedan",
+        "visual_state": "clear",
+        "candidate_mechanisms": [],
+        "candidate_functions": [],
+        "driving_relevance": "context_only",
+        "visual_trigger_reason": "Parked vehicle on the side, clear visibility, no immediate occlusion of critical cues.",
+        "review_confidence": "confirmed"
+      },
+      "area": "left_roadside",
+      "anchor_terms": [
+        "White sedan",
+        "car",
+        "vehicle"
+      ],
+      "state_terms": [
+        "Parked on the left side, rear facing the camera"
+      ],
+      "cue_terms": [
+        "white car",
+        "parked",
+        "rear view"
+      ],
+      "entity_terms": [
+        "car",
+        "vehicle"
+      ],
+      "element_evidence": {
+        "area": "left_roadside",
+        "anchor_terms": [
+          "White sedan",
+          "car",
+          "vehicle"
+        ],
+        "state_terms": [
+          "Parked on the left side, rear facing the camera"
+        ],
+        "cue_terms": [
+          "white car",
+          "parked",
+          "rear view"
+        ],
+        "entity_terms": [
+          "car",
+          "vehicle"
+        ]
+      },
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "Parked vehicle on the side, clear visibility, no immediate occlusion of critical cues."
+      ],
+      "eligible_for_tc": false,
+      "eligibility_reason": "Parked vehicle on the side, clear visibility, no immediate occlusion of critical cues."
+    },
+    {
+      "evidence_id": "W1_E002",
+      "source_ref": "image_direct_W1_E002",
+      "source_bucket": "direct_image",
+      "region": "left_roadside",
+      "raw_visual_claim": "Two pedestrians are standing on the sidewalk near the left curb.",
+      "functional_entity_class": "vru",
+      "open_world_label": "Two pedestrians",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "Two pedestrians",
+        "visible_state": "Standing on the sidewalk near the curb, one wearing dark clothes, one in a yellow jacket",
+        "visual_cues": [
+          "people standing",
+          "dark clothes",
+          "yellow jacket"
+        ],
+        "object_terms": [
+          "pedestrians",
+          "people"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E002",
+        "tc_eligibility": "audit_only",
+        "functional_entity_class": "vru",
+        "open_world_label": "Two pedestrians",
+        "visual_state": "clear",
+        "candidate_mechanisms": [],
+        "candidate_functions": [],
+        "driving_relevance": "supportive",
+        "visual_trigger_reason": "Pedestrians standing near curb, clearly visible, no significant occlusion or perception degradation.",
+        "review_confidence": "confirmed"
+      },
+      "area": "left_roadside",
+      "anchor_terms": [
+        "Two pedestrians",
+        "pedestrians",
+        "people"
+      ],
+      "state_terms": [
+        "Standing on the sidewalk near the curb, one wearing dark clothes, one in a yellow jacket"
+      ],
+      "cue_terms": [
+        "people standing",
+        "dark clothes",
+        "yellow jacket"
+      ],
+      "entity_terms": [
+        "pedestrians",
+        "people"
+      ],
+      "element_evidence": {
+        "area": "left_roadside",
+        "anchor_terms": [
+          "Two pedestrians",
+          "pedestrians",
+          "people"
+        ],
+        "state_terms": [
+          "Standing on the sidewalk near the curb, one wearing dark clothes, one in a yellow jacket"
+        ],
+        "cue_terms": [
+          "people standing",
+          "dark clothes",
+          "yellow jacket"
+        ],
+        "entity_terms": [
+          "pedestrians",
+          "people"
+        ]
+      },
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "Pedestrians standing near curb, clearly visible, no significant occlusion or perception degradation."
+      ],
+      "eligible_for_tc": false,
+      "eligibility_reason": "Pedestrians standing near curb, clearly visible, no significant occlusion or perception degradation."
+    },
+    {
+      "evidence_id": "W1_E003",
+      "source_ref": "image_direct_W1_E003",
+      "source_bucket": "direct_image",
+      "region": "front_center",
+      "raw_visual_claim": "A white SUV is driving away in the center lane.",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "White SUV",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "critical",
+      "affected_driving_question_candidates": [],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "White SUV",
+        "visible_state": "Driving away in the lane, rear visible",
+        "visual_cues": [
+          "white SUV",
+          "driving",
+          "rear view"
+        ],
+        "object_terms": [
+          "car",
+          "vehicle",
+          "SUV"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E003",
+        "tc_eligibility": "audit_only",
+        "functional_entity_class": "vehicle",
+        "open_world_label": "White SUV",
+        "visual_state": "clear",
+        "candidate_mechanisms": [],
+        "candidate_functions": [],
+        "driving_relevance": "critical",
+        "visual_trigger_reason": "Lead vehicle in lane, clearly visible, standard driving scenario without specific perception limitations.",
+        "review_confidence": "confirmed"
+      },
+      "area": "front_center",
+      "anchor_terms": [
+        "White SUV",
+        "car",
+        "vehicle",
+        "SUV"
+      ],
+      "state_terms": [
+        "Driving away in the lane, rear visible"
+      ],
+      "cue_terms": [
+        "white SUV",
+        "driving",
+        "rear view"
+      ],
+      "entity_terms": [
+        "car",
+        "vehicle",
+        "SUV"
+      ],
+      "element_evidence": {
+        "area": "front_center",
+        "anchor_terms": [
+          "White SUV",
+          "car",
+          "vehicle",
+          "SUV"
+        ],
+        "state_terms": [
+          "Driving away in the lane, rear visible"
+        ],
+        "cue_terms": [
+          "white SUV",
+          "driving",
+          "rear view"
+        ],
+        "entity_terms": [
+          "car",
+          "vehicle",
+          "SUV"
+        ]
+      },
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "Lead vehicle in lane, clearly visible, standard driving scenario without specific perception limitations."
+      ],
+      "eligible_for_tc": false,
+      "eligibility_reason": "Lead vehicle in lane, clearly visible, standard driving scenario without specific perception limitations."
+    },
+    {
+      "evidence_id": "W1_E004",
+      "source_ref": "image_direct_W1_E004",
+      "source_bucket": "direct_image",
+      "region": "far_ahead",
+      "raw_visual_claim": "Overhead traffic lights show a red signal in the distance.",
+      "functional_entity_class": "traffic_control",
+      "open_world_label": "Traffic light gantry",
+      "visual_state": "low_detail",
+      "degradation_mechanisms": [
+        "far_distance",
+        "small_object"
+      ],
+      "driving_relevance": "critical",
+      "affected_driving_question_candidates": [
+        "traffic_control_recognition"
+      ],
+      "confidence_label": "probable",
+      "w1_visual_evidence": {
+        "visible_anchor": "Traffic light gantry",
+        "visible_state": "Overhead traffic lights showing a red signal",
+        "visual_cues": [
+          "traffic light",
+          "red light",
+          "overhead"
+        ],
+        "object_terms": [
+          "traffic light",
+          "signal"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E004",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "traffic_control",
+        "open_world_label": "Traffic light gantry",
+        "visual_state": "low_detail",
+        "candidate_mechanisms": [
+          "far_distance",
+          "small_object"
+        ],
+        "candidate_functions": [
+          "traffic_control_recognition"
+        ],
+        "driving_relevance": "critical",
+        "visual_trigger_reason": "Traffic light is far ahead and appears small, which can challenge recognition algorithms at distance.",
+        "review_confidence": "probable"
+      },
+      "area": "far_ahead",
+      "anchor_terms": [
+        "Traffic light gantry",
+        "traffic light",
+        "signal"
+      ],
+      "state_terms": [
+        "Overhead traffic lights showing a red signal"
+      ],
+      "cue_terms": [
+        "traffic light",
+        "red light",
+        "overhead"
+      ],
+      "entity_terms": [
+        "traffic light",
+        "signal"
+      ],
+      "element_evidence": {
+        "area": "far_ahead",
+        "anchor_terms": [
+          "Traffic light gantry",
+          "traffic light",
+          "signal"
+        ],
+        "state_terms": [
+          "Overhead traffic lights showing a red signal"
+        ],
+        "cue_terms": [
+          "traffic light",
+          "red light",
+          "overhead"
+        ],
+        "entity_terms": [
+          "traffic light",
+          "signal"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "Traffic light is far ahead and appears small, which can challenge recognition algorithms at distance."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "Traffic light is far ahead and appears small, which can challenge recognition algorithms at distance."
+    },
+    {
+      "evidence_id": "W1_E005",
+      "source_ref": "image_direct_W1_E005",
+      "source_bucket": "direct_image",
+      "region": "front_center",
+      "raw_visual_claim": "A black sedan is driving further ahead in the same lane.",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "Black sedan",
+      "visual_state": "low_detail",
+      "degradation_mechanisms": [
+        "far_distance"
+      ],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [
+        "observability"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "Black sedan",
+        "visible_state": "Driving further ahead in the same lane, rear visible",
+        "visual_cues": [
+          "black car",
+          "driving",
+          "rear view"
+        ],
+        "object_terms": [
+          "car",
+          "vehicle"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E005",
+        "tc_eligibility": "audit_only",
+        "functional_entity_class": "vehicle",
+        "open_world_label": "Black sedan",
+        "visual_state": "low_detail",
+        "candidate_mechanisms": [
+          "far_distance"
+        ],
+        "candidate_functions": [
+          "observability"
+        ],
+        "driving_relevance": "supportive",
+        "visual_trigger_reason": "Vehicle further ahead in lane, distance may affect tracking but currently visible.",
+        "review_confidence": "confirmed"
+      },
+      "area": "front_center",
+      "anchor_terms": [
+        "Black sedan",
+        "car",
+        "vehicle"
+      ],
+      "state_terms": [
+        "Driving further ahead in the same lane, rear visible"
+      ],
+      "cue_terms": [
+        "black car",
+        "driving",
+        "rear view"
+      ],
+      "entity_terms": [
+        "car",
+        "vehicle"
+      ],
+      "element_evidence": {
+        "area": "front_center",
+        "anchor_terms": [
+          "Black sedan",
+          "car",
+          "vehicle"
+        ],
+        "state_terms": [
+          "Driving further ahead in the same lane, rear visible"
+        ],
+        "cue_terms": [
+          "black car",
+          "driving",
+          "rear view"
+        ],
+        "entity_terms": [
+          "car",
+          "vehicle"
+        ]
+      },
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "Vehicle further ahead in lane, distance may affect tracking but currently visible."
+      ],
+      "eligible_for_tc": false,
+      "eligibility_reason": "Vehicle further ahead in lane, distance may affect tracking but currently visible."
+    },
+    {
+      "evidence_id": "W1_E006",
+      "source_ref": "image_direct_W1_E006",
+      "source_bucket": "direct_image",
+      "region": "right_roadside",
+      "raw_visual_claim": "A green fence runs along the right side of the road separating the sidewalk from the trees.",
+      "functional_entity_class": "road_structure",
+      "open_world_label": "Green fence",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "context_only",
+      "affected_driving_question_candidates": [],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "Green fence",
+        "visible_state": "Continuous barrier along the sidewalk with trees behind it",
+        "visual_cues": [
+          "green fence",
+          "wall",
+          "trees behind"
+        ],
+        "object_terms": [
+          "fence",
+          "barrier",
+          "wall"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E006",
+        "tc_eligibility": "audit_only",
+        "functional_entity_class": "road_structure",
+        "open_world_label": "Green fence",
+        "visual_state": "clear",
+        "candidate_mechanisms": [],
+        "candidate_functions": [],
+        "driving_relevance": "context_only",
+        "visual_trigger_reason": "Continuous fence defining road edge, clear visibility, no immediate hazard screening.",
+        "review_confidence": "confirmed"
+      },
+      "area": "right_roadside",
+      "anchor_terms": [
+        "Green fence",
+        "fence",
+        "barrier",
+        "wall"
+      ],
+      "state_terms": [
+        "Continuous barrier along the sidewalk with trees behind it"
+      ],
+      "cue_terms": [
+        "green fence",
+        "wall",
+        "trees behind"
+      ],
+      "entity_terms": [
+        "fence",
+        "barrier",
+        "wall"
+      ],
+      "element_evidence": {
+        "area": "right_roadside",
+        "anchor_terms": [
+          "Green fence",
+          "fence",
+          "barrier",
+          "wall"
+        ],
+        "state_terms": [
+          "Continuous barrier along the sidewalk with trees behind it"
+        ],
+        "cue_terms": [
+          "green fence",
+          "wall",
+          "trees behind"
+        ],
+        "entity_terms": [
+          "fence",
+          "barrier",
+          "wall"
+        ]
+      },
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "Continuous fence defining road edge, clear visibility, no immediate hazard screening."
+      ],
+      "eligible_for_tc": false,
+      "eligibility_reason": "Continuous fence defining road edge, clear visibility, no immediate hazard screening."
+    },
+    {
+      "evidence_id": "W1_E007",
+      "source_ref": "image_direct_W1_E007",
+      "source_bucket": "direct_image",
+      "region": "front_right",
+      "raw_visual_claim": "Orange traffic cones and a wooden barrier are placed on the bottom right edge of the road.",
+      "functional_entity_class": "traffic_control",
+      "open_world_label": "Orange traffic cones",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "temporary_traffic_control",
+        "unusual_placement"
+      ],
+      "driving_relevance": "critical",
+      "affected_driving_question_candidates": [
+        "traffic_control_recognition",
+        "free_space_occupancy"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "Orange traffic cones",
+        "visible_state": "Placed on the road edge with a wooden barrier lying on the ground",
+        "visual_cues": [
+          "orange cones",
+          "construction barrier",
+          "wooden object"
+        ],
+        "object_terms": [
+          "traffic cone",
+          "barrier"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E007",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "traffic_control",
+        "open_world_label": "Orange traffic cones",
+        "visual_state": "clear",
+        "candidate_mechanisms": [
+          "temporary_traffic_control",
+          "unusual_placement"
+        ],
+        "candidate_functions": [
+          "traffic_control_recognition",
+          "free_space_occupancy"
+        ],
+        "driving_relevance": "critical",
+        "visual_trigger_reason": "Temporary traffic control devices (cones) and barrier on road edge indicate a work zone or obstruction, requiring recognition and path planning adjustment.",
+        "review_confidence": "confirmed"
+      },
+      "area": "front_right",
+      "anchor_terms": [
+        "Orange traffic cones",
+        "traffic cone",
+        "barrier"
+      ],
+      "state_terms": [
+        "Placed on the road edge with a wooden barrier lying on the ground"
+      ],
+      "cue_terms": [
+        "orange cones",
+        "construction barrier",
+        "wooden object"
+      ],
+      "entity_terms": [
+        "traffic cone",
+        "barrier"
+      ],
+      "element_evidence": {
+        "area": "front_right",
+        "anchor_terms": [
+          "Orange traffic cones",
+          "traffic cone",
+          "barrier"
+        ],
+        "state_terms": [
+          "Placed on the road edge with a wooden barrier lying on the ground"
+        ],
+        "cue_terms": [
+          "orange cones",
+          "construction barrier",
+          "wooden object"
+        ],
+        "entity_terms": [
+          "traffic cone",
+          "barrier"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "Temporary traffic control devices (cones) and barrier on road edge indicate a work zone or obstruction, requiring recognition and path planning adjustment."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "Temporary traffic control devices (cones) and barrier on road edge indicate a work zone or obstruction, requiring recognition and path planning adjustment."
+    },
+    {
+      "evidence_id": "W1_E008",
+      "source_ref": "image_direct_W1_E008",
+      "source_bucket": "direct_image",
+      "region": "front_center",
+      "raw_visual_claim": "Yellow dashed lines mark the center of the road.",
+      "functional_entity_class": "road_structure",
+      "open_world_label": "Yellow dashed line",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "critical",
+      "affected_driving_question_candidates": [],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "Yellow dashed line",
+        "visible_state": "Center lane marking on the asphalt road",
+        "visual_cues": [
+          "yellow line",
+          "dashed",
+          "road marking"
+        ],
+        "object_terms": [
+          "road marking",
+          "lane line"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E008",
+        "tc_eligibility": "audit_only",
+        "functional_entity_class": "road_structure",
+        "open_world_label": "Yellow dashed line",
+        "visual_state": "clear",
+        "candidate_mechanisms": [],
+        "candidate_functions": [],
+        "driving_relevance": "critical",
+        "visual_trigger_reason": "Standard lane marking, clearly visible, no degradation.",
+        "review_confidence": "confirmed"
+      },
+      "area": "front_center",
+      "anchor_terms": [
+        "Yellow dashed line",
+        "road marking",
+        "lane line"
+      ],
+      "state_terms": [
+        "Center lane marking on the asphalt road"
+      ],
+      "cue_terms": [
+        "yellow line",
+        "dashed",
+        "road marking"
+      ],
+      "entity_terms": [
+        "road marking",
+        "lane line"
+      ],
+      "element_evidence": {
+        "area": "front_center",
+        "anchor_terms": [
+          "Yellow dashed line",
+          "road marking",
+          "lane line"
+        ],
+        "state_terms": [
+          "Center lane marking on the asphalt road"
+        ],
+        "cue_terms": [
+          "yellow line",
+          "dashed",
+          "road marking"
+        ],
+        "entity_terms": [
+          "road marking",
+          "lane line"
+        ]
+      },
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "Standard lane marking, clearly visible, no degradation."
+      ],
+      "eligible_for_tc": false,
+      "eligibility_reason": "Standard lane marking, clearly visible, no degradation."
+    },
+    {
+      "evidence_id": "W1_E009",
+      "source_ref": "image_direct_W1_E009",
+      "source_bucket": "direct_image",
+      "region": "global_scene",
+      "raw_visual_claim": "Tall residential buildings line both sides of the street in the background.",
+      "functional_entity_class": "background_artifact",
+      "open_world_label": "High-rise residential buildings",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "context_only",
+      "affected_driving_question_candidates": [],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "High-rise residential buildings",
+        "visible_state": "Visible on both sides and background, tall structures",
+        "visual_cues": [
+          "tall buildings",
+          "apartments",
+          "urban"
+        ],
+        "object_terms": [
+          "buildings",
+          "architecture"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E009",
+        "tc_eligibility": "audit_only",
+        "functional_entity_class": "background_artifact",
+        "open_world_label": "High-rise residential buildings",
+        "visual_state": "clear",
+        "candidate_mechanisms": [],
+        "candidate_functions": [],
+        "driving_relevance": "context_only",
+        "visual_trigger_reason": "Background structures, not directly relevant to immediate driving decisions.",
+        "review_confidence": "confirmed"
+      },
+      "area": "global_scene",
+      "anchor_terms": [
+        "High-rise residential buildings",
+        "buildings",
+        "architecture"
+      ],
+      "state_terms": [
+        "Visible on both sides and background, tall structures"
+      ],
+      "cue_terms": [
+        "tall buildings",
+        "apartments",
+        "urban"
+      ],
+      "entity_terms": [
+        "buildings",
+        "architecture"
+      ],
+      "element_evidence": {
+        "area": "global_scene",
+        "anchor_terms": [
+          "High-rise residential buildings",
+          "buildings",
+          "architecture"
+        ],
+        "state_terms": [
+          "Visible on both sides and background, tall structures"
+        ],
+        "cue_terms": [
+          "tall buildings",
+          "apartments",
+          "urban"
+        ],
+        "entity_terms": [
+          "buildings",
+          "architecture"
+        ]
+      },
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "Background structures, not directly relevant to immediate driving decisions."
+      ],
+      "eligible_for_tc": false,
+      "eligibility_reason": "Background structures, not directly relevant to immediate driving decisions."
+    },
+    {
+      "evidence_id": "W1_E010",
+      "source_ref": "image_direct_W1_E010",
+      "source_bucket": "direct_image",
+      "region": "left_roadside",
+      "raw_visual_claim": "Several vehicles including a white van and red car are parked in front of the yellow building on the left.",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "Row of parked cars",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "roadside_screening",
+        "partial_occlusion"
+      ],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [
+        "observability",
+        "free_space_occupancy"
+      ],
+      "confidence_label": "probable",
+      "w1_visual_evidence": {
+        "visible_anchor": "Row of parked cars",
+        "visible_state": "Parked in front of the yellow building, including a white van and red car",
+        "visual_cues": [
+          "parked cars",
+          "van",
+          "SUV"
+        ],
+        "object_terms": [
+          "cars",
+          "vehicles"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E010",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "vehicle",
+        "open_world_label": "Row of parked cars",
+        "visual_state": "clear",
+        "candidate_mechanisms": [
+          "roadside_screening",
+          "partial_occlusion"
+        ],
+        "candidate_functions": [
+          "observability",
+          "free_space_occupancy"
+        ],
+        "driving_relevance": "supportive",
+        "visual_trigger_reason": "Parked vehicles on the roadside create screening effects, potentially hiding pedestrians or other hazards emerging from the sidewalk area.",
+        "review_confidence": "probable"
+      },
+      "area": "left_roadside",
+      "anchor_terms": [
+        "Row of parked cars",
+        "cars",
+        "vehicles"
+      ],
+      "state_terms": [
+        "Parked in front of the yellow building, including a white van and red car"
+      ],
+      "cue_terms": [
+        "parked cars",
+        "van",
+        "SUV"
+      ],
+      "entity_terms": [
+        "cars",
+        "vehicles"
+      ],
+      "element_evidence": {
+        "area": "left_roadside",
+        "anchor_terms": [
+          "Row of parked cars",
+          "cars",
+          "vehicles"
+        ],
+        "state_terms": [
+          "Parked in front of the yellow building, including a white van and red car"
+        ],
+        "cue_terms": [
+          "parked cars",
+          "van",
+          "SUV"
+        ],
+        "entity_terms": [
+          "cars",
+          "vehicles"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "Parked vehicles on the roadside create screening effects, potentially hiding pedestrians or other hazards emerging from the sidewalk area."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "Parked vehicles on the roadside create screening effects, potentially hiding pedestrians or other hazards emerging from the sidewalk area."
+    }
+  ],
+  "w1_evidence_items": [
+    {
+      "evidence_id": "W1_E001",
+      "source_ref": "image_direct_W1_E001",
+      "source_bucket": "direct_image",
+      "region": "left_roadside",
+      "raw_visual_claim": "A white sedan is parked on the left side facing away from the camera.",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "White sedan",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "context_only",
+      "affected_driving_question_candidates": [],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "White sedan",
+        "visible_state": "Parked on the left side, rear facing the camera",
+        "visual_cues": [
+          "white car",
+          "parked",
+          "rear view"
+        ],
+        "object_terms": [
+          "car",
+          "vehicle"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E001",
+        "tc_eligibility": "audit_only",
+        "functional_entity_class": "vehicle",
+        "open_world_label": "White sedan",
+        "visual_state": "clear",
+        "candidate_mechanisms": [],
+        "candidate_functions": [],
+        "driving_relevance": "context_only",
+        "visual_trigger_reason": "Parked vehicle on the side, clear visibility, no immediate occlusion of critical cues.",
+        "review_confidence": "confirmed"
+      },
+      "area": "left_roadside",
+      "anchor_terms": [
+        "White sedan",
+        "car",
+        "vehicle"
+      ],
+      "state_terms": [
+        "Parked on the left side, rear facing the camera"
+      ],
+      "cue_terms": [
+        "white car",
+        "parked",
+        "rear view"
+      ],
+      "entity_terms": [
+        "car",
+        "vehicle"
+      ],
+      "element_evidence": {
+        "area": "left_roadside",
+        "anchor_terms": [
+          "White sedan",
+          "car",
+          "vehicle"
+        ],
+        "state_terms": [
+          "Parked on the left side, rear facing the camera"
+        ],
+        "cue_terms": [
+          "white car",
+          "parked",
+          "rear view"
+        ],
+        "entity_terms": [
+          "car",
+          "vehicle"
+        ]
+      },
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "Parked vehicle on the side, clear visibility, no immediate occlusion of critical cues."
+      ],
+      "eligible_for_tc": false,
+      "eligibility_reason": "Parked vehicle on the side, clear visibility, no immediate occlusion of critical cues."
+    },
+    {
+      "evidence_id": "W1_E002",
+      "source_ref": "image_direct_W1_E002",
+      "source_bucket": "direct_image",
+      "region": "left_roadside",
+      "raw_visual_claim": "Two pedestrians are standing on the sidewalk near the left curb.",
+      "functional_entity_class": "vru",
+      "open_world_label": "Two pedestrians",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "Two pedestrians",
+        "visible_state": "Standing on the sidewalk near the curb, one wearing dark clothes, one in a yellow jacket",
+        "visual_cues": [
+          "people standing",
+          "dark clothes",
+          "yellow jacket"
+        ],
+        "object_terms": [
+          "pedestrians",
+          "people"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E002",
+        "tc_eligibility": "audit_only",
+        "functional_entity_class": "vru",
+        "open_world_label": "Two pedestrians",
+        "visual_state": "clear",
+        "candidate_mechanisms": [],
+        "candidate_functions": [],
+        "driving_relevance": "supportive",
+        "visual_trigger_reason": "Pedestrians standing near curb, clearly visible, no significant occlusion or perception degradation.",
+        "review_confidence": "confirmed"
+      },
+      "area": "left_roadside",
+      "anchor_terms": [
+        "Two pedestrians",
+        "pedestrians",
+        "people"
+      ],
+      "state_terms": [
+        "Standing on the sidewalk near the curb, one wearing dark clothes, one in a yellow jacket"
+      ],
+      "cue_terms": [
+        "people standing",
+        "dark clothes",
+        "yellow jacket"
+      ],
+      "entity_terms": [
+        "pedestrians",
+        "people"
+      ],
+      "element_evidence": {
+        "area": "left_roadside",
+        "anchor_terms": [
+          "Two pedestrians",
+          "pedestrians",
+          "people"
+        ],
+        "state_terms": [
+          "Standing on the sidewalk near the curb, one wearing dark clothes, one in a yellow jacket"
+        ],
+        "cue_terms": [
+          "people standing",
+          "dark clothes",
+          "yellow jacket"
+        ],
+        "entity_terms": [
+          "pedestrians",
+          "people"
+        ]
+      },
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "Pedestrians standing near curb, clearly visible, no significant occlusion or perception degradation."
+      ],
+      "eligible_for_tc": false,
+      "eligibility_reason": "Pedestrians standing near curb, clearly visible, no significant occlusion or perception degradation."
+    },
+    {
+      "evidence_id": "W1_E003",
+      "source_ref": "image_direct_W1_E003",
+      "source_bucket": "direct_image",
+      "region": "front_center",
+      "raw_visual_claim": "A white SUV is driving away in the center lane.",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "White SUV",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "critical",
+      "affected_driving_question_candidates": [],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "White SUV",
+        "visible_state": "Driving away in the lane, rear visible",
+        "visual_cues": [
+          "white SUV",
+          "driving",
+          "rear view"
+        ],
+        "object_terms": [
+          "car",
+          "vehicle",
+          "SUV"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E003",
+        "tc_eligibility": "audit_only",
+        "functional_entity_class": "vehicle",
+        "open_world_label": "White SUV",
+        "visual_state": "clear",
+        "candidate_mechanisms": [],
+        "candidate_functions": [],
+        "driving_relevance": "critical",
+        "visual_trigger_reason": "Lead vehicle in lane, clearly visible, standard driving scenario without specific perception limitations.",
+        "review_confidence": "confirmed"
+      },
+      "area": "front_center",
+      "anchor_terms": [
+        "White SUV",
+        "car",
+        "vehicle",
+        "SUV"
+      ],
+      "state_terms": [
+        "Driving away in the lane, rear visible"
+      ],
+      "cue_terms": [
+        "white SUV",
+        "driving",
+        "rear view"
+      ],
+      "entity_terms": [
+        "car",
+        "vehicle",
+        "SUV"
+      ],
+      "element_evidence": {
+        "area": "front_center",
+        "anchor_terms": [
+          "White SUV",
+          "car",
+          "vehicle",
+          "SUV"
+        ],
+        "state_terms": [
+          "Driving away in the lane, rear visible"
+        ],
+        "cue_terms": [
+          "white SUV",
+          "driving",
+          "rear view"
+        ],
+        "entity_terms": [
+          "car",
+          "vehicle",
+          "SUV"
+        ]
+      },
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "Lead vehicle in lane, clearly visible, standard driving scenario without specific perception limitations."
+      ],
+      "eligible_for_tc": false,
+      "eligibility_reason": "Lead vehicle in lane, clearly visible, standard driving scenario without specific perception limitations."
+    },
+    {
+      "evidence_id": "W1_E004",
+      "source_ref": "image_direct_W1_E004",
+      "source_bucket": "direct_image",
+      "region": "far_ahead",
+      "raw_visual_claim": "Overhead traffic lights show a red signal in the distance.",
+      "functional_entity_class": "traffic_control",
+      "open_world_label": "Traffic light gantry",
+      "visual_state": "low_detail",
+      "degradation_mechanisms": [
+        "far_distance",
+        "small_object"
+      ],
+      "driving_relevance": "critical",
+      "affected_driving_question_candidates": [
+        "traffic_control_recognition"
+      ],
+      "confidence_label": "probable",
+      "w1_visual_evidence": {
+        "visible_anchor": "Traffic light gantry",
+        "visible_state": "Overhead traffic lights showing a red signal",
+        "visual_cues": [
+          "traffic light",
+          "red light",
+          "overhead"
+        ],
+        "object_terms": [
+          "traffic light",
+          "signal"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E004",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "traffic_control",
+        "open_world_label": "Traffic light gantry",
+        "visual_state": "low_detail",
+        "candidate_mechanisms": [
+          "far_distance",
+          "small_object"
+        ],
+        "candidate_functions": [
+          "traffic_control_recognition"
+        ],
+        "driving_relevance": "critical",
+        "visual_trigger_reason": "Traffic light is far ahead and appears small, which can challenge recognition algorithms at distance.",
+        "review_confidence": "probable"
+      },
+      "area": "far_ahead",
+      "anchor_terms": [
+        "Traffic light gantry",
+        "traffic light",
+        "signal"
+      ],
+      "state_terms": [
+        "Overhead traffic lights showing a red signal"
+      ],
+      "cue_terms": [
+        "traffic light",
+        "red light",
+        "overhead"
+      ],
+      "entity_terms": [
+        "traffic light",
+        "signal"
+      ],
+      "element_evidence": {
+        "area": "far_ahead",
+        "anchor_terms": [
+          "Traffic light gantry",
+          "traffic light",
+          "signal"
+        ],
+        "state_terms": [
+          "Overhead traffic lights showing a red signal"
+        ],
+        "cue_terms": [
+          "traffic light",
+          "red light",
+          "overhead"
+        ],
+        "entity_terms": [
+          "traffic light",
+          "signal"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "Traffic light is far ahead and appears small, which can challenge recognition algorithms at distance."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "Traffic light is far ahead and appears small, which can challenge recognition algorithms at distance."
+    },
+    {
+      "evidence_id": "W1_E005",
+      "source_ref": "image_direct_W1_E005",
+      "source_bucket": "direct_image",
+      "region": "front_center",
+      "raw_visual_claim": "A black sedan is driving further ahead in the same lane.",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "Black sedan",
+      "visual_state": "low_detail",
+      "degradation_mechanisms": [
+        "far_distance"
+      ],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [
+        "observability"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "Black sedan",
+        "visible_state": "Driving further ahead in the same lane, rear visible",
+        "visual_cues": [
+          "black car",
+          "driving",
+          "rear view"
+        ],
+        "object_terms": [
+          "car",
+          "vehicle"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E005",
+        "tc_eligibility": "audit_only",
+        "functional_entity_class": "vehicle",
+        "open_world_label": "Black sedan",
+        "visual_state": "low_detail",
+        "candidate_mechanisms": [
+          "far_distance"
+        ],
+        "candidate_functions": [
+          "observability"
+        ],
+        "driving_relevance": "supportive",
+        "visual_trigger_reason": "Vehicle further ahead in lane, distance may affect tracking but currently visible.",
+        "review_confidence": "confirmed"
+      },
+      "area": "front_center",
+      "anchor_terms": [
+        "Black sedan",
+        "car",
+        "vehicle"
+      ],
+      "state_terms": [
+        "Driving further ahead in the same lane, rear visible"
+      ],
+      "cue_terms": [
+        "black car",
+        "driving",
+        "rear view"
+      ],
+      "entity_terms": [
+        "car",
+        "vehicle"
+      ],
+      "element_evidence": {
+        "area": "front_center",
+        "anchor_terms": [
+          "Black sedan",
+          "car",
+          "vehicle"
+        ],
+        "state_terms": [
+          "Driving further ahead in the same lane, rear visible"
+        ],
+        "cue_terms": [
+          "black car",
+          "driving",
+          "rear view"
+        ],
+        "entity_terms": [
+          "car",
+          "vehicle"
+        ]
+      },
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "Vehicle further ahead in lane, distance may affect tracking but currently visible."
+      ],
+      "eligible_for_tc": false,
+      "eligibility_reason": "Vehicle further ahead in lane, distance may affect tracking but currently visible."
+    },
+    {
+      "evidence_id": "W1_E006",
+      "source_ref": "image_direct_W1_E006",
+      "source_bucket": "direct_image",
+      "region": "right_roadside",
+      "raw_visual_claim": "A green fence runs along the right side of the road separating the sidewalk from the trees.",
+      "functional_entity_class": "road_structure",
+      "open_world_label": "Green fence",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "context_only",
+      "affected_driving_question_candidates": [],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "Green fence",
+        "visible_state": "Continuous barrier along the sidewalk with trees behind it",
+        "visual_cues": [
+          "green fence",
+          "wall",
+          "trees behind"
+        ],
+        "object_terms": [
+          "fence",
+          "barrier",
+          "wall"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E006",
+        "tc_eligibility": "audit_only",
+        "functional_entity_class": "road_structure",
+        "open_world_label": "Green fence",
+        "visual_state": "clear",
+        "candidate_mechanisms": [],
+        "candidate_functions": [],
+        "driving_relevance": "context_only",
+        "visual_trigger_reason": "Continuous fence defining road edge, clear visibility, no immediate hazard screening.",
+        "review_confidence": "confirmed"
+      },
+      "area": "right_roadside",
+      "anchor_terms": [
+        "Green fence",
+        "fence",
+        "barrier",
+        "wall"
+      ],
+      "state_terms": [
+        "Continuous barrier along the sidewalk with trees behind it"
+      ],
+      "cue_terms": [
+        "green fence",
+        "wall",
+        "trees behind"
+      ],
+      "entity_terms": [
+        "fence",
+        "barrier",
+        "wall"
+      ],
+      "element_evidence": {
+        "area": "right_roadside",
+        "anchor_terms": [
+          "Green fence",
+          "fence",
+          "barrier",
+          "wall"
+        ],
+        "state_terms": [
+          "Continuous barrier along the sidewalk with trees behind it"
+        ],
+        "cue_terms": [
+          "green fence",
+          "wall",
+          "trees behind"
+        ],
+        "entity_terms": [
+          "fence",
+          "barrier",
+          "wall"
+        ]
+      },
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "Continuous fence defining road edge, clear visibility, no immediate hazard screening."
+      ],
+      "eligible_for_tc": false,
+      "eligibility_reason": "Continuous fence defining road edge, clear visibility, no immediate hazard screening."
+    },
+    {
+      "evidence_id": "W1_E007",
+      "source_ref": "image_direct_W1_E007",
+      "source_bucket": "direct_image",
+      "region": "front_right",
+      "raw_visual_claim": "Orange traffic cones and a wooden barrier are placed on the bottom right edge of the road.",
+      "functional_entity_class": "traffic_control",
+      "open_world_label": "Orange traffic cones",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "temporary_traffic_control",
+        "unusual_placement"
+      ],
+      "driving_relevance": "critical",
+      "affected_driving_question_candidates": [
+        "traffic_control_recognition",
+        "free_space_occupancy"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "Orange traffic cones",
+        "visible_state": "Placed on the road edge with a wooden barrier lying on the ground",
+        "visual_cues": [
+          "orange cones",
+          "construction barrier",
+          "wooden object"
+        ],
+        "object_terms": [
+          "traffic cone",
+          "barrier"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E007",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "traffic_control",
+        "open_world_label": "Orange traffic cones",
+        "visual_state": "clear",
+        "candidate_mechanisms": [
+          "temporary_traffic_control",
+          "unusual_placement"
+        ],
+        "candidate_functions": [
+          "traffic_control_recognition",
+          "free_space_occupancy"
+        ],
+        "driving_relevance": "critical",
+        "visual_trigger_reason": "Temporary traffic control devices (cones) and barrier on road edge indicate a work zone or obstruction, requiring recognition and path planning adjustment.",
+        "review_confidence": "confirmed"
+      },
+      "area": "front_right",
+      "anchor_terms": [
+        "Orange traffic cones",
+        "traffic cone",
+        "barrier"
+      ],
+      "state_terms": [
+        "Placed on the road edge with a wooden barrier lying on the ground"
+      ],
+      "cue_terms": [
+        "orange cones",
+        "construction barrier",
+        "wooden object"
+      ],
+      "entity_terms": [
+        "traffic cone",
+        "barrier"
+      ],
+      "element_evidence": {
+        "area": "front_right",
+        "anchor_terms": [
+          "Orange traffic cones",
+          "traffic cone",
+          "barrier"
+        ],
+        "state_terms": [
+          "Placed on the road edge with a wooden barrier lying on the ground"
+        ],
+        "cue_terms": [
+          "orange cones",
+          "construction barrier",
+          "wooden object"
+        ],
+        "entity_terms": [
+          "traffic cone",
+          "barrier"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "Temporary traffic control devices (cones) and barrier on road edge indicate a work zone or obstruction, requiring recognition and path planning adjustment."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "Temporary traffic control devices (cones) and barrier on road edge indicate a work zone or obstruction, requiring recognition and path planning adjustment."
+    },
+    {
+      "evidence_id": "W1_E008",
+      "source_ref": "image_direct_W1_E008",
+      "source_bucket": "direct_image",
+      "region": "front_center",
+      "raw_visual_claim": "Yellow dashed lines mark the center of the road.",
+      "functional_entity_class": "road_structure",
+      "open_world_label": "Yellow dashed line",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "critical",
+      "affected_driving_question_candidates": [],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "Yellow dashed line",
+        "visible_state": "Center lane marking on the asphalt road",
+        "visual_cues": [
+          "yellow line",
+          "dashed",
+          "road marking"
+        ],
+        "object_terms": [
+          "road marking",
+          "lane line"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E008",
+        "tc_eligibility": "audit_only",
+        "functional_entity_class": "road_structure",
+        "open_world_label": "Yellow dashed line",
+        "visual_state": "clear",
+        "candidate_mechanisms": [],
+        "candidate_functions": [],
+        "driving_relevance": "critical",
+        "visual_trigger_reason": "Standard lane marking, clearly visible, no degradation.",
+        "review_confidence": "confirmed"
+      },
+      "area": "front_center",
+      "anchor_terms": [
+        "Yellow dashed line",
+        "road marking",
+        "lane line"
+      ],
+      "state_terms": [
+        "Center lane marking on the asphalt road"
+      ],
+      "cue_terms": [
+        "yellow line",
+        "dashed",
+        "road marking"
+      ],
+      "entity_terms": [
+        "road marking",
+        "lane line"
+      ],
+      "element_evidence": {
+        "area": "front_center",
+        "anchor_terms": [
+          "Yellow dashed line",
+          "road marking",
+          "lane line"
+        ],
+        "state_terms": [
+          "Center lane marking on the asphalt road"
+        ],
+        "cue_terms": [
+          "yellow line",
+          "dashed",
+          "road marking"
+        ],
+        "entity_terms": [
+          "road marking",
+          "lane line"
+        ]
+      },
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "Standard lane marking, clearly visible, no degradation."
+      ],
+      "eligible_for_tc": false,
+      "eligibility_reason": "Standard lane marking, clearly visible, no degradation."
+    },
+    {
+      "evidence_id": "W1_E009",
+      "source_ref": "image_direct_W1_E009",
+      "source_bucket": "direct_image",
+      "region": "global_scene",
+      "raw_visual_claim": "Tall residential buildings line both sides of the street in the background.",
+      "functional_entity_class": "background_artifact",
+      "open_world_label": "High-rise residential buildings",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "context_only",
+      "affected_driving_question_candidates": [],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "High-rise residential buildings",
+        "visible_state": "Visible on both sides and background, tall structures",
+        "visual_cues": [
+          "tall buildings",
+          "apartments",
+          "urban"
+        ],
+        "object_terms": [
+          "buildings",
+          "architecture"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E009",
+        "tc_eligibility": "audit_only",
+        "functional_entity_class": "background_artifact",
+        "open_world_label": "High-rise residential buildings",
+        "visual_state": "clear",
+        "candidate_mechanisms": [],
+        "candidate_functions": [],
+        "driving_relevance": "context_only",
+        "visual_trigger_reason": "Background structures, not directly relevant to immediate driving decisions.",
+        "review_confidence": "confirmed"
+      },
+      "area": "global_scene",
+      "anchor_terms": [
+        "High-rise residential buildings",
+        "buildings",
+        "architecture"
+      ],
+      "state_terms": [
+        "Visible on both sides and background, tall structures"
+      ],
+      "cue_terms": [
+        "tall buildings",
+        "apartments",
+        "urban"
+      ],
+      "entity_terms": [
+        "buildings",
+        "architecture"
+      ],
+      "element_evidence": {
+        "area": "global_scene",
+        "anchor_terms": [
+          "High-rise residential buildings",
+          "buildings",
+          "architecture"
+        ],
+        "state_terms": [
+          "Visible on both sides and background, tall structures"
+        ],
+        "cue_terms": [
+          "tall buildings",
+          "apartments",
+          "urban"
+        ],
+        "entity_terms": [
+          "buildings",
+          "architecture"
+        ]
+      },
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "Background structures, not directly relevant to immediate driving decisions."
+      ],
+      "eligible_for_tc": false,
+      "eligibility_reason": "Background structures, not directly relevant to immediate driving decisions."
+    },
+    {
+      "evidence_id": "W1_E010",
+      "source_ref": "image_direct_W1_E010",
+      "source_bucket": "direct_image",
+      "region": "left_roadside",
+      "raw_visual_claim": "Several vehicles including a white van and red car are parked in front of the yellow building on the left.",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "Row of parked cars",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "roadside_screening",
+        "partial_occlusion"
+      ],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [
+        "observability",
+        "free_space_occupancy"
+      ],
+      "confidence_label": "probable",
+      "w1_visual_evidence": {
+        "visible_anchor": "Row of parked cars",
+        "visible_state": "Parked in front of the yellow building, including a white van and red car",
+        "visual_cues": [
+          "parked cars",
+          "van",
+          "SUV"
+        ],
+        "object_terms": [
+          "cars",
+          "vehicles"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E010",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "vehicle",
+        "open_world_label": "Row of parked cars",
+        "visual_state": "clear",
+        "candidate_mechanisms": [
+          "roadside_screening",
+          "partial_occlusion"
+        ],
+        "candidate_functions": [
+          "observability",
+          "free_space_occupancy"
+        ],
+        "driving_relevance": "supportive",
+        "visual_trigger_reason": "Parked vehicles on the roadside create screening effects, potentially hiding pedestrians or other hazards emerging from the sidewalk area.",
+        "review_confidence": "probable"
+      },
+      "area": "left_roadside",
+      "anchor_terms": [
+        "Row of parked cars",
+        "cars",
+        "vehicles"
+      ],
+      "state_terms": [
+        "Parked in front of the yellow building, including a white van and red car"
+      ],
+      "cue_terms": [
+        "parked cars",
+        "van",
+        "SUV"
+      ],
+      "entity_terms": [
+        "cars",
+        "vehicles"
+      ],
+      "element_evidence": {
+        "area": "left_roadside",
+        "anchor_terms": [
+          "Row of parked cars",
+          "cars",
+          "vehicles"
+        ],
+        "state_terms": [
+          "Parked in front of the yellow building, including a white van and red car"
+        ],
+        "cue_terms": [
+          "parked cars",
+          "van",
+          "SUV"
+        ],
+        "entity_terms": [
+          "cars",
+          "vehicles"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "Parked vehicles on the roadside create screening effects, potentially hiding pedestrians or other hazards emerging from the sidewalk area."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "Parked vehicles on the roadside create screening effects, potentially hiding pedestrians or other hazards emerging from the sidewalk area."
+    }
+  ],
+  "w1_element_evidence_items": [
+    {
+      "evidence_id": "W1_E001",
+      "area": "left_roadside",
+      "anchor_terms": [
+        "White sedan",
+        "car",
+        "vehicle"
+      ],
+      "state_terms": [
+        "Parked on the left side, rear facing the camera"
+      ],
+      "cue_terms": [
+        "white car",
+        "parked",
+        "rear view"
+      ],
+      "entity_terms": [
+        "car",
+        "vehicle"
+      ]
+    },
+    {
+      "evidence_id": "W1_E002",
+      "area": "left_roadside",
+      "anchor_terms": [
+        "Two pedestrians",
+        "pedestrians",
+        "people"
+      ],
+      "state_terms": [
+        "Standing on the sidewalk near the curb, one wearing dark clothes, one in a yellow jacket"
+      ],
+      "cue_terms": [
+        "people standing",
+        "dark clothes",
+        "yellow jacket"
+      ],
+      "entity_terms": [
+        "pedestrians",
+        "people"
+      ]
+    },
+    {
+      "evidence_id": "W1_E003",
+      "area": "front_center",
+      "anchor_terms": [
+        "White SUV",
+        "car",
+        "vehicle",
+        "SUV"
+      ],
+      "state_terms": [
+        "Driving away in the lane, rear visible"
+      ],
+      "cue_terms": [
+        "white SUV",
+        "driving",
+        "rear view"
+      ],
+      "entity_terms": [
+        "car",
+        "vehicle",
+        "SUV"
+      ]
+    },
+    {
+      "evidence_id": "W1_E004",
+      "area": "far_ahead",
+      "anchor_terms": [
+        "Traffic light gantry",
+        "traffic light",
+        "signal"
+      ],
+      "state_terms": [
+        "Overhead traffic lights showing a red signal"
+      ],
+      "cue_terms": [
+        "traffic light",
+        "red light",
+        "overhead"
+      ],
+      "entity_terms": [
+        "traffic light",
+        "signal"
+      ]
+    },
+    {
+      "evidence_id": "W1_E005",
+      "area": "front_center",
+      "anchor_terms": [
+        "Black sedan",
+        "car",
+        "vehicle"
+      ],
+      "state_terms": [
+        "Driving further ahead in the same lane, rear visible"
+      ],
+      "cue_terms": [
+        "black car",
+        "driving",
+        "rear view"
+      ],
+      "entity_terms": [
+        "car",
+        "vehicle"
+      ]
+    },
+    {
+      "evidence_id": "W1_E006",
+      "area": "right_roadside",
+      "anchor_terms": [
+        "Green fence",
+        "fence",
+        "barrier",
+        "wall"
+      ],
+      "state_terms": [
+        "Continuous barrier along the sidewalk with trees behind it"
+      ],
+      "cue_terms": [
+        "green fence",
+        "wall",
+        "trees behind"
+      ],
+      "entity_terms": [
+        "fence",
+        "barrier",
+        "wall"
+      ]
+    },
+    {
+      "evidence_id": "W1_E007",
+      "area": "front_right",
+      "anchor_terms": [
+        "Orange traffic cones",
+        "traffic cone",
+        "barrier"
+      ],
+      "state_terms": [
+        "Placed on the road edge with a wooden barrier lying on the ground"
+      ],
+      "cue_terms": [
+        "orange cones",
+        "construction barrier",
+        "wooden object"
+      ],
+      "entity_terms": [
+        "traffic cone",
+        "barrier"
+      ]
+    },
+    {
+      "evidence_id": "W1_E008",
+      "area": "front_center",
+      "anchor_terms": [
+        "Yellow dashed line",
+        "road marking",
+        "lane line"
+      ],
+      "state_terms": [
+        "Center lane marking on the asphalt road"
+      ],
+      "cue_terms": [
+        "yellow line",
+        "dashed",
+        "road marking"
+      ],
+      "entity_terms": [
+        "road marking",
+        "lane line"
+      ]
+    },
+    {
+      "evidence_id": "W1_E009",
+      "area": "global_scene",
+      "anchor_terms": [
+        "High-rise residential buildings",
+        "buildings",
+        "architecture"
+      ],
+      "state_terms": [
+        "Visible on both sides and background, tall structures"
+      ],
+      "cue_terms": [
+        "tall buildings",
+        "apartments",
+        "urban"
+      ],
+      "entity_terms": [
+        "buildings",
+        "architecture"
+      ]
+    },
+    {
+      "evidence_id": "W1_E010",
+      "area": "left_roadside",
+      "anchor_terms": [
+        "Row of parked cars",
+        "cars",
+        "vehicles"
+      ],
+      "state_terms": [
+        "Parked in front of the yellow building, including a white van and red car"
+      ],
+      "cue_terms": [
+        "parked cars",
+        "van",
+        "SUV"
+      ],
+      "entity_terms": [
+        "cars",
+        "vehicles"
+      ]
+    }
+  ],
+  "tc_eligible_evidence_items": [
+    {
+      "evidence_id": "W1_E004",
+      "source_ref": "image_direct_W1_E004",
+      "source_bucket": "direct_image",
+      "region": "far_ahead",
+      "raw_visual_claim": "Overhead traffic lights show a red signal in the distance.",
+      "functional_entity_class": "traffic_control",
+      "open_world_label": "Traffic light gantry",
+      "visual_state": "low_detail",
+      "degradation_mechanisms": [
+        "far_distance",
+        "small_object"
+      ],
+      "driving_relevance": "critical",
+      "affected_driving_question_candidates": [
+        "traffic_control_recognition"
+      ],
+      "confidence_label": "probable",
+      "w1_visual_evidence": {
+        "visible_anchor": "Traffic light gantry",
+        "visible_state": "Overhead traffic lights showing a red signal",
+        "visual_cues": [
+          "traffic light",
+          "red light",
+          "overhead"
+        ],
+        "object_terms": [
+          "traffic light",
+          "signal"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E004",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "traffic_control",
+        "open_world_label": "Traffic light gantry",
+        "visual_state": "low_detail",
+        "candidate_mechanisms": [
+          "far_distance",
+          "small_object"
+        ],
+        "candidate_functions": [
+          "traffic_control_recognition"
+        ],
+        "driving_relevance": "critical",
+        "visual_trigger_reason": "Traffic light is far ahead and appears small, which can challenge recognition algorithms at distance.",
+        "review_confidence": "probable"
+      },
+      "area": "far_ahead",
+      "anchor_terms": [
+        "Traffic light gantry",
+        "traffic light",
+        "signal"
+      ],
+      "state_terms": [
+        "Overhead traffic lights showing a red signal"
+      ],
+      "cue_terms": [
+        "traffic light",
+        "red light",
+        "overhead"
+      ],
+      "entity_terms": [
+        "traffic light",
+        "signal"
+      ],
+      "element_evidence": {
+        "area": "far_ahead",
+        "anchor_terms": [
+          "Traffic light gantry",
+          "traffic light",
+          "signal"
+        ],
+        "state_terms": [
+          "Overhead traffic lights showing a red signal"
+        ],
+        "cue_terms": [
+          "traffic light",
+          "red light",
+          "overhead"
+        ],
+        "entity_terms": [
+          "traffic light",
+          "signal"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "Traffic light is far ahead and appears small, which can challenge recognition algorithms at distance."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "Traffic light is far ahead and appears small, which can challenge recognition algorithms at distance."
+    },
+    {
+      "evidence_id": "W1_E007",
+      "source_ref": "image_direct_W1_E007",
+      "source_bucket": "direct_image",
+      "region": "front_right",
+      "raw_visual_claim": "Orange traffic cones and a wooden barrier are placed on the bottom right edge of the road.",
+      "functional_entity_class": "traffic_control",
+      "open_world_label": "Orange traffic cones",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "temporary_traffic_control",
+        "unusual_placement"
+      ],
+      "driving_relevance": "critical",
+      "affected_driving_question_candidates": [
+        "traffic_control_recognition",
+        "free_space_occupancy"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "Orange traffic cones",
+        "visible_state": "Placed on the road edge with a wooden barrier lying on the ground",
+        "visual_cues": [
+          "orange cones",
+          "construction barrier",
+          "wooden object"
+        ],
+        "object_terms": [
+          "traffic cone",
+          "barrier"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E007",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "traffic_control",
+        "open_world_label": "Orange traffic cones",
+        "visual_state": "clear",
+        "candidate_mechanisms": [
+          "temporary_traffic_control",
+          "unusual_placement"
+        ],
+        "candidate_functions": [
+          "traffic_control_recognition",
+          "free_space_occupancy"
+        ],
+        "driving_relevance": "critical",
+        "visual_trigger_reason": "Temporary traffic control devices (cones) and barrier on road edge indicate a work zone or obstruction, requiring recognition and path planning adjustment.",
+        "review_confidence": "confirmed"
+      },
+      "area": "front_right",
+      "anchor_terms": [
+        "Orange traffic cones",
+        "traffic cone",
+        "barrier"
+      ],
+      "state_terms": [
+        "Placed on the road edge with a wooden barrier lying on the ground"
+      ],
+      "cue_terms": [
+        "orange cones",
+        "construction barrier",
+        "wooden object"
+      ],
+      "entity_terms": [
+        "traffic cone",
+        "barrier"
+      ],
+      "element_evidence": {
+        "area": "front_right",
+        "anchor_terms": [
+          "Orange traffic cones",
+          "traffic cone",
+          "barrier"
+        ],
+        "state_terms": [
+          "Placed on the road edge with a wooden barrier lying on the ground"
+        ],
+        "cue_terms": [
+          "orange cones",
+          "construction barrier",
+          "wooden object"
+        ],
+        "entity_terms": [
+          "traffic cone",
+          "barrier"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "Temporary traffic control devices (cones) and barrier on road edge indicate a work zone or obstruction, requiring recognition and path planning adjustment."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "Temporary traffic control devices (cones) and barrier on road edge indicate a work zone or obstruction, requiring recognition and path planning adjustment."
+    },
+    {
+      "evidence_id": "W1_E010",
+      "source_ref": "image_direct_W1_E010",
+      "source_bucket": "direct_image",
+      "region": "left_roadside",
+      "raw_visual_claim": "Several vehicles including a white van and red car are parked in front of the yellow building on the left.",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "Row of parked cars",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "roadside_screening",
+        "partial_occlusion"
+      ],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [
+        "observability",
+        "free_space_occupancy"
+      ],
+      "confidence_label": "probable",
+      "w1_visual_evidence": {
+        "visible_anchor": "Row of parked cars",
+        "visible_state": "Parked in front of the yellow building, including a white van and red car",
+        "visual_cues": [
+          "parked cars",
+          "van",
+          "SUV"
+        ],
+        "object_terms": [
+          "cars",
+          "vehicles"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E010",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "vehicle",
+        "open_world_label": "Row of parked cars",
+        "visual_state": "clear",
+        "candidate_mechanisms": [
+          "roadside_screening",
+          "partial_occlusion"
+        ],
+        "candidate_functions": [
+          "observability",
+          "free_space_occupancy"
+        ],
+        "driving_relevance": "supportive",
+        "visual_trigger_reason": "Parked vehicles on the roadside create screening effects, potentially hiding pedestrians or other hazards emerging from the sidewalk area.",
+        "review_confidence": "probable"
+      },
+      "area": "left_roadside",
+      "anchor_terms": [
+        "Row of parked cars",
+        "cars",
+        "vehicles"
+      ],
+      "state_terms": [
+        "Parked in front of the yellow building, including a white van and red car"
+      ],
+      "cue_terms": [
+        "parked cars",
+        "van",
+        "SUV"
+      ],
+      "entity_terms": [
+        "cars",
+        "vehicles"
+      ],
+      "element_evidence": {
+        "area": "left_roadside",
+        "anchor_terms": [
+          "Row of parked cars",
+          "cars",
+          "vehicles"
+        ],
+        "state_terms": [
+          "Parked in front of the yellow building, including a white van and red car"
+        ],
+        "cue_terms": [
+          "parked cars",
+          "van",
+          "SUV"
+        ],
+        "entity_terms": [
+          "cars",
+          "vehicles"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "Parked vehicles on the roadside create screening effects, potentially hiding pedestrians or other hazards emerging from the sidewalk area."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "Parked vehicles on the roadside create screening effects, potentially hiding pedestrians or other hazards emerging from the sidewalk area."
+    }
+  ],
+  "w1_admissibility_audit": [
+    {
+      "evidence_id": "W1_E001",
+      "source_ref": "image_direct_W1_E001",
+      "region": "left_roadside",
+      "functional_entity_class": "vehicle",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "context_only",
+      "affected_driving_question_candidates": [],
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "Parked vehicle on the side, clear visibility, no immediate occlusion of critical cues."
+      ],
+      "eligible_for_tc": false
+    },
+    {
+      "evidence_id": "W1_E002",
+      "source_ref": "image_direct_W1_E002",
+      "region": "left_roadside",
+      "functional_entity_class": "vru",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [],
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "Pedestrians standing near curb, clearly visible, no significant occlusion or perception degradation."
+      ],
+      "eligible_for_tc": false
+    },
+    {
+      "evidence_id": "W1_E003",
+      "source_ref": "image_direct_W1_E003",
+      "region": "front_center",
+      "functional_entity_class": "vehicle",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "critical",
+      "affected_driving_question_candidates": [],
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "Lead vehicle in lane, clearly visible, standard driving scenario without specific perception limitations."
+      ],
+      "eligible_for_tc": false
+    },
+    {
+      "evidence_id": "W1_E004",
+      "source_ref": "image_direct_W1_E004",
+      "region": "far_ahead",
+      "functional_entity_class": "traffic_control",
+      "visual_state": "low_detail",
+      "degradation_mechanisms": [
+        "far_distance",
+        "small_object"
+      ],
+      "driving_relevance": "critical",
+      "affected_driving_question_candidates": [
+        "traffic_control_recognition"
+      ],
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "Traffic light is far ahead and appears small, which can challenge recognition algorithms at distance."
+      ],
+      "eligible_for_tc": true
+    },
+    {
+      "evidence_id": "W1_E005",
+      "source_ref": "image_direct_W1_E005",
+      "region": "front_center",
+      "functional_entity_class": "vehicle",
+      "visual_state": "low_detail",
+      "degradation_mechanisms": [
+        "far_distance"
+      ],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [
+        "observability"
+      ],
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "Vehicle further ahead in lane, distance may affect tracking but currently visible."
+      ],
+      "eligible_for_tc": false
+    },
+    {
+      "evidence_id": "W1_E006",
+      "source_ref": "image_direct_W1_E006",
+      "region": "right_roadside",
+      "functional_entity_class": "road_structure",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "context_only",
+      "affected_driving_question_candidates": [],
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "Continuous fence defining road edge, clear visibility, no immediate hazard screening."
+      ],
+      "eligible_for_tc": false
+    },
+    {
+      "evidence_id": "W1_E007",
+      "source_ref": "image_direct_W1_E007",
+      "region": "front_right",
+      "functional_entity_class": "traffic_control",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "temporary_traffic_control",
+        "unusual_placement"
+      ],
+      "driving_relevance": "critical",
+      "affected_driving_question_candidates": [
+        "traffic_control_recognition",
+        "free_space_occupancy"
+      ],
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "Temporary traffic control devices (cones) and barrier on road edge indicate a work zone or obstruction, requiring recognition and path planning adjustment."
+      ],
+      "eligible_for_tc": true
+    },
+    {
+      "evidence_id": "W1_E008",
+      "source_ref": "image_direct_W1_E008",
+      "region": "front_center",
+      "functional_entity_class": "road_structure",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "critical",
+      "affected_driving_question_candidates": [],
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "Standard lane marking, clearly visible, no degradation."
+      ],
+      "eligible_for_tc": false
+    },
+    {
+      "evidence_id": "W1_E009",
+      "source_ref": "image_direct_W1_E009",
+      "region": "global_scene",
+      "functional_entity_class": "background_artifact",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "context_only",
+      "affected_driving_question_candidates": [],
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "Background structures, not directly relevant to immediate driving decisions."
+      ],
+      "eligible_for_tc": false
+    },
+    {
+      "evidence_id": "W1_E010",
+      "source_ref": "image_direct_W1_E010",
+      "region": "left_roadside",
+      "functional_entity_class": "vehicle",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "roadside_screening",
+        "partial_occlusion"
+      ],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [
+        "observability",
+        "free_space_occupancy"
+      ],
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "Parked vehicles on the roadside create screening effects, potentially hiding pedestrians or other hazards emerging from the sidewalk area."
+      ],
+      "eligible_for_tc": true
+    }
+  ],
+  "ledger_meta": {
+    "num_evidence": 10,
+    "num_tc_eligible": 3,
+    "num_context_only": 3,
+    "w1_admissibility_distribution": {
+      "audit_only": 7,
+      "admissible": 3
+    },
+    "created_at_unix": 1781515548.028595,
+    "source": "direct_vlm_w1_evidence_ledger",
+    "primary_source": "image",
+    "legacy_python_semantic_conversion": false,
+    "w1_output_policy": "pure_visual_w1_plus_llm_tc_eligibility_review",
+    "w1_evidence_items_compat_alias": "reviewed_w1_trace_items",
+    "validation": {
+      "valid": true,
+      "issues": [],
+      "item_issues": [],
+      "num_items": 10
+    },
+    "eligibility_review_validation": {
+      "valid": true,
+      "issues": [],
+      "item_issues": [],
+      "num_items": 10
+    },
+    "num_generation_attempts": 1,
+    "repair_policy": "llm_retry_only_no_python_semantic_fill",
+    "w1_tc_eligibility_review_source": "llm"
+  }
+}

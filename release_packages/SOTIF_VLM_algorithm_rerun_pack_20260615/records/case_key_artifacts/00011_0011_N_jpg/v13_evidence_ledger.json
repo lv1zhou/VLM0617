@@ -1,0 +1,3828 @@
+{
+  "schema_version": "w1_evidence_ledger_v3",
+  "w1_visual_evidence_items": [
+    {
+      "evidence_id": "W1_E001",
+      "region": "front_center",
+      "visible_anchor": "black sedan",
+      "visible_state": "driving away in the center of the lane, rear view visible",
+      "visual_cues": [
+        "black car",
+        "taillights",
+        "rear bumper"
+      ],
+      "object_terms": [
+        "sedan",
+        "vehicle"
+      ],
+      "evidence_phrase": "A black sedan is driving directly ahead in the center lane.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E002",
+      "region": "front_left",
+      "visible_anchor": "scooter rider with blue windbreaker",
+      "visible_state": "riding a scooter with a large blue cover, facing towards the camera",
+      "visual_cues": [
+        "blue cover",
+        "helmet",
+        "scooter"
+      ],
+      "object_terms": [
+        "scooter",
+        "rider",
+        "person"
+      ],
+      "evidence_phrase": "A person riding a scooter with a blue windbreaker is in the left adjacent area.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E003",
+      "region": "front_center",
+      "visible_anchor": "yellow dashed lane marking",
+      "visible_state": "visible on the road surface, partially to the left of the black sedan",
+      "visual_cues": [
+        "yellow line",
+        "dashed line",
+        "road marking"
+      ],
+      "object_terms": [
+        "lane marking",
+        "road surface"
+      ],
+      "evidence_phrase": "A yellow dashed lane marking is visible on the road surface.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E004",
+      "region": "left_roadside",
+      "visible_anchor": "row of parked cars",
+      "visible_state": "parked along the left curb, including white and grey sedans",
+      "visual_cues": [
+        "parked cars",
+        "white car",
+        "grey car"
+      ],
+      "object_terms": [
+        "cars",
+        "vehicles"
+      ],
+      "evidence_phrase": "Several cars are parked along the left roadside.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E005",
+      "region": "left_roadside",
+      "visible_anchor": "shared bicycles",
+      "visible_state": "parked on the sidewalk area, blue and yellow colors",
+      "visual_cues": [
+        "bicycles",
+        "blue bikes",
+        "yellow bikes"
+      ],
+      "object_terms": [
+        "bicycles"
+      ],
+      "evidence_phrase": "Blue and yellow shared bicycles are parked on the left sidewalk.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E006",
+      "region": "right_roadside",
+      "visible_anchor": "red sedan",
+      "visible_state": "parked along the right curb, rear view visible",
+      "visual_cues": [
+        "red car",
+        "parked",
+        "taillights"
+      ],
+      "object_terms": [
+        "sedan",
+        "car"
+      ],
+      "evidence_phrase": "A red sedan is parked along the right roadside.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E007",
+      "region": "right_roadside",
+      "visible_anchor": "blue parking sign",
+      "visible_state": "vertical sign with white 'P' symbol on a blue background",
+      "visual_cues": [
+        "blue sign",
+        "P symbol",
+        "parking sign"
+      ],
+      "object_terms": [
+        "traffic sign",
+        "parking sign"
+      ],
+      "evidence_phrase": "A blue parking sign is visible on the right roadside.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E008",
+      "region": "far_ahead",
+      "visible_anchor": "motorcycle rider",
+      "visible_state": "riding away in the distance, wearing a yellow helmet",
+      "visual_cues": [
+        "motorcycle",
+        "rider",
+        "yellow helmet"
+      ],
+      "object_terms": [
+        "motorcycle",
+        "rider"
+      ],
+      "evidence_phrase": "A motorcycle rider is visible further down the road in the center lane.",
+      "confidence": "medium"
+    },
+    {
+      "evidence_id": "W1_E009",
+      "region": "global_scene",
+      "visible_anchor": "trees lining the street",
+      "visible_state": "trees with autumn foliage (brown/orange/green) lining both sides of the road",
+      "visual_cues": [
+        "trees",
+        "autumn leaves",
+        "street trees"
+      ],
+      "object_terms": [
+        "trees",
+        "vegetation"
+      ],
+      "evidence_phrase": "Trees with autumn foliage line both sides of the street.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E010",
+      "region": "front_center",
+      "visible_anchor": "dark asphalt patch",
+      "visible_state": "large rectangular patch of darker asphalt in the foreground road surface",
+      "visual_cues": [
+        "dark patch",
+        "road repair",
+        "asphalt"
+      ],
+      "object_terms": [
+        "road surface"
+      ],
+      "evidence_phrase": "A large dark patch of asphalt is visible on the road surface in the foreground.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E011",
+      "region": "right_roadside",
+      "visible_anchor": "row of parked cars",
+      "visible_state": "parked along the right curb, including white SUVs and dark vehicles",
+      "visual_cues": [
+        "parked cars",
+        "SUV",
+        "white car"
+      ],
+      "object_terms": [
+        "cars",
+        "vehicles"
+      ],
+      "evidence_phrase": "A row of cars is parked along the right roadside.",
+      "confidence": "high"
+    },
+    {
+      "evidence_id": "W1_E012",
+      "region": "far_ahead",
+      "visible_anchor": "pedestrian",
+      "visible_state": "walking in the distance on the right side of the driving lane",
+      "visual_cues": [
+        "person",
+        "walking"
+      ],
+      "object_terms": [
+        "pedestrian",
+        "person"
+      ],
+      "evidence_phrase": "A pedestrian is walking in the distance on the right side of the lane.",
+      "confidence": "medium"
+    }
+  ],
+  "w1_tc_eligibility_review": [
+    {
+      "evidence_id": "W1_E001",
+      "tc_eligibility": "audit_only",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "black sedan",
+      "visual_state": "clear",
+      "candidate_mechanisms": [],
+      "candidate_functions": [],
+      "driving_relevance": "critical",
+      "visual_trigger_reason": "The black sedan is the primary lead vehicle and is clearly visible. While critical for driving, it does not present a specific perception-limiting condition like occlusion or low contrast in itself.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E002",
+      "tc_eligibility": "eligible",
+      "functional_entity_class": "vru",
+      "open_world_label": "scooter rider with blue windbreaker",
+      "visual_state": "occluded",
+      "candidate_mechanisms": [
+        "partial_occlusion",
+        "open_set_appearance"
+      ],
+      "candidate_functions": [
+        "classification",
+        "observability"
+      ],
+      "driving_relevance": "critical",
+      "visual_trigger_reason": "The large blue windbreaker/cover significantly obscures the rider's body and the scooter's structure, creating an unusual appearance (open set) and partial occlusion that complicates classification and trajectory prediction for this oncoming VRU.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E003",
+      "tc_eligibility": "eligible",
+      "functional_entity_class": "road_structure",
+      "open_world_label": "yellow dashed lane marking",
+      "visual_state": "clear",
+      "candidate_mechanisms": [
+        "lane_cue_weakness"
+      ],
+      "candidate_functions": [
+        "road_structure_boundary"
+      ],
+      "driving_relevance": "critical",
+      "visual_trigger_reason": "The yellow dashed lane marking is visible but appears as a single isolated dash in the foreground on the dark asphalt patch, representing a weak lane cue that may be insufficient for robust lane keeping or boundary detection.",
+      "review_confidence": "probable"
+    },
+    {
+      "evidence_id": "W1_E004",
+      "tc_eligibility": "eligible",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "row of parked cars",
+      "visual_state": "clear",
+      "candidate_mechanisms": [
+        "roadside_screening"
+      ],
+      "candidate_functions": [
+        "free_space_occupancy",
+        "observability"
+      ],
+      "driving_relevance": "supportive",
+      "visual_trigger_reason": "The row of parked cars along the left curb screens the sidewalk and curb area, potentially hiding pedestrians or other hazards emerging from the roadside.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E005",
+      "tc_eligibility": "audit_only",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "shared bicycles",
+      "visual_state": "clear",
+      "candidate_mechanisms": [],
+      "candidate_functions": [],
+      "driving_relevance": "context_only",
+      "visual_trigger_reason": "The shared bicycles are parked on the sidewalk. While they add visual clutter, they are static and do not directly screen critical road boundaries or driving cues in a way that generates a specific SOTIF trigger.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E006",
+      "tc_eligibility": "eligible",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "red sedan",
+      "visual_state": "clear",
+      "candidate_mechanisms": [
+        "roadside_screening"
+      ],
+      "candidate_functions": [
+        "free_space_occupancy",
+        "observability"
+      ],
+      "driving_relevance": "supportive",
+      "visual_trigger_reason": "The parked red sedan on the right screens the immediate curb and sidewalk area, creating a potential occlusion zone for pedestrians or cyclists entering the road.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E007",
+      "tc_eligibility": "audit_only",
+      "functional_entity_class": "traffic_control",
+      "open_world_label": "blue parking sign",
+      "visual_state": "clear",
+      "candidate_mechanisms": [],
+      "candidate_functions": [],
+      "driving_relevance": "context_only",
+      "visual_trigger_reason": "The parking sign is clearly visible and legible. It provides context about parking regulations but does not present a perception ambiguity or trigger condition for immediate driving maneuvers.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E008",
+      "tc_eligibility": "eligible",
+      "functional_entity_class": "vru",
+      "open_world_label": "motorcycle rider",
+      "visual_state": "low_detail",
+      "candidate_mechanisms": [
+        "far_distance",
+        "small_object"
+      ],
+      "candidate_functions": [
+        "observability",
+        "classification"
+      ],
+      "driving_relevance": "supportive",
+      "visual_trigger_reason": "The motorcycle rider is far ahead and appears small, reducing detail and making classification and precise trajectory estimation challenging due to distance.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E009",
+      "tc_eligibility": "audit_only",
+      "functional_entity_class": "background_artifact",
+      "open_world_label": "trees lining the street",
+      "visual_state": "clear",
+      "candidate_mechanisms": [],
+      "candidate_functions": [],
+      "driving_relevance": "context_only",
+      "visual_trigger_reason": "The trees line the street and create a visual tunnel, but they are standard roadside vegetation. While they screen buildings, they do not critically obscure road boundaries or traffic cues in a way that constitutes a specific SOTIF trigger.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E010",
+      "tc_eligibility": "eligible",
+      "functional_entity_class": "road_structure",
+      "open_world_label": "dark asphalt patch",
+      "visual_state": "clear",
+      "candidate_mechanisms": [
+        "open_set_appearance",
+        "low_contrast"
+      ],
+      "candidate_functions": [
+        "visual_quality",
+        "road_structure_boundary"
+      ],
+      "driving_relevance": "supportive",
+      "visual_trigger_reason": "The large dark asphalt patch creates an unusual road surface appearance (open set) and may reduce contrast for lane markings or road texture analysis, potentially affecting perception algorithms.",
+      "review_confidence": "probable"
+    },
+    {
+      "evidence_id": "W1_E011",
+      "tc_eligibility": "eligible",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "row of parked cars",
+      "visual_state": "clear",
+      "candidate_mechanisms": [
+        "roadside_screening"
+      ],
+      "candidate_functions": [
+        "free_space_occupancy",
+        "observability"
+      ],
+      "driving_relevance": "supportive",
+      "visual_trigger_reason": "The row of parked cars on the right screens the sidewalk and curb, similar to W1_E006, creating occlusion zones for potential hazards.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E012",
+      "tc_eligibility": "eligible",
+      "functional_entity_class": "vru",
+      "open_world_label": "pedestrian",
+      "visual_state": "low_detail",
+      "candidate_mechanisms": [
+        "far_distance",
+        "small_object"
+      ],
+      "candidate_functions": [
+        "observability",
+        "classification"
+      ],
+      "driving_relevance": "critical",
+      "visual_trigger_reason": "The pedestrian is walking in the distance on the edge of the driving lane. Due to far distance and small size, detection and classification are challenging, and their position on the road edge is a critical hazard.",
+      "review_confidence": "confirmed"
+    }
+  ],
+  "reviewed_w1_trace_items": [
+    {
+      "evidence_id": "W1_E001",
+      "source_ref": "image_direct_W1_E001",
+      "source_bucket": "direct_image",
+      "region": "front_center",
+      "raw_visual_claim": "A black sedan is driving directly ahead in the center lane.",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "black sedan",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "critical",
+      "affected_driving_question_candidates": [],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "black sedan",
+        "visible_state": "driving away in the center of the lane, rear view visible",
+        "visual_cues": [
+          "black car",
+          "taillights",
+          "rear bumper"
+        ],
+        "object_terms": [
+          "sedan",
+          "vehicle"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E001",
+        "tc_eligibility": "audit_only",
+        "functional_entity_class": "vehicle",
+        "open_world_label": "black sedan",
+        "visual_state": "clear",
+        "candidate_mechanisms": [],
+        "candidate_functions": [],
+        "driving_relevance": "critical",
+        "visual_trigger_reason": "The black sedan is the primary lead vehicle and is clearly visible. While critical for driving, it does not present a specific perception-limiting condition like occlusion or low contrast in itself.",
+        "review_confidence": "confirmed"
+      },
+      "area": "front_center",
+      "anchor_terms": [
+        "black sedan",
+        "sedan",
+        "vehicle"
+      ],
+      "state_terms": [
+        "driving away in the center of the lane, rear view visible"
+      ],
+      "cue_terms": [
+        "black car",
+        "taillights",
+        "rear bumper"
+      ],
+      "entity_terms": [
+        "sedan",
+        "vehicle"
+      ],
+      "element_evidence": {
+        "area": "front_center",
+        "anchor_terms": [
+          "black sedan",
+          "sedan",
+          "vehicle"
+        ],
+        "state_terms": [
+          "driving away in the center of the lane, rear view visible"
+        ],
+        "cue_terms": [
+          "black car",
+          "taillights",
+          "rear bumper"
+        ],
+        "entity_terms": [
+          "sedan",
+          "vehicle"
+        ]
+      },
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "The black sedan is the primary lead vehicle and is clearly visible. While critical for driving, it does not present a specific perception-limiting condition like occlusion or low contrast in itself."
+      ],
+      "eligible_for_tc": false,
+      "eligibility_reason": "The black sedan is the primary lead vehicle and is clearly visible. While critical for driving, it does not present a specific perception-limiting condition like occlusion or low contrast in itself."
+    },
+    {
+      "evidence_id": "W1_E002",
+      "source_ref": "image_direct_W1_E002",
+      "source_bucket": "direct_image",
+      "region": "front_left",
+      "raw_visual_claim": "A person riding a scooter with a blue windbreaker is in the left adjacent area.",
+      "functional_entity_class": "vru",
+      "open_world_label": "scooter rider with blue windbreaker",
+      "visual_state": "occluded",
+      "degradation_mechanisms": [
+        "partial_occlusion",
+        "open_set_appearance"
+      ],
+      "driving_relevance": "critical",
+      "affected_driving_question_candidates": [
+        "classification",
+        "observability"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "scooter rider with blue windbreaker",
+        "visible_state": "riding a scooter with a large blue cover, facing towards the camera",
+        "visual_cues": [
+          "blue cover",
+          "helmet",
+          "scooter"
+        ],
+        "object_terms": [
+          "scooter",
+          "rider",
+          "person"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E002",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "vru",
+        "open_world_label": "scooter rider with blue windbreaker",
+        "visual_state": "occluded",
+        "candidate_mechanisms": [
+          "partial_occlusion",
+          "open_set_appearance"
+        ],
+        "candidate_functions": [
+          "classification",
+          "observability"
+        ],
+        "driving_relevance": "critical",
+        "visual_trigger_reason": "The large blue windbreaker/cover significantly obscures the rider's body and the scooter's structure, creating an unusual appearance (open set) and partial occlusion that complicates classification and trajectory prediction for this oncoming VRU.",
+        "review_confidence": "confirmed"
+      },
+      "area": "front_left",
+      "anchor_terms": [
+        "scooter rider with blue windbreaker",
+        "scooter",
+        "rider",
+        "person"
+      ],
+      "state_terms": [
+        "riding a scooter with a large blue cover, facing towards the camera"
+      ],
+      "cue_terms": [
+        "blue cover",
+        "helmet",
+        "scooter"
+      ],
+      "entity_terms": [
+        "scooter",
+        "rider",
+        "person"
+      ],
+      "element_evidence": {
+        "area": "front_left",
+        "anchor_terms": [
+          "scooter rider with blue windbreaker",
+          "scooter",
+          "rider",
+          "person"
+        ],
+        "state_terms": [
+          "riding a scooter with a large blue cover, facing towards the camera"
+        ],
+        "cue_terms": [
+          "blue cover",
+          "helmet",
+          "scooter"
+        ],
+        "entity_terms": [
+          "scooter",
+          "rider",
+          "person"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "The large blue windbreaker/cover significantly obscures the rider's body and the scooter's structure, creating an unusual appearance (open set) and partial occlusion that complicates classification and trajectory prediction for this oncoming VRU."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "The large blue windbreaker/cover significantly obscures the rider's body and the scooter's structure, creating an unusual appearance (open set) and partial occlusion that complicates classification and trajectory prediction for this oncoming VRU."
+    },
+    {
+      "evidence_id": "W1_E003",
+      "source_ref": "image_direct_W1_E003",
+      "source_bucket": "direct_image",
+      "region": "front_center",
+      "raw_visual_claim": "A yellow dashed lane marking is visible on the road surface.",
+      "functional_entity_class": "road_structure",
+      "open_world_label": "yellow dashed lane marking",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "lane_cue_weakness"
+      ],
+      "driving_relevance": "critical",
+      "affected_driving_question_candidates": [
+        "road_structure_boundary"
+      ],
+      "confidence_label": "probable",
+      "w1_visual_evidence": {
+        "visible_anchor": "yellow dashed lane marking",
+        "visible_state": "visible on the road surface, partially to the left of the black sedan",
+        "visual_cues": [
+          "yellow line",
+          "dashed line",
+          "road marking"
+        ],
+        "object_terms": [
+          "lane marking",
+          "road surface"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E003",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "road_structure",
+        "open_world_label": "yellow dashed lane marking",
+        "visual_state": "clear",
+        "candidate_mechanisms": [
+          "lane_cue_weakness"
+        ],
+        "candidate_functions": [
+          "road_structure_boundary"
+        ],
+        "driving_relevance": "critical",
+        "visual_trigger_reason": "The yellow dashed lane marking is visible but appears as a single isolated dash in the foreground on the dark asphalt patch, representing a weak lane cue that may be insufficient for robust lane keeping or boundary detection.",
+        "review_confidence": "probable"
+      },
+      "area": "front_center",
+      "anchor_terms": [
+        "yellow dashed lane marking",
+        "lane marking",
+        "road surface"
+      ],
+      "state_terms": [
+        "visible on the road surface, partially to the left of the black sedan"
+      ],
+      "cue_terms": [
+        "yellow line",
+        "dashed line",
+        "road marking"
+      ],
+      "entity_terms": [
+        "lane marking",
+        "road surface"
+      ],
+      "element_evidence": {
+        "area": "front_center",
+        "anchor_terms": [
+          "yellow dashed lane marking",
+          "lane marking",
+          "road surface"
+        ],
+        "state_terms": [
+          "visible on the road surface, partially to the left of the black sedan"
+        ],
+        "cue_terms": [
+          "yellow line",
+          "dashed line",
+          "road marking"
+        ],
+        "entity_terms": [
+          "lane marking",
+          "road surface"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "The yellow dashed lane marking is visible but appears as a single isolated dash in the foreground on the dark asphalt patch, representing a weak lane cue that may be insufficient for robust lane keeping or boundary detection."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "The yellow dashed lane marking is visible but appears as a single isolated dash in the foreground on the dark asphalt patch, representing a weak lane cue that may be insufficient for robust lane keeping or boundary detection."
+    },
+    {
+      "evidence_id": "W1_E004",
+      "source_ref": "image_direct_W1_E004",
+      "source_bucket": "direct_image",
+      "region": "left_roadside",
+      "raw_visual_claim": "Several cars are parked along the left roadside.",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "row of parked cars",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "roadside_screening"
+      ],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [
+        "free_space_occupancy",
+        "observability"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "row of parked cars",
+        "visible_state": "parked along the left curb, including white and grey sedans",
+        "visual_cues": [
+          "parked cars",
+          "white car",
+          "grey car"
+        ],
+        "object_terms": [
+          "cars",
+          "vehicles"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E004",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "vehicle",
+        "open_world_label": "row of parked cars",
+        "visual_state": "clear",
+        "candidate_mechanisms": [
+          "roadside_screening"
+        ],
+        "candidate_functions": [
+          "free_space_occupancy",
+          "observability"
+        ],
+        "driving_relevance": "supportive",
+        "visual_trigger_reason": "The row of parked cars along the left curb screens the sidewalk and curb area, potentially hiding pedestrians or other hazards emerging from the roadside.",
+        "review_confidence": "confirmed"
+      },
+      "area": "left_roadside",
+      "anchor_terms": [
+        "row of parked cars",
+        "cars",
+        "vehicles"
+      ],
+      "state_terms": [
+        "parked along the left curb, including white and grey sedans"
+      ],
+      "cue_terms": [
+        "parked cars",
+        "white car",
+        "grey car"
+      ],
+      "entity_terms": [
+        "cars",
+        "vehicles"
+      ],
+      "element_evidence": {
+        "area": "left_roadside",
+        "anchor_terms": [
+          "row of parked cars",
+          "cars",
+          "vehicles"
+        ],
+        "state_terms": [
+          "parked along the left curb, including white and grey sedans"
+        ],
+        "cue_terms": [
+          "parked cars",
+          "white car",
+          "grey car"
+        ],
+        "entity_terms": [
+          "cars",
+          "vehicles"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "The row of parked cars along the left curb screens the sidewalk and curb area, potentially hiding pedestrians or other hazards emerging from the roadside."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "The row of parked cars along the left curb screens the sidewalk and curb area, potentially hiding pedestrians or other hazards emerging from the roadside."
+    },
+    {
+      "evidence_id": "W1_E005",
+      "source_ref": "image_direct_W1_E005",
+      "source_bucket": "direct_image",
+      "region": "left_roadside",
+      "raw_visual_claim": "Blue and yellow shared bicycles are parked on the left sidewalk.",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "shared bicycles",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "context_only",
+      "affected_driving_question_candidates": [],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "shared bicycles",
+        "visible_state": "parked on the sidewalk area, blue and yellow colors",
+        "visual_cues": [
+          "bicycles",
+          "blue bikes",
+          "yellow bikes"
+        ],
+        "object_terms": [
+          "bicycles"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E005",
+        "tc_eligibility": "audit_only",
+        "functional_entity_class": "vehicle",
+        "open_world_label": "shared bicycles",
+        "visual_state": "clear",
+        "candidate_mechanisms": [],
+        "candidate_functions": [],
+        "driving_relevance": "context_only",
+        "visual_trigger_reason": "The shared bicycles are parked on the sidewalk. While they add visual clutter, they are static and do not directly screen critical road boundaries or driving cues in a way that generates a specific SOTIF trigger.",
+        "review_confidence": "confirmed"
+      },
+      "area": "left_roadside",
+      "anchor_terms": [
+        "shared bicycles",
+        "bicycles"
+      ],
+      "state_terms": [
+        "parked on the sidewalk area, blue and yellow colors"
+      ],
+      "cue_terms": [
+        "bicycles",
+        "blue bikes",
+        "yellow bikes"
+      ],
+      "entity_terms": [
+        "bicycles"
+      ],
+      "element_evidence": {
+        "area": "left_roadside",
+        "anchor_terms": [
+          "shared bicycles",
+          "bicycles"
+        ],
+        "state_terms": [
+          "parked on the sidewalk area, blue and yellow colors"
+        ],
+        "cue_terms": [
+          "bicycles",
+          "blue bikes",
+          "yellow bikes"
+        ],
+        "entity_terms": [
+          "bicycles"
+        ]
+      },
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "The shared bicycles are parked on the sidewalk. While they add visual clutter, they are static and do not directly screen critical road boundaries or driving cues in a way that generates a specific SOTIF trigger."
+      ],
+      "eligible_for_tc": false,
+      "eligibility_reason": "The shared bicycles are parked on the sidewalk. While they add visual clutter, they are static and do not directly screen critical road boundaries or driving cues in a way that generates a specific SOTIF trigger."
+    },
+    {
+      "evidence_id": "W1_E006",
+      "source_ref": "image_direct_W1_E006",
+      "source_bucket": "direct_image",
+      "region": "right_roadside",
+      "raw_visual_claim": "A red sedan is parked along the right roadside.",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "red sedan",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "roadside_screening"
+      ],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [
+        "free_space_occupancy",
+        "observability"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "red sedan",
+        "visible_state": "parked along the right curb, rear view visible",
+        "visual_cues": [
+          "red car",
+          "parked",
+          "taillights"
+        ],
+        "object_terms": [
+          "sedan",
+          "car"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E006",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "vehicle",
+        "open_world_label": "red sedan",
+        "visual_state": "clear",
+        "candidate_mechanisms": [
+          "roadside_screening"
+        ],
+        "candidate_functions": [
+          "free_space_occupancy",
+          "observability"
+        ],
+        "driving_relevance": "supportive",
+        "visual_trigger_reason": "The parked red sedan on the right screens the immediate curb and sidewalk area, creating a potential occlusion zone for pedestrians or cyclists entering the road.",
+        "review_confidence": "confirmed"
+      },
+      "area": "right_roadside",
+      "anchor_terms": [
+        "red sedan",
+        "sedan",
+        "car"
+      ],
+      "state_terms": [
+        "parked along the right curb, rear view visible"
+      ],
+      "cue_terms": [
+        "red car",
+        "parked",
+        "taillights"
+      ],
+      "entity_terms": [
+        "sedan",
+        "car"
+      ],
+      "element_evidence": {
+        "area": "right_roadside",
+        "anchor_terms": [
+          "red sedan",
+          "sedan",
+          "car"
+        ],
+        "state_terms": [
+          "parked along the right curb, rear view visible"
+        ],
+        "cue_terms": [
+          "red car",
+          "parked",
+          "taillights"
+        ],
+        "entity_terms": [
+          "sedan",
+          "car"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "The parked red sedan on the right screens the immediate curb and sidewalk area, creating a potential occlusion zone for pedestrians or cyclists entering the road."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "The parked red sedan on the right screens the immediate curb and sidewalk area, creating a potential occlusion zone for pedestrians or cyclists entering the road."
+    },
+    {
+      "evidence_id": "W1_E007",
+      "source_ref": "image_direct_W1_E007",
+      "source_bucket": "direct_image",
+      "region": "right_roadside",
+      "raw_visual_claim": "A blue parking sign is visible on the right roadside.",
+      "functional_entity_class": "traffic_control",
+      "open_world_label": "blue parking sign",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "context_only",
+      "affected_driving_question_candidates": [],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "blue parking sign",
+        "visible_state": "vertical sign with white 'P' symbol on a blue background",
+        "visual_cues": [
+          "blue sign",
+          "P symbol",
+          "parking sign"
+        ],
+        "object_terms": [
+          "traffic sign",
+          "parking sign"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E007",
+        "tc_eligibility": "audit_only",
+        "functional_entity_class": "traffic_control",
+        "open_world_label": "blue parking sign",
+        "visual_state": "clear",
+        "candidate_mechanisms": [],
+        "candidate_functions": [],
+        "driving_relevance": "context_only",
+        "visual_trigger_reason": "The parking sign is clearly visible and legible. It provides context about parking regulations but does not present a perception ambiguity or trigger condition for immediate driving maneuvers.",
+        "review_confidence": "confirmed"
+      },
+      "area": "right_roadside",
+      "anchor_terms": [
+        "blue parking sign",
+        "traffic sign",
+        "parking sign"
+      ],
+      "state_terms": [
+        "vertical sign with white 'P' symbol on a blue background"
+      ],
+      "cue_terms": [
+        "blue sign",
+        "P symbol",
+        "parking sign"
+      ],
+      "entity_terms": [
+        "traffic sign",
+        "parking sign"
+      ],
+      "element_evidence": {
+        "area": "right_roadside",
+        "anchor_terms": [
+          "blue parking sign",
+          "traffic sign",
+          "parking sign"
+        ],
+        "state_terms": [
+          "vertical sign with white 'P' symbol on a blue background"
+        ],
+        "cue_terms": [
+          "blue sign",
+          "P symbol",
+          "parking sign"
+        ],
+        "entity_terms": [
+          "traffic sign",
+          "parking sign"
+        ]
+      },
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "The parking sign is clearly visible and legible. It provides context about parking regulations but does not present a perception ambiguity or trigger condition for immediate driving maneuvers."
+      ],
+      "eligible_for_tc": false,
+      "eligibility_reason": "The parking sign is clearly visible and legible. It provides context about parking regulations but does not present a perception ambiguity or trigger condition for immediate driving maneuvers."
+    },
+    {
+      "evidence_id": "W1_E008",
+      "source_ref": "image_direct_W1_E008",
+      "source_bucket": "direct_image",
+      "region": "far_ahead",
+      "raw_visual_claim": "A motorcycle rider is visible further down the road in the center lane.",
+      "functional_entity_class": "vru",
+      "open_world_label": "motorcycle rider",
+      "visual_state": "low_detail",
+      "degradation_mechanisms": [
+        "far_distance",
+        "small_object"
+      ],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [
+        "observability",
+        "classification"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "motorcycle rider",
+        "visible_state": "riding away in the distance, wearing a yellow helmet",
+        "visual_cues": [
+          "motorcycle",
+          "rider",
+          "yellow helmet"
+        ],
+        "object_terms": [
+          "motorcycle",
+          "rider"
+        ],
+        "confidence": "medium"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E008",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "vru",
+        "open_world_label": "motorcycle rider",
+        "visual_state": "low_detail",
+        "candidate_mechanisms": [
+          "far_distance",
+          "small_object"
+        ],
+        "candidate_functions": [
+          "observability",
+          "classification"
+        ],
+        "driving_relevance": "supportive",
+        "visual_trigger_reason": "The motorcycle rider is far ahead and appears small, reducing detail and making classification and precise trajectory estimation challenging due to distance.",
+        "review_confidence": "confirmed"
+      },
+      "area": "far_ahead",
+      "anchor_terms": [
+        "motorcycle rider",
+        "motorcycle",
+        "rider"
+      ],
+      "state_terms": [
+        "riding away in the distance, wearing a yellow helmet"
+      ],
+      "cue_terms": [
+        "motorcycle",
+        "rider",
+        "yellow helmet"
+      ],
+      "entity_terms": [
+        "motorcycle",
+        "rider"
+      ],
+      "element_evidence": {
+        "area": "far_ahead",
+        "anchor_terms": [
+          "motorcycle rider",
+          "motorcycle",
+          "rider"
+        ],
+        "state_terms": [
+          "riding away in the distance, wearing a yellow helmet"
+        ],
+        "cue_terms": [
+          "motorcycle",
+          "rider",
+          "yellow helmet"
+        ],
+        "entity_terms": [
+          "motorcycle",
+          "rider"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "The motorcycle rider is far ahead and appears small, reducing detail and making classification and precise trajectory estimation challenging due to distance."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "The motorcycle rider is far ahead and appears small, reducing detail and making classification and precise trajectory estimation challenging due to distance."
+    },
+    {
+      "evidence_id": "W1_E009",
+      "source_ref": "image_direct_W1_E009",
+      "source_bucket": "direct_image",
+      "region": "global_scene",
+      "raw_visual_claim": "Trees with autumn foliage line both sides of the street.",
+      "functional_entity_class": "background_artifact",
+      "open_world_label": "trees lining the street",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "context_only",
+      "affected_driving_question_candidates": [],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "trees lining the street",
+        "visible_state": "trees with autumn foliage (brown/orange/green) lining both sides of the road",
+        "visual_cues": [
+          "trees",
+          "autumn leaves",
+          "street trees"
+        ],
+        "object_terms": [
+          "trees",
+          "vegetation"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E009",
+        "tc_eligibility": "audit_only",
+        "functional_entity_class": "background_artifact",
+        "open_world_label": "trees lining the street",
+        "visual_state": "clear",
+        "candidate_mechanisms": [],
+        "candidate_functions": [],
+        "driving_relevance": "context_only",
+        "visual_trigger_reason": "The trees line the street and create a visual tunnel, but they are standard roadside vegetation. While they screen buildings, they do not critically obscure road boundaries or traffic cues in a way that constitutes a specific SOTIF trigger.",
+        "review_confidence": "confirmed"
+      },
+      "area": "global_scene",
+      "anchor_terms": [
+        "trees lining the street",
+        "trees",
+        "vegetation"
+      ],
+      "state_terms": [
+        "trees with autumn foliage (brown/orange/green) lining both sides of the road"
+      ],
+      "cue_terms": [
+        "trees",
+        "autumn leaves",
+        "street trees"
+      ],
+      "entity_terms": [
+        "trees",
+        "vegetation"
+      ],
+      "element_evidence": {
+        "area": "global_scene",
+        "anchor_terms": [
+          "trees lining the street",
+          "trees",
+          "vegetation"
+        ],
+        "state_terms": [
+          "trees with autumn foliage (brown/orange/green) lining both sides of the road"
+        ],
+        "cue_terms": [
+          "trees",
+          "autumn leaves",
+          "street trees"
+        ],
+        "entity_terms": [
+          "trees",
+          "vegetation"
+        ]
+      },
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "The trees line the street and create a visual tunnel, but they are standard roadside vegetation. While they screen buildings, they do not critically obscure road boundaries or traffic cues in a way that constitutes a specific SOTIF trigger."
+      ],
+      "eligible_for_tc": false,
+      "eligibility_reason": "The trees line the street and create a visual tunnel, but they are standard roadside vegetation. While they screen buildings, they do not critically obscure road boundaries or traffic cues in a way that constitutes a specific SOTIF trigger."
+    },
+    {
+      "evidence_id": "W1_E010",
+      "source_ref": "image_direct_W1_E010",
+      "source_bucket": "direct_image",
+      "region": "front_center",
+      "raw_visual_claim": "A large dark patch of asphalt is visible on the road surface in the foreground.",
+      "functional_entity_class": "road_structure",
+      "open_world_label": "dark asphalt patch",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "open_set_appearance",
+        "low_contrast"
+      ],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [
+        "visual_quality",
+        "road_structure_boundary"
+      ],
+      "confidence_label": "probable",
+      "w1_visual_evidence": {
+        "visible_anchor": "dark asphalt patch",
+        "visible_state": "large rectangular patch of darker asphalt in the foreground road surface",
+        "visual_cues": [
+          "dark patch",
+          "road repair",
+          "asphalt"
+        ],
+        "object_terms": [
+          "road surface"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E010",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "road_structure",
+        "open_world_label": "dark asphalt patch",
+        "visual_state": "clear",
+        "candidate_mechanisms": [
+          "open_set_appearance",
+          "low_contrast"
+        ],
+        "candidate_functions": [
+          "visual_quality",
+          "road_structure_boundary"
+        ],
+        "driving_relevance": "supportive",
+        "visual_trigger_reason": "The large dark asphalt patch creates an unusual road surface appearance (open set) and may reduce contrast for lane markings or road texture analysis, potentially affecting perception algorithms.",
+        "review_confidence": "probable"
+      },
+      "area": "front_center",
+      "anchor_terms": [
+        "dark asphalt patch",
+        "road surface"
+      ],
+      "state_terms": [
+        "large rectangular patch of darker asphalt in the foreground road surface"
+      ],
+      "cue_terms": [
+        "dark patch",
+        "road repair",
+        "asphalt"
+      ],
+      "entity_terms": [
+        "road surface"
+      ],
+      "element_evidence": {
+        "area": "front_center",
+        "anchor_terms": [
+          "dark asphalt patch",
+          "road surface"
+        ],
+        "state_terms": [
+          "large rectangular patch of darker asphalt in the foreground road surface"
+        ],
+        "cue_terms": [
+          "dark patch",
+          "road repair",
+          "asphalt"
+        ],
+        "entity_terms": [
+          "road surface"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "The large dark asphalt patch creates an unusual road surface appearance (open set) and may reduce contrast for lane markings or road texture analysis, potentially affecting perception algorithms."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "The large dark asphalt patch creates an unusual road surface appearance (open set) and may reduce contrast for lane markings or road texture analysis, potentially affecting perception algorithms."
+    },
+    {
+      "evidence_id": "W1_E011",
+      "source_ref": "image_direct_W1_E011",
+      "source_bucket": "direct_image",
+      "region": "right_roadside",
+      "raw_visual_claim": "A row of cars is parked along the right roadside.",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "row of parked cars",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "roadside_screening"
+      ],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [
+        "free_space_occupancy",
+        "observability"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "row of parked cars",
+        "visible_state": "parked along the right curb, including white SUVs and dark vehicles",
+        "visual_cues": [
+          "parked cars",
+          "SUV",
+          "white car"
+        ],
+        "object_terms": [
+          "cars",
+          "vehicles"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E011",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "vehicle",
+        "open_world_label": "row of parked cars",
+        "visual_state": "clear",
+        "candidate_mechanisms": [
+          "roadside_screening"
+        ],
+        "candidate_functions": [
+          "free_space_occupancy",
+          "observability"
+        ],
+        "driving_relevance": "supportive",
+        "visual_trigger_reason": "The row of parked cars on the right screens the sidewalk and curb, similar to W1_E006, creating occlusion zones for potential hazards.",
+        "review_confidence": "confirmed"
+      },
+      "area": "right_roadside",
+      "anchor_terms": [
+        "row of parked cars",
+        "cars",
+        "vehicles"
+      ],
+      "state_terms": [
+        "parked along the right curb, including white SUVs and dark vehicles"
+      ],
+      "cue_terms": [
+        "parked cars",
+        "SUV",
+        "white car"
+      ],
+      "entity_terms": [
+        "cars",
+        "vehicles"
+      ],
+      "element_evidence": {
+        "area": "right_roadside",
+        "anchor_terms": [
+          "row of parked cars",
+          "cars",
+          "vehicles"
+        ],
+        "state_terms": [
+          "parked along the right curb, including white SUVs and dark vehicles"
+        ],
+        "cue_terms": [
+          "parked cars",
+          "SUV",
+          "white car"
+        ],
+        "entity_terms": [
+          "cars",
+          "vehicles"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "The row of parked cars on the right screens the sidewalk and curb, similar to W1_E006, creating occlusion zones for potential hazards."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "The row of parked cars on the right screens the sidewalk and curb, similar to W1_E006, creating occlusion zones for potential hazards."
+    },
+    {
+      "evidence_id": "W1_E012",
+      "source_ref": "image_direct_W1_E012",
+      "source_bucket": "direct_image",
+      "region": "far_ahead",
+      "raw_visual_claim": "A pedestrian is walking in the distance on the right side of the lane.",
+      "functional_entity_class": "vru",
+      "open_world_label": "pedestrian",
+      "visual_state": "low_detail",
+      "degradation_mechanisms": [
+        "far_distance",
+        "small_object"
+      ],
+      "driving_relevance": "critical",
+      "affected_driving_question_candidates": [
+        "observability",
+        "classification"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "pedestrian",
+        "visible_state": "walking in the distance on the right side of the driving lane",
+        "visual_cues": [
+          "person",
+          "walking"
+        ],
+        "object_terms": [
+          "pedestrian",
+          "person"
+        ],
+        "confidence": "medium"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E012",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "vru",
+        "open_world_label": "pedestrian",
+        "visual_state": "low_detail",
+        "candidate_mechanisms": [
+          "far_distance",
+          "small_object"
+        ],
+        "candidate_functions": [
+          "observability",
+          "classification"
+        ],
+        "driving_relevance": "critical",
+        "visual_trigger_reason": "The pedestrian is walking in the distance on the edge of the driving lane. Due to far distance and small size, detection and classification are challenging, and their position on the road edge is a critical hazard.",
+        "review_confidence": "confirmed"
+      },
+      "area": "far_ahead",
+      "anchor_terms": [
+        "pedestrian",
+        "person"
+      ],
+      "state_terms": [
+        "walking in the distance on the right side of the driving lane"
+      ],
+      "cue_terms": [
+        "person",
+        "walking"
+      ],
+      "entity_terms": [
+        "pedestrian",
+        "person"
+      ],
+      "element_evidence": {
+        "area": "far_ahead",
+        "anchor_terms": [
+          "pedestrian",
+          "person"
+        ],
+        "state_terms": [
+          "walking in the distance on the right side of the driving lane"
+        ],
+        "cue_terms": [
+          "person",
+          "walking"
+        ],
+        "entity_terms": [
+          "pedestrian",
+          "person"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "The pedestrian is walking in the distance on the edge of the driving lane. Due to far distance and small size, detection and classification are challenging, and their position on the road edge is a critical hazard."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "The pedestrian is walking in the distance on the edge of the driving lane. Due to far distance and small size, detection and classification are challenging, and their position on the road edge is a critical hazard."
+    }
+  ],
+  "w1_evidence_items": [
+    {
+      "evidence_id": "W1_E001",
+      "source_ref": "image_direct_W1_E001",
+      "source_bucket": "direct_image",
+      "region": "front_center",
+      "raw_visual_claim": "A black sedan is driving directly ahead in the center lane.",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "black sedan",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "critical",
+      "affected_driving_question_candidates": [],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "black sedan",
+        "visible_state": "driving away in the center of the lane, rear view visible",
+        "visual_cues": [
+          "black car",
+          "taillights",
+          "rear bumper"
+        ],
+        "object_terms": [
+          "sedan",
+          "vehicle"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E001",
+        "tc_eligibility": "audit_only",
+        "functional_entity_class": "vehicle",
+        "open_world_label": "black sedan",
+        "visual_state": "clear",
+        "candidate_mechanisms": [],
+        "candidate_functions": [],
+        "driving_relevance": "critical",
+        "visual_trigger_reason": "The black sedan is the primary lead vehicle and is clearly visible. While critical for driving, it does not present a specific perception-limiting condition like occlusion or low contrast in itself.",
+        "review_confidence": "confirmed"
+      },
+      "area": "front_center",
+      "anchor_terms": [
+        "black sedan",
+        "sedan",
+        "vehicle"
+      ],
+      "state_terms": [
+        "driving away in the center of the lane, rear view visible"
+      ],
+      "cue_terms": [
+        "black car",
+        "taillights",
+        "rear bumper"
+      ],
+      "entity_terms": [
+        "sedan",
+        "vehicle"
+      ],
+      "element_evidence": {
+        "area": "front_center",
+        "anchor_terms": [
+          "black sedan",
+          "sedan",
+          "vehicle"
+        ],
+        "state_terms": [
+          "driving away in the center of the lane, rear view visible"
+        ],
+        "cue_terms": [
+          "black car",
+          "taillights",
+          "rear bumper"
+        ],
+        "entity_terms": [
+          "sedan",
+          "vehicle"
+        ]
+      },
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "The black sedan is the primary lead vehicle and is clearly visible. While critical for driving, it does not present a specific perception-limiting condition like occlusion or low contrast in itself."
+      ],
+      "eligible_for_tc": false,
+      "eligibility_reason": "The black sedan is the primary lead vehicle and is clearly visible. While critical for driving, it does not present a specific perception-limiting condition like occlusion or low contrast in itself."
+    },
+    {
+      "evidence_id": "W1_E002",
+      "source_ref": "image_direct_W1_E002",
+      "source_bucket": "direct_image",
+      "region": "front_left",
+      "raw_visual_claim": "A person riding a scooter with a blue windbreaker is in the left adjacent area.",
+      "functional_entity_class": "vru",
+      "open_world_label": "scooter rider with blue windbreaker",
+      "visual_state": "occluded",
+      "degradation_mechanisms": [
+        "partial_occlusion",
+        "open_set_appearance"
+      ],
+      "driving_relevance": "critical",
+      "affected_driving_question_candidates": [
+        "classification",
+        "observability"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "scooter rider with blue windbreaker",
+        "visible_state": "riding a scooter with a large blue cover, facing towards the camera",
+        "visual_cues": [
+          "blue cover",
+          "helmet",
+          "scooter"
+        ],
+        "object_terms": [
+          "scooter",
+          "rider",
+          "person"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E002",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "vru",
+        "open_world_label": "scooter rider with blue windbreaker",
+        "visual_state": "occluded",
+        "candidate_mechanisms": [
+          "partial_occlusion",
+          "open_set_appearance"
+        ],
+        "candidate_functions": [
+          "classification",
+          "observability"
+        ],
+        "driving_relevance": "critical",
+        "visual_trigger_reason": "The large blue windbreaker/cover significantly obscures the rider's body and the scooter's structure, creating an unusual appearance (open set) and partial occlusion that complicates classification and trajectory prediction for this oncoming VRU.",
+        "review_confidence": "confirmed"
+      },
+      "area": "front_left",
+      "anchor_terms": [
+        "scooter rider with blue windbreaker",
+        "scooter",
+        "rider",
+        "person"
+      ],
+      "state_terms": [
+        "riding a scooter with a large blue cover, facing towards the camera"
+      ],
+      "cue_terms": [
+        "blue cover",
+        "helmet",
+        "scooter"
+      ],
+      "entity_terms": [
+        "scooter",
+        "rider",
+        "person"
+      ],
+      "element_evidence": {
+        "area": "front_left",
+        "anchor_terms": [
+          "scooter rider with blue windbreaker",
+          "scooter",
+          "rider",
+          "person"
+        ],
+        "state_terms": [
+          "riding a scooter with a large blue cover, facing towards the camera"
+        ],
+        "cue_terms": [
+          "blue cover",
+          "helmet",
+          "scooter"
+        ],
+        "entity_terms": [
+          "scooter",
+          "rider",
+          "person"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "The large blue windbreaker/cover significantly obscures the rider's body and the scooter's structure, creating an unusual appearance (open set) and partial occlusion that complicates classification and trajectory prediction for this oncoming VRU."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "The large blue windbreaker/cover significantly obscures the rider's body and the scooter's structure, creating an unusual appearance (open set) and partial occlusion that complicates classification and trajectory prediction for this oncoming VRU."
+    },
+    {
+      "evidence_id": "W1_E003",
+      "source_ref": "image_direct_W1_E003",
+      "source_bucket": "direct_image",
+      "region": "front_center",
+      "raw_visual_claim": "A yellow dashed lane marking is visible on the road surface.",
+      "functional_entity_class": "road_structure",
+      "open_world_label": "yellow dashed lane marking",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "lane_cue_weakness"
+      ],
+      "driving_relevance": "critical",
+      "affected_driving_question_candidates": [
+        "road_structure_boundary"
+      ],
+      "confidence_label": "probable",
+      "w1_visual_evidence": {
+        "visible_anchor": "yellow dashed lane marking",
+        "visible_state": "visible on the road surface, partially to the left of the black sedan",
+        "visual_cues": [
+          "yellow line",
+          "dashed line",
+          "road marking"
+        ],
+        "object_terms": [
+          "lane marking",
+          "road surface"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E003",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "road_structure",
+        "open_world_label": "yellow dashed lane marking",
+        "visual_state": "clear",
+        "candidate_mechanisms": [
+          "lane_cue_weakness"
+        ],
+        "candidate_functions": [
+          "road_structure_boundary"
+        ],
+        "driving_relevance": "critical",
+        "visual_trigger_reason": "The yellow dashed lane marking is visible but appears as a single isolated dash in the foreground on the dark asphalt patch, representing a weak lane cue that may be insufficient for robust lane keeping or boundary detection.",
+        "review_confidence": "probable"
+      },
+      "area": "front_center",
+      "anchor_terms": [
+        "yellow dashed lane marking",
+        "lane marking",
+        "road surface"
+      ],
+      "state_terms": [
+        "visible on the road surface, partially to the left of the black sedan"
+      ],
+      "cue_terms": [
+        "yellow line",
+        "dashed line",
+        "road marking"
+      ],
+      "entity_terms": [
+        "lane marking",
+        "road surface"
+      ],
+      "element_evidence": {
+        "area": "front_center",
+        "anchor_terms": [
+          "yellow dashed lane marking",
+          "lane marking",
+          "road surface"
+        ],
+        "state_terms": [
+          "visible on the road surface, partially to the left of the black sedan"
+        ],
+        "cue_terms": [
+          "yellow line",
+          "dashed line",
+          "road marking"
+        ],
+        "entity_terms": [
+          "lane marking",
+          "road surface"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "The yellow dashed lane marking is visible but appears as a single isolated dash in the foreground on the dark asphalt patch, representing a weak lane cue that may be insufficient for robust lane keeping or boundary detection."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "The yellow dashed lane marking is visible but appears as a single isolated dash in the foreground on the dark asphalt patch, representing a weak lane cue that may be insufficient for robust lane keeping or boundary detection."
+    },
+    {
+      "evidence_id": "W1_E004",
+      "source_ref": "image_direct_W1_E004",
+      "source_bucket": "direct_image",
+      "region": "left_roadside",
+      "raw_visual_claim": "Several cars are parked along the left roadside.",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "row of parked cars",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "roadside_screening"
+      ],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [
+        "free_space_occupancy",
+        "observability"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "row of parked cars",
+        "visible_state": "parked along the left curb, including white and grey sedans",
+        "visual_cues": [
+          "parked cars",
+          "white car",
+          "grey car"
+        ],
+        "object_terms": [
+          "cars",
+          "vehicles"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E004",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "vehicle",
+        "open_world_label": "row of parked cars",
+        "visual_state": "clear",
+        "candidate_mechanisms": [
+          "roadside_screening"
+        ],
+        "candidate_functions": [
+          "free_space_occupancy",
+          "observability"
+        ],
+        "driving_relevance": "supportive",
+        "visual_trigger_reason": "The row of parked cars along the left curb screens the sidewalk and curb area, potentially hiding pedestrians or other hazards emerging from the roadside.",
+        "review_confidence": "confirmed"
+      },
+      "area": "left_roadside",
+      "anchor_terms": [
+        "row of parked cars",
+        "cars",
+        "vehicles"
+      ],
+      "state_terms": [
+        "parked along the left curb, including white and grey sedans"
+      ],
+      "cue_terms": [
+        "parked cars",
+        "white car",
+        "grey car"
+      ],
+      "entity_terms": [
+        "cars",
+        "vehicles"
+      ],
+      "element_evidence": {
+        "area": "left_roadside",
+        "anchor_terms": [
+          "row of parked cars",
+          "cars",
+          "vehicles"
+        ],
+        "state_terms": [
+          "parked along the left curb, including white and grey sedans"
+        ],
+        "cue_terms": [
+          "parked cars",
+          "white car",
+          "grey car"
+        ],
+        "entity_terms": [
+          "cars",
+          "vehicles"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "The row of parked cars along the left curb screens the sidewalk and curb area, potentially hiding pedestrians or other hazards emerging from the roadside."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "The row of parked cars along the left curb screens the sidewalk and curb area, potentially hiding pedestrians or other hazards emerging from the roadside."
+    },
+    {
+      "evidence_id": "W1_E005",
+      "source_ref": "image_direct_W1_E005",
+      "source_bucket": "direct_image",
+      "region": "left_roadside",
+      "raw_visual_claim": "Blue and yellow shared bicycles are parked on the left sidewalk.",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "shared bicycles",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "context_only",
+      "affected_driving_question_candidates": [],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "shared bicycles",
+        "visible_state": "parked on the sidewalk area, blue and yellow colors",
+        "visual_cues": [
+          "bicycles",
+          "blue bikes",
+          "yellow bikes"
+        ],
+        "object_terms": [
+          "bicycles"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E005",
+        "tc_eligibility": "audit_only",
+        "functional_entity_class": "vehicle",
+        "open_world_label": "shared bicycles",
+        "visual_state": "clear",
+        "candidate_mechanisms": [],
+        "candidate_functions": [],
+        "driving_relevance": "context_only",
+        "visual_trigger_reason": "The shared bicycles are parked on the sidewalk. While they add visual clutter, they are static and do not directly screen critical road boundaries or driving cues in a way that generates a specific SOTIF trigger.",
+        "review_confidence": "confirmed"
+      },
+      "area": "left_roadside",
+      "anchor_terms": [
+        "shared bicycles",
+        "bicycles"
+      ],
+      "state_terms": [
+        "parked on the sidewalk area, blue and yellow colors"
+      ],
+      "cue_terms": [
+        "bicycles",
+        "blue bikes",
+        "yellow bikes"
+      ],
+      "entity_terms": [
+        "bicycles"
+      ],
+      "element_evidence": {
+        "area": "left_roadside",
+        "anchor_terms": [
+          "shared bicycles",
+          "bicycles"
+        ],
+        "state_terms": [
+          "parked on the sidewalk area, blue and yellow colors"
+        ],
+        "cue_terms": [
+          "bicycles",
+          "blue bikes",
+          "yellow bikes"
+        ],
+        "entity_terms": [
+          "bicycles"
+        ]
+      },
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "The shared bicycles are parked on the sidewalk. While they add visual clutter, they are static and do not directly screen critical road boundaries or driving cues in a way that generates a specific SOTIF trigger."
+      ],
+      "eligible_for_tc": false,
+      "eligibility_reason": "The shared bicycles are parked on the sidewalk. While they add visual clutter, they are static and do not directly screen critical road boundaries or driving cues in a way that generates a specific SOTIF trigger."
+    },
+    {
+      "evidence_id": "W1_E006",
+      "source_ref": "image_direct_W1_E006",
+      "source_bucket": "direct_image",
+      "region": "right_roadside",
+      "raw_visual_claim": "A red sedan is parked along the right roadside.",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "red sedan",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "roadside_screening"
+      ],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [
+        "free_space_occupancy",
+        "observability"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "red sedan",
+        "visible_state": "parked along the right curb, rear view visible",
+        "visual_cues": [
+          "red car",
+          "parked",
+          "taillights"
+        ],
+        "object_terms": [
+          "sedan",
+          "car"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E006",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "vehicle",
+        "open_world_label": "red sedan",
+        "visual_state": "clear",
+        "candidate_mechanisms": [
+          "roadside_screening"
+        ],
+        "candidate_functions": [
+          "free_space_occupancy",
+          "observability"
+        ],
+        "driving_relevance": "supportive",
+        "visual_trigger_reason": "The parked red sedan on the right screens the immediate curb and sidewalk area, creating a potential occlusion zone for pedestrians or cyclists entering the road.",
+        "review_confidence": "confirmed"
+      },
+      "area": "right_roadside",
+      "anchor_terms": [
+        "red sedan",
+        "sedan",
+        "car"
+      ],
+      "state_terms": [
+        "parked along the right curb, rear view visible"
+      ],
+      "cue_terms": [
+        "red car",
+        "parked",
+        "taillights"
+      ],
+      "entity_terms": [
+        "sedan",
+        "car"
+      ],
+      "element_evidence": {
+        "area": "right_roadside",
+        "anchor_terms": [
+          "red sedan",
+          "sedan",
+          "car"
+        ],
+        "state_terms": [
+          "parked along the right curb, rear view visible"
+        ],
+        "cue_terms": [
+          "red car",
+          "parked",
+          "taillights"
+        ],
+        "entity_terms": [
+          "sedan",
+          "car"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "The parked red sedan on the right screens the immediate curb and sidewalk area, creating a potential occlusion zone for pedestrians or cyclists entering the road."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "The parked red sedan on the right screens the immediate curb and sidewalk area, creating a potential occlusion zone for pedestrians or cyclists entering the road."
+    },
+    {
+      "evidence_id": "W1_E007",
+      "source_ref": "image_direct_W1_E007",
+      "source_bucket": "direct_image",
+      "region": "right_roadside",
+      "raw_visual_claim": "A blue parking sign is visible on the right roadside.",
+      "functional_entity_class": "traffic_control",
+      "open_world_label": "blue parking sign",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "context_only",
+      "affected_driving_question_candidates": [],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "blue parking sign",
+        "visible_state": "vertical sign with white 'P' symbol on a blue background",
+        "visual_cues": [
+          "blue sign",
+          "P symbol",
+          "parking sign"
+        ],
+        "object_terms": [
+          "traffic sign",
+          "parking sign"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E007",
+        "tc_eligibility": "audit_only",
+        "functional_entity_class": "traffic_control",
+        "open_world_label": "blue parking sign",
+        "visual_state": "clear",
+        "candidate_mechanisms": [],
+        "candidate_functions": [],
+        "driving_relevance": "context_only",
+        "visual_trigger_reason": "The parking sign is clearly visible and legible. It provides context about parking regulations but does not present a perception ambiguity or trigger condition for immediate driving maneuvers.",
+        "review_confidence": "confirmed"
+      },
+      "area": "right_roadside",
+      "anchor_terms": [
+        "blue parking sign",
+        "traffic sign",
+        "parking sign"
+      ],
+      "state_terms": [
+        "vertical sign with white 'P' symbol on a blue background"
+      ],
+      "cue_terms": [
+        "blue sign",
+        "P symbol",
+        "parking sign"
+      ],
+      "entity_terms": [
+        "traffic sign",
+        "parking sign"
+      ],
+      "element_evidence": {
+        "area": "right_roadside",
+        "anchor_terms": [
+          "blue parking sign",
+          "traffic sign",
+          "parking sign"
+        ],
+        "state_terms": [
+          "vertical sign with white 'P' symbol on a blue background"
+        ],
+        "cue_terms": [
+          "blue sign",
+          "P symbol",
+          "parking sign"
+        ],
+        "entity_terms": [
+          "traffic sign",
+          "parking sign"
+        ]
+      },
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "The parking sign is clearly visible and legible. It provides context about parking regulations but does not present a perception ambiguity or trigger condition for immediate driving maneuvers."
+      ],
+      "eligible_for_tc": false,
+      "eligibility_reason": "The parking sign is clearly visible and legible. It provides context about parking regulations but does not present a perception ambiguity or trigger condition for immediate driving maneuvers."
+    },
+    {
+      "evidence_id": "W1_E008",
+      "source_ref": "image_direct_W1_E008",
+      "source_bucket": "direct_image",
+      "region": "far_ahead",
+      "raw_visual_claim": "A motorcycle rider is visible further down the road in the center lane.",
+      "functional_entity_class": "vru",
+      "open_world_label": "motorcycle rider",
+      "visual_state": "low_detail",
+      "degradation_mechanisms": [
+        "far_distance",
+        "small_object"
+      ],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [
+        "observability",
+        "classification"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "motorcycle rider",
+        "visible_state": "riding away in the distance, wearing a yellow helmet",
+        "visual_cues": [
+          "motorcycle",
+          "rider",
+          "yellow helmet"
+        ],
+        "object_terms": [
+          "motorcycle",
+          "rider"
+        ],
+        "confidence": "medium"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E008",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "vru",
+        "open_world_label": "motorcycle rider",
+        "visual_state": "low_detail",
+        "candidate_mechanisms": [
+          "far_distance",
+          "small_object"
+        ],
+        "candidate_functions": [
+          "observability",
+          "classification"
+        ],
+        "driving_relevance": "supportive",
+        "visual_trigger_reason": "The motorcycle rider is far ahead and appears small, reducing detail and making classification and precise trajectory estimation challenging due to distance.",
+        "review_confidence": "confirmed"
+      },
+      "area": "far_ahead",
+      "anchor_terms": [
+        "motorcycle rider",
+        "motorcycle",
+        "rider"
+      ],
+      "state_terms": [
+        "riding away in the distance, wearing a yellow helmet"
+      ],
+      "cue_terms": [
+        "motorcycle",
+        "rider",
+        "yellow helmet"
+      ],
+      "entity_terms": [
+        "motorcycle",
+        "rider"
+      ],
+      "element_evidence": {
+        "area": "far_ahead",
+        "anchor_terms": [
+          "motorcycle rider",
+          "motorcycle",
+          "rider"
+        ],
+        "state_terms": [
+          "riding away in the distance, wearing a yellow helmet"
+        ],
+        "cue_terms": [
+          "motorcycle",
+          "rider",
+          "yellow helmet"
+        ],
+        "entity_terms": [
+          "motorcycle",
+          "rider"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "The motorcycle rider is far ahead and appears small, reducing detail and making classification and precise trajectory estimation challenging due to distance."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "The motorcycle rider is far ahead and appears small, reducing detail and making classification and precise trajectory estimation challenging due to distance."
+    },
+    {
+      "evidence_id": "W1_E009",
+      "source_ref": "image_direct_W1_E009",
+      "source_bucket": "direct_image",
+      "region": "global_scene",
+      "raw_visual_claim": "Trees with autumn foliage line both sides of the street.",
+      "functional_entity_class": "background_artifact",
+      "open_world_label": "trees lining the street",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "context_only",
+      "affected_driving_question_candidates": [],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "trees lining the street",
+        "visible_state": "trees with autumn foliage (brown/orange/green) lining both sides of the road",
+        "visual_cues": [
+          "trees",
+          "autumn leaves",
+          "street trees"
+        ],
+        "object_terms": [
+          "trees",
+          "vegetation"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E009",
+        "tc_eligibility": "audit_only",
+        "functional_entity_class": "background_artifact",
+        "open_world_label": "trees lining the street",
+        "visual_state": "clear",
+        "candidate_mechanisms": [],
+        "candidate_functions": [],
+        "driving_relevance": "context_only",
+        "visual_trigger_reason": "The trees line the street and create a visual tunnel, but they are standard roadside vegetation. While they screen buildings, they do not critically obscure road boundaries or traffic cues in a way that constitutes a specific SOTIF trigger.",
+        "review_confidence": "confirmed"
+      },
+      "area": "global_scene",
+      "anchor_terms": [
+        "trees lining the street",
+        "trees",
+        "vegetation"
+      ],
+      "state_terms": [
+        "trees with autumn foliage (brown/orange/green) lining both sides of the road"
+      ],
+      "cue_terms": [
+        "trees",
+        "autumn leaves",
+        "street trees"
+      ],
+      "entity_terms": [
+        "trees",
+        "vegetation"
+      ],
+      "element_evidence": {
+        "area": "global_scene",
+        "anchor_terms": [
+          "trees lining the street",
+          "trees",
+          "vegetation"
+        ],
+        "state_terms": [
+          "trees with autumn foliage (brown/orange/green) lining both sides of the road"
+        ],
+        "cue_terms": [
+          "trees",
+          "autumn leaves",
+          "street trees"
+        ],
+        "entity_terms": [
+          "trees",
+          "vegetation"
+        ]
+      },
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "The trees line the street and create a visual tunnel, but they are standard roadside vegetation. While they screen buildings, they do not critically obscure road boundaries or traffic cues in a way that constitutes a specific SOTIF trigger."
+      ],
+      "eligible_for_tc": false,
+      "eligibility_reason": "The trees line the street and create a visual tunnel, but they are standard roadside vegetation. While they screen buildings, they do not critically obscure road boundaries or traffic cues in a way that constitutes a specific SOTIF trigger."
+    },
+    {
+      "evidence_id": "W1_E010",
+      "source_ref": "image_direct_W1_E010",
+      "source_bucket": "direct_image",
+      "region": "front_center",
+      "raw_visual_claim": "A large dark patch of asphalt is visible on the road surface in the foreground.",
+      "functional_entity_class": "road_structure",
+      "open_world_label": "dark asphalt patch",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "open_set_appearance",
+        "low_contrast"
+      ],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [
+        "visual_quality",
+        "road_structure_boundary"
+      ],
+      "confidence_label": "probable",
+      "w1_visual_evidence": {
+        "visible_anchor": "dark asphalt patch",
+        "visible_state": "large rectangular patch of darker asphalt in the foreground road surface",
+        "visual_cues": [
+          "dark patch",
+          "road repair",
+          "asphalt"
+        ],
+        "object_terms": [
+          "road surface"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E010",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "road_structure",
+        "open_world_label": "dark asphalt patch",
+        "visual_state": "clear",
+        "candidate_mechanisms": [
+          "open_set_appearance",
+          "low_contrast"
+        ],
+        "candidate_functions": [
+          "visual_quality",
+          "road_structure_boundary"
+        ],
+        "driving_relevance": "supportive",
+        "visual_trigger_reason": "The large dark asphalt patch creates an unusual road surface appearance (open set) and may reduce contrast for lane markings or road texture analysis, potentially affecting perception algorithms.",
+        "review_confidence": "probable"
+      },
+      "area": "front_center",
+      "anchor_terms": [
+        "dark asphalt patch",
+        "road surface"
+      ],
+      "state_terms": [
+        "large rectangular patch of darker asphalt in the foreground road surface"
+      ],
+      "cue_terms": [
+        "dark patch",
+        "road repair",
+        "asphalt"
+      ],
+      "entity_terms": [
+        "road surface"
+      ],
+      "element_evidence": {
+        "area": "front_center",
+        "anchor_terms": [
+          "dark asphalt patch",
+          "road surface"
+        ],
+        "state_terms": [
+          "large rectangular patch of darker asphalt in the foreground road surface"
+        ],
+        "cue_terms": [
+          "dark patch",
+          "road repair",
+          "asphalt"
+        ],
+        "entity_terms": [
+          "road surface"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "The large dark asphalt patch creates an unusual road surface appearance (open set) and may reduce contrast for lane markings or road texture analysis, potentially affecting perception algorithms."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "The large dark asphalt patch creates an unusual road surface appearance (open set) and may reduce contrast for lane markings or road texture analysis, potentially affecting perception algorithms."
+    },
+    {
+      "evidence_id": "W1_E011",
+      "source_ref": "image_direct_W1_E011",
+      "source_bucket": "direct_image",
+      "region": "right_roadside",
+      "raw_visual_claim": "A row of cars is parked along the right roadside.",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "row of parked cars",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "roadside_screening"
+      ],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [
+        "free_space_occupancy",
+        "observability"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "row of parked cars",
+        "visible_state": "parked along the right curb, including white SUVs and dark vehicles",
+        "visual_cues": [
+          "parked cars",
+          "SUV",
+          "white car"
+        ],
+        "object_terms": [
+          "cars",
+          "vehicles"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E011",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "vehicle",
+        "open_world_label": "row of parked cars",
+        "visual_state": "clear",
+        "candidate_mechanisms": [
+          "roadside_screening"
+        ],
+        "candidate_functions": [
+          "free_space_occupancy",
+          "observability"
+        ],
+        "driving_relevance": "supportive",
+        "visual_trigger_reason": "The row of parked cars on the right screens the sidewalk and curb, similar to W1_E006, creating occlusion zones for potential hazards.",
+        "review_confidence": "confirmed"
+      },
+      "area": "right_roadside",
+      "anchor_terms": [
+        "row of parked cars",
+        "cars",
+        "vehicles"
+      ],
+      "state_terms": [
+        "parked along the right curb, including white SUVs and dark vehicles"
+      ],
+      "cue_terms": [
+        "parked cars",
+        "SUV",
+        "white car"
+      ],
+      "entity_terms": [
+        "cars",
+        "vehicles"
+      ],
+      "element_evidence": {
+        "area": "right_roadside",
+        "anchor_terms": [
+          "row of parked cars",
+          "cars",
+          "vehicles"
+        ],
+        "state_terms": [
+          "parked along the right curb, including white SUVs and dark vehicles"
+        ],
+        "cue_terms": [
+          "parked cars",
+          "SUV",
+          "white car"
+        ],
+        "entity_terms": [
+          "cars",
+          "vehicles"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "The row of parked cars on the right screens the sidewalk and curb, similar to W1_E006, creating occlusion zones for potential hazards."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "The row of parked cars on the right screens the sidewalk and curb, similar to W1_E006, creating occlusion zones for potential hazards."
+    },
+    {
+      "evidence_id": "W1_E012",
+      "source_ref": "image_direct_W1_E012",
+      "source_bucket": "direct_image",
+      "region": "far_ahead",
+      "raw_visual_claim": "A pedestrian is walking in the distance on the right side of the lane.",
+      "functional_entity_class": "vru",
+      "open_world_label": "pedestrian",
+      "visual_state": "low_detail",
+      "degradation_mechanisms": [
+        "far_distance",
+        "small_object"
+      ],
+      "driving_relevance": "critical",
+      "affected_driving_question_candidates": [
+        "observability",
+        "classification"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "pedestrian",
+        "visible_state": "walking in the distance on the right side of the driving lane",
+        "visual_cues": [
+          "person",
+          "walking"
+        ],
+        "object_terms": [
+          "pedestrian",
+          "person"
+        ],
+        "confidence": "medium"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E012",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "vru",
+        "open_world_label": "pedestrian",
+        "visual_state": "low_detail",
+        "candidate_mechanisms": [
+          "far_distance",
+          "small_object"
+        ],
+        "candidate_functions": [
+          "observability",
+          "classification"
+        ],
+        "driving_relevance": "critical",
+        "visual_trigger_reason": "The pedestrian is walking in the distance on the edge of the driving lane. Due to far distance and small size, detection and classification are challenging, and their position on the road edge is a critical hazard.",
+        "review_confidence": "confirmed"
+      },
+      "area": "far_ahead",
+      "anchor_terms": [
+        "pedestrian",
+        "person"
+      ],
+      "state_terms": [
+        "walking in the distance on the right side of the driving lane"
+      ],
+      "cue_terms": [
+        "person",
+        "walking"
+      ],
+      "entity_terms": [
+        "pedestrian",
+        "person"
+      ],
+      "element_evidence": {
+        "area": "far_ahead",
+        "anchor_terms": [
+          "pedestrian",
+          "person"
+        ],
+        "state_terms": [
+          "walking in the distance on the right side of the driving lane"
+        ],
+        "cue_terms": [
+          "person",
+          "walking"
+        ],
+        "entity_terms": [
+          "pedestrian",
+          "person"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "The pedestrian is walking in the distance on the edge of the driving lane. Due to far distance and small size, detection and classification are challenging, and their position on the road edge is a critical hazard."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "The pedestrian is walking in the distance on the edge of the driving lane. Due to far distance and small size, detection and classification are challenging, and their position on the road edge is a critical hazard."
+    }
+  ],
+  "w1_element_evidence_items": [
+    {
+      "evidence_id": "W1_E001",
+      "area": "front_center",
+      "anchor_terms": [
+        "black sedan",
+        "sedan",
+        "vehicle"
+      ],
+      "state_terms": [
+        "driving away in the center of the lane, rear view visible"
+      ],
+      "cue_terms": [
+        "black car",
+        "taillights",
+        "rear bumper"
+      ],
+      "entity_terms": [
+        "sedan",
+        "vehicle"
+      ]
+    },
+    {
+      "evidence_id": "W1_E002",
+      "area": "front_left",
+      "anchor_terms": [
+        "scooter rider with blue windbreaker",
+        "scooter",
+        "rider",
+        "person"
+      ],
+      "state_terms": [
+        "riding a scooter with a large blue cover, facing towards the camera"
+      ],
+      "cue_terms": [
+        "blue cover",
+        "helmet",
+        "scooter"
+      ],
+      "entity_terms": [
+        "scooter",
+        "rider",
+        "person"
+      ]
+    },
+    {
+      "evidence_id": "W1_E003",
+      "area": "front_center",
+      "anchor_terms": [
+        "yellow dashed lane marking",
+        "lane marking",
+        "road surface"
+      ],
+      "state_terms": [
+        "visible on the road surface, partially to the left of the black sedan"
+      ],
+      "cue_terms": [
+        "yellow line",
+        "dashed line",
+        "road marking"
+      ],
+      "entity_terms": [
+        "lane marking",
+        "road surface"
+      ]
+    },
+    {
+      "evidence_id": "W1_E004",
+      "area": "left_roadside",
+      "anchor_terms": [
+        "row of parked cars",
+        "cars",
+        "vehicles"
+      ],
+      "state_terms": [
+        "parked along the left curb, including white and grey sedans"
+      ],
+      "cue_terms": [
+        "parked cars",
+        "white car",
+        "grey car"
+      ],
+      "entity_terms": [
+        "cars",
+        "vehicles"
+      ]
+    },
+    {
+      "evidence_id": "W1_E005",
+      "area": "left_roadside",
+      "anchor_terms": [
+        "shared bicycles",
+        "bicycles"
+      ],
+      "state_terms": [
+        "parked on the sidewalk area, blue and yellow colors"
+      ],
+      "cue_terms": [
+        "bicycles",
+        "blue bikes",
+        "yellow bikes"
+      ],
+      "entity_terms": [
+        "bicycles"
+      ]
+    },
+    {
+      "evidence_id": "W1_E006",
+      "area": "right_roadside",
+      "anchor_terms": [
+        "red sedan",
+        "sedan",
+        "car"
+      ],
+      "state_terms": [
+        "parked along the right curb, rear view visible"
+      ],
+      "cue_terms": [
+        "red car",
+        "parked",
+        "taillights"
+      ],
+      "entity_terms": [
+        "sedan",
+        "car"
+      ]
+    },
+    {
+      "evidence_id": "W1_E007",
+      "area": "right_roadside",
+      "anchor_terms": [
+        "blue parking sign",
+        "traffic sign",
+        "parking sign"
+      ],
+      "state_terms": [
+        "vertical sign with white 'P' symbol on a blue background"
+      ],
+      "cue_terms": [
+        "blue sign",
+        "P symbol",
+        "parking sign"
+      ],
+      "entity_terms": [
+        "traffic sign",
+        "parking sign"
+      ]
+    },
+    {
+      "evidence_id": "W1_E008",
+      "area": "far_ahead",
+      "anchor_terms": [
+        "motorcycle rider",
+        "motorcycle",
+        "rider"
+      ],
+      "state_terms": [
+        "riding away in the distance, wearing a yellow helmet"
+      ],
+      "cue_terms": [
+        "motorcycle",
+        "rider",
+        "yellow helmet"
+      ],
+      "entity_terms": [
+        "motorcycle",
+        "rider"
+      ]
+    },
+    {
+      "evidence_id": "W1_E009",
+      "area": "global_scene",
+      "anchor_terms": [
+        "trees lining the street",
+        "trees",
+        "vegetation"
+      ],
+      "state_terms": [
+        "trees with autumn foliage (brown/orange/green) lining both sides of the road"
+      ],
+      "cue_terms": [
+        "trees",
+        "autumn leaves",
+        "street trees"
+      ],
+      "entity_terms": [
+        "trees",
+        "vegetation"
+      ]
+    },
+    {
+      "evidence_id": "W1_E010",
+      "area": "front_center",
+      "anchor_terms": [
+        "dark asphalt patch",
+        "road surface"
+      ],
+      "state_terms": [
+        "large rectangular patch of darker asphalt in the foreground road surface"
+      ],
+      "cue_terms": [
+        "dark patch",
+        "road repair",
+        "asphalt"
+      ],
+      "entity_terms": [
+        "road surface"
+      ]
+    },
+    {
+      "evidence_id": "W1_E011",
+      "area": "right_roadside",
+      "anchor_terms": [
+        "row of parked cars",
+        "cars",
+        "vehicles"
+      ],
+      "state_terms": [
+        "parked along the right curb, including white SUVs and dark vehicles"
+      ],
+      "cue_terms": [
+        "parked cars",
+        "SUV",
+        "white car"
+      ],
+      "entity_terms": [
+        "cars",
+        "vehicles"
+      ]
+    },
+    {
+      "evidence_id": "W1_E012",
+      "area": "far_ahead",
+      "anchor_terms": [
+        "pedestrian",
+        "person"
+      ],
+      "state_terms": [
+        "walking in the distance on the right side of the driving lane"
+      ],
+      "cue_terms": [
+        "person",
+        "walking"
+      ],
+      "entity_terms": [
+        "pedestrian",
+        "person"
+      ]
+    }
+  ],
+  "tc_eligible_evidence_items": [
+    {
+      "evidence_id": "W1_E002",
+      "source_ref": "image_direct_W1_E002",
+      "source_bucket": "direct_image",
+      "region": "front_left",
+      "raw_visual_claim": "A person riding a scooter with a blue windbreaker is in the left adjacent area.",
+      "functional_entity_class": "vru",
+      "open_world_label": "scooter rider with blue windbreaker",
+      "visual_state": "occluded",
+      "degradation_mechanisms": [
+        "partial_occlusion",
+        "open_set_appearance"
+      ],
+      "driving_relevance": "critical",
+      "affected_driving_question_candidates": [
+        "classification",
+        "observability"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "scooter rider with blue windbreaker",
+        "visible_state": "riding a scooter with a large blue cover, facing towards the camera",
+        "visual_cues": [
+          "blue cover",
+          "helmet",
+          "scooter"
+        ],
+        "object_terms": [
+          "scooter",
+          "rider",
+          "person"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E002",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "vru",
+        "open_world_label": "scooter rider with blue windbreaker",
+        "visual_state": "occluded",
+        "candidate_mechanisms": [
+          "partial_occlusion",
+          "open_set_appearance"
+        ],
+        "candidate_functions": [
+          "classification",
+          "observability"
+        ],
+        "driving_relevance": "critical",
+        "visual_trigger_reason": "The large blue windbreaker/cover significantly obscures the rider's body and the scooter's structure, creating an unusual appearance (open set) and partial occlusion that complicates classification and trajectory prediction for this oncoming VRU.",
+        "review_confidence": "confirmed"
+      },
+      "area": "front_left",
+      "anchor_terms": [
+        "scooter rider with blue windbreaker",
+        "scooter",
+        "rider",
+        "person"
+      ],
+      "state_terms": [
+        "riding a scooter with a large blue cover, facing towards the camera"
+      ],
+      "cue_terms": [
+        "blue cover",
+        "helmet",
+        "scooter"
+      ],
+      "entity_terms": [
+        "scooter",
+        "rider",
+        "person"
+      ],
+      "element_evidence": {
+        "area": "front_left",
+        "anchor_terms": [
+          "scooter rider with blue windbreaker",
+          "scooter",
+          "rider",
+          "person"
+        ],
+        "state_terms": [
+          "riding a scooter with a large blue cover, facing towards the camera"
+        ],
+        "cue_terms": [
+          "blue cover",
+          "helmet",
+          "scooter"
+        ],
+        "entity_terms": [
+          "scooter",
+          "rider",
+          "person"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "The large blue windbreaker/cover significantly obscures the rider's body and the scooter's structure, creating an unusual appearance (open set) and partial occlusion that complicates classification and trajectory prediction for this oncoming VRU."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "The large blue windbreaker/cover significantly obscures the rider's body and the scooter's structure, creating an unusual appearance (open set) and partial occlusion that complicates classification and trajectory prediction for this oncoming VRU."
+    },
+    {
+      "evidence_id": "W1_E003",
+      "source_ref": "image_direct_W1_E003",
+      "source_bucket": "direct_image",
+      "region": "front_center",
+      "raw_visual_claim": "A yellow dashed lane marking is visible on the road surface.",
+      "functional_entity_class": "road_structure",
+      "open_world_label": "yellow dashed lane marking",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "lane_cue_weakness"
+      ],
+      "driving_relevance": "critical",
+      "affected_driving_question_candidates": [
+        "road_structure_boundary"
+      ],
+      "confidence_label": "probable",
+      "w1_visual_evidence": {
+        "visible_anchor": "yellow dashed lane marking",
+        "visible_state": "visible on the road surface, partially to the left of the black sedan",
+        "visual_cues": [
+          "yellow line",
+          "dashed line",
+          "road marking"
+        ],
+        "object_terms": [
+          "lane marking",
+          "road surface"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E003",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "road_structure",
+        "open_world_label": "yellow dashed lane marking",
+        "visual_state": "clear",
+        "candidate_mechanisms": [
+          "lane_cue_weakness"
+        ],
+        "candidate_functions": [
+          "road_structure_boundary"
+        ],
+        "driving_relevance": "critical",
+        "visual_trigger_reason": "The yellow dashed lane marking is visible but appears as a single isolated dash in the foreground on the dark asphalt patch, representing a weak lane cue that may be insufficient for robust lane keeping or boundary detection.",
+        "review_confidence": "probable"
+      },
+      "area": "front_center",
+      "anchor_terms": [
+        "yellow dashed lane marking",
+        "lane marking",
+        "road surface"
+      ],
+      "state_terms": [
+        "visible on the road surface, partially to the left of the black sedan"
+      ],
+      "cue_terms": [
+        "yellow line",
+        "dashed line",
+        "road marking"
+      ],
+      "entity_terms": [
+        "lane marking",
+        "road surface"
+      ],
+      "element_evidence": {
+        "area": "front_center",
+        "anchor_terms": [
+          "yellow dashed lane marking",
+          "lane marking",
+          "road surface"
+        ],
+        "state_terms": [
+          "visible on the road surface, partially to the left of the black sedan"
+        ],
+        "cue_terms": [
+          "yellow line",
+          "dashed line",
+          "road marking"
+        ],
+        "entity_terms": [
+          "lane marking",
+          "road surface"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "The yellow dashed lane marking is visible but appears as a single isolated dash in the foreground on the dark asphalt patch, representing a weak lane cue that may be insufficient for robust lane keeping or boundary detection."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "The yellow dashed lane marking is visible but appears as a single isolated dash in the foreground on the dark asphalt patch, representing a weak lane cue that may be insufficient for robust lane keeping or boundary detection."
+    },
+    {
+      "evidence_id": "W1_E004",
+      "source_ref": "image_direct_W1_E004",
+      "source_bucket": "direct_image",
+      "region": "left_roadside",
+      "raw_visual_claim": "Several cars are parked along the left roadside.",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "row of parked cars",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "roadside_screening"
+      ],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [
+        "free_space_occupancy",
+        "observability"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "row of parked cars",
+        "visible_state": "parked along the left curb, including white and grey sedans",
+        "visual_cues": [
+          "parked cars",
+          "white car",
+          "grey car"
+        ],
+        "object_terms": [
+          "cars",
+          "vehicles"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E004",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "vehicle",
+        "open_world_label": "row of parked cars",
+        "visual_state": "clear",
+        "candidate_mechanisms": [
+          "roadside_screening"
+        ],
+        "candidate_functions": [
+          "free_space_occupancy",
+          "observability"
+        ],
+        "driving_relevance": "supportive",
+        "visual_trigger_reason": "The row of parked cars along the left curb screens the sidewalk and curb area, potentially hiding pedestrians or other hazards emerging from the roadside.",
+        "review_confidence": "confirmed"
+      },
+      "area": "left_roadside",
+      "anchor_terms": [
+        "row of parked cars",
+        "cars",
+        "vehicles"
+      ],
+      "state_terms": [
+        "parked along the left curb, including white and grey sedans"
+      ],
+      "cue_terms": [
+        "parked cars",
+        "white car",
+        "grey car"
+      ],
+      "entity_terms": [
+        "cars",
+        "vehicles"
+      ],
+      "element_evidence": {
+        "area": "left_roadside",
+        "anchor_terms": [
+          "row of parked cars",
+          "cars",
+          "vehicles"
+        ],
+        "state_terms": [
+          "parked along the left curb, including white and grey sedans"
+        ],
+        "cue_terms": [
+          "parked cars",
+          "white car",
+          "grey car"
+        ],
+        "entity_terms": [
+          "cars",
+          "vehicles"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "The row of parked cars along the left curb screens the sidewalk and curb area, potentially hiding pedestrians or other hazards emerging from the roadside."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "The row of parked cars along the left curb screens the sidewalk and curb area, potentially hiding pedestrians or other hazards emerging from the roadside."
+    },
+    {
+      "evidence_id": "W1_E006",
+      "source_ref": "image_direct_W1_E006",
+      "source_bucket": "direct_image",
+      "region": "right_roadside",
+      "raw_visual_claim": "A red sedan is parked along the right roadside.",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "red sedan",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "roadside_screening"
+      ],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [
+        "free_space_occupancy",
+        "observability"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "red sedan",
+        "visible_state": "parked along the right curb, rear view visible",
+        "visual_cues": [
+          "red car",
+          "parked",
+          "taillights"
+        ],
+        "object_terms": [
+          "sedan",
+          "car"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E006",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "vehicle",
+        "open_world_label": "red sedan",
+        "visual_state": "clear",
+        "candidate_mechanisms": [
+          "roadside_screening"
+        ],
+        "candidate_functions": [
+          "free_space_occupancy",
+          "observability"
+        ],
+        "driving_relevance": "supportive",
+        "visual_trigger_reason": "The parked red sedan on the right screens the immediate curb and sidewalk area, creating a potential occlusion zone for pedestrians or cyclists entering the road.",
+        "review_confidence": "confirmed"
+      },
+      "area": "right_roadside",
+      "anchor_terms": [
+        "red sedan",
+        "sedan",
+        "car"
+      ],
+      "state_terms": [
+        "parked along the right curb, rear view visible"
+      ],
+      "cue_terms": [
+        "red car",
+        "parked",
+        "taillights"
+      ],
+      "entity_terms": [
+        "sedan",
+        "car"
+      ],
+      "element_evidence": {
+        "area": "right_roadside",
+        "anchor_terms": [
+          "red sedan",
+          "sedan",
+          "car"
+        ],
+        "state_terms": [
+          "parked along the right curb, rear view visible"
+        ],
+        "cue_terms": [
+          "red car",
+          "parked",
+          "taillights"
+        ],
+        "entity_terms": [
+          "sedan",
+          "car"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "The parked red sedan on the right screens the immediate curb and sidewalk area, creating a potential occlusion zone for pedestrians or cyclists entering the road."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "The parked red sedan on the right screens the immediate curb and sidewalk area, creating a potential occlusion zone for pedestrians or cyclists entering the road."
+    },
+    {
+      "evidence_id": "W1_E008",
+      "source_ref": "image_direct_W1_E008",
+      "source_bucket": "direct_image",
+      "region": "far_ahead",
+      "raw_visual_claim": "A motorcycle rider is visible further down the road in the center lane.",
+      "functional_entity_class": "vru",
+      "open_world_label": "motorcycle rider",
+      "visual_state": "low_detail",
+      "degradation_mechanisms": [
+        "far_distance",
+        "small_object"
+      ],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [
+        "observability",
+        "classification"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "motorcycle rider",
+        "visible_state": "riding away in the distance, wearing a yellow helmet",
+        "visual_cues": [
+          "motorcycle",
+          "rider",
+          "yellow helmet"
+        ],
+        "object_terms": [
+          "motorcycle",
+          "rider"
+        ],
+        "confidence": "medium"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E008",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "vru",
+        "open_world_label": "motorcycle rider",
+        "visual_state": "low_detail",
+        "candidate_mechanisms": [
+          "far_distance",
+          "small_object"
+        ],
+        "candidate_functions": [
+          "observability",
+          "classification"
+        ],
+        "driving_relevance": "supportive",
+        "visual_trigger_reason": "The motorcycle rider is far ahead and appears small, reducing detail and making classification and precise trajectory estimation challenging due to distance.",
+        "review_confidence": "confirmed"
+      },
+      "area": "far_ahead",
+      "anchor_terms": [
+        "motorcycle rider",
+        "motorcycle",
+        "rider"
+      ],
+      "state_terms": [
+        "riding away in the distance, wearing a yellow helmet"
+      ],
+      "cue_terms": [
+        "motorcycle",
+        "rider",
+        "yellow helmet"
+      ],
+      "entity_terms": [
+        "motorcycle",
+        "rider"
+      ],
+      "element_evidence": {
+        "area": "far_ahead",
+        "anchor_terms": [
+          "motorcycle rider",
+          "motorcycle",
+          "rider"
+        ],
+        "state_terms": [
+          "riding away in the distance, wearing a yellow helmet"
+        ],
+        "cue_terms": [
+          "motorcycle",
+          "rider",
+          "yellow helmet"
+        ],
+        "entity_terms": [
+          "motorcycle",
+          "rider"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "The motorcycle rider is far ahead and appears small, reducing detail and making classification and precise trajectory estimation challenging due to distance."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "The motorcycle rider is far ahead and appears small, reducing detail and making classification and precise trajectory estimation challenging due to distance."
+    },
+    {
+      "evidence_id": "W1_E010",
+      "source_ref": "image_direct_W1_E010",
+      "source_bucket": "direct_image",
+      "region": "front_center",
+      "raw_visual_claim": "A large dark patch of asphalt is visible on the road surface in the foreground.",
+      "functional_entity_class": "road_structure",
+      "open_world_label": "dark asphalt patch",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "open_set_appearance",
+        "low_contrast"
+      ],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [
+        "visual_quality",
+        "road_structure_boundary"
+      ],
+      "confidence_label": "probable",
+      "w1_visual_evidence": {
+        "visible_anchor": "dark asphalt patch",
+        "visible_state": "large rectangular patch of darker asphalt in the foreground road surface",
+        "visual_cues": [
+          "dark patch",
+          "road repair",
+          "asphalt"
+        ],
+        "object_terms": [
+          "road surface"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E010",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "road_structure",
+        "open_world_label": "dark asphalt patch",
+        "visual_state": "clear",
+        "candidate_mechanisms": [
+          "open_set_appearance",
+          "low_contrast"
+        ],
+        "candidate_functions": [
+          "visual_quality",
+          "road_structure_boundary"
+        ],
+        "driving_relevance": "supportive",
+        "visual_trigger_reason": "The large dark asphalt patch creates an unusual road surface appearance (open set) and may reduce contrast for lane markings or road texture analysis, potentially affecting perception algorithms.",
+        "review_confidence": "probable"
+      },
+      "area": "front_center",
+      "anchor_terms": [
+        "dark asphalt patch",
+        "road surface"
+      ],
+      "state_terms": [
+        "large rectangular patch of darker asphalt in the foreground road surface"
+      ],
+      "cue_terms": [
+        "dark patch",
+        "road repair",
+        "asphalt"
+      ],
+      "entity_terms": [
+        "road surface"
+      ],
+      "element_evidence": {
+        "area": "front_center",
+        "anchor_terms": [
+          "dark asphalt patch",
+          "road surface"
+        ],
+        "state_terms": [
+          "large rectangular patch of darker asphalt in the foreground road surface"
+        ],
+        "cue_terms": [
+          "dark patch",
+          "road repair",
+          "asphalt"
+        ],
+        "entity_terms": [
+          "road surface"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "The large dark asphalt patch creates an unusual road surface appearance (open set) and may reduce contrast for lane markings or road texture analysis, potentially affecting perception algorithms."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "The large dark asphalt patch creates an unusual road surface appearance (open set) and may reduce contrast for lane markings or road texture analysis, potentially affecting perception algorithms."
+    },
+    {
+      "evidence_id": "W1_E011",
+      "source_ref": "image_direct_W1_E011",
+      "source_bucket": "direct_image",
+      "region": "right_roadside",
+      "raw_visual_claim": "A row of cars is parked along the right roadside.",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "row of parked cars",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "roadside_screening"
+      ],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [
+        "free_space_occupancy",
+        "observability"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "row of parked cars",
+        "visible_state": "parked along the right curb, including white SUVs and dark vehicles",
+        "visual_cues": [
+          "parked cars",
+          "SUV",
+          "white car"
+        ],
+        "object_terms": [
+          "cars",
+          "vehicles"
+        ],
+        "confidence": "high"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E011",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "vehicle",
+        "open_world_label": "row of parked cars",
+        "visual_state": "clear",
+        "candidate_mechanisms": [
+          "roadside_screening"
+        ],
+        "candidate_functions": [
+          "free_space_occupancy",
+          "observability"
+        ],
+        "driving_relevance": "supportive",
+        "visual_trigger_reason": "The row of parked cars on the right screens the sidewalk and curb, similar to W1_E006, creating occlusion zones for potential hazards.",
+        "review_confidence": "confirmed"
+      },
+      "area": "right_roadside",
+      "anchor_terms": [
+        "row of parked cars",
+        "cars",
+        "vehicles"
+      ],
+      "state_terms": [
+        "parked along the right curb, including white SUVs and dark vehicles"
+      ],
+      "cue_terms": [
+        "parked cars",
+        "SUV",
+        "white car"
+      ],
+      "entity_terms": [
+        "cars",
+        "vehicles"
+      ],
+      "element_evidence": {
+        "area": "right_roadside",
+        "anchor_terms": [
+          "row of parked cars",
+          "cars",
+          "vehicles"
+        ],
+        "state_terms": [
+          "parked along the right curb, including white SUVs and dark vehicles"
+        ],
+        "cue_terms": [
+          "parked cars",
+          "SUV",
+          "white car"
+        ],
+        "entity_terms": [
+          "cars",
+          "vehicles"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "The row of parked cars on the right screens the sidewalk and curb, similar to W1_E006, creating occlusion zones for potential hazards."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "The row of parked cars on the right screens the sidewalk and curb, similar to W1_E006, creating occlusion zones for potential hazards."
+    },
+    {
+      "evidence_id": "W1_E012",
+      "source_ref": "image_direct_W1_E012",
+      "source_bucket": "direct_image",
+      "region": "far_ahead",
+      "raw_visual_claim": "A pedestrian is walking in the distance on the right side of the lane.",
+      "functional_entity_class": "vru",
+      "open_world_label": "pedestrian",
+      "visual_state": "low_detail",
+      "degradation_mechanisms": [
+        "far_distance",
+        "small_object"
+      ],
+      "driving_relevance": "critical",
+      "affected_driving_question_candidates": [
+        "observability",
+        "classification"
+      ],
+      "confidence_label": "confirmed",
+      "w1_visual_evidence": {
+        "visible_anchor": "pedestrian",
+        "visible_state": "walking in the distance on the right side of the driving lane",
+        "visual_cues": [
+          "person",
+          "walking"
+        ],
+        "object_terms": [
+          "pedestrian",
+          "person"
+        ],
+        "confidence": "medium"
+      },
+      "w1_tc_eligibility_review": {
+        "evidence_id": "W1_E012",
+        "tc_eligibility": "eligible",
+        "functional_entity_class": "vru",
+        "open_world_label": "pedestrian",
+        "visual_state": "low_detail",
+        "candidate_mechanisms": [
+          "far_distance",
+          "small_object"
+        ],
+        "candidate_functions": [
+          "observability",
+          "classification"
+        ],
+        "driving_relevance": "critical",
+        "visual_trigger_reason": "The pedestrian is walking in the distance on the edge of the driving lane. Due to far distance and small size, detection and classification are challenging, and their position on the road edge is a critical hazard.",
+        "review_confidence": "confirmed"
+      },
+      "area": "far_ahead",
+      "anchor_terms": [
+        "pedestrian",
+        "person"
+      ],
+      "state_terms": [
+        "walking in the distance on the right side of the driving lane"
+      ],
+      "cue_terms": [
+        "person",
+        "walking"
+      ],
+      "entity_terms": [
+        "pedestrian",
+        "person"
+      ],
+      "element_evidence": {
+        "area": "far_ahead",
+        "anchor_terms": [
+          "pedestrian",
+          "person"
+        ],
+        "state_terms": [
+          "walking in the distance on the right side of the driving lane"
+        ],
+        "cue_terms": [
+          "person",
+          "walking"
+        ],
+        "entity_terms": [
+          "pedestrian",
+          "person"
+        ]
+      },
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "The pedestrian is walking in the distance on the edge of the driving lane. Due to far distance and small size, detection and classification are challenging, and their position on the road edge is a critical hazard."
+      ],
+      "eligible_for_tc": true,
+      "eligibility_reason": "The pedestrian is walking in the distance on the edge of the driving lane. Due to far distance and small size, detection and classification are challenging, and their position on the road edge is a critical hazard."
+    }
+  ],
+  "w1_admissibility_audit": [
+    {
+      "evidence_id": "W1_E001",
+      "source_ref": "image_direct_W1_E001",
+      "region": "front_center",
+      "functional_entity_class": "vehicle",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "critical",
+      "affected_driving_question_candidates": [],
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "The black sedan is the primary lead vehicle and is clearly visible. While critical for driving, it does not present a specific perception-limiting condition like occlusion or low contrast in itself."
+      ],
+      "eligible_for_tc": false
+    },
+    {
+      "evidence_id": "W1_E002",
+      "source_ref": "image_direct_W1_E002",
+      "region": "front_left",
+      "functional_entity_class": "vru",
+      "visual_state": "occluded",
+      "degradation_mechanisms": [
+        "partial_occlusion",
+        "open_set_appearance"
+      ],
+      "driving_relevance": "critical",
+      "affected_driving_question_candidates": [
+        "classification",
+        "observability"
+      ],
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "The large blue windbreaker/cover significantly obscures the rider's body and the scooter's structure, creating an unusual appearance (open set) and partial occlusion that complicates classification and trajectory prediction for this oncoming VRU."
+      ],
+      "eligible_for_tc": true
+    },
+    {
+      "evidence_id": "W1_E003",
+      "source_ref": "image_direct_W1_E003",
+      "region": "front_center",
+      "functional_entity_class": "road_structure",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "lane_cue_weakness"
+      ],
+      "driving_relevance": "critical",
+      "affected_driving_question_candidates": [
+        "road_structure_boundary"
+      ],
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "The yellow dashed lane marking is visible but appears as a single isolated dash in the foreground on the dark asphalt patch, representing a weak lane cue that may be insufficient for robust lane keeping or boundary detection."
+      ],
+      "eligible_for_tc": true
+    },
+    {
+      "evidence_id": "W1_E004",
+      "source_ref": "image_direct_W1_E004",
+      "region": "left_roadside",
+      "functional_entity_class": "vehicle",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "roadside_screening"
+      ],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [
+        "free_space_occupancy",
+        "observability"
+      ],
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "The row of parked cars along the left curb screens the sidewalk and curb area, potentially hiding pedestrians or other hazards emerging from the roadside."
+      ],
+      "eligible_for_tc": true
+    },
+    {
+      "evidence_id": "W1_E005",
+      "source_ref": "image_direct_W1_E005",
+      "region": "left_roadside",
+      "functional_entity_class": "vehicle",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "context_only",
+      "affected_driving_question_candidates": [],
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "The shared bicycles are parked on the sidewalk. While they add visual clutter, they are static and do not directly screen critical road boundaries or driving cues in a way that generates a specific SOTIF trigger."
+      ],
+      "eligible_for_tc": false
+    },
+    {
+      "evidence_id": "W1_E006",
+      "source_ref": "image_direct_W1_E006",
+      "region": "right_roadside",
+      "functional_entity_class": "vehicle",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "roadside_screening"
+      ],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [
+        "free_space_occupancy",
+        "observability"
+      ],
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "The parked red sedan on the right screens the immediate curb and sidewalk area, creating a potential occlusion zone for pedestrians or cyclists entering the road."
+      ],
+      "eligible_for_tc": true
+    },
+    {
+      "evidence_id": "W1_E007",
+      "source_ref": "image_direct_W1_E007",
+      "region": "right_roadside",
+      "functional_entity_class": "traffic_control",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "context_only",
+      "affected_driving_question_candidates": [],
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "The parking sign is clearly visible and legible. It provides context about parking regulations but does not present a perception ambiguity or trigger condition for immediate driving maneuvers."
+      ],
+      "eligible_for_tc": false
+    },
+    {
+      "evidence_id": "W1_E008",
+      "source_ref": "image_direct_W1_E008",
+      "region": "far_ahead",
+      "functional_entity_class": "vru",
+      "visual_state": "low_detail",
+      "degradation_mechanisms": [
+        "far_distance",
+        "small_object"
+      ],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [
+        "observability",
+        "classification"
+      ],
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "The motorcycle rider is far ahead and appears small, reducing detail and making classification and precise trajectory estimation challenging due to distance."
+      ],
+      "eligible_for_tc": true
+    },
+    {
+      "evidence_id": "W1_E009",
+      "source_ref": "image_direct_W1_E009",
+      "region": "global_scene",
+      "functional_entity_class": "background_artifact",
+      "visual_state": "clear",
+      "degradation_mechanisms": [],
+      "driving_relevance": "context_only",
+      "affected_driving_question_candidates": [],
+      "w1_admissibility": "audit_only",
+      "w1_admissibility_reasons": [
+        "The trees line the street and create a visual tunnel, but they are standard roadside vegetation. While they screen buildings, they do not critically obscure road boundaries or traffic cues in a way that constitutes a specific SOTIF trigger."
+      ],
+      "eligible_for_tc": false
+    },
+    {
+      "evidence_id": "W1_E010",
+      "source_ref": "image_direct_W1_E010",
+      "region": "front_center",
+      "functional_entity_class": "road_structure",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "open_set_appearance",
+        "low_contrast"
+      ],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [
+        "visual_quality",
+        "road_structure_boundary"
+      ],
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "The large dark asphalt patch creates an unusual road surface appearance (open set) and may reduce contrast for lane markings or road texture analysis, potentially affecting perception algorithms."
+      ],
+      "eligible_for_tc": true
+    },
+    {
+      "evidence_id": "W1_E011",
+      "source_ref": "image_direct_W1_E011",
+      "region": "right_roadside",
+      "functional_entity_class": "vehicle",
+      "visual_state": "clear",
+      "degradation_mechanisms": [
+        "roadside_screening"
+      ],
+      "driving_relevance": "supportive",
+      "affected_driving_question_candidates": [
+        "free_space_occupancy",
+        "observability"
+      ],
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "The row of parked cars on the right screens the sidewalk and curb, similar to W1_E006, creating occlusion zones for potential hazards."
+      ],
+      "eligible_for_tc": true
+    },
+    {
+      "evidence_id": "W1_E012",
+      "source_ref": "image_direct_W1_E012",
+      "region": "far_ahead",
+      "functional_entity_class": "vru",
+      "visual_state": "low_detail",
+      "degradation_mechanisms": [
+        "far_distance",
+        "small_object"
+      ],
+      "driving_relevance": "critical",
+      "affected_driving_question_candidates": [
+        "observability",
+        "classification"
+      ],
+      "w1_admissibility": "admissible",
+      "w1_admissibility_reasons": [
+        "The pedestrian is walking in the distance on the edge of the driving lane. Due to far distance and small size, detection and classification are challenging, and their position on the road edge is a critical hazard."
+      ],
+      "eligible_for_tc": true
+    }
+  ],
+  "ledger_meta": {
+    "num_evidence": 12,
+    "num_tc_eligible": 8,
+    "num_context_only": 3,
+    "w1_admissibility_distribution": {
+      "audit_only": 4,
+      "admissible": 8
+    },
+    "created_at_unix": 1781515959.2549841,
+    "source": "direct_vlm_w1_evidence_ledger",
+    "primary_source": "image",
+    "legacy_python_semantic_conversion": false,
+    "w1_output_policy": "pure_visual_w1_plus_llm_tc_eligibility_review",
+    "w1_evidence_items_compat_alias": "reviewed_w1_trace_items",
+    "validation": {
+      "valid": true,
+      "issues": [],
+      "item_issues": [],
+      "num_items": 12
+    },
+    "eligibility_review_validation": {
+      "valid": true,
+      "issues": [],
+      "item_issues": [],
+      "num_items": 12
+    },
+    "num_generation_attempts": 1,
+    "repair_policy": "llm_retry_only_no_python_semantic_fill",
+    "w1_tc_eligibility_review_source": "llm"
+  }
+}

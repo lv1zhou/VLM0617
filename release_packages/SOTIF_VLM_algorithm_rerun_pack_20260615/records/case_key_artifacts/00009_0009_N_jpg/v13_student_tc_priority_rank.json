@@ -1,0 +1,21 @@
+{
+  "schema_version": "student_tc_priority_rank_v13",
+  "ranked_tcs": [
+    {
+      "tc_id": "TC_01",
+      "student_priority_rank": 1,
+      "student_keep": true,
+      "priority_reason": "Strong SOTIF TC with concrete visible anchors (blue construction signs with speed limit 40 placed in drivable lanes), directly affecting traffic control recognition and free space occupancy, covering both active PLs.",
+      "unique_pl_coverage": [
+        "PL_traffic_control_limitation",
+        "PL_road_structure_limitation"
+      ]
+    }
+  ],
+  "ranking_notes": "Only one active TC provided. TC_01 is strong, covers both active PLs (PL_traffic_control_limitation and PL_road_structure_limitation), and has clear visual anchors suitable for a compact student model.",
+  "ranking_meta": {
+    "source": "llm_student_tc_priority_rank",
+    "num_active_tcs": 1,
+    "num_ranked_tcs": 1
+  }
+}

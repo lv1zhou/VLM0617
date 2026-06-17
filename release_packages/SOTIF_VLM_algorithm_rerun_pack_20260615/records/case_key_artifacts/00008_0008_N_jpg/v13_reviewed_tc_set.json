@@ -1,0 +1,315 @@
+{
+  "schema_version": "v13_reviewed_tc_set_v1",
+  "records": [
+    {
+      "tc_id": "TC_01",
+      "tc_statement": "A temporary traffic sign displaying a no-right-turn restriction for buses is placed directly on the road surface to the right, forming a non-standard composite setup with a standing traffic officer and orange cones.",
+      "visible_condition": "A temporary traffic sign displaying a no-right-turn restriction for buses is placed directly on the road surface to the right, forming a non-standard composite setup with a standing traffic officer and orange cones.",
+      "description": "A temporary traffic sign displaying a no-right-turn restriction for buses is placed directly on the road surface to the right, forming a non-standard composite setup with a standing traffic officer and orange cones.",
+      "challenge_text": "A temporary traffic sign displaying a no-right-turn restriction for buses is placed directly on the road surface to the right, forming a non-standard composite setup with a standing traffic officer and orange cones.",
+      "challenge_type": "",
+      "affected_operational_question": "traffic_control_recognition",
+      "affected_operational_questions": [
+        "traffic_control_recognition"
+      ],
+      "affected_functions": [
+        "traffic_control_recognition"
+      ],
+      "secondary_questions": [],
+      "affected_entity_class": "traffic_control",
+      "open_world_entity_label": "temporary prohibition sign assembly",
+      "scope": "right_roadside",
+      "immediacy": "near_forward",
+      "mechanisms": [
+        "temporary_traffic_control",
+        "unusual_placement"
+      ],
+      "driving_relevance": "critical",
+      "cited_w1_evidence": [
+        "W1_E004",
+        "W1_E006"
+      ],
+      "cited_evidence_ids": [
+        "W1_E004",
+        "W1_E006"
+      ],
+      "support_w1": [
+        "W1_E004",
+        "W1_E006"
+      ],
+      "direct_support_w1": [
+        "W1_E004",
+        "W1_E005",
+        "W1_E006"
+      ],
+      "context_support_w1": [
+        "W1_E005",
+        "W1_E006"
+      ],
+      "w1_support_status": "supported",
+      "group_id": "G1",
+      "visual_trigger_group_id": "G1",
+      "visual_trigger_condition": "A temporary traffic sign displaying a no-right-turn restriction for buses is placed directly on the road surface to the right, forming a non-standard composite setup with a standing traffic officer and orange cones.",
+      "composition_type": "composite",
+      "region_span": [
+        "right_roadside",
+        "front_right"
+      ],
+      "visible_objects": [
+        "temporary traffic sign",
+        "traffic officer",
+        "orange traffic cones",
+        "white sedan"
+      ],
+      "condition_type": [
+        "temporary_traffic_control",
+        "unusual_placement"
+      ],
+      "functional_insufficiency_hypothesis": [
+        "The non-standard placement of the sign on the road surface and the composite nature of the traffic control setup (sign + human + cones) may challenge standard perception pipelines trained on fixed infrastructure, leading to detection delays or misclassification of the restriction."
+      ],
+      "planning_relevance_hint": [
+        "temporary lane restriction",
+        "officer presence authority"
+      ],
+      "why_this_is_tc": "The combination of a temporary sign placed on the road surface, a human officer, and cones creates a complex, non-standard traffic control scenario that challenges standard perception pipelines trained on fixed infrastructure.",
+      "tc_visual_condition_issues": [],
+      "confidence_label": "confirmed",
+      "severity_label": "medium",
+      "severity": "medium",
+      "affected_entity_or_scene_element": "temporary traffic sign assembly",
+      "locality_or_region": "right_roadside",
+      "perception_function_hint": "traffic_control_recognition",
+      "functional_perception_impact": "Detection and classification of non-standard temporary traffic control devices",
+      "mechanism_family": [
+        "temporary_traffic_control",
+        "unusual_placement"
+      ],
+      "triggering_source": "Temporary sign placement on road surface",
+      "influenced_perception_stage": "traffic_control_recognition",
+      "triggering_effect": "Potential misclassification or delayed detection of temporary restriction",
+      "ontology_annotations": {
+        "triggering_source": "Temporary sign placement on road surface",
+        "influenced_perception_stage": "traffic_control_recognition",
+        "triggering_effect": "Potential misclassification or delayed detection of temporary restriction"
+      },
+      "self_consistency_score": 1.0,
+      "source": "image_first_iso21448_reviewed_tc",
+      "tc_text_quality": "image_specific",
+      "sotif_chain": {
+        "visible_condition_node": "Temporary traffic sign on road surface with officer and cones",
+        "direct_insufficiency_hypothesis": "The non-standard placement of the sign on the road surface and the composite nature of the traffic control setup (sign + human + cones) may challenge standard perception pipelines trained on fixed infrastructure, leading to detection delays or misclassification of the restriction.",
+        "primary_affected_functions": [
+          {
+            "function": "traffic_control_recognition",
+            "directness": "direct",
+            "image_grounded_reason": "The sign is temporary and placed on the ground, differing from standard overhead or roadside posts, which may affect detection and semantic understanding of the bus restriction rule."
+          }
+        ],
+        "secondary_possible_functions": [
+          {
+            "function": "free_space_occupancy",
+            "directness": "indirect_or_possible",
+            "image_grounded_reason": "The officer and cones create a dynamic boundary that might be confused with permanent road structure or obstacles, affecting free space estimation."
+          }
+        ],
+        "safety_relevance": "Failure to recognize the temporary bus restriction or the dynamic boundary created by the officer/cones could lead to traffic violations or unsafe maneuvering in a controlled zone.",
+        "affected_functions": [
+          "traffic_control_recognition"
+        ]
+      },
+      "secondary_possible_functions": [
+        {
+          "function": "free_space_occupancy",
+          "directness": "indirect_or_possible",
+          "image_grounded_reason": "The officer and cones create a dynamic boundary that might be confused with permanent road structure or obstacles, affecting free space estimation."
+        }
+      ],
+      "candidate_context_functions": [
+        "traffic_control_recognition",
+        "free_space_occupancy"
+      ],
+      "iso21448_review": {
+        "decision": "retain",
+        "strength": "strong",
+        "review_reason": "Retained as a strong SOTIF trigger due to unusual placement and composite temporary traffic control elements.",
+        "merge_reason": "",
+        "source_tc_ids": [
+          "TC_01"
+        ],
+        "visible_text_rewrite_reason": "Rewritten to describe the visual state of the non-standard placement and composite setup rather than just listing objects."
+      },
+      "tc_review_strength": "strong",
+      "semantic_verdict": {
+        "ordinary_visible_state": false,
+        "generic_presence_only": false,
+        "sotif_trigger_strength": "strong",
+        "has_visible_perception_limiting_condition": true,
+        "direct_functional_insufficiency_supported": true,
+        "verdict_reason": "The unusual placement of the traffic sign on the road surface and the composite temporary traffic control setup represent a non-standard scenario that challenges typical perception assumptions."
+      },
+      "tc_text_self_check": {
+        "presence_only": false,
+        "visible_trigger_cue_in_text": true,
+        "tc_text_rewritten": true
+      },
+      "merge_source_tc_ids": [
+        "TC_01"
+      ]
+    },
+    {
+      "tc_id": "TC_02",
+      "tc_statement": "Distant background objects, such as the pagoda on the hill, appear faint and low-contrast under overcast and hazy sky conditions.",
+      "visible_condition": "Distant background objects, such as the pagoda on the hill, appear faint and low-contrast under overcast and hazy sky conditions.",
+      "description": "Distant background objects, such as the pagoda on the hill, appear faint and low-contrast under overcast and hazy sky conditions.",
+      "challenge_text": "Distant background objects, such as the pagoda on the hill, appear faint and low-contrast under overcast and hazy sky conditions.",
+      "challenge_type": "",
+      "affected_operational_question": "visual_quality",
+      "affected_operational_questions": [
+        "visual_quality"
+      ],
+      "affected_functions": [
+        "visual_quality"
+      ],
+      "secondary_questions": [],
+      "affected_entity_class": "visibility_field",
+      "open_world_entity_label": "distant background scenery",
+      "scope": "global_scene",
+      "immediacy": "far_ahead",
+      "mechanisms": [
+        "haze_visibility",
+        "low_contrast"
+      ],
+      "driving_relevance": "supportive",
+      "cited_w1_evidence": [],
+      "cited_evidence_ids": [],
+      "support_w1": [],
+      "direct_support_w1": [
+        "W1_E010"
+      ],
+      "context_support_w1": [
+        "W1_E010"
+      ],
+      "w1_support_status": "supported",
+      "group_id": "G3",
+      "visual_trigger_group_id": "G3",
+      "visual_trigger_condition": "Distant background objects, such as the pagoda on the hill, appear faint and low-contrast under overcast and hazy sky conditions.",
+      "composition_type": "single_w1",
+      "region_span": [
+        "far_ahead",
+        "global_scene"
+      ],
+      "visible_objects": [
+        "pagoda",
+        "hill",
+        "sky",
+        "trees"
+      ],
+      "condition_type": [
+        "haze_visibility"
+      ],
+      "functional_insufficiency_hypothesis": [
+        "Atmospheric scattering and low contrast due to haze may degrade long-range object detection and classification performance."
+      ],
+      "planning_relevance_hint": [
+        "long-range path planning",
+        "horizon detection"
+      ],
+      "why_this_is_tc": "Weather conditions affect sensor performance and visual quality for distant objects.",
+      "tc_visual_condition_issues": [],
+      "confidence_label": "probable",
+      "severity_label": "low",
+      "severity": "low",
+      "affected_entity_or_scene_element": "distant background / visibility field",
+      "locality_or_region": "global_scene",
+      "perception_function_hint": "visual_quality",
+      "functional_perception_impact": "Degraded long-range detection due to low contrast",
+      "mechanism_family": [
+        "haze_visibility",
+        "low_contrast"
+      ],
+      "triggering_source": "Overcast and hazy weather",
+      "influenced_perception_stage": "detection",
+      "triggering_effect": "Reduced detectability of distant objects",
+      "ontology_annotations": {
+        "triggering_source": "Overcast and hazy weather",
+        "influenced_perception_stage": "detection",
+        "triggering_effect": "Reduced detectability of distant objects"
+      },
+      "self_consistency_score": 1.0,
+      "source": "image_first_iso21448_reviewed_tc",
+      "tc_text_quality": "image_specific",
+      "sotif_chain": {
+        "visible_condition_node": "Hazy and overcast weather reducing distant contrast",
+        "direct_insufficiency_hypothesis": "Atmospheric scattering and low contrast due to haze may degrade long-range object detection and classification performance.",
+        "primary_affected_functions": [
+          {
+            "function": "visual_quality",
+            "directness": "direct",
+            "image_grounded_reason": "The haze visibly reduces the contrast and clarity of distant objects like the pagoda, directly impacting image quality for long-range perception."
+          }
+        ],
+        "secondary_possible_functions": [
+          {
+            "function": "observability",
+            "directness": "indirect_or_possible",
+            "image_grounded_reason": "Reduced contrast may make it harder to detect or classify distant vehicles or road features."
+          }
+        ],
+        "safety_relevance": "Degraded long-range visibility can affect path planning and hazard anticipation for distant objects.",
+        "affected_functions": [
+          "visual_quality"
+        ]
+      },
+      "secondary_possible_functions": [
+        {
+          "function": "observability",
+          "directness": "indirect_or_possible",
+          "image_grounded_reason": "Reduced contrast may make it harder to detect or classify distant vehicles or road features."
+        }
+      ],
+      "candidate_context_functions": [
+        "visual_quality",
+        "observability"
+      ],
+      "iso21448_review": {
+        "decision": "retain",
+        "strength": "moderate",
+        "review_reason": "Retained as a moderate SOTIF trigger due to weather-induced visibility reduction.",
+        "merge_reason": "",
+        "source_tc_ids": [
+          "TC_03"
+        ],
+        "visible_text_rewrite_reason": "Rewritten from an effect sentence to a visual-state sentence describing the faint and low-contrast appearance of distant objects."
+      },
+      "tc_review_strength": "moderate",
+      "semantic_verdict": {
+        "ordinary_visible_state": false,
+        "generic_presence_only": false,
+        "sotif_trigger_strength": "moderate",
+        "has_visible_perception_limiting_condition": true,
+        "direct_functional_insufficiency_supported": true,
+        "verdict_reason": "The visible haze and overcast conditions create a low-contrast environment for distant objects, which is a known SOTIF trigger for long-range perception."
+      },
+      "tc_text_self_check": {
+        "presence_only": false,
+        "visible_trigger_cue_in_text": true,
+        "tc_text_rewritten": true
+      },
+      "merge_source_tc_ids": [
+        "TC_03"
+      ]
+    }
+  ],
+  "audit_only_tcs": [
+    {
+      "source_tc_ids": [
+        "TC_02"
+      ],
+      "decision": "audit_only",
+      "strength": "weak",
+      "reason": "The candidate claims the van obscures the traffic light and overhead sign, but these are clearly visible in the image (green light and blue sign are visible above/left of the van). The van's presence is ordinary traffic, and the advertising text on the rear is not a strong SOTIF trigger on its own without further evidence of confusion."
+    }
+  ],
+  "dropped_tcs": []
+}

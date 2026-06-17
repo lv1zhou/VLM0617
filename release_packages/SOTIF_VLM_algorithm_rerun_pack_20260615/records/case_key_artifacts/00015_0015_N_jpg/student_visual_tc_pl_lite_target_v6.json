@@ -1,0 +1,56 @@
+{
+  "v": "stc6",
+  "decision": "activate",
+  "ve": [
+    {
+      "id": "E1",
+      "area": "right_roadside",
+      "obj": "Parked scooters and motorcycles; scooters; motorcycles; e-bikes",
+      "cue": "handlebars; wheels; parked"
+    },
+    {
+      "id": "E2",
+      "area": "front_center",
+      "obj": "Three-wheeled cargo vehicle; cargo tricycle; vehicle",
+      "cue": "stacked boxes; blue chassis; rear view"
+    }
+  ],
+  "tc": [
+    {
+      "id": "T1",
+      "ve": [
+        "E1"
+      ],
+      "text": "A row of parked scooters and motorcycles along the right curb partially occludes pedestrians standing nearby, reducing their distinctness against the background clutter.",
+      "func": [
+        "observability",
+        "classification"
+      ]
+    },
+    {
+      "id": "T2",
+      "ve": [
+        "E2"
+      ],
+      "text": "A three-wheeled cargo vehicle with a high stack of cardboard boxes on a blue chassis is driving in the center lane, where the tall cargo load obscures the vehicle's base structure and creates an irregular silhouette.",
+      "func": [
+        "classification",
+        "existence_identity"
+      ]
+    }
+  ],
+  "pl": [
+    {
+      "key": "PL_object_classification_limitation",
+      "tc": [
+        "T2"
+      ]
+    },
+    {
+      "key": "PL_vru_observability_limitation",
+      "tc": [
+        "T1"
+      ]
+    }
+  ]
+}

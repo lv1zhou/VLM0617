@@ -16,6 +16,7 @@ input/downloaded_images/
 # CSV snapshots: keep the release default, ignore ad hoc local CSVs
 *.csv
 !input/export_urls_8.csv
+!release_packages/SOTIF_VLM_algorithm_rerun_pack_20260615/**/*.csv
 
 # Local environments and secrets
 venv/
@@ -26,6 +27,7 @@ venv/
 *.pem
 secrets.*
 .claude/
+.git.local-backup/
 
 # Local working copies and non-release artifacts
 SOTIF_VLM_NEW_PROJECT/
@@ -36,6 +38,12 @@ tools/codex-openpets-bridge.mjs
 tools/start-codex-openpets-bridge.ps1
 tools/stop-codex-openpets-bridge.ps1
 docs/reports/*.docx
+
+# Keep only curated release handoff packages in git.
+release_packages/*
+!release_packages/SOTIF_VLM_algorithm_rerun_pack_20260615/
+!release_packages/SOTIF_VLM_algorithm_rerun_pack_20260615/**
+!release_packages/SOTIF_VLM_algorithm_rerun_pack_20260615.zip
 
 # IDE and OS metadata
 .idea/

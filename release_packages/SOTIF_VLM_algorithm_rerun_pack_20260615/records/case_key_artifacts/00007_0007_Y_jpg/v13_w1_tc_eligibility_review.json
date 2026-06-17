@@ -1,0 +1,221 @@
+{
+  "schema_version": "v13_w1_tc_eligibility_review_v1",
+  "sample_id": "00007_0007_Y_jpg",
+  "records": [
+    {
+      "evidence_id": "W1_E001",
+      "tc_eligibility": "eligible",
+      "functional_entity_class": "road_structure",
+      "open_world_label": "green construction barrier",
+      "visual_state": "clear",
+      "candidate_mechanisms": [
+        "roadside_screening"
+      ],
+      "candidate_functions": [
+        "road_structure_boundary",
+        "free_space_occupancy"
+      ],
+      "driving_relevance": "supportive",
+      "visual_trigger_reason": "The continuous row of green barriers screens the left roadside, defining the road boundary and potentially hiding objects or pedestrians behind it.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E002",
+      "tc_eligibility": "eligible",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "police motorcycle",
+      "visual_state": "clear",
+      "candidate_mechanisms": [
+        "unusual_placement",
+        "partial_occlusion"
+      ],
+      "candidate_functions": [
+        "free_space_occupancy",
+        "observability"
+      ],
+      "driving_relevance": "supportive",
+      "visual_trigger_reason": "The parked police motorcycle occupies the shoulder and partially occludes the barrier and left road edge, creating an unusual static obstacle.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E003",
+      "tc_eligibility": "eligible",
+      "functional_entity_class": "traffic_control",
+      "open_world_label": "green road sign with number 0",
+      "visual_state": "clear",
+      "candidate_mechanisms": [
+        "rule_semantics_ambiguity"
+      ],
+      "candidate_functions": [
+        "traffic_control_recognition"
+      ],
+      "driving_relevance": "supportive",
+      "visual_trigger_reason": "The sign displays '0', which may be ambiguous in meaning (e.g., distance marker, route number) without further context, requiring traffic control recognition.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E004",
+      "tc_eligibility": "audit_only",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "white sedan",
+      "visual_state": "clear",
+      "candidate_mechanisms": [],
+      "candidate_functions": [],
+      "driving_relevance": "critical",
+      "visual_trigger_reason": "Standard lead vehicle, clearly visible. No specific perception-limiting condition is present.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E005",
+      "tc_eligibility": "eligible",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "white SUV",
+      "visual_state": "occluded",
+      "candidate_mechanisms": [
+        "partial_occlusion"
+      ],
+      "candidate_functions": [
+        "existence_identity",
+        "classification"
+      ],
+      "driving_relevance": "supportive",
+      "visual_trigger_reason": "The vehicle is partially occluded by the image boundary, which can affect existence and classification perception.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E006",
+      "tc_eligibility": "audit_only",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "grey sedan",
+      "visual_state": "clear",
+      "candidate_mechanisms": [],
+      "candidate_functions": [],
+      "driving_relevance": "supportive",
+      "visual_trigger_reason": "Standard vehicle in adjacent lane, clearly visible.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E007",
+      "tc_eligibility": "audit_only",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "black SUV",
+      "visual_state": "clear",
+      "candidate_mechanisms": [],
+      "candidate_functions": [],
+      "driving_relevance": "supportive",
+      "visual_trigger_reason": "Standard vehicle ahead, clearly visible.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E008",
+      "tc_eligibility": "eligible",
+      "functional_entity_class": "background_artifact",
+      "open_world_label": "city skyline",
+      "visual_state": "degraded",
+      "candidate_mechanisms": [
+        "haze_visibility",
+        "low_contrast",
+        "far_distance"
+      ],
+      "candidate_functions": [
+        "visual_quality",
+        "observability"
+      ],
+      "driving_relevance": "supportive",
+      "visual_trigger_reason": "The city skyline is visible through haze, indicating reduced long-range visibility and low contrast conditions.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E009",
+      "tc_eligibility": "eligible",
+      "functional_entity_class": "traffic_control",
+      "open_world_label": "overhead gantry with green signs",
+      "visual_state": "degraded",
+      "candidate_mechanisms": [
+        "far_distance",
+        "haze_visibility"
+      ],
+      "candidate_functions": [
+        "traffic_control_recognition",
+        "observability"
+      ],
+      "driving_relevance": "supportive",
+      "visual_trigger_reason": "The overhead gantry and its signs are at a far distance and affected by haze, which can degrade traffic control recognition.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E010",
+      "tc_eligibility": "audit_only",
+      "functional_entity_class": "background_artifact",
+      "open_world_label": "tall red and white tower",
+      "visual_state": "degraded",
+      "candidate_mechanisms": [],
+      "candidate_functions": [],
+      "driving_relevance": "context_only",
+      "visual_trigger_reason": "Background structure visible through haze, provides context for atmospheric conditions but not directly driving-relevant.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E011",
+      "tc_eligibility": "audit_only",
+      "functional_entity_class": "road_structure",
+      "open_world_label": "street light poles",
+      "visual_state": "clear",
+      "candidate_mechanisms": [],
+      "candidate_functions": [],
+      "driving_relevance": "context_only",
+      "visual_trigger_reason": "Standard road infrastructure, clearly visible, provides context but no specific perception-limiting condition.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E012",
+      "tc_eligibility": "audit_only",
+      "functional_entity_class": "road_structure",
+      "open_world_label": "lane markings",
+      "visual_state": "clear",
+      "candidate_mechanisms": [],
+      "candidate_functions": [],
+      "driving_relevance": "critical",
+      "visual_trigger_reason": "Lane markings are clearly visible and critical for lane keeping, but no perception-limiting condition is present.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E013",
+      "tc_eligibility": "eligible",
+      "functional_entity_class": "visibility_field",
+      "open_world_label": "hazy atmosphere",
+      "visual_state": "degraded",
+      "candidate_mechanisms": [
+        "haze",
+        "haze_visibility",
+        "low_contrast"
+      ],
+      "candidate_functions": [
+        "visual_quality",
+        "observability"
+      ],
+      "driving_relevance": "critical",
+      "visual_trigger_reason": "The hazy atmosphere significantly reduces long-range visibility and contrast, affecting the perception of distant objects and traffic controls.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E014",
+      "tc_eligibility": "eligible",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "white SUV",
+      "visual_state": "occluded",
+      "candidate_mechanisms": [
+        "partial_occlusion",
+        "roadside_screening"
+      ],
+      "candidate_functions": [
+        "existence_identity",
+        "classification",
+        "observability"
+      ],
+      "driving_relevance": "supportive",
+      "visual_trigger_reason": "The white SUV is partially occluded by the roadside barrier and motorcycle, which can affect its detection and classification.",
+      "review_confidence": "confirmed"
+    }
+  ]
+}

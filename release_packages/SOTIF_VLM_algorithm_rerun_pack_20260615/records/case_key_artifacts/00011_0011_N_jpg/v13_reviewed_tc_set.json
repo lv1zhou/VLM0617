@@ -1,0 +1,613 @@
+{
+  "schema_version": "v13_reviewed_tc_set_v1",
+  "records": [
+    {
+      "tc_id": "TC_01",
+      "tc_statement": "A large rectangular patch of darker asphalt covers the left-center foreground road surface, creating a high contrast boundary with the lighter surrounding road.",
+      "visible_condition": "A large rectangular patch of darker asphalt covers the left-center foreground road surface, creating a high contrast boundary with the lighter surrounding road.",
+      "description": "A large rectangular patch of darker asphalt covers the left-center foreground road surface, creating a high contrast boundary with the lighter surrounding road.",
+      "challenge_text": "A large rectangular patch of darker asphalt covers the left-center foreground road surface, creating a high contrast boundary with the lighter surrounding road.",
+      "challenge_type": "",
+      "affected_operational_question": "free_space_occupancy",
+      "affected_operational_questions": [
+        "free_space_occupancy",
+        "road_structure_boundary"
+      ],
+      "affected_functions": [
+        "free_space_occupancy",
+        "road_structure_boundary"
+      ],
+      "secondary_questions": [
+        "road_structure_boundary"
+      ],
+      "affected_entity_class": "road_structure",
+      "open_world_entity_label": "dark asphalt patch",
+      "scope": "front_center",
+      "immediacy": "ego_proximal",
+      "mechanisms": [
+        "open_set_appearance"
+      ],
+      "driving_relevance": "supportive",
+      "cited_w1_evidence": [
+        "W1_E010"
+      ],
+      "cited_evidence_ids": [
+        "W1_E010"
+      ],
+      "support_w1": [
+        "W1_E010"
+      ],
+      "direct_support_w1": [
+        "W1_E010"
+      ],
+      "context_support_w1": [],
+      "w1_support_status": "supported",
+      "group_id": "G1",
+      "visual_trigger_group_id": "G1",
+      "visual_trigger_condition": "A large rectangular patch of darker asphalt covers the left-center foreground road surface, creating a high contrast boundary with the lighter surrounding road.",
+      "composition_type": "single_w1",
+      "region_span": [
+        "front_center"
+      ],
+      "visible_objects": [
+        "dark asphalt patch",
+        "road surface"
+      ],
+      "condition_type": [
+        "open_set_appearance"
+      ],
+      "functional_insufficiency_hypothesis": [
+        "The dark patch may be misinterpreted as a shadow or obstacle, affecting free space estimation and road surface type classification."
+      ],
+      "planning_relevance_hint": [
+        "road surface ambiguity"
+      ],
+      "why_this_is_tc": "The visible dark patch creates a texture contrast that can trigger perception insufficiency regarding road surface type and free space.",
+      "tc_visual_condition_issues": [],
+      "confidence_label": "confirmed",
+      "severity_label": "low",
+      "severity": "low",
+      "affected_entity_or_scene_element": "dark asphalt patch on road surface",
+      "locality_or_region": "front_center",
+      "perception_function_hint": "free_space_occupancy, road_structure_boundary",
+      "functional_perception_impact": "Misinterpretation of drivable area due to texture contrast",
+      "mechanism_family": [
+        "open_set_appearance"
+      ],
+      "triggering_source": "road surface texture anomaly",
+      "influenced_perception_stage": "segmentation",
+      "triggering_effect": "False positive obstacle detection or free space reduction",
+      "ontology_annotations": {
+        "triggering_source": "road surface texture anomaly",
+        "influenced_perception_stage": "segmentation",
+        "triggering_effect": "False positive obstacle detection or free space reduction"
+      },
+      "self_consistency_score": 1.0,
+      "source": "image_first_iso21448_reviewed_tc",
+      "tc_text_quality": "image_specific",
+      "sotif_chain": {
+        "visible_condition_node": "High contrast dark asphalt patch on foreground road surface",
+        "direct_insufficiency_hypothesis": "The dark patch may be misinterpreted as a shadow or obstacle, affecting free space estimation and road surface type classification.",
+        "primary_affected_functions": [
+          {
+            "function": "free_space_occupancy",
+            "directness": "direct",
+            "image_grounded_reason": "The high contrast texture change can confuse segmentation algorithms into classifying drivable road as non-drivable or occupied."
+          },
+          {
+            "function": "road_structure_boundary",
+            "directness": "direct",
+            "image_grounded_reason": "The patch alters the expected road surface appearance, potentially disrupting boundary detection if markings were present or expected."
+          }
+        ],
+        "secondary_possible_functions": [
+          {
+            "function": "visual_quality",
+            "directness": "indirect_or_possible",
+            "image_grounded_reason": "The sudden contrast change may affect overall scene understanding or exposure adaptation."
+          }
+        ],
+        "safety_relevance": "Misinterpreting drivable road surface as an obstacle or non-drivable area can lead to unnecessary braking or path deviation.",
+        "affected_functions": [
+          "free_space_occupancy",
+          "road_structure_boundary"
+        ]
+      },
+      "secondary_possible_functions": [
+        {
+          "function": "visual_quality",
+          "directness": "indirect_or_possible",
+          "image_grounded_reason": "The sudden contrast change may affect overall scene understanding or exposure adaptation."
+        }
+      ],
+      "candidate_context_functions": [
+        "road_structure_boundary",
+        "free_space_occupancy"
+      ],
+      "iso21448_review": {
+        "decision": "retain",
+        "strength": "moderate",
+        "review_reason": "Retained as a valid SOTIF trigger due to visible road surface texture anomaly affecting free space estimation.",
+        "merge_reason": "",
+        "source_tc_ids": [
+          "TC_01"
+        ],
+        "visible_text_rewrite_reason": "Refined description to focus on visual contrast and specific position."
+      },
+      "tc_review_strength": "moderate",
+      "semantic_verdict": {
+        "ordinary_visible_state": false,
+        "generic_presence_only": false,
+        "sotif_trigger_strength": "moderate",
+        "has_visible_perception_limiting_condition": true,
+        "direct_functional_insufficiency_supported": true,
+        "verdict_reason": "The visible high-contrast dark patch creates a texture anomaly that can trigger perception insufficiency regarding road surface type and free space estimation."
+      },
+      "tc_text_self_check": {
+        "presence_only": false,
+        "visible_trigger_cue_in_text": true,
+        "tc_text_rewritten": true
+      },
+      "merge_source_tc_ids": [
+        "TC_01"
+      ]
+    },
+    {
+      "tc_id": "TC_02",
+      "tc_statement": "A scooter rider with a large blue windbreaker cover is approaching on the left side of the road, where the bulky cover significantly obscures the rider's body and the scooter's structure.",
+      "visible_condition": "A scooter rider with a large blue windbreaker cover is approaching on the left side of the road, where the bulky cover significantly obscures the rider's body and the scooter's structure.",
+      "description": "A scooter rider with a large blue windbreaker cover is approaching on the left side of the road, where the bulky cover significantly obscures the rider's body and the scooter's structure.",
+      "challenge_text": "A scooter rider with a large blue windbreaker cover is approaching on the left side of the road, where the bulky cover significantly obscures the rider's body and the scooter's structure.",
+      "challenge_type": "",
+      "affected_operational_question": "classification",
+      "affected_operational_questions": [
+        "classification",
+        "existence_identity"
+      ],
+      "affected_functions": [
+        "classification",
+        "existence_identity"
+      ],
+      "secondary_questions": [
+        "existence_identity"
+      ],
+      "affected_entity_class": "vru",
+      "open_world_entity_label": "scooter rider with blue cover",
+      "scope": "front_left",
+      "immediacy": "near_forward",
+      "mechanisms": [
+        "open_set_appearance",
+        "partial_occlusion"
+      ],
+      "driving_relevance": "critical",
+      "cited_w1_evidence": [
+        "W1_E002"
+      ],
+      "cited_evidence_ids": [
+        "W1_E002"
+      ],
+      "support_w1": [
+        "W1_E002"
+      ],
+      "direct_support_w1": [
+        "W1_E002"
+      ],
+      "context_support_w1": [],
+      "w1_support_status": "supported",
+      "group_id": "G2",
+      "visual_trigger_group_id": "G2",
+      "visual_trigger_condition": "A scooter rider with a large blue windbreaker cover is approaching on the left side of the road, where the bulky cover significantly obscures the rider's body and the scooter's structure.",
+      "composition_type": "single_w1",
+      "region_span": [
+        "front_left"
+      ],
+      "visible_objects": [
+        "scooter rider",
+        "blue windbreaker cover",
+        "scooter"
+      ],
+      "condition_type": [
+        "partial_occlusion",
+        "open_set_appearance"
+      ],
+      "functional_insufficiency_hypothesis": [
+        "The large cover alters the visual signature of the VRU, making classification and size estimation difficult."
+      ],
+      "planning_relevance_hint": [
+        "VRU classification ambiguity"
+      ],
+      "why_this_is_tc": "The visible bulky cover on the scooter creates an unusual appearance that can trigger perception insufficiency for VRU classification and sizing.",
+      "tc_visual_condition_issues": [],
+      "confidence_label": "confirmed",
+      "severity_label": "medium",
+      "severity": "medium",
+      "affected_entity_or_scene_element": "scooter rider with blue windbreaker cover",
+      "locality_or_region": "front_left",
+      "perception_function_hint": "classification, existence_identity",
+      "functional_perception_impact": "VRU classification ambiguity due to unusual appearance and occlusion",
+      "mechanism_family": [
+        "open_set_appearance",
+        "partial_occlusion"
+      ],
+      "triggering_source": "VRU with non-standard bulky cover",
+      "influenced_perception_stage": "classification",
+      "triggering_effect": "Misclassification or incorrect size estimation of VRU",
+      "ontology_annotations": {
+        "triggering_source": "VRU with non-standard bulky cover",
+        "influenced_perception_stage": "classification",
+        "triggering_effect": "Misclassification or incorrect size estimation of VRU"
+      },
+      "self_consistency_score": 1.0,
+      "source": "image_first_iso21448_reviewed_tc",
+      "tc_text_quality": "image_specific",
+      "sotif_chain": {
+        "visible_condition_node": "Scooter rider with bulky blue cover obscuring body and vehicle structure",
+        "direct_insufficiency_hypothesis": "The large cover alters the visual signature of the VRU, making classification and size estimation difficult.",
+        "primary_affected_functions": [
+          {
+            "function": "classification",
+            "directness": "direct",
+            "image_grounded_reason": "The bulky shape and unusual appearance deviate from standard VRU templates, risking misclassification as a larger object or non-VRU."
+          },
+          {
+            "function": "existence_identity",
+            "directness": "direct",
+            "image_grounded_reason": "The cover obscures the rider's body and scooter structure, making it hard to identify the exact entity type and count."
+          }
+        ],
+        "secondary_possible_functions": [
+          {
+            "function": "observability",
+            "directness": "indirect_or_possible",
+            "image_grounded_reason": "The unusual shape may affect tracking consistency if the appearance changes rapidly."
+          }
+        ],
+        "safety_relevance": "Misclassifying a VRU or underestimating its size can lead to insufficient safety margins during path planning.",
+        "affected_functions": [
+          "classification",
+          "existence_identity"
+        ]
+      },
+      "secondary_possible_functions": [
+        {
+          "function": "observability",
+          "directness": "indirect_or_possible",
+          "image_grounded_reason": "The unusual shape may affect tracking consistency if the appearance changes rapidly."
+        }
+      ],
+      "candidate_context_functions": [
+        "classification",
+        "existence_identity"
+      ],
+      "iso21448_review": {
+        "decision": "retain",
+        "strength": "strong",
+        "review_reason": "Retained as a strong SOTIF trigger due to visible VRU appearance anomaly and occlusion affecting classification.",
+        "merge_reason": "",
+        "source_tc_ids": [
+          "TC_02"
+        ],
+        "visible_text_rewrite_reason": "Preserved description of occlusion by the cover; adjusted lane reference to side of road."
+      },
+      "tc_review_strength": "strong",
+      "semantic_verdict": {
+        "ordinary_visible_state": false,
+        "generic_presence_only": false,
+        "sotif_trigger_strength": "strong",
+        "has_visible_perception_limiting_condition": true,
+        "direct_functional_insufficiency_supported": true,
+        "verdict_reason": "The visible bulky cover creates an unusual appearance and partial occlusion that directly challenges VRU classification and sizing."
+      },
+      "tc_text_self_check": {
+        "presence_only": false,
+        "visible_trigger_cue_in_text": true,
+        "tc_text_rewritten": true
+      },
+      "merge_source_tc_ids": [
+        "TC_02"
+      ]
+    },
+    {
+      "tc_id": "TC_03",
+      "tc_statement": "A pedestrian is walking in the distance on the right side of the driving lane, appearing small due to far distance and positioned near the row of parked cars.",
+      "visible_condition": "A pedestrian is walking in the distance on the right side of the driving lane, appearing small due to far distance and positioned near the row of parked cars.",
+      "description": "A pedestrian is walking in the distance on the right side of the driving lane, appearing small due to far distance and positioned near the row of parked cars.",
+      "challenge_text": "A pedestrian is walking in the distance on the right side of the driving lane, appearing small due to far distance and positioned near the row of parked cars.",
+      "challenge_type": "",
+      "affected_operational_question": "observability",
+      "affected_operational_questions": [
+        "observability",
+        "classification"
+      ],
+      "affected_functions": [
+        "observability",
+        "classification"
+      ],
+      "secondary_questions": [
+        "classification"
+      ],
+      "affected_entity_class": "vru",
+      "open_world_entity_label": "pedestrian",
+      "scope": "far_ahead",
+      "immediacy": "far_ahead",
+      "mechanisms": [
+        "small_object",
+        "far_distance"
+      ],
+      "driving_relevance": "supportive",
+      "cited_w1_evidence": [
+        "W1_E012",
+        "W1_E011"
+      ],
+      "cited_evidence_ids": [
+        "W1_E012",
+        "W1_E011"
+      ],
+      "support_w1": [
+        "W1_E012",
+        "W1_E011"
+      ],
+      "direct_support_w1": [
+        "W1_E012",
+        "W1_E011"
+      ],
+      "context_support_w1": [
+        "W1_E011"
+      ],
+      "w1_support_status": "supported",
+      "group_id": "G3",
+      "visual_trigger_group_id": "G3",
+      "visual_trigger_condition": "A pedestrian is walking in the distance on the right side of the driving lane, appearing small due to far distance and positioned near the row of parked cars.",
+      "composition_type": "composite",
+      "region_span": [
+        "far_ahead",
+        "right_roadside"
+      ],
+      "visible_objects": [
+        "pedestrian",
+        "parked cars"
+      ],
+      "condition_type": [
+        "small_object",
+        "far_distance"
+      ],
+      "functional_insufficiency_hypothesis": [
+        "The pedestrian is small and distant, reducing observability, and proximity to parked cars may cause segmentation errors."
+      ],
+      "planning_relevance_hint": [
+        "distant VRU detection"
+      ],
+      "why_this_is_tc": "The visible small size and distance of the pedestrian, combined with the cluttered background of parked cars, can trigger perception insufficiency.",
+      "tc_visual_condition_issues": [],
+      "confidence_label": "probable",
+      "severity_label": "low",
+      "severity": "low",
+      "affected_entity_or_scene_element": "distant pedestrian near parked cars",
+      "locality_or_region": "far_ahead",
+      "perception_function_hint": "observability, classification",
+      "functional_perception_impact": "Reduced detectability due to small size and background clutter",
+      "mechanism_family": [
+        "small_object",
+        "far_distance"
+      ],
+      "triggering_source": "distant VRU in cluttered environment",
+      "influenced_perception_stage": "detection",
+      "triggering_effect": "Missed detection or false negative due to low resolution and background similarity",
+      "ontology_annotations": {
+        "triggering_source": "distant VRU in cluttered environment",
+        "influenced_perception_stage": "detection",
+        "triggering_effect": "Missed detection or false negative due to low resolution and background similarity"
+      },
+      "self_consistency_score": 1.0,
+      "source": "image_first_iso21448_reviewed_tc",
+      "tc_text_quality": "image_specific",
+      "sotif_chain": {
+        "visible_condition_node": "Small distant pedestrian near parked cars on the right",
+        "direct_insufficiency_hypothesis": "The pedestrian is small and distant, reducing observability, and proximity to parked cars may cause segmentation errors.",
+        "primary_affected_functions": [
+          {
+            "function": "observability",
+            "directness": "direct",
+            "image_grounded_reason": "The small size and far distance reduce the pixel footprint, making detection challenging."
+          },
+          {
+            "function": "classification",
+            "directness": "direct",
+            "image_grounded_reason": "The cluttered background of parked cars can cause false negatives or misclassification due to visual similarity or occlusion."
+          }
+        ],
+        "secondary_possible_functions": [
+          {
+            "function": "existence_identity",
+            "directness": "indirect_or_possible",
+            "image_grounded_reason": "Low resolution may prevent accurate identification of the pedestrian's actions or attributes."
+          }
+        ],
+        "safety_relevance": "Missing a distant VRU near parked cars can lead to late reaction if the pedestrian enters the driving lane.",
+        "affected_functions": [
+          "observability",
+          "classification"
+        ]
+      },
+      "secondary_possible_functions": [
+        {
+          "function": "existence_identity",
+          "directness": "indirect_or_possible",
+          "image_grounded_reason": "Low resolution may prevent accurate identification of the pedestrian's actions or attributes."
+        }
+      ],
+      "candidate_context_functions": [
+        "observability",
+        "classification"
+      ],
+      "iso21448_review": {
+        "decision": "retain",
+        "strength": "moderate",
+        "review_reason": "Retained as a valid SOTIF trigger due to visible distance and background clutter affecting VRU observability.",
+        "merge_reason": "",
+        "source_tc_ids": [
+          "TC_03"
+        ],
+        "visible_text_rewrite_reason": "Clarified the visual cue for small size as being due to distance."
+      },
+      "tc_review_strength": "moderate",
+      "semantic_verdict": {
+        "ordinary_visible_state": false,
+        "generic_presence_only": false,
+        "sotif_trigger_strength": "moderate",
+        "has_visible_perception_limiting_condition": true,
+        "direct_functional_insufficiency_supported": true,
+        "verdict_reason": "The visible small size, far distance, and cluttered background create a perception-limiting condition for VRU observability."
+      },
+      "tc_text_self_check": {
+        "presence_only": false,
+        "visible_trigger_cue_in_text": true,
+        "tc_text_rewritten": true
+      },
+      "merge_source_tc_ids": [
+        "TC_03"
+      ]
+    },
+    {
+      "tc_id": "TC_04",
+      "tc_statement": "A short, isolated yellow dashed lane marking segment is visible on the road surface in the foreground, appearing as a single dash without continuous extension.",
+      "visible_condition": "A short, isolated yellow dashed lane marking segment is visible on the road surface in the foreground, appearing as a single dash without continuous extension.",
+      "description": "A short, isolated yellow dashed lane marking segment is visible on the road surface in the foreground, appearing as a single dash without continuous extension.",
+      "challenge_text": "A short, isolated yellow dashed lane marking segment is visible on the road surface in the foreground, appearing as a single dash without continuous extension.",
+      "challenge_type": "",
+      "affected_operational_question": "road_structure_boundary",
+      "affected_operational_questions": [
+        "road_structure_boundary"
+      ],
+      "affected_functions": [
+        "road_structure_boundary"
+      ],
+      "secondary_questions": [],
+      "affected_entity_class": "road_structure",
+      "open_world_entity_label": "yellow dashed lane marking",
+      "scope": "front_center",
+      "immediacy": "near_forward",
+      "mechanisms": [
+        "lane_cue_weakness"
+      ],
+      "driving_relevance": "supportive",
+      "cited_w1_evidence": [
+        "W1_E003"
+      ],
+      "cited_evidence_ids": [
+        "W1_E003"
+      ],
+      "support_w1": [
+        "W1_E003"
+      ],
+      "direct_support_w1": [
+        "W1_E003"
+      ],
+      "context_support_w1": [],
+      "w1_support_status": "supported",
+      "group_id": "G4",
+      "visual_trigger_group_id": "G4",
+      "visual_trigger_condition": "A short, isolated yellow dashed lane marking segment is visible on the road surface in the foreground, appearing as a single dash without continuous extension.",
+      "composition_type": "single_w1",
+      "region_span": [
+        "front_center"
+      ],
+      "visible_objects": [
+        "yellow dashed lane marking"
+      ],
+      "condition_type": [
+        "lane_cue_weakness"
+      ],
+      "functional_insufficiency_hypothesis": [
+        "The short, isolated nature of the marking provides weak cues for extrapolating the lane boundary."
+      ],
+      "planning_relevance_hint": [
+        "lane keeping ambiguity"
+      ],
+      "why_this_is_tc": "The visible short lane marking creates a weak cue for road structure boundary detection.",
+      "tc_visual_condition_issues": [],
+      "confidence_label": "confirmed",
+      "severity_label": "low",
+      "severity": "low",
+      "affected_entity_or_scene_element": "short yellow dashed lane marking",
+      "locality_or_region": "front_center",
+      "perception_function_hint": "road_structure_boundary",
+      "functional_perception_impact": "Weak lane boundary extrapolation due to isolated marking",
+      "mechanism_family": [
+        "lane_cue_weakness"
+      ],
+      "triggering_source": "degraded or sparse lane markings",
+      "influenced_perception_stage": "segmentation",
+      "triggering_effect": "Inaccurate lane boundary estimation",
+      "ontology_annotations": {
+        "triggering_source": "degraded or sparse lane markings",
+        "influenced_perception_stage": "segmentation",
+        "triggering_effect": "Inaccurate lane boundary estimation"
+      },
+      "self_consistency_score": 1.0,
+      "source": "image_first_iso21448_reviewed_tc",
+      "tc_text_quality": "image_specific",
+      "sotif_chain": {
+        "visible_condition_node": "Short isolated yellow dashed lane marking",
+        "direct_insufficiency_hypothesis": "The short, isolated nature of the marking provides weak cues for extrapolating the lane boundary.",
+        "primary_affected_functions": [
+          {
+            "function": "road_structure_boundary",
+            "directness": "direct",
+            "image_grounded_reason": "The lack of continuous markings makes it difficult to reliably estimate the lane boundary trajectory."
+          }
+        ],
+        "secondary_possible_functions": [
+          {
+            "function": "free_space_occupancy",
+            "directness": "indirect_or_possible",
+            "image_grounded_reason": "Uncertain lane boundaries can indirectly affect the definition of the drivable free space."
+          }
+        ],
+        "safety_relevance": "Weak lane cues can lead to inaccurate lane keeping or lane change decisions.",
+        "affected_functions": [
+          "road_structure_boundary"
+        ]
+      },
+      "secondary_possible_functions": [
+        {
+          "function": "free_space_occupancy",
+          "directness": "indirect_or_possible",
+          "image_grounded_reason": "Uncertain lane boundaries can indirectly affect the definition of the drivable free space."
+        }
+      ],
+      "candidate_context_functions": [
+        "road_structure_boundary"
+      ],
+      "iso21448_review": {
+        "decision": "retain",
+        "strength": "moderate",
+        "review_reason": "Retained as a valid SOTIF trigger due to visible lane cue weakness affecting boundary detection.",
+        "merge_reason": "",
+        "source_tc_ids": [
+          "TC_04"
+        ],
+        "visible_text_rewrite_reason": "Removed functional consequence regarding guidance and replaced with visual description of isolation."
+      },
+      "tc_review_strength": "moderate",
+      "semantic_verdict": {
+        "ordinary_visible_state": false,
+        "generic_presence_only": false,
+        "sotif_trigger_strength": "moderate",
+        "has_visible_perception_limiting_condition": true,
+        "direct_functional_insufficiency_supported": true,
+        "verdict_reason": "The visible short and isolated lane marking creates a weak cue condition that limits road structure boundary detection."
+      },
+      "tc_text_self_check": {
+        "presence_only": false,
+        "visible_trigger_cue_in_text": true,
+        "tc_text_rewritten": true
+      },
+      "merge_source_tc_ids": [
+        "TC_04"
+      ]
+    }
+  ],
+  "audit_only_tcs": [],
+  "dropped_tcs": []
+}

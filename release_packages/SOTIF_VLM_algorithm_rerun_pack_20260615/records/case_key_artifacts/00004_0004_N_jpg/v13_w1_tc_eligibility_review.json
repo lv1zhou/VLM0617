@@ -1,0 +1,180 @@
+{
+  "schema_version": "v13_w1_tc_eligibility_review_v1",
+  "sample_id": "00004_0004_N_jpg",
+  "records": [
+    {
+      "evidence_id": "W1_E001",
+      "tc_eligibility": "audit_only",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "white SUV",
+      "visual_state": "clear",
+      "candidate_mechanisms": [],
+      "candidate_functions": [
+        "free_space_occupancy",
+        "classification"
+      ],
+      "driving_relevance": "critical",
+      "visual_trigger_reason": "Standard vehicle directly ahead; while critical for path planning, it presents no specific perception-limiting or ambiguity-inducing condition in this view.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E002",
+      "tc_eligibility": "eligible",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "white patrol vehicle",
+      "visual_state": "clear",
+      "candidate_mechanisms": [
+        "temporary_traffic_control",
+        "open_set_appearance"
+      ],
+      "candidate_functions": [
+        "traffic_control_recognition",
+        "classification"
+      ],
+      "driving_relevance": "critical",
+      "visual_trigger_reason": "Patrol vehicle with illuminated emergency lights indicates active temporary traffic control or emergency situation, requiring special rule semantics and caution.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E003",
+      "tc_eligibility": "eligible",
+      "functional_entity_class": "vru",
+      "open_world_label": "pedestrians crossing road",
+      "visual_state": "clear",
+      "candidate_mechanisms": [
+        "small_object",
+        "topology_complexity"
+      ],
+      "candidate_functions": [
+        "free_space_occupancy",
+        "classification"
+      ],
+      "driving_relevance": "critical",
+      "visual_trigger_reason": "Group of pedestrians including a stroller (small object) on a crosswalk creates a complex topology requiring precise detection and yielding behavior.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E004",
+      "tc_eligibility": "audit_only",
+      "functional_entity_class": "vru",
+      "open_world_label": "couple in wedding attire",
+      "visual_state": "clear",
+      "candidate_mechanisms": [
+        "open_set_appearance"
+      ],
+      "candidate_functions": [
+        "classification"
+      ],
+      "driving_relevance": "context_only",
+      "visual_trigger_reason": "Pedestrians in unusual attire (wedding dress) on the roadside grass; context only as they are not currently on the roadway.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E005",
+      "tc_eligibility": "audit_only",
+      "functional_entity_class": "vehicle",
+      "open_world_label": "white SUV crossing intersection",
+      "visual_state": "clear",
+      "candidate_mechanisms": [
+        "far_distance"
+      ],
+      "candidate_functions": [
+        "observability"
+      ],
+      "driving_relevance": "supportive",
+      "visual_trigger_reason": "Background vehicle crossing the intersection; provides supportive context for intersection activity but is not a primary trigger.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E006",
+      "tc_eligibility": "eligible",
+      "functional_entity_class": "traffic_control",
+      "open_world_label": "speed limit sign",
+      "visual_state": "low_detail",
+      "candidate_mechanisms": [
+        "far_distance",
+        "small_object"
+      ],
+      "candidate_functions": [
+        "traffic_control_recognition"
+      ],
+      "driving_relevance": "supportive",
+      "visual_trigger_reason": "Speed limit sign (30) is distant and small in the frame, potentially challenging for reliable recognition at speed.",
+      "review_confidence": "probable"
+    },
+    {
+      "evidence_id": "W1_E007",
+      "tc_eligibility": "eligible",
+      "functional_entity_class": "road_structure",
+      "open_world_label": "road markings",
+      "visual_state": "degraded",
+      "candidate_mechanisms": [
+        "low_contrast",
+        "lane_cue_weakness"
+      ],
+      "candidate_functions": [
+        "road_structure_boundary",
+        "visual_quality"
+      ],
+      "driving_relevance": "critical",
+      "visual_trigger_reason": "Wet asphalt surface reduces contrast of white zebra crossing stripes and yellow lane lines, degrading boundary detection.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E008",
+      "tc_eligibility": "reject",
+      "functional_entity_class": "obstruction",
+      "open_world_label": "utility boxes",
+      "visual_state": "clear",
+      "candidate_mechanisms": [],
+      "candidate_functions": [],
+      "driving_relevance": "context_only",
+      "visual_trigger_reason": "Utility boxes on the grassy verge do not screen critical cues or impact the driving path; not driving-relevant.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E009",
+      "tc_eligibility": "eligible",
+      "functional_entity_class": "visibility_field",
+      "open_world_label": "weather and road condition",
+      "visual_state": "degraded",
+      "candidate_mechanisms": [
+        "low_light",
+        "low_contrast"
+      ],
+      "candidate_functions": [
+        "visual_quality",
+        "observability"
+      ],
+      "driving_relevance": "critical",
+      "visual_trigger_reason": "Overcast sky and wet road surface create global low-light and low-contrast conditions affecting overall scene observability.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E010",
+      "tc_eligibility": "audit_only",
+      "functional_entity_class": "road_structure",
+      "open_world_label": "street light poles",
+      "visual_state": "clear",
+      "candidate_mechanisms": [],
+      "candidate_functions": [],
+      "driving_relevance": "context_only",
+      "visual_trigger_reason": "Static infrastructure lining the road; provides context but no specific perception trigger.",
+      "review_confidence": "confirmed"
+    },
+    {
+      "evidence_id": "W1_E011",
+      "tc_eligibility": "audit_only",
+      "functional_entity_class": "traffic_control",
+      "open_world_label": "blue traffic sign",
+      "visual_state": "clear",
+      "candidate_mechanisms": [],
+      "candidate_functions": [
+        "traffic_control_recognition"
+      ],
+      "driving_relevance": "supportive",
+      "visual_trigger_reason": "Traffic sign visible on the right; supportive context for traffic rules but clearly visible.",
+      "review_confidence": "confirmed"
+    }
+  ]
+}

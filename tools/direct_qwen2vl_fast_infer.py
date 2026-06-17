@@ -1,5 +1,5 @@
-#!/usr/bin/env python3
-"""Low-overhead Qwen2-VL inference for TRACE-SOTIF student JSONL datasets."""
+﻿#!/usr/bin/env python3
+"""Low-overhead Qwen2-VL inference for unified SOTIF student JSONL datasets."""
 
 from __future__ import annotations
 

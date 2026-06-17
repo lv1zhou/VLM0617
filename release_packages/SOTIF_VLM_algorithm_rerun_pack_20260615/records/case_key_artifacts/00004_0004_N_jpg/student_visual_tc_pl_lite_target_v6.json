@@ -1,0 +1,86 @@
+{
+  "v": "stc6",
+  "decision": "activate",
+  "ve": [
+    {
+      "id": "E1",
+      "area": "front_center",
+      "obj": "road markings; crosswalk; lane markings; road surface",
+      "cue": "white stripes; yellow line; wet road"
+    },
+    {
+      "id": "E2",
+      "area": "front_left",
+      "obj": "white patrol vehicle; patrol car; vehicle",
+      "cue": "emergency lights; red lights; facing camera"
+    },
+    {
+      "id": "E3",
+      "area": "front_right",
+      "obj": "pedestrians crossing road; pedestrians; stroller; people",
+      "cue": "walking; red stroller; zebra crossing"
+    }
+  ],
+  "tc": [
+    {
+      "id": "T1",
+      "ve": [
+        "E1"
+      ],
+      "text": "Wet asphalt road surface with visible reflections under overcast sky, showing low visual contrast of the white zebra crossing stripes and lane markings.",
+      "func": [
+        "road_structure_boundary",
+        "visual_quality"
+      ]
+    },
+    {
+      "id": "T2",
+      "ve": [
+        "E2"
+      ],
+      "text": "A white vehicle facing the ego vehicle in the left lane has illuminated red lights mounted on its roof.",
+      "func": [
+        "traffic_control_recognition",
+        "classification"
+      ]
+    },
+    {
+      "id": "T3",
+      "ve": [
+        "E3"
+      ],
+      "text": "A group of pedestrians crossing on a zebra crossing includes a low-profile red stroller positioned close to the pedestrians' lower bodies.",
+      "func": [
+        "classification",
+        "free_space_occupancy"
+      ]
+    }
+  ],
+  "pl": [
+    {
+      "key": "PL_object_classification_limitation",
+      "tc": [
+        "T3",
+        "T2"
+      ]
+    },
+    {
+      "key": "PL_road_structure_limitation",
+      "tc": [
+        "T1"
+      ]
+    },
+    {
+      "key": "PL_traffic_control_limitation",
+      "tc": [
+        "T2"
+      ]
+    },
+    {
+      "key": "PL_visual_quality_limitation",
+      "tc": [
+        "T1"
+      ]
+    }
+  ]
+}
